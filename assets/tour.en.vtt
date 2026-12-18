@@ -39,9 +39,9 @@ keeping both in sync.
 00:00:32.322 --> 00:00:33.697
 Let's see how it works.
 
-00:00:34.750 --> 00:00:40.250
-Here’s a supply current test. Your team can see
-what to measure and what counts as a pass.
+00:00:34.770 --> 00:00:39.930
+As you write the test, autocomplete guides you.
+There’s no syntax you need to learn first.
 
 00:00:40.650 --> 00:00:47.100
 The same test works in the visual editor, with instrument
@@ -79,9 +79,11 @@ remotely or let Procedo guide the operator.
 Custom equipment fits the same workflow, including your own microcontroller. Build a
 pack yourself with its Python driver, or use the optional Add Instrument AI skill.
 
-00:02:04.100 --> 00:02:11.050
-Here’s that connection during the run. The board view
-takes the operator straight to the right pin.
+00:02:04.500 --> 00:02:07.550
+During the run, click a pin to locate it on the board.
+
+00:02:07.550 --> 00:02:10.350
+The close-up shows exactly where to connect.
 
 00:02:11.250 --> 00:02:22.700
 Once the operator confirms the connection, each step checks off as it runs.
