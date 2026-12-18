@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox | Procedo</title>
+<meta name="description" content="Try a measurement and convert it into a test.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#writing-steps">Writing steps</a><a href="#checking">Checking</a><a href="#connecting-and-running-a-line">Connecting and running a line</a><a href="#run-selection-run-all-and-continue">Run selection, Run all and Continue</a><a href="#breakpoints-auto-pass-and-dots">Breakpoints, auto-pass and dots</a><a href="#when-a-run-stops">When a run stops</a><a href="#answering-a-step">Answering a step</a><a href="#stop-all-outputs-off-and-disconnect">Stop, All outputs off and Disconnect</a><a href="#when-the-bundle-changes">When the bundle changes</a><a href="#values-and-console">Values and Console</a><a href="#equipment-strip">Equipment strip</a><a href="#open-a-test">Open a test</a><a href="#convert-to-test">Convert to test</a><a href="#kept-on-this-pc">Kept on this PC</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Sandbox</h1><p>The <strong>Sandbox</strong> is a scratch page of steps for trying things on the bench. You
+write steps the way you write a test in Procedo Studio, with the same
+completion, and they are checked while you type. Nothing done in the Sandbox
+is recorded: no report, no result. Open it with <strong>Bench › Sandbox…</strong> (a
+project must be open). It has one window per project, which you can keep open
+beside the main window.</p>
+<p>To try a test's steps, open them in the Sandbox (<strong>Open a test…</strong>). When the
+steps do what you want, make a test of them (<strong>Convert to test…</strong>).</p>
+<h2 id="writing-steps">Writing steps</h2>
+<p>The <strong>Steps</strong> card holds three parts:</p>
+<ul>
+<li><strong>Equipment</strong>, at the top in a dashed box, is read-only. The Sandbox fills it
+from the steps. When a step names an instrument, such as <code>DMM1</code>, its line
+appears here. When no step names it any more, its line goes once the steps
+check with no error.</li>
+<li><strong>Steps</strong> is where you write. The numbers in the margin count the steps'
+lines from 1, @FOR and the other directives too. Every message, the footer and
+the console name a line by its margin number, which can differ from the
+step's own <em>N.</em> after a directive.</li>
+<li><strong>Expected</strong>, below the steps, holds the limits of the values the steps
+read. You can edit its lines, or type the first one under its heading.</li>
+</ul>
+<p>Completion works as in Procedo Studio. Type a few letters and pick a sentence
+with ↑ ↓ and Enter, or press Ctrl+Space. Then Tab moves from one value to the
+next. When you pick an instrument that is not declared yet, the Sandbox
+declares it under <strong>Equipment</strong>, and the list stays open. Each instrument's
+line declares a maximum that covers every value the steps set on it, a loop's
+values too.</p>
+<p>The headings and the Equipment lines cannot be typed over, pasted over or cut.
+The footer says so when you try. Undo (Ctrl+Z) and Redo (Ctrl+Y) go one of your
+edits at a time; an Equipment line the Sandbox wrote for that edit goes and
+comes back with it.</p>
+<h2 id="checking">Checking</h2>
+<p>Each time you pause typing, the steps are checked. An error shows once you have
+paused for about a second, so a line you are still typing is not an error yet.
+The line the completion list is open on is not marked either (no wave, not counted, not
+said) until the list closes; while you fill a sentence's values with Tab, the steps are
+checked, and Equipment written, only once the values are filled.
+It shows as a red wave under its line. Point at the wave to read the message,
+which also shows under the editor (for the first error). The footer says when
+the steps were last checked and how many errors they have, for example <em>Steps
+checked 2 s ago · 1 error</em>. While you type, it says <em>Checking the steps…</em>, and also while
+the completion list is open on the only line with errors (those are not counted yet, so it
+never says <em>no error</em> then).</p>
+<p>The run buttons show what holds them back in their tooltip: <em>Wait for the steps
+to be checked</em>, <em>Fix line N first</em>, <em>Write a step first</em> (the Steps part is
+empty: nothing to run, nothing to make a test of) or <em>Wait for the run to end</em>.</p>
+<h2 id="connecting-and-running-a-line">Connecting and running a line</h2>
+<p><strong>Connect</strong> reserves this PC's bench for the Sandbox. The header then says
+<em>● Connected — reserving the bench</em>. While the Sandbox is connected, Bench's
+<strong>▶ Run</strong>, <strong>🧭 Run interactively</strong> and <strong>Run version…</strong> are greyed (their
+tooltip says <em>Sandbox connected: disconnect it first.</em>), <strong>Start Bench
+Session…</strong> is greyed and the bench badge reads <strong>● Sandbox connected</strong>.
+Connect is refused while the bench is latched UNSAFE, while something else holds
+the bench, or while a chip says <em>pick an address</em>: pick one first, or set the
+instrument to <strong>Manual</strong>. Nothing runs while a chip says so.</p>
+<p><strong>▶ Run line</strong> (or <strong>Ctrl+Enter</strong>) runs the step the cursor is on, once the
+steps check with no error. You can also point at a step in the margin and click
+the <strong>▶</strong> that shows right of its number. A line that opens or closes a block (a
+loop, an @IF) runs the whole block. Run line connects first when the Sandbox is
+not connected yet. While the line runs, the editor is locked (the Steps card
+says <em>editing is locked while it runs</em>) and the strip's choices cannot change.
+When the line ran through, the cursor moves to the next line and the footer
+says <em>Ran line N · T ms</em>. When the run stopped before the end (a value it needs
+is not read yet, a failure, a branch the readings did not take), the reason
+shows under the editor. A line inside a loop no turn of which has run yet asks
+which turn to run it at: pick the turn above the console and click <strong>Run at
+this turn</strong>.</p>
+<h2 id="run-selection-run-all-and-continue">Run selection, Run all and Continue</h2>
+<p><strong>▶ Run selection</strong> runs the step lines you selected, in order (it is greyed
+until you select lines: <em>Select the lines to run first</em>). A selection must hold
+each block it touches whole: a selection that holds an @FOR, @IF or @DO line
+without its whole block, even that line alone, runs nothing. The message under
+the editor names the block, and <strong>Select lines a–b</strong> selects the whole block for
+you. To run a block from its first line, use <strong>▶ Run line</strong> there instead.</p>
+<p><strong>▶ Run all</strong> runs every step from the top. It starts from no value: values read
+by earlier runs are not used (the Values card and the dots are cleared), so a
+branch never follows an old reading. Run
+line and Run selection use the values read before.</p>
+<p>When a run stops at a breakpoint, <strong>▶ Run all</strong> reads <strong>▶ Continue</strong>, and the
+message under the editor offers <strong>▶ Continue</strong> too. Continue goes on from the
+line it stopped before, with the values read since (Run line still works
+meanwhile). An edit, a change in the equipment strip, Stop, All outputs off or a
+bundle change ends the pause:
+the next Run all starts from the top.</p>
+<h2 id="breakpoints-auto-pass-and-dots">Breakpoints, auto-pass and dots</h2>
+<p>Click a step's line number in the margin, anywhere on its tinted band, to mark
+it. Each click goes to the next mark:</p>
+<ul>
+<li><strong>●</strong> <em>breakpoint</em>: a run stops before this line.</li>
+<li><strong>⏩</strong> <em>auto-pass</em>: an operator step passes without asking you.</li>
+<li>no mark.</li>
+</ul>
+<p>Run all, Continue, Run selection and Run line on a block's first line (@FOR,
+@IF, @DO) stop at a breakpoint; Run line on one step never does. A mark stays
+with its step when you add or remove lines above it, and goes when you delete
+the step. An auto-pass also goes when you change the step's text, so it never
+passes an instruction you have not seen. A mark set or cleared while a run goes
+counts from the next line the run starts. Marks are not kept when the window
+closes.</p>
+<p>The dot after a line's number shows what the last runs did on it: grey <strong>●</strong>
+ran, green <strong>●</strong> passed, red <strong>●</strong> failed. A line with no dot has not run. A
+blue dot marks the line running now. Each line's dot shows as soon as the line
+ends, while the run goes on; a line run at several turns of a loop shows its
+worst. A dot goes when you edit its line.</p>
+<h2 id="when-a-run-stops">When a run stops</h2>
+<p>The message under the editor says why a run stopped, with what you can do:</p>
+<ul>
+<li><strong>A value is missing</strong>, for example <em>Line 7 needs {3}. {3} comes from line 4:
+run it first.</em> <strong>Run line 4</strong> runs the line that reads it. <strong>Type a value for
+{3}…</strong> keeps a value you type instead (not for a value a Call makes): it shows
+in the Values card at once. Then run your line again.</li>
+<li><strong>Paused at a breakpoint</strong>: <strong>▶ Continue</strong> goes on.</li>
+<li><strong>The selection cuts a block</strong>: <strong>Select lines a–b</strong> selects the whole block.</li>
+</ul>
+<p>The footer says what the run did: <em>Ran line 4 · 120 ms</em>, <em>Ran the @FOR block
+(lines 7–10)</em>, <em>Ran lines 2–5</em>, <em>Paused at line 8 · breakpoint</em>, <em>Stopped</em>.</p>
+<h2 id="answering-a-step">Answering a step</h2>
+<p>A step that needs you (an operator step, a loop's <em>Continue the loop?</em>, a
+question a phase asks) shows its question above the console: <strong>Done</strong> or
+<strong>Skip</strong>, or type the value you read and press <strong>Done</strong> (or Enter). A value the
+step cannot take is refused and asked again.</p>
+<h2 id="stop-all-outputs-off-and-disconnect">Stop, All outputs off and Disconnect</h2>
+<ul>
+<li><strong>■ Stop</strong> stops the run: the step in flight finishes (a phase is told to
+stop), then every output the Sandbox switched on is switched off. Press it
+again during a step or a phase that does not stop to end its engine at once;
+its outputs are then switched off by a fresh one. When nothing runs, Stop does the
+same as All outputs off. When the outputs are confirmed off, the footer then
+says <em>Stopped</em> if a run was going or paused at a breakpoint, else <em>Outputs off
+— confirmed</em>.</li>
+<li><strong>⏻ All outputs off</strong> stops the run, then switches off every output the
+Sandbox switched on, even for a step you have since deleted. The bench stays
+reserved.</li>
+<li><strong>Disconnect</strong> switches every output off, closes the instruments and gives
+the bench back. Closing the Sandbox, closing the project or quitting Bench
+disconnects it the same way. When a step still runs, the close waits for it
+and offers <strong>End the step now</strong>: it ends the step's engine, and its outputs
+are switched off by a fresh one. When the Sandbox's engine does not end, the
+Sandbox stays open: closing the project is refused, and quitting Bench asks
+first.</li>
+</ul>
+<p>Stop, All outputs off and Disconnect answer at once, even while the run waits
+for the project's engine to plan its next line; only a step in flight is waited
+for.</p>
+<p>Stop and All outputs off are never greyed. When nothing is connected, they say
+<em>Nothing is connected</em>. The console and the footer say whether the outputs were
+confirmed off. When they could not be confirmed, the bench is latched UNSAFE
+(see <a href="help-bench_sessions.html">Bench sessions</a>); power the instruments down before
+touching them.</p>
+<p>The header shows <strong>⚡ May be live:</strong> with the ids of the power instruments (a
+supply, a load…) a step was about to drive since their outputs were last
+confirmed off, and their chips show ⚡: an instrument is marked just before the
+command goes out. The Sandbox does not know what each command does, so a
+reading, or a step that switches an output off, counts too. Stop, All outputs
+off and Disconnect clear it once the outputs are confirmed off.</p>
+<h2 id="when-the-bundle-changes">When the bundle changes</h2>
+<p>When the project's bundle changes while the Sandbox is connected (a bundle
+swapped, installed or pulled), the Sandbox does not run anything more on the
+instruments it opened with the old one: each run is refused with <em>The bundle
+changed: disconnect and connect again.</em> A run that was going stops there and
+switches off every output the Sandbox switched on, as a run that fails does.
+Stop, All outputs off and Disconnect still work. <strong>Disconnect</strong>, then <strong>Connect</strong>
+(or run a line: it connects) to run again. The steps are checked again under
+the new bundle, and the completion offers its sentences.</p>
+<h2 id="values-and-console">Values and Console</h2>
+<p>The <strong>Values</strong> card shows each value the steps read (its <code>{N}</code>, the value, its
+verdict, the line that read it and its check) and each phase run with its
+readings (Reading, Expected, Value), including a phase whose readings no <code>{N}</code>
+names. Each value shows as soon as its line ends, while the run goes on; a value
+read again takes the place of the one before. The value read last is
+highlighted. When an edit moves a step, its value
+follows it; when you delete the step, its value no longer links to a line. Type in
+the box above to find a value, a step or a name; click a value to put the cursor
+on its line. Values are kept while their line is unchanged, and are never
+recorded.</p>
+<p>The <strong>Console</strong> card shows each line run (its line, ▶ and the step) and the
+steps of a phase it calls, then the switch-offs (what was switched off, then
+whether it was confirmed), each with its time. It does not list the
+instrument commands a step sends. <em>Run all</em>, <em>Continue</em> and <em>● paused at
+line N</em> mark where runs start and stop. <strong>Copy</strong> puts it on the
+clipboard, <strong>Save log…</strong> writes it to a file (not while a line runs; it opens in
+the project's folder, then in the folder you last saved in) and
+<strong>Clear</strong> empties it.</p>
+<h2 id="equipment-strip">Equipment strip</h2>
+<p>Under the header, the <strong>EQUIPMENT</strong> strip has one chip per instrument of the
+Equipment section:</p>
+<ul>
+<li>its id and type;</li>
+<li>the address it uses on this PC: for an instrument its pack connects its own
+way, the setting the pack needs (an IP address, say). The addresses offered are the ones the
+project's tests use for it, as set in <strong>Configure Equipment…</strong>. When every
+test uses the same address, the chip uses it. When the tests use different
+addresses, or none, the chip is amber and says <em>pick an address</em>: pick one,
+or choose <strong>Other address…</strong> to type one. An address you pick is the
+Sandbox's own; it never changes the tests. When it is not the project's
+address, the chip says <em>differs from the project</em>.</li>
+<li><strong>Remote</strong> or <strong>Manual</strong>: how the instrument is driven, as its pack allows. On
+<strong>Manual</strong> you drive it yourself: each of its steps asks you, as in a guided
+run, and no address is needed (the address box is greyed). Back on <strong>Remote</strong>,
+the address it had shows again.</li>
+</ul>
+<p>When <strong>Configure Equipment…</strong> saves new addresses, the chips show them.</p>
+<h2 id="open-a-test">Open a test</h2>
+<p><strong>Open a test…</strong> in the footer lists the project's tests written as text, by
+group: a code test, or a test with no <code>procedure_text.md</code> (its procedure only),
+has no steps to open. Pick one and click <strong>Open</strong>: its Equipment, Steps and
+Expected lines replace the Sandbox's. You can also right-click a test in
+Bench's list and choose <strong>Open in Sandbox</strong> (greyed for a test with no steps to
+open): the Sandbox opens with its steps. Nothing is asked: Undo (Ctrl+Z) brings
+the previous steps back.</p>
+<p>The test itself is not changed. Its title, description and Meta are not copied:
+the Sandbox has its own. The values, the dots, the breakpoints and auto-passes,
+the loops' turns and a pause are cleared. The connection, the console and the
+strip's choices stay. A test whose text does not hold the Equipment, Steps and
+Expected sections once each, in that order, does not open: the Sandbox says why
+and keeps its steps. Nothing is opened while a run goes.</p>
+<h2 id="convert-to-test">Convert to test</h2>
+<p><strong>Convert to test…</strong> in the footer makes a test of the project with the
+Sandbox's steps, once they check with no error and nothing runs. It asks:</p>
+<ul>
+<li><strong>Test name</strong>: the name of the test's folder. A name a test already has, or
+one a folder cannot hold, is refused as you type.</li>
+<li><strong>Group</strong>: where the test goes in Bench's list, at the end of the group
+(<strong>(no group)</strong>: outside any group).</li>
+</ul>
+<p><strong>Convert and open in Studio</strong> creates <em>tests/&lt;name&gt;</em> with the steps, their
+Equipment section and Expected lines (and the Meta the project's packs write),
+shows it in Bench's list, and opens it in Procedo Studio to check, generate
+and release it. It never writes over a test: if a test of that name appears
+meanwhile, nothing is made. Procedo Studio must be set up (<em>Test › Studio
+launch settings…</em>).</p>
+<p>Addresses are not written in the test: it uses <strong>Configure Equipment…</strong> like
+every test. When you picked an address in the strip that is not the project's,
+the window says so, and the new test keeps it as its own address on this PC, as
+if set in Configure Equipment. Remote or Manual is not kept: the test uses its
+default. The Sandbox keeps its steps.</p>
+<h2 id="kept-on-this-pc">Kept on this PC</h2>
+<p>The steps and the strip's choices are kept on this PC, for this project, each
+time you pause typing and when the window closes. They come back the next time
+you open the Sandbox. They are never put in the project, synced or released.
+If they cannot be kept when the window closes, the Sandbox says why and puts
+the steps on the clipboard.</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

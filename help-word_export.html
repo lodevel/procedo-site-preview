@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word export workflow | Procedo</title>
+<meta name="description" content="Export procedures and reuse the details of an earlier document.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#export-procedures">Export Procedures</a><a href="#the-word-form">The Word form</a><a href="#the-manifest--metajson">The manifest ( .meta.json )</a><a href="#board-images">Board images</a><a href="#template-selection">Template selection</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Word export workflow</h1><p>This page covers exporting test procedures to a Word (<code>.docx</code>) document: the
+Export Procedures window (its tests, scenario and preview), the Word form and its
+settings, and the manifest that keeps the document's details between exports.</p>
+<h2 id="export-procedures">Export Procedures</h2>
+<p>Choose <strong>Project › Export Procedures…</strong>. The tests to export are chosen in the
+window itself: the checks in the main window's test list are not used. The
+<em>Export procedures</em> window shows, beside its title, how many tests are ticked
+(&quot;· 5 of 8 tests&quot;):</p>
+<ul>
+<li><strong>Format</strong> (left): one card per export package, with its kind, version and
+source. The project's default (none set: the builtin Word report) is marked
+&quot;default&quot; and selected. Tick
+<strong>Set as project default</strong> to make the selected format the project's default
+when you click <strong>Export</strong>. <strong>More formats: Server Library…</strong> downloads more.</li>
+<li><strong>Tests</strong> (left, below): every test of the project, in its groups. Tick the
+tests to export; a group's box ticks all its tests. <strong>All</strong> and <strong>None</strong> tick
+every test or none. The first time, every test is ticked; after that the window
+opens on the tests of your last export of this project, on this PC.</li>
+<li><strong>Scenario</strong> (above the tests): <em>(No scenario)</em> or one of the project's
+scenarios. Picking a scenario ticks exactly its tests. A test the scenario
+names that the project no longer has is said under the list (&quot;Not in this
+project: …&quot;). Ticking a test by hand, or <strong>All</strong> / <strong>None</strong>, sets the list back
+to <em>(No scenario)</em>. The picked scenario's name is the templates'
+<code>{{ scenario }}</code> (see the <em>Word export keywords</em> topic).</li>
+<li><strong>Step text</strong> (middle, at the top): how the steps and the Expected lines are
+written, see below.</li>
+<li>The selected format's form (middle, below). For a Word format such as the built-in
+<em>Word report</em>, it is the Word form described below.</li>
+<li><strong>Preview</strong> (right): the selected format's template, see below. <strong>Show preview</strong>
+beside the title hides or shows it; this PC remembers your choice.</li>
+</ul>
+<p><strong>Export</strong> builds the document (it needs one test ticked at least); <strong>Cancel</strong>
+closes the window.</p>
+<p>A test is exported whole or not at all. A test is left out when it is a code test
+(written in Python, it has no written procedure), when its <code>procedure.json</code> cannot
+be read, when the project's engine did not give its steps, or when one of its steps
+or Expected lines cannot be written. The message at the end of the export names
+these tests and says why:</p>
+<ul>
+<li>A Word document leaves them out (<em>&quot;Not in the document:&quot;</em>).</li>
+<li>The built-in Markdown summary has their name with the reason, without the procedure
+(<em>&quot;Procedures left out:&quot;</em>).</li>
+<li>When none of the ticked tests can be exported, no document is written
+(<strong>Nothing Exported</strong>).</li>
+</ul>
+<h3 id="step-text">Step text</h3>
+<ul>
+<li><strong>Readable text</strong> (ticked): the document has sentences instead of the test's own
+lines: &quot;Répéter pour v = 1 à 5 :&quot; for <code>@FOR v IN 1..5</code>. A block's lines stand
+under it, and a loop's value stands between stars (<code>*v* V</code>; a Markdown viewer
+shows it in italics). What was typed by hand in a step stays as typed. Untick it
+to have the lines exactly as the tests have them.</li>
+<li><strong>Step language</strong>: the languages of the project's bundle and those of your own
+sentences. The first time English; after that, the language of this project's
+last export in the same format, on this PC.</li>
+<li><strong>Wording…</strong>: the window where you read, write and correct these sentences; see
+the <a href="help-wording.html">Sentences in exports</a> topic. When you close it, <strong>Step language</strong> is the
+language you last added or saved a sentence in.</li>
+</ul>
+<p>A line with no sentence in the language is written as the test has it: it never
+stops the export. The message at the end of the export says what to look at:</p>
+<ul>
+<li><em>&quot;3 lines have no French sentence that can be used: the test's own text is there.&quot;</em></li>
+<li>Sentences of yours that do not fit their step in this project's pack: they were
+not used. <strong>Open Wording…</strong> in the message opens the window on them.</li>
+<li>A file or a folder of your sentences that cannot be read, with its name and what is
+wrong: none of your sentences was used. The file is left as it is.</li>
+<li>A wording set this project uses and this PC does not have: its sentences were not
+used.</li>
+</ul>
+<p>Where one of your sentences was not used, the line has the pack's sentence in that
+language, or the test's own text when there is none.</p>
+<p>Read the document before you send it: the app checks that a sentence has every
+value of its step, not that it says the right thing.</p>
+<h3 id="preview">Preview</h3>
+<p>The preview shows the template file as it is, page by page, with its
+<code>{{ fields }}</code> where your data will go. <strong>‹</strong> and <strong>›</strong> turn the pages.</p>
+<ul>
+<li>A Word template is shown as Word draws it. The first time, Word on this PC
+makes the pages in the background (&quot;Making the preview…&quot;; Word stays
+invisible). They are kept in this PC's app data until the template file
+changes, so the next time they show at once. Nothing is saved to the project.</li>
+<li>A Markdown template shows its text.</li>
+<li>On a PC without Word, a simpler drawing: the template's headings, text and
+tables, without logos, headers or page layout. The same drawing shows, with
+its own note, when Word could not make the pages.</li>
+<li>The window stays usable while the preview is made: <strong>Export</strong> never waits for
+it, and closing the window stops it.</li>
+</ul>
+<h2 id="the-word-form">The Word form</h2>
+<p>At the top, <strong>Save as</strong>: <strong>Folder</strong> (with <strong>Browse…</strong>) and <strong>File name</strong>
+(<code>test_procedures_summary.docx</code> by default). The default folder is the project's
+<code>exports</code> folder in the evidence folder: a document saved there is kept as
+evidence of the project. Any other folder gets a plain file. An existing file is
+only overwritten after you confirm.</p>
+<p>Below it, three pages (<strong>Document</strong>, <strong>Settings</strong>, <strong>JSON</strong>) and the <strong>Fill from ▾</strong>
+button.</p>
+<h3 id="document">Document</h3>
+<p>The document's details, in groups. The fields come from the export package; the
+built-in <em>Word report</em> has:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document Header</td>
+<td>Title, Project, Document Reference, Revision, Date (DD/MM/YYYY), Status</td>
+</tr>
+<tr>
+<td>Scope &amp; Purpose</td>
+<td>Free text</td>
+</tr>
+<tr>
+<td>Author (Perform)</td>
+<td>Function, Name, Surname</td>
+</tr>
+<tr>
+<td>Control (x3)</td>
+<td>Three rows of Function, Name, Surname</td>
+</tr>
+<tr>
+<td>Approbation</td>
+<td>One row of Function, Name, Surname</td>
+</tr>
+<tr>
+<td>Revision History</td>
+<td>Table: Version, Date, Modified Pages, Description</td>
+</tr>
+<tr>
+<td>Applicable Documents</td>
+<td>Table: ID, Reference, Description, Origin</td>
+</tr>
+<tr>
+<td>Reference Documents</td>
+<td>Table: ID, Reference, Description, Origin</td>
+</tr>
+<tr>
+<td>Acronyms</td>
+<td>Table: Acronym, Description</td>
+</tr>
+<tr>
+<td>Definitions</td>
+<td>A list of texts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tables have <strong>Add Row</strong> / <strong>Remove Row</strong>; <strong>Add Row</strong> fills the Revision History
+Date with today's date. The Definitions list has a text field with <strong>Add</strong> and
+<strong>Remove</strong>.</p>
+<h3 id="settings">Settings</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Images</strong> › <strong>Include board images</strong></td>
+<td>Puts the board pictures of each step and Expected line in the document (generating the missing ones first; see below). Off by default</td>
+</tr>
+<tr>
+<td><strong>Images</strong> › <strong>Convert images to JPEG (smaller file)</strong></td>
+<td>Stores those pictures as JPEG to keep the document small. On by default; only available with Include board images</td>
+</tr>
+<tr>
+<td><strong>Tests</strong> › <strong>Write tests in alphabetical order</strong></td>
+<td>Sorts the tests by name (within each test group) instead of the project's order. Off by default</td>
+</tr>
+<tr>
+<td><strong>Tests</strong> › <strong>Show test titles in headings</strong></td>
+<td>A test's heading is &quot;name (title)&quot; when it has a title; untick for the name alone. On by default</td>
+</tr>
+</tbody>
+</table></div>
+<p>These settings are saved in the manifest with the document's details.</p>
+<h3 id="json">JSON</h3>
+<p>The document's details as raw JSON. Changes are applied to the Document page
+when you switch pages; invalid JSON is reported under the editor and you cannot
+leave the page (or export) until it is fixed.</p>
+<h3 id="fill-from">Fill from ▾</h3>
+<ul>
+<li><strong>Load manifest…</strong>: loads a saved manifest (<code>.meta.json</code>): its details, its
+settings, and the folder and file name of the document it belongs to. A manifest
+written by another package (or another version) warns that unknown fields are
+dropped and new ones start blank.</li>
+<li><strong>Import from document…</strong>: reads the details back from an exported (possibly
+hand-edited) <code>.docx</code>. Only the fields found are replaced; they are tinted in the
+form (&quot;Imported from document&quot;) and a summary lists what was imported, what was
+not found and any warnings. It needs the package to include a document importer
+(the built-in <em>Word report</em> has one).</li>
+</ul>
+<h2 id="the-manifest--metajson">The manifest (<code>.meta.json</code>)</h2>
+<p>Each exported document is paired with a manifest named after it,
+<code>&lt;document&gt;.docx.meta.json</code> (for example <code>test_procedures_summary.docx.meta.json</code>).
+It keeps the Document page's details, the Settings page's choices and which
+package wrote it, so you enter authors, controllers and revision history once.</p>
+<p>When the Export Procedures window opens, the Word form loads the manifest of the
+document in the default folder under the default file name, if there is one: a
+re-export resumes where you left off. Each format's form does the same when you
+first select it. A manifest written by another format's package is not loaded:
+that form starts from the format's defaults, as for a first export, with no
+message (one written by another version of the same package is loaded). To use
+it anyway, or for another document, use
+<strong>Fill from ▾ › Load manifest…</strong>.</p>
+<p>On every export, the tests' content (steps, Expected lines, equipment) is read
+again from the procedures; only the details come from the manifest. Nothing is
+added to the revision history for you: add a row with <strong>Add Row</strong>.</p>
+<h2 id="board-images">Board images</h2>
+<p>With <strong>Include board images</strong> ticked, the export first renders every board
+picture the steps and Expected lines refer to that is not already cached. This
+uses the project's ODB archive (<code>.tgz</code>: the one set on the <em>Imaging</em> page of
+<strong>Project › Project Configuration…</strong>, or the first found in the project folder when none
+is set) and can take up to a minute the first
+time; <strong>Cancel</strong> stops it and the export goes on.</p>
+<ul>
+<li>Pictures are cached in this PC's folder for the project (<code>.media_cache/</code>, see
+the <a href="help-project_structure.html">Project structure</a> topic), not in the project.</li>
+<li>Without an ODB archive or the rendering tool, no picture is generated. When the
+archive set is missing or cannot be read, a message names it; no other board's
+pictures are used.</li>
+<li>A picture that is still missing appears in the document as the text
+&quot;⚠ Image not found: P4 pin 3&quot;; the document is still created.</li>
+</ul>
+<h2 id="template-selection">Template selection</h2>
+<p>Word templates ship inside export packages (a folder with the template and its
+<code>schema.json</code>; see the <a href="help-packages.html">Packages and bundles</a> topic). The template used is the
+one of the format card picked in the Export Procedures window.</p>
+<p>To use another template, add it to the project as a format: on the <em>Reports and
+exports</em> page of <strong>Project › Project Configuration…</strong>, <strong>Add…</strong> on the
+<strong>Exports</strong> card copies in a template folder (its <code>.docx</code> and its
+<code>schema.json</code>). It then shows as a card in the Export Procedures window.</p>
+<p>The project's default format is set with <strong>Set as project default</strong> in that
+window, or on the same <em>Reports and exports</em> page (<strong>Exports</strong> card, <strong>Set as
+default</strong>).</p>
+<p>How to write a Word template is described in the <em>Word export keywords</em> topic.</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Structure | Procedo</title>
+<meta name="description" content="Organize tests, move projects and work with a server.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#the-project-folder">The project folder</a><a href="#a-tests-folder">A test&#x27;s folder</a><a href="#scenarios">Scenarios</a><a href="#the-evidence-folder">The evidence folder</a><a href="#the-projects-per-pc-folder">The project&#x27;s per-PC folder</a><a href="#projects-on-a-server">Projects on a server</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Project Structure</h1><p>A Procedo project lives in three places:</p>
+<ul>
+<li><strong>The project folder</strong> — the tests and the project's settings. It may sit on a
+share that several benches open in place, or on a server (see
+<a href="#projects-on-a-server">Projects on a server</a>).</li>
+<li><strong>The evidence folder</strong> — everything the runs produced: results, reports, exports
+(see <a href="#the-evidence-folder">The evidence folder</a>).</li>
+<li><strong>The project's per-PC folder</strong> — what belongs to this PC only (see
+<a href="#the-projects-per-pc-folder">The project's per-PC folder</a>).</li>
+</ul>
+<hr />
+<h2 id="the-project-folder">The project folder</h2>
+<pre><code>my_project/
+├── tests/
+│   ├── test_power_supply/
+│   │   ├── test.json            ← which version runs (text or code), the test's id
+│   │   ├── procedure_text.md    ← the text version, as written
+│   │   ├── procedure.json       ← the text version, compiled
+│   │   ├── equipment.json       ← the text test's shared equipment overrides
+│   │   ├── test.py              ← the text version, compiled to a script
+│   │   └── openhtf/             ← the code version: test.py (an OpenHTF test) + its helpers
+│   └── ...
+├── functions/                   ← Python files the tests share (optional)
+├── scenarios/
+│   └── full_test.json
+├── config/
+│   ├── config.json              ← the project's settings and its project id
+│   ├── test_groups.json         ← how the test list is grouped
+│   ├── project_rules/           ← the project's own rule documents for Procedo Studio
+│   └── templates/
+│       ├── reports/             ← the project's own HTML report packages
+│       └── exports/             ← the project's own export packages
+├── bundle/                      ← the project's bundle (its packs, rules, Python packages)
+├── board.tgz                    ← the board's ODB++ archive (optional)
+└── evidence/                    ← the evidence folder, when it is kept in the project
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/&lt;name&gt;/</code></td>
+<td>One folder per test; the folder name is the test's name. See <a href="#a-tests-folder">A test's folder</a>.</td>
+</tr>
+<tr>
+<td><code>functions/</code></td>
+<td>Python files shared by the project's tests: a text test's Call steps and a code test's shared phases import them. Every run keeps a copy of them with its results.</td>
+</tr>
+<tr>
+<td><code>scenarios/</code></td>
+<td>Saved selections of tests (see <a href="#scenarios">Scenarios</a>).</td>
+</tr>
+<tr>
+<td><code>config/config.json</code></td>
+<td>The project's settings, edited in <strong>Project › Project Configuration…</strong> (see the <a href="help-config_structure.html">Configuration system</a> topic), and the project id that ties the project to its evidence folder and its per-PC folder.</td>
+</tr>
+<tr>
+<td><code>config/test_groups.json</code></td>
+<td>The groups of the test list (see the <em>Test execution and results</em> topic).</td>
+</tr>
+<tr>
+<td><code>config/project_rules/</code></td>
+<td>Rule documents of this project for Procedo Studio (<strong>Project Configuration… › AI assistant</strong>).</td>
+</tr>
+<tr>
+<td><code>config/templates/</code></td>
+<td>Report and export packages of this project only (<strong>Project Configuration… › Reports and exports</strong>).</td>
+</tr>
+<tr>
+<td><code>bundle/</code></td>
+<td>A copy of the bundle the project uses. This folder <strong>is</strong> the project's bundle choice: it is not named in <code>config.json</code>. Change it on <strong>Project Configuration… › Bundle</strong> (see the <a href="help-packages.html">Packages and bundles</a> topic).</td>
+</tr>
+<tr>
+<td><code>*.tgz</code></td>
+<td>The board's ODB++ archive, for board pictures and the net explorer. Without a choice on <strong>Project Configuration… › Imaging › ODB++ archive</strong>, the first <code>.tgz</code> in the project folder is used. When the chosen archive is not there, no other board is shown: the bottom of the window, the media panel and the <em>Imaging</em> page say the file is not found. One chosen with its full path (as <em>Browse…</em> writes it) and not there on this PC is taken from the project folder, by its name, when it is there. An archive that cannot be read leaves the project without board pictures, and the bottom of the window and the media panel say why. Another archive is taken as soon as you press <strong>Apply</strong>, with its pictures and its nets; a file replaced under the same name, at <em>Project › Refresh</em>. Studio reads it again by itself, pictures and nets, when you select a part whose picture is not made yet.</td>
+</tr>
+<tr>
+<td><code>evidence/</code></td>
+<td>The default evidence folder of a new project; it may be elsewhere (see <a href="#the-evidence-folder">The evidence folder</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are no <code>results/</code> or <code>reports/</code> folders in a project: runs, reports and exports
+go to the evidence folder. A project made by an older Procedo may still hold
+<code>serial_numbers/</code> and <code>exports/</code> folders; Bench neither reads nor converts them.</p>
+<p>Copying a project folder by hand (in Explorer) keeps its project id, so the copy files
+its runs in the same evidence folder as the original. To make an independent copy, use
+<strong>Project › Move or Copy Project…</strong> → <em>Copy as a new project</em> (see
+<a href="#moving-or-copying-a-project">Moving or copying a project</a>).</p>
+<hr />
+<h2 id="a-tests-folder">A test's folder</h2>
+<p>A test can have two versions: its <strong>text</strong> (<code>procedure_text.md</code>, compiled to
+<code>procedure.json</code> and <code>test.py</code> at the folder's root) and its <strong>code</strong> (<code>openhtf/test.py</code>,
+an OpenHTF test, with its helper files). Bench runs either one, and Procedo Studio opens
+and edits either one (see the <a href="help-procedo_studio.html">Procedo Studio</a> topic). <code>test.json</code> says which one runs:</p>
+<pre><code class="language-json">{&quot;active&quot;: &quot;code&quot;, &quot;test_id&quot;: &quot;3f9c2a1e-7b4d-4e8a-9c61-2d5b8e0f4a17&quot;}
+</code></pre>
+<p>Procedo Studio's <strong>Text | Code</strong> switch writes it; nothing is converted, and the other
+version is kept as it is. Without <code>test.json</code>, a test with <code>procedure_text.md</code> runs its
+text, else one with <code>openhtf/test.py</code> runs its code. A <code>test.json</code> that cannot be read,
+or names neither, makes the test a code test. Bench shows the active version as a
+<strong>TXT</strong> or <strong>HTF</strong> pill. Nothing reads or writes the inactive version.</p>
+<p><code>test_id</code> is the test's own id. Procedo Studio and Bench give it when the test is made, and
+when its project is opened if the test has none; a rename keeps it. Do not change it or copy
+it to another test by hand. Each run records it (<code>metadata.procedo.test_id</code> in its
+<code>results.json</code>). Bench does not run a test whose <code>test.json</code> cannot be read: open the test
+in Procedo Studio and save it again.</p>
+<p><strong>Don't copy a test folder in Explorer.</strong> To copy a test, use <strong>Duplicate Test…</strong> in
+Procedo Studio (right-click the test in the Workspace column): the copy gets its own id. A
+test folder copied in Windows Explorer keeps the <code>test_id</code> of the test it was copied from, so
+two tests hold the same id. When the project is opened, the folder created second gets a new
+id by itself. When the folders' creation dates cannot say which came first (the same date, or
+a drive that does not keep them), nothing is changed and Bench does not run either test. Run
+and Run interactively then say, for example: &quot;Two tests hold the same id: A and B. Don't copy
+a test folder in Explorer: delete the copy, and copy tests with Studio's Duplicate Test.&quot; To
+fix it, delete the copy, or give it a new id: remove its <code>&quot;test_id&quot;</code> from its <code>test.json</code> and
+open the project again.</p>
+<p>A folder of <code>tests/</code> whose name starts with a dot is not a test: Bench and Procedo Studio do
+not list it, and a server project's sync does not send it. Procedo Studio copies a test into
+a hidden <code>.&lt;name&gt;.copying</code> folder before it gets its name, and sets a test it deletes aside as
+<code>.&lt;name&gt;.deleting</code>. A test's name cannot start with a dot.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>procedure_text.md</code></td>
+<td>The test as written in Procedo Studio: steps, expected checks, equipment.</td>
+</tr>
+<tr>
+<td><code>procedure.json</code></td>
+<td>The text compiled into a structured form. Written by Procedo Studio; do not edit it by hand. Its exact form is set by the rules of the project's bundle.</td>
+</tr>
+<tr>
+<td><code>equipment.json</code></td>
+<td>Shared per-test equipment overrides, such as a timeout. Bench keeps this PC's addresses and Manual / Remote choices in its per-PC settings.</td>
+</tr>
+<tr>
+<td><code>test.py</code></td>
+<td>The script compiled from the text: what Bench runs for a text test.</td>
+</tr>
+<tr>
+<td><code>openhtf/</code></td>
+<td>The code version: <code>test.py</code> and its helper files.</td>
+</tr>
+<tr>
+<td><code>.llm_session.json</code>, <code>.llm_chat_history.json</code></td>
+<td>Procedo Studio's working state for the test on this PC; not sent to a server.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The instrument addresses a test uses on this PC are not written into its files: see
+<a href="#the-projects-per-pc-folder">The project's per-PC folder</a> and the <a href="help-equipment.html">Equipment and devices</a>
+topic.</p>
+<hr />
+<h2 id="scenarios">Scenarios</h2>
+<p>A scenario is a saved selection of tests to run together, one file per scenario in
+<code>scenarios/</code>:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;full_test&quot;,
+  &quot;tests&quot;: [
+    &quot;current_budget&quot;,
+    &quot;digital_inputs&quot;,
+    &quot;digital_outputs&quot;
+  ]
+}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Scenario display name</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td>Ordered list of test folder names to include</td>
+</tr>
+</tbody>
+</table></div>
+<p>Scenarios are saved and loaded from the <strong>⋯</strong> button beside the scenario list (see the
+<em>Test execution and results</em> topic).</p>
+<hr />
+<h2 id="the-evidence-folder">The evidence folder</h2>
+<p>The evidence folder holds everything the project's runs produced: the result of every
+run, with its pictures and files, the saved reports and the exports. It is kept apart
+from the project folder so that several benches, and several copies of the project,
+file their runs in one place.</p>
+<h3 id="where-it-is-set">Where it is set</h3>
+<ul>
+<li>
+<p><strong>New Project</strong> asks for it in its <em>Where results are kept</em> step. <strong>Same place as the
+project</strong> is ticked to start with: the results go where the project goes, and one line says
+where, following the project's location as it changes: <em>Results go with the project, in
+<code>&lt;project folder&gt;\evidence</code>.</em> for a project in a folder, <em>Results go with the project, on
+<code>&lt;server address&gt;</code>.</em> for a project on a server (under the project's own folder there), and
+<em>Results go with the project, in the database (<code>host:port/database</code>).</em> for a project in the
+database. While the box is ticked, <strong>Create project</strong> first signs in to the server or the
+database and looks at the project's place there; when that fails — no sign-in, no answer,
+a name another project has there, a folder holding files — the line says why in red and
+nothing is created (a folder that cannot be reached is said there too). A successful
+<strong>Check access</strong>, or unticking and ticking the box, clears it. On an FTPS or SFTP server,
+<strong>Create project</strong> also makes the results folder, <code>evidence</code>, in the project's folder there;
+when the server refuses it, a message says so and results wait on this PC: <strong>Check access</strong> in
+<strong>Project › Project Configuration… › Evidence</strong> makes it. Nothing is ever made in a folder
+that holds another project there: the message says so, and to have this project put back first. Untick the box to choose
+another place: the storage picker below shows, with every type and its <strong>Check access</strong>.
+A configuration template that names its own evidence place starts with the box unticked,
+showing the template's place; ticking the box goes back to the project's place. Picking a
+template without a place of its own, or none, ticks the box again; a template naming a
+place this PC does not offer (a server not in <strong>File › Settings… › Server</strong>, a database other
+than the one in <strong>File › Settings… › Database</strong>) leaves the box ticked.</p>
+</li>
+<li>
+<p>For an existing project: <strong>Project › Project Configuration… › Evidence</strong>, group
+<em>Where this project's results are kept</em>. <strong>Storage</strong> is one of:</p>
+<ul>
+<li>
+<p><strong>Folder (this PC or a share)</strong> — a folder on a local disk or a UNC share;</p>
+</li>
+<li>
+<p>one of the servers set in <strong>File › Settings… › Server</strong>, by its name — a folder on
+an FTPS or SFTP server; a web server keeps the evidence itself, by project, with no
+folder to name (the sign-in is kept in Settings, never in the project: a user and
+password for an FTPS server, a password or a key file for an SFTP server, a token for a
+web server). An SFTP server's key must be confirmed once on this PC, with <strong>Test
+sign-in</strong> in <strong>File › Settings… › Server</strong>. While this PC lacks the SFTP module, an
+orange band under the server offers <strong>Install the module…</strong> (see <em>Settings</em> in the
+<a href="help-index.html">Getting started</a> topic), and what needs the server is greyed until then; the same holds
+for a project's location, in New Project, Import Project and Move or Copy Project.</p>
+</li>
+<li>
+<p><strong>Database (PostgreSQL)</strong>, offered when <strong>File › Settings… › Database</strong> names one: the
+evidence goes into that database. Its address (<code>host:port/database</code>) is shown
+read-only: it is typed only in Settings, and the project keeps its own copy, so
+changing Settings moves no project. A database has no folder to name. Picking the
+database connects to nothing. <strong>Credentials…</strong> opens <strong>File › Settings… › Database</strong>,
+where its sign-in is saved; while the <strong>Files</strong> rows below say that the sign-in of the
+FTPS or SFTP server the files go to is missing on this PC, it opens <strong>File › Settings… ›
+Server</strong> on that server's entry instead, its saved sign-ins shown. A project naming a database that is not the one set on this
+PC says so, and keeps its own address.</p>
+<p>The pictures, captures and logs of the runs are not kept in the database but beside it,
+in a place for files: a folder or share, an FTPS or an SFTP server. The <strong>Files</strong> row
+says where; New Project shows it for any project whose results go to the database, with
+<strong>Same place as the project</strong> ticked or not. Ticked (the default), <strong>The database's place: …</strong> sends them to the place
+the database's administrator set (named by <strong>Check access</strong>, or once the project has
+reached the database). Untick it to give this project a place of its own: <strong>Files
+type</strong> (<em>Folder (this PC or a share)</em>, <em>FTPS server</em> or <em>SFTP server</em>), then the folder,
+or one of this PC's servers by name and its folder (<strong>Browse…</strong> where the server can be
+walked). A server's sign-in stays on this PC (<strong>File › Settings… › Server</strong>). The place
+must be empty (it is then set up for this database) or already this database's; one that
+belongs to another database, holds other files or does not exist is refused. <strong>Create
+project</strong> looks at it first and creates nothing when it is refused. Every file of the
+project that is not text goes to this one place, its bundle included: for a project made in
+the database the place is recorded as its first publish starts, before any file is sent
+(for a project on a server, once it has been published there). When that first publish
+fails and you answer <strong>No</strong> to keeping the project, it is removed from this PC and, for a
+project in the database, from the database too, with the place recorded for it: nothing of
+it is left there. Choosing a place the
+database already records (another project's) takes it as it was recorded: its sign-in
+details there (an SFTP user, an FTPS CA bundle) are not changed from here. The place is kept in
+the database, never in the project: every bench that opens the project sends its files
+there. A configuration template may name one (<code>files</code> in its <code>evidence_store</code> entry, see
+the <a href="help-config_structure.html">Configuration system</a> topic): New Project then starts with the box unticked,
+showing it.</p>
+<p>In <strong>Project Configuration › Evidence</strong> the same rows show the project's place: it is
+read from the database when the window opens, in the background, and the <strong>Files</strong> box
+stays greyed until it is read. When it cannot be read (the database not reached, no
+sign-in on this PC), the box stays greyed and <strong>Check access</strong> reads it again.
+<strong>Apply</strong> records a change. Only new files go to the new place: the files already sent
+stay where they are and still open, and nothing is moved; a line under the rows says so
+while the place differs from the saved one. Ticking the box again sends new files to the
+database's place. <strong>Apply a configuration template…</strong> with a template that names a place
+for this database shows it there, unticked; <strong>Apply</strong> records it.</p>
+</li>
+</ul>
+<p><strong>Check access</strong> proves that Procedo can list, write, rename and delete in a folder or on
+an FTPS or SFTP server, using the values entered. In <strong>Project Configuration ›
+Evidence</strong>, when the project's results folder is not there, it first asks: <strong>Leave it</strong> (the
+default) makes nothing, <strong>Make an empty folder</strong> makes one without any earlier result (see
+<a href="#when-the-results-folder-is-not-there">When the results folder is not there</a>). Any other folder
+on a server that is not there is reported, never made, as it may be a typing mistake. On a web server it signs in and writes
+nothing: the first upload proves what the login may write. On a database it signs in and
+reads what the database says (TLS and its certificate, the login and what it may do, the
+schema against this Procedo, this project's runs and reports there), writing nothing in
+the database; then it writes, renames and deletes one small file in the <code>.probe</code> folder
+of the place of the files the <strong>Files</strong> row names, and says whose that place is (this
+database's, empty and to be set up, another database's, holding other files, not found)
+and how long a file takes, in one line under the rows, for example <em>Files:
+sftp.example.com /power-supply/files — empty, will be set up. 0.4 s per file.</em> A database
+that does not answer is given up after 30 s. While it runs (in <strong>Project Configuration ›
+Evidence</strong>, in New Project's steps and for a project's location), the window takes no click;
+after a moment a small window says <em>Checking access to</em> and the server's name or the folder,
+then <em>Gives up at 30 s.</em>, with <strong>Cancel</strong>; the answer then shows where it always does. A check
+still running at 30 s is given up, and its line says it did not answer.</p>
+</li>
+<li>
+<p>The default for a new project is the <code>evidence</code> folder inside the project folder. If
+<strong>File › Settings… › Storage › Default evidence folder</strong> is set, a new project in a folder
+starts with <strong>Same place as the project</strong> unticked, showing <code>&lt;that folder&gt;\&lt;project name&gt;</code>:
+that site default wins until the box is ticked. A new project on a server or in the
+database starts with the box ticked all the same.</p>
+</li>
+</ul>
+<p>As long as nothing is filed in it yet, the storage can be changed freely. Once the
+project holds evidence, the entry is read-only: choose a folder, a server or the database
+(<em>Database (PostgreSQL)</em>, offered when <strong>File › Settings… › Database</strong> names one) under
+<em>Move or copy the evidence</em>, then <strong>Move evidence…</strong> (the evidence goes there and the
+project uses it from then on) or <strong>Copy evidence…</strong> (copy and verify, keep using the
+original). Evidence moves between any two of them, both ways: into the database and out of
+it too. Every file is checked at its new place before anything is switched, and only a
+folder on this PC is emptied afterwards; evidence left on a server or in the database stays
+there. The evidence trash travels too: what a manager deleted is deleted at the new place,
+with its reason, who and when, and can be restored there; a run purged stays purged. Moving
+deletions into the database takes a manager's login. The folder's search index is not
+carried into the database (the database finds runs itself), and a file the new place keeps
+no room for stays where it was and is named in the answer. Evidence on a web server can be
+moved or copied elsewhere (what was deleted on it stays there). Neither is possible while
+tests are running.</p>
+<p>A report travels as its data, exactly as it is. Where the source holds a report's data
+without its page (a web server may keep reports so), a new place that keeps every report with
+its page (a web server keeping pages, the database) gets a page drawn from that data, as
+<em>View Reports</em> draws one (<a href="help-reports.html">Reports and evidence</a> topic): with its own template, else the
+project's current one and the banner saying so; a picture whose run was deleted is a
+placeholder. A report whose page cannot be drawn (its template fails, no template is here to
+draw it, its data is incomplete) goes to a web server without its page: a web server keeping
+reports as their data alone takes it, and one keeping every report with its page refuses it,
+so the report stays where it was and is named in the answer. The database keeps every report
+with its page: such a report stays where it was, named. Either way the answer ends with a
+warning line for each report sent without its page, for example &quot;Report r.html on SN1 went
+without its page: its template fails (...).&quot; A report whose runs are not readable at that
+moment stays where it was and is named; move again to carry it. A page the source lists but
+has lost is never drawn in its place: that report stays too, named. A move run again keeps a
+generation already there whose data is the same, whatever page it draws or sends this time.</p>
+<p><strong>Onto a web server</strong>, evidence lands exactly as it was: each run's dates, the report numbers
+and what a manager deleted, with who and when. The move signs in as this PC always does for that
+server (<strong>File › Settings… › Server</strong>), and that account needs the right to move data in: the
+server's administrator gives it to the account that will do the move (the <strong>importer</strong> role,
+beside its usual one), and may take it back afterwards. Nothing else is asked.</p>
+<p>A web server that does not offer moving data in gives no account that right. Once Bench knows
+what that server offers (it has read it from the server before), picking it under <em>Move or copy
+the evidence</em> greys <strong>Move evidence…</strong> and <strong>Copy evidence…</strong>, never hides them, their tooltip
+saying &quot;This server does not offer moving data in.&quot;; until then the check before moving says
+the same words, and nothing is written. A project holding releases is not moved or published
+onto it either: its releases could not keep their numbers and dates there, and a project
+published without them would lose them silently, so <strong>Project › Move or Copy Project…</strong> says
+the same words before anything is written, and the server is left untouched (a project with no
+release moves there as anywhere).</p>
+<p>Before anything is written, <strong>Move evidence…</strong> or <strong>Copy evidence…</strong> asks the server which
+account this PC signs in as: one without that right is refused in one sentence (<em>This account (…) may not move data
+onto …: ask the server's administrator to give it the right to move.</em>), and no saved sign-in,
+or a server that refuses it or does not answer, is said as <strong>Check access</strong> in <strong>Settings ›
+Server</strong> says it. The question names the server as Settings names it and says the move is
+written as that account. What the web server keeps no record of stays where it was and is named
+in the answer: a run a manager purged (only a manager purges on a web server), a deletion
+undone, the current-run mark of a test with no run left on its board. If the move stops before
+the switch (the server stops answering or stops taking this PC's sign-in), nothing is lost: the
+project still uses the place it came from and nothing is removed from it; what already reached
+the server stays there unused. Click <strong>Move evidence…</strong> again when the server answers: the
+files already there are checked, not sent again. A web server that already holds other evidence
+under the same run or report number stops the move with nothing switched: ask the server's
+administrator before moving again.</p>
+<p>The folder you give <strong>is</strong> the evidence folder: Procedo adds no folder name of its own.
+A hidden file at its root, <code>.evidence-project.json</code>, records which project it belongs to;
+a folder that belongs to another project is refused. Two projects never share one.</p>
+<h3 id="layout">Layout</h3>
+<pre><code>&lt;evidence folder&gt;/
+├── .evidence-project.json            ← which project this folder belongs to
+├── &lt;serial&gt;/                         ← a board with no part number
+│   ├── results/
+│   │   └── &lt;test id&gt;/                ← the test's hidden id (its test.json), not its name
+│   │       └── runs/
+│   │           ├── &lt;run&gt;/            ← one folder per run: results.json + its files
+│   │           └── ...
+│   └── reports/
+│       ├── &lt;name&gt;.json               ← the report's data
+│       └── &lt;name&gt;.html               ← its page, drawn from the data
+├── parts/
+│   └── &lt;part number&gt;/
+│       └── &lt;revision&gt;/
+│           └── &lt;serial&gt;/             ← any other board: results/ and reports/ as above
+└── exports/
+    └── &lt;name&gt;                        ← Word exports
+</code></pre>
+<ul>
+<li>A board is its part number, revision and serial, as chosen in the <strong>Part number</strong>,
+<strong>Revision</strong> and <strong>Serial</strong> boxes of the header. A board with neither a part number
+nor a revision is filed under <code>&lt;serial&gt;</code>, any other under
+<code>parts/&lt;part number&gt;/&lt;revision&gt;/&lt;serial&gt;</code> (<code>_none</code> for no revision). A run made with
+<em>No serial</em> is filed under <code>_unsorted</code>.</li>
+<li>Any character may be in a part number, a revision or a serial: one a folder name
+cannot hold, and <code>%</code>, is written <code>%</code> and its code in the folder's name (<code>21:0042/7</code>
+is the folder <code>21%3A0042%2F7</code>). A serial named like a folder the evidence folder
+keeps for itself (<code>parts</code>, <code>exports</code>, <code>index</code>, <code>_unsorted</code>…) has its first character
+written that way (<code>%70arts</code>). Bench shows the names as typed.</li>
+<li><code>&lt;test id&gt;</code> is the test's <code>test_id</code> (above), not its name: a renamed test keeps its runs
+and its current result, and a new test made under a deleted test's name starts with none.
+Each run records the name its test had when it ran (<code>test</code> in its <code>manifest.json</code>), and
+<strong>Search</strong> finds a run by that name.</li>
+<li><code>&lt;run&gt;</code> is the run's date and time (UTC) followed by a short random code, e.g.
+<code>2026-09-11T12-00-00Z_7f3a1c9e</code>; Bench shows it in local time.</li>
+<li>Every run gets a folder of its own. A run never replaces an earlier one: re-running a
+test adds a run, and the newest one becomes the test's current result (an earlier run
+can be set as current again). The history of runs
+is shown in Bench (see the <em>Test execution and results</em> topic).</li>
+<li>A run folder holds <code>results.json</code>, the pictures and files the run kept (unless
+<strong>Project Configuration… › Evidence › Pictures and files of a run</strong> keeps them inside
+<code>results.json</code>), and a copy of the project's <code>functions/</code> when it has one — for a run of
+a release, the release's own <code>functions/</code> files and nothing else. A run whose functions
+cannot be copied there does not start, and Bench says why (<em>&quot;… could not be copied into
+its run: …&quot;</em>).</li>
+<li>In a database, a run's pictures and files are always kept apart from its results, in
+the place of its files (the database's, or the project's own: see
+<a href="#where-it-is-set">Where it is set</a>): for a project on a database, <em>Pictures and files of
+a run</em> is greyed at <strong>Separate files beside the results</strong>, and New Project creates it so.</li>
+</ul>
+<h3 id="how-results-reach-it">How results reach it</h3>
+<p>A run is first written on this PC, in Procedo's outbox
+(<code>%LOCALAPPDATA%\Procedo\outbox</code>), and then uploaded to the evidence folder; reports and
+exports go the same way. So a run is never lost when the share or the server is down: it
+waits on this PC, the bottom of the window says so, and it is uploaded as soon as the
+evidence folder can be reached. <strong>Reports › Waiting Uploads…</strong> lists what waits (see the
+<a href="help-reports.html">Reports and evidence</a> topic). For a project on a database, a run waits on this PC until
+both the database and the place of its files take it; the database is first written to by
+that upload, or by New Project or Apply when the project chooses a place for its files.</p>
+<h3 id="when-the-results-folder-is-not-there">When the results folder is not there</h3>
+<p>When the evidence folder was moved, renamed or deleted, a bar under the header says <strong>The results
+folder is not there.</strong>, with the place Procedo expected it at. The same bar says <strong>does not answer</strong>
+when its drive is disconnected or too slow, <strong>could not be read</strong> when the folder refuses access,
+and <strong>could not be checked</strong> when the folder that came back has no mark, or a mark that cannot be
+read. Until it is found, the results of the tests are not known: the list says <strong>Results not
+known</strong>, <strong>Last runs</strong> says why, and the <strong>Failed</strong> and <strong>Never run</strong> filters are greyed. You can
+still run tests: new runs wait on this PC.</p>
+<ul>
+<li><strong>Look again</strong>: click it once the folder is back in its place or its drive is reconnected. The
+results show again; otherwise the bar says what it met, with the time. A slow drive gets 30 s to
+answer; <strong>Stop waiting</strong> ends the wait.</li>
+<li><strong>The folder's mark</strong>: after any of these, Procedo first reads the mark of the folder that
+answers (the file <code>.evidence-project.json</code>). Once it has seen this project's mark, it reads
+nothing from a folder without it and sends nothing there: the waiting runs stay on this PC. If
+the mark was deleted from the right folder, click <strong>Apply</strong> in <strong>Project Configuration</strong> or, on
+a server, open the project again. A new folder that has no mark yet is used as before. A folder
+marked for another project is always refused in a message, and <strong>Run</strong> is disabled.</li>
+<li><strong>Choose the folder…</strong>: when the folder has a new place, show it, also when it was only renamed
+inside the project folder. Procedo takes it only when its mark (the file
+<code>.evidence-project.json</code>) names this project. The project then uses the new place, and the runs
+that waited go there. Wait for the tests that run to finish first. For a project whose evidence
+is on an FTPS or SFTP server, <strong>Re-point Project…</strong> is there instead (see
+<a href="#re-pointing-a-project">Re-pointing a project</a>).</li>
+</ul>
+<p>Procedo never makes an empty folder in place of the missing one without asking. <strong>Check access</strong>
+asks, and so does <strong>Apply</strong> in <strong>Project Configuration</strong> (your changes are applied whatever you
+answer). Choose <strong>Leave it</strong> when the folder may still exist; an empty folder starts again without
+any earlier result. For a new place you just typed, <strong>Apply</strong> says <strong>This folder does not exist.</strong>:
+click <strong>Make the folder</strong>, or <strong>Leave it</strong> and correct the place. A project zip imported into this project adds no result while its folder is missing. A
+Word or Markdown export goes to any folder you choose outside the results folder.
+<strong>Copy as a new project</strong> and a zip without results never take a results folder along, even one
+renamed inside the project folder. A move or a copy leaves a file that holds a key (an
+<code>opencode.json</code> or <code>opencode.jsonc</code>, a private key file) where it is, and names it. When a small
+file cannot be read to see whether it is one (another program may hold it), nothing is moved or
+copied: the message names the file, and you try again. While the
+folder is missing, the <strong>Evidence</strong> page stays locked, as for a project that has results.</p>
+<h3 id="resultsjson">results.json</h3>
+<p>The run's record, written by the test (a text test's <code>test.py</code>, or a code test through
+OpenHTF). It is an <strong>OpenHTF test record</strong>: every OpenHTF key keeps its meaning, Procedo
+only adds keys named <code>procedo</code> (and <code>file</code> / <code>label</code> / <code>reading</code> on an attachment,
+<code>step</code> / <code>then</code> on an <code>outcome_details</code> entry). A file that is no such record is not
+read: Bench says so.</p>
+<pre><code class="language-json">{
+  &quot;dut_id&quot;: &quot;SN0042&quot;, &quot;station_id&quot;: &quot;BENCH-3&quot;,
+  &quot;start_time_millis&quot;: 1793021519968, &quot;end_time_millis&quot;: 1793021541210,
+  &quot;outcome&quot;: &quot;PASS&quot;, &quot;marginal&quot;: null, &quot;outcome_details&quot;: [],
+  &quot;metadata&quot;: {&quot;test_name&quot;: &quot;current_budget&quot;,
+               &quot;procedo&quot;: {&quot;verdict&quot;: &quot;PASS&quot;, &quot;source&quot;: &quot;text&quot;, &quot;operator&quot;: &quot;AL&quot;}},
+  &quot;phases&quot;: [
+    {&quot;name&quot;: &quot;Step 3&quot;, &quot;outcome&quot;: &quot;PASS&quot;,
+     &quot;measurements&quot;: {
+       &quot;Vout&quot;: {&quot;name&quot;: &quot;Vout&quot;, &quot;outcome&quot;: &quot;PASS&quot;, &quot;measured_value&quot;: 4.96, &quot;units&quot;: {&quot;suffix&quot;: &quot;V&quot;}},
+       &quot;{Vout} in [4.9, 5.1] V&quot;: {&quot;name&quot;: &quot;{Vout} in [4.9, 5.1] V&quot;, &quot;outcome&quot;: &quot;PASS&quot;,
+                                  &quot;measured_value&quot;: 4.96, &quot;validators&quot;: [&quot;4.9 &lt;= x &lt;= 5.1&quot;],
+                                  &quot;procedo&quot;: {&quot;refs&quot;: [&quot;Vout&quot;], &quot;lower&quot;: 4.9, &quot;upper&quot;: 5.1}}},
+     &quot;attachments&quot;: {&quot;scope_1.png&quot;: {&quot;mimetype&quot;: &quot;image/png&quot;, &quot;sha1&quot;: &quot;...&quot;, &quot;file&quot;: &quot;scope_1.png&quot;}},
+     &quot;procedo&quot;: {&quot;step&quot;: 3, &quot;text&quot;: &quot;Measure DMM1 DC voltage on TP 5V0 as {Vout}.&quot;}}],
+  &quot;log_records&quot;: []
+}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>station_id</code></td>
+<td>The bench: <strong>File › Settings… › Storage › Station name</strong>, else the computer's name</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td>OpenHTF's: <code>PASS</code>, <code>FAIL</code>, <code>ERROR</code>, <code>TIMEOUT</code> (shown as ERROR), <code>ABORTED</code></td>
+</tr>
+<tr>
+<td><code>metadata.procedo.verdict</code></td>
+<td>Procedo's verdict, which may also be <code>PARTIAL</code> or <code>SKIP</code>; without it, <code>outcome</code> is the verdict</td>
+</tr>
+<tr>
+<td><code>metadata.procedo.test_id</code></td>
+<td>The test's id, from its <code>test.json</code> when the run started (see <em>A test's folder</em>)</td>
+</tr>
+<tr>
+<td><code>outcome_details</code></td>
+<td>What went wrong: <code>code</code>, <code>description</code>, and the <code>step</code> and what the run did <code>then</code>. Also what a run went past without changing its verdict: <code>STEP_SKIPPED</code>, <code>NOT_DECIDED</code>, <code>CALL_FAILED</code>, <code>FILE_REFUSED</code>, <code>RESET_FAILED</code>, <code>SWITCH_OFF_FAILED</code>, <code>SAFE_STATE_NOT_CONFIRMED</code>, <code>CLOSE_FAILED</code>, <code>FILE_MISSING</code>, <code>STEPS_NOT_RUN</code> (an interactive run), <code>LOOP_LIMIT</code> (an interactive run) — but in a text test with no check, whose verdict they make ERROR (<code>STEPS_NOT_RUN</code>: SKIP)</td>
+</tr>
+<tr>
+<td><code>phases</code></td>
+<td>One per step that ran; a closing <code>Not reached</code> phase holds the checks whose step never ran</td>
+</tr>
+<tr>
+<td>Measurement with <code>validators</code></td>
+<td>A check: a row of the report's Expected table</td>
+</tr>
+<tr>
+<td>Measurement without <code>validators</code></td>
+<td>A reading</td>
+</tr>
+<tr>
+<td><code>attachments</code></td>
+<td>Files the run kept, beside the record (<code>file</code>) or inside it (<code>data</code>)</td>
+</tr>
+<tr>
+<td><code>log_records</code></td>
+<td>The run's log; instrument exchanges carry <code>procedo.cmd</code> / <code>procedo.resp</code></td>
+</tr>
+<tr>
+<td><code>end_time_millis</code></td>
+<td>When the run ended: the date a history card shows</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="the-projects-per-pc-folder">The project's per-PC folder</h2>
+<p>What belongs to one bench never goes into the project folder, which other benches may
+open too. Each project has a folder of its own on each PC:</p>
+<pre><code>%LOCALAPPDATA%\Procedo\projects\&lt;project name&gt;__&lt;first 8 characters of its id&gt;\
+</code></pre>
+<p>It holds:</p>
+<ul>
+<li>the tests' instrument addresses and remote/manual settings set on this PC
+(<code>bench_values.json</code>; see the <a href="help-equipment.html">Equipment and devices</a> topic);</li>
+<li>the bench preflight's last answers and the identities of the instruments last seen at
+this bench (<code>bench_preflight.json</code>, <code>bench_fingerprints.json</code>; see the <a href="help-bench_sessions.html">Bench sessions</a>
+topic);</li>
+<li>the board pictures made from the ODB++ archive (<code>.media_cache</code>), made again by
+themselves when the archive or the <em>Imaging</em> settings they depend on change; those of
+another archive or other settings are removed once not opened for 30 days;</li>
+<li>for a project on a server: the record of where it comes from, and <code>trash</code>, where a
+file removed by a sync is kept instead of being deleted.</li>
+</ul>
+<p>The folder is found by the project id, not by its name or the project's path: renaming
+or moving the project folder, or opening it through another drive letter, keeps this
+PC's values. A project copied with <em>Copy as a new project</em> gets a new id, so it starts
+with a new per-PC folder. A project whose <code>config/config.json</code> cannot be written has no
+id and so no per-PC folder; Procedo says so. Deleting a project folder outside the app
+leaves its per-PC folder behind. The per-PC folder is never exported to a zip (see
+<a href="#export-project-to-zip">Export Project to Zip</a>).</p>
+<p>Other per-PC folders under <code>%LOCALAPPDATA%\Procedo</code>: <code>venvs</code> (the Python environments,
+one per bundle; see the <a href="help-virtual_environments.html">Virtual environments</a> topic), <code>outbox</code> (results waiting for
+upload) and <code>working_copies</code> (projects opened from a server).</p>
+<hr />
+<h2 id="projects-on-a-server">Projects on a server</h2>
+<p>A project can live on one of the servers set in <strong>File › Settings… › Server</strong>. Bench and
+Procedo Studio never work on the server directly: they keep a <strong>working copy</strong> of the project
+on this PC (<code>%LOCALAPPDATA%\Procedo\working_copies\…</code>) and keep the two alike. There is one
+working copy per project on a PC, shared by both apps, and one app syncs it at a time: the one
+that opened it first. The other one reads and writes the same copy, says <em>synced by another
+window</em>, reads again what the first one's passes bring, and takes the sync over once the first
+one closes the project (see the <a href="help-procedo_studio.html">Procedo Studio</a> topic, <em>Projects on a server in Studio</em>).</p>
+<h3 id="opening-a-project-from-the-server">Opening a project from the server</h3>
+<p><strong>File › Open Project from Server…</strong> lists every project on every server at once: the
+projects in each FTPS or SFTP server's folder, every project a web server keeps, and every
+project in the database set in <strong>File › Settings… › Database</strong> (listed under its name,
+<em>Database (PostgreSQL)</em>), with a <strong>Server</strong> column saying where each one lives.
+The search box narrows the list to a title, and the filter to one server (<strong>All servers</strong>
+by default). A server that cannot be reached is named under the list, and its projects
+are left out (a database that answers but is not set up for Procedo yet is said so); one that
+waits for a module this PC lacks (SFTP) shows the band that installs it, and its projects join
+the list right after; with no
+server and no database set, the line says where to add one; while servers are still
+answering, the line under the list says which. <strong>Open</strong>
+downloads the project picked into a working copy on this PC and opens it, named as on the
+server in the header and the footer (Bench's and Studio's), the opening page, <em>Open Recent</em>
+(Bench's and Studio's: the project's name and its server), the question before closing a
+project while a bench session is active, <em>Search Results</em>, the Report Browser, <em>Project
+Configuration</em> and <em>Configure Equipment</em> (never by its working copy's folder,
+<code>&lt;name&gt;__&lt;id&gt;</code>). The next time,
+<strong>File › Open Recent</strong> or this dialog opens the same working copy — in Bench or in Studio —
+and it is refreshed from the server first.</p>
+<p>A new project can also be created directly on a server: choose that server, by its name,
+as its location in <strong>File › New Project…</strong>. The database set in <strong>File › Settings… ›
+Database</strong> is offered there too, after the servers, by its name (<em>Database (PostgreSQL)</em>): the
+project is made on this PC and then created in the database, as <strong>Move or Copy Project…</strong> puts
+one there, and a name another project in the database has is refused. Its address is shown
+read-only on the <strong>Database</strong> row, <strong>Check access</strong> signs in and lists the database's
+projects, and <strong>Credentials…</strong> opens <strong>File › Settings… › Database</strong>. If the first publish
+fails, Bench asks whether to keep the project on this PC; <strong>No</strong> removes it from this PC and,
+for a project in the database, from the database as well. On an FTPS or SFTP server the
+server's <em>Base path on the server</em> (<strong>File › Settings… › Server</strong>) must be a folder that is
+there: Procedo makes the project's folder in it, never the base folder itself, and says so,
+naming it, when it is missing. A <em>Parent folder</em> elsewhere on the server works only when the
+project's own folder is there already, empty: <strong>Create project</strong> refuses it otherwise. A web
+server that does
+not offer creating projects greys <strong>Create project</strong> when it is picked, never hides it, its
+tooltip and the line under the location saying &quot;This server does not offer creating
+projects.&quot;; Bench knows it once it has
+read what that server offers. Until then the first publish says the same words before anything
+is written there, and the project stays on this PC.</p>
+<h3 id="how-it-stays-in-sync">How it stays in sync</h3>
+<ul>
+<li><strong>On open</strong>, the working copy is refreshed from the server before the project loads.
+If the server cannot be reached, the copy on this PC opens as it is, marked offline;
+nothing made meanwhile is lost. A server that does not answer (down, or too slow) is a
+wait, not an error: the log notes it as a warning, and the red <strong>1 error: see the log</strong>
+does not show for it. A refused sign-in, a project or folder not found (on the server, or
+this PC's copy gone or no longer a project folder) and a refused change are errors: it shows.</li>
+<li><strong>While you work</strong>, every change saved in the project is pushed to the server a few
+seconds after the saving stops. A push is also started before a test runs, and once
+more when the project is closed.</li>
+<li><strong>Which copy wins</strong>: nothing is decided by age. When a file changed on both sides,
+neither copy is touched and the file is shown as a conflict; you answer it with <strong>Keep
+mine</strong> or <strong>Take theirs</strong>, and the other copy goes to a trash, not to nothing.</li>
+<li><strong>Nothing is deleted on the server by itself.</strong> A file that is on the server but no
+longer in the working copy is reported as <em>missing here</em>; clicking the item asks what
+to do: <strong>Restore them here</strong>, <strong>Delete on the server</strong> (they are moved to the server's
+<code>.trash</code>, from where another bench can put them back) or <strong>Not now</strong>. What the app
+removes itself is not asked about: a test deleted or renamed in Procedo Studio goes to
+the server's <code>.trash</code> at the next sync.</li>
+<li><strong>The bundle travels whole.</strong> The project's <code>bundle/</code> folder is one unit, kept the same on
+the server as on this PC. When the bundle on this PC is complete and undamaged, the files
+of the server's <code>bundle/</code> that it does not have (an old skill, a rule under an old name, an
+older engine package left by an earlier bundle) go to the server's <code>.trash</code> at the next sync,
+without a question, once the new bundle's files are up. If a file of the bundle on this PC
+is missing or damaged, nothing of the server's bundle is removed: the files are listed as
+<em>missing here</em> and asked about. When another PC installed a newer bundle, this PC takes the
+server's bundle; when both PCs changed it, it is a conflict to answer.</li>
+<li>A file removed on the server is moved out of the working copy into this PC's trash
+(in the project's per-PC folder), not deleted; Bench lists them and offers
+<strong>Open the trash folder</strong>.</li>
+</ul>
+<p>A file that holds a key stays on this PC: an <code>opencode.json</code> or <code>opencode.jsonc</code> (it may hold an AI
+provider's key) and a private key file (OpenSSH, PEM or PuTTY, known by its first line, whether a
+sign-in uses it or not) are never synced. The private key file is listed as refused, a file of
+the same name on the server is left as it is, and a sync never removes or replaces the key here.
+A small file that cannot be read just then is listed as refused too, and the next sync looks at it
+again. A file of <code>config/</code> whose <strong>Server address</strong> or <strong>Proxy</strong> holds more than an address (an
+<code>@</code>, a <code>?</code> or a <code>#</code>: a user, a password or a token may be typed there) is not sent either, nor one
+whose storage settings hold a password: the sync names the setting to correct in <strong>Project
+Configuration › Evidence</strong>. A project whose <code>config.json</code> is refused is not put on a server at all.
+When the line drops while a project is first put on a folder, FTPS or SFTP server, <strong>Refresh from
+server</strong> finishes it.</p>
+<p>Evidence, the per-PC files and Procedo Studio's working state are never synced; the
+evidence of a project on the server is in its own evidence folder (by default, the
+<code>evidence</code> folder under the project's folder on the same FTPS or SFTP server; a web server keeps
+it itself, by project).</p>
+<p>The bottom of the window shows a <strong>Project: …</strong> item for a project from a server:
+<em>synced</em>, <em>N to push</em>, <em>N missing here</em>, <em>N conflict(s)</em>, <em>pull needed</em>, <em>offline</em>,
+<em>syncing…</em>, <em>N updates wait for the run to end</em> (<em>… for the export to end</em> while the project
+is exported to a zip), <em>synced by another window</em> (Studio or
+another Bench window syncs the copy; the tooltip names it). Click it to open the <em>Project
+sync</em> dialog, which shows the last pass and offers:</p>
+<ul>
+<li><strong>Refresh from server</strong> — pull what other benches changed (not while a test is
+running);</li>
+<li><strong>Push now</strong> — send what is waiting now; the window says what was sent once it is done;</li>
+<li><strong>Forget this working copy</strong> — close the project and remove this PC's copy of it,
+after a confirmation that says what would be lost. The server is not touched. This is
+the way out for a project that was renamed or moved on the server.</li>
+</ul>
+<p><strong>Project › Refresh</strong> (F5) reads the project again from the folder on this PC (tests,
+scenarios, equipment configuration). It does not contact the server; use
+<strong>Refresh from server</strong> for that.</p>
+<h3 id="moving-or-copying-a-project">Moving or copying a project</h3>
+<p><strong>Project › Move or Copy Project…</strong> opens the <em>Move or Copy Project</em> dialog:</p>
+<ul>
+<li><strong>Action</strong>: <strong>Move the project</strong> or <strong>Copy as a new project</strong>.</li>
+<li><strong>To</strong>: <strong>A folder</strong> (any folder: local disk or share) or <strong>A server</strong> (move only; a
+new project on a server is made with New Project), then which <strong>Server</strong>, by its name. A web
+server that does not offer creating projects greys <strong>Move project</strong>, its tooltip saying
+&quot;This server does not offer creating projects.&quot; (once Bench knows what it offers; until
+then the move says it before anything is written there, and the project stays where it is).</li>
+</ul>
+<p><em>What will happen</em> shows where it goes. The project is closed, every file is copied and
+verified, and only then is the original removed (a move) or left as it is (a copy); the
+project then opens at its new place. A move onto the server makes the folder this PC's
+working copy and refuses a server folder that is already in use. On a web server the field
+is <em>Name on the server</em>, and a name another project has is refused. The database
+(<em>Database (PostgreSQL)</em>, listed under <strong>Server</strong> when <strong>File › Settings… › Database</strong> names
+one) takes a project the same way, by its name: its texts in the database, its other files
+in the place of its files (the database's, or the project's own); a project moved keeps that
+place. A project whose results are in the database, copied as a new project, keeps the
+original's place too: before anything is created, Bench reads that place from the database and
+checks it from this PC, as <strong>Check access</strong> does; when this PC cannot reach it (or cannot read
+the database), the copy is refused, its line says why, and nothing is copied: a copy never
+sends its files anywhere but where the original's go. A project with releases moved onto a web server keeps
+their numbers, dates and documents when this PC's account for that server has the right to move
+data in (see <a href="#where-it-is-set">Where it is set</a>): after <strong>Move project</strong> the server is asked
+first, and an account without that right is refused before anything is written. The question
+says the releases are written as that account. A project without releases is not checked. If
+the move stops after the project was created on the server, the folder is left as it was and
+opens again, and the answer says how many releases the server holds: <strong>Move project</strong> again
+goes on, the releases already there checked, not sent again.
+A working copy moved to a folder becomes an ordinary project again;
+its copy on the server stays there. To put a project that lives on a server (or in the
+database) on another one, move it to a folder first, then move that folder there.</p>
+<ul>
+<li>A <strong>move</strong> keeps the project id, so the project keeps its evidence folder and this PC's
+values. Evidence kept inside the project folder moves with it.</li>
+<li>A <strong>copy</strong> gets a new project id and an evidence folder of its own; no runs, reports or
+exports are copied. A copy whose results are in the database sends its runs' files to the
+original's place (its own, or the database's), and the question before the copy names it.</li>
+</ul>
+<p><strong>File › Open Recent</strong> follows: after a move it lists the project at its new place and no
+longer at the old one; after a copy it lists both.</p>
+<p>A move is refused while results of the project still wait on this PC for upload, and a
+project that keeps its results in its own folder cannot go onto the server: move its
+evidence first (<strong>Project Configuration… › Evidence › Move evidence…</strong>).</p>
+<p>To take a project to a place this PC has no link to, export it to a zip instead (see
+<a href="#export-project-to-zip">Export Project to Zip</a>) and import it there (see
+<a href="#import-project-from-zip">Import Project from Zip</a>).</p>
+<h3 id="export-project-to-zip">Export Project to Zip</h3>
+<p><strong>File › Export Project to Zip…</strong> writes the open project to one zip file. It is the way across
+to a place this PC has no link to: a bench with no network, a customer site, a lab behind another
+firewall. The project stays open: an export only reads it. Between two places this PC reaches,
+use <strong>Move or Copy Project…</strong> instead. The entry is greyed while no project is open.</p>
+<p>The window shows:</p>
+<ul>
+<li><strong>Project</strong>: where the project is: its folder, or, for a working copy, its server and its path
+there.</li>
+<li><strong>Contents</strong>: <strong>Include results</strong>, ticked to start with. Ticked, the zip holds the project and
+everything the Report Browser and Search show: runs with their pictures and files, comments and
+overrides, boards' lots and fields, reports (their records, and their pages when there are
+any), exports, drafts and the Evidence Trash, and the library report templates those reports
+name, at their exact version. Unticked, it holds the project only (tests, functions, scenarios,
+configuration, report templates, the bundle, releases); the results line stays shown, struck
+through, so it is clear what is left out.</li>
+<li><strong>Save as</strong>: the zip, <code>&lt;project name&gt;_&lt;date&gt;.zip</code> in your Documents folder to start with
+(no space in it: <code>Demo Board</code> is offered as <code>Demo_Board_2026-12-09.zip</code>);
+<strong>Browse…</strong> picks another. A file already there is replaced only once you said so.</li>
+<li><strong>What goes in</strong>: the counts, where the results come <strong>From</strong> and an estimated size. They are
+counted after the window opens (<em>Counting…</em> until then); <strong>Export</strong> works meanwhile and stops
+the count first. The results of a project on a web server are counted from the server's lists
+of its boards, runs, reports, drafts and exports, board by board (<em>Counting… 212 runs so
+far</em>), without reading a file: their size says <em>Known when exported</em>. A count stopped says
+<em>Counted when exported</em> (its size <em>Known when exported</em>). The end of the export says what the
+zip holds.</li>
+</ul>
+<p>Two amber lines may show before anything runs:</p>
+<ul>
+<li><em>37 runs and 6 reports made on this PC still wait to be uploaded. They go in the zip too.</em>
+Results still waiting on this PC (see <em>Waiting Uploads</em> in the <a href="help-reports.html">Reports and evidence</a> topic)
+are exported as they will be once uploaded: an offline bench's runs come back this way.</li>
+<li><em>This working copy has 4 changes not pushed yet (the server is offline). The zip holds this
+PC's version.</em> A working copy that is not in step with its server (changes not pushed, a
+refresh that did not finish, conflicts, the server offline) is exported as this PC has it.</li>
+</ul>
+<p><strong>Never in the zip</strong>: sign-ins and passwords, and this PC's own values (the instruments'
+addresses, remote/manual settings, the last preflight answers: the project's per-PC folder). A
+project whose storage entries in <code>config/</code> hold a password or a token is refused, and nothing is
+written.</p>
+<p><strong>Export</strong> runs behind a progress window: <em>Writing the zip</em>, then <em>Checking the zip</em>, file by
+file. While the results are written, a grey second line names the board and the run (or the
+report, export or lot entry) being written, for example <em>AX-2210 rev B · SN0042 — run 2026-11-09
+09:12</em>; a name too long for the window is cut short. The zip is written beside the chosen file under a name of its own, every file is read back
+and checked, and only then does it get its name. <strong>Cancel</strong> while the project and its results
+are still being read stops it at once (nothing is written yet; <strong>Export</strong> comes back once the
+reading has let go of the project); while the zip is written or checked, at the next file, and
+what was written is removed. A project from a server is not refreshed while it is exported, so
+the zip holds one version of it: the footer's <strong>Project:</strong> item says <em>N updates wait for the
+export to end</em> meanwhile. At the end the window says what the zip holds and its size, with
+<strong>Open folder</strong>. A waiting upload the evidence store would set aside, or a file the store lists without
+its bytes, is not in the zip and is listed under <strong>Show Details…</strong>. Runs recorded while the export
+runs are not in the zip: the end says what it holds. A file that holds a key (an <code>opencode.json</code> or
+<code>opencode.jsonc</code>, a private key file), among the results and the report templates too, is never in
+the zip, and the end names it. A file of the project that cannot be read stops the export, which
+names it.</p>
+<h3 id="import-project-from-zip">Import Project from Zip</h3>
+<p><strong>File › Import Project from Zip…</strong> puts a project zip made by <em>Export Project to Zip</em> at a place,
+the way <strong>New Project</strong> makes a project: in a folder, on one of this PC's servers or in its
+database. It needs no open project. The use it is made for: an offline bench brings its runs back
+to the office, and the office imports the zip into the project it already has; only the runs the
+office does not have yet are added.</p>
+<p>The window has four steps:</p>
+<ol>
+<li><strong>Zip</strong>: the zip file, and <strong>Browse…</strong>. Once chosen, the zip is read: its list of files, the
+project's configuration and each test's <code>test.json</code> (a few KB each), nothing else, and
+nothing is unpacked. <strong>In the zip</strong> shows the project, when it was exported and whether with its
+results, what the project holds, the results and the size unpacked. A file that is not a
+project exported by Procedo, or that cannot be imported safely, is refused, and nothing is
+created. The other steps wait for a zip.</li>
+<li><strong>Import as</strong>: <strong>Same project</strong>, to start with, keeps the project's identity, as a move does:
+its results, its releases and each PC's values stay its own. <strong>A copy</strong> gets a new identity, as
+<em>Copy as a new project</em> does, and starts with <strong>no results</strong>: an amber line says how many runs
+of the zip are not imported. To bring the results, import as Same project. A copy's name starts
+as <code>&lt;name&gt; (copy)</code>.</li>
+<li><strong>Name and place</strong>: New Project's step: the name (the zip's to start with), the <strong>Location</strong>
+and its folder. When this PC already has the project at another place (the open project, or
+one in <em>Open Recent</em>), an amber line names that place with <strong>Use this place</strong>, which fills the
+step with it. Importing at another place stays allowed: this PC then has the project twice.</li>
+<li><strong>Where results are kept</strong>: New Project's step: <strong>Same place as the project</strong> (ticked to start
+with), the storage picker when unticked, the Files rows for the database, <strong>Check access</strong> and
+<strong>Credentials…</strong>. For Same project, a grey line names where the exported project kept its
+results (that place may not be reachable from here). For a copy, the step says the copy starts
+with no results and that its new runs go there.</li>
+</ol>
+<p><strong>Import project</strong> (<strong>Import as a copy</strong> for a copy) first looks at the place, then runs New
+Project's checks quietly, with nothing created:</p>
+<ul>
+<li><strong>The place is free</strong>: a question names the zip, the place and what will be created; <strong>Yes</strong>
+imports.</li>
+<li><strong>The place holds this very project</strong> (Same project, the same identity): nothing is written, and
+the window changes. Step 3 says the place is this very project. Step 4 is replaced by a card
+naming the project's own results place, which is where the results are added. On a web server
+that does not let Bench choose the current run, the card says so: on each board whose runs are
+added, the current run follows the server's rule. The button becomes <strong>Add missing results</strong>:
+click it again to add them. If that project is open, it is closed first (a running test refuses)
+and opened again at the end.</li>
+<li><strong>The place holds another project</strong>, or a folder that is not empty: refused, in the words of
+<em>Move or Copy Project</em>; nothing is copied.</li>
+</ul>
+<p>The import runs behind a progress window: <em>checking the zip</em> (every file read against the zip's
+own list before anything is created), <em>placing the project</em> (into a new place only: copied and
+checked as a move does it), then <em>adding results</em>. While results are added, a grey second line
+names the board and the run (or the report, export or lot entry) being added, as the export's
+does. <strong>Cancel</strong> while the zip is checked or the project placed leaves nothing. While results are
+added, the project stays at its place with the results added so far: import the same zip again as
+Same project to add the rest.</p>
+<p>An import unpacks the zip's project into a folder of this PC's own first (in
+<code>%LOCALAPPDATA%\Procedo\imports</code>), removed once the project is at its place. A folder an import
+left there when Bench was closed in the middle of it (a crash, a shutdown) is removed the next
+time Bench or Studio starts; a folder of an import still running in another Bench is kept.</p>
+<p>At the end the project opens. Into a new place, a message says what was imported; a copy says it
+has a new identity and no results. This PC has none of the project's own values yet (or, when it
+already had the project at another place, keeps them from there): set or check the instruments'
+addresses in <strong>Bench › Configure Equipment…</strong>.</p>
+<h4 id="missing-results-added-the-end-list">Missing Results Added: the end list</h4>
+<p>When results were added to the project already there, the <strong>Missing Results Added</strong> window shows:</p>
+<ul>
+<li><strong>Project</strong>, the project's place, and <strong>Results</strong>, its results place (<em>in the project folder</em>
+when they are kept there);</li>
+<li>what was <strong>Added</strong>, what was <strong>Already there</strong> and what was <strong>Not added</strong> (with why), counted;</li>
+<li><em>Tests and configuration were not changed.</em> Runs of a test the project does not have are added
+anyway, and the test is named: Search finds them;</li>
+<li>on a web server, a line for each report sent without its page, its page not drawn from its data
+(<em>Report r.html on SN1 went without its page: ...</em>), as an evidence move says it;</li>
+<li>on a web server that does not let Bench choose the current run, a line for each board whose runs
+were added;</li>
+<li>where this PC's own values are set (<em>Bench › Configure Equipment…</em>);</li>
+<li>the list: one row per run, report, export, draft, current-run mark or board's lot and fields,
+with its board, its test, the run's time and its result, filtered by <strong>Added</strong>, <strong>Already there</strong>
+or <strong>Not added</strong> (each with why). <strong>Copy list</strong> puts the rows shown on the clipboard as text, one
+row per line, its columns separated by tabs.</li>
+</ul>
+<p>When every result in the zip is already there, a message says <em>Nothing to add</em> instead.</p>
+<p>What a merge adds, and what it never does:</p>
+<ul>
+<li><strong>Only results move.</strong> The project's tests, configuration, packages, templates and releases are
+not touched, and the zip's are not used.</li>
+<li><strong>A run already there stays as it is</strong>, its comments and overrides too: a comment added offline
+to a run the office has is <em>not added</em>.</li>
+<li><strong>What changed on both sides stays as it is here</strong>: a report's new generation, another lot entry
+under the same number. It is listed under <em>Not added</em>, &quot;changed on both sides&quot;.</li>
+<li><strong>The current run of a test stays as it was set here.</strong> One the place has none of is added only
+when the run it names is there.</li>
+<li><strong>Nothing is deleted.</strong> A deletion in the zip is added only for an item the place never had; an
+item deleted here stays deleted.</li>
+</ul>
+<h3 id="re-pointing-a-project">Re-pointing a project</h3>
+<p>When the server's address changes but the project stays where it was on it,
+<strong>Project › Re-point Project…</strong> points the project at a server set in
+<strong>File › Settings… › Server</strong>, picked by its name. Tick <strong>Project</strong>, <strong>Evidence</strong> or both, and give each one's
+folder on the server (<em>NEW FOLDER ON THE SERVER</em>; on a web server, <em>NEW NAME ON THE SERVER</em>, and
+nothing for the evidence: the server keeps it by project). Nothing is copied or deleted: each one
+is checked first — the project folder must hold this very project, and the evidence
+folder must be this project's — and only then is the address changed. After a re-point
+of the project, it is refreshed from the server. When a web server went from http to https, pick
+its https address: for the evidence it is enough that it answers there (same host and path), and
+what waits on this PC goes there too. A project that is not on a server and
+keeps its evidence in its own folder has nothing to re-point. When the results folder of a project
+was moved or renamed on a disk or a share, use <strong>Choose the folder…</strong> in the main window (see
+<a href="#when-the-results-folder-is-not-there">When the results folder is not there</a>).</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

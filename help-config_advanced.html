@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced configuration | Procedo</title>
+<meta name="description" content="Share a configuration across projects.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#configuration-templates">Configuration templates</a><a href="#the-configuration-templates-window">The Configuration templates window</a><a href="#export-and-import">Export and import</a><a href="#applying-a-template-to-a-project">Applying a template to a project</a><a href="#the-default-template">The default template</a><a href="#per-project-template-defaults">Per-project template defaults</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Advanced configuration</h1><p>This page covers configuration templates: the window that manages them, sharing
+them, the default template, and how a project is filled in from one. For what a
+configuration holds, see the <a href="help-config_structure.html">Configuration system</a> topic.</p>
+<h2 id="configuration-templates">Configuration templates</h2>
+<p>A configuration template is a reusable starting point for a project's
+configuration. Templates come from packages: your own are in Local
+(<code>packages/local/configs/&lt;name&gt;/</code>), others come with builtin, imported or git
+packages (see the <a href="help-packages.html">Packages and bundles</a> topic). Each is a folder:</p>
+<pre><code>&lt;name&gt;/
+  config.json    ← manifest + profiles + patterns + workflows + bundle ref
+  project_rules/ ← rule documents for Procedo Studio (optional)
+  templates/
+    reports/     ← HTML report templates (folder + schema.json)
+    exports/     ← export templates (folder + schema.json)
+</code></pre>
+<h2 id="the-configuration-templates-window">The Configuration templates window</h2>
+<p><em>Project › Configuration Templates…</em> opens it. On the left:</p>
+<ul>
+<li><strong>New…</strong> creates an empty template in Local (a name, then an optional
+description). <strong>Import zip…</strong> adds one from a zip (see below).</li>
+<li>The list: <strong>App base</strong> (the app's built-in base, read-only) first, then the
+templates of the switched-on packages, each with its package's name. The
+default template carries a <em>default</em> pill. The <strong>⋯</strong> on a row holds <strong>Set as
+default</strong>, <strong>Copy…</strong>, <strong>Rename…</strong>, <strong>Export zip…</strong> and <strong>Delete</strong>.</li>
+<li><strong>Save the open project as a template…</strong> (with a project open) copies the
+project's equipment profiles and patterns, workflows, imaging settings,
+templates, default report and export templates and rule documents into a new Local template. It names no bundle:
+set one on its <em>Bundle</em> page.</li>
+</ul>
+<p>The list is read when the window opens: until it is in, <em>Loading templates…</em> shows
+under it and New, Import zip, Server Library and Save the open project as a template
+are greyed. Whatever touches the templates' folders — opening a template (its pages are
+read with it), checking a new name, New, Copy, Rename, Delete, Export, Import, Save
+(the Info page's fields included), saving the open project as a template — runs in the
+background; when it takes a moment (a package or a
+project on a share), a small window says what it is doing (<em>Opening the template…</em>,
+<em>Checking the name…</em>, <em>Copying the project's configuration…</em>…) and the window behind
+it waits, never frozen.</p>
+<p>On the right, the selected template's pages: <strong>Info</strong>, <strong>Bundle</strong>, <strong>AI
+assistant</strong>, <strong>Reports and exports</strong> and <strong>Imaging</strong> — pages also found in <em>Project ›
+Project Configuration…</em>. On a template's <em>Bundle</em> page, <strong>Change…</strong> picks the
+bundle the template goes with. Edits are staged: <strong>Save</strong> writes them (it lights up
+within about two seconds of an edit); closing with unsaved edits asks whether to save. <strong>Server Library…</strong> (top right) opens
+the Library window on the server's configuration templates (see the <em>Packages
+and bundles</em> topic); it is greyed when that web server offers no library (&quot;This server does
+not offer a library.&quot;).</p>
+<p><strong>Only Local's templates are edited in place.</strong> A template from another package
+shows <em>&quot;&lt;package&gt; package, read-only&quot;</em>: its pages cannot be changed, and Rename
+and Delete are greyed. <strong>Copy to Local</strong> (beside its name) makes an editable
+copy in Local, asking for another name when Local already has that one. <em>Copy…</em>
+does the same under a name you choose; on <em>App base</em> it starts a new Local
+template from the base's profiles, patterns and templates.</p>
+<h2 id="export-and-import">Export and import</h2>
+<p><strong>⋯ › Export zip…</strong> saves the template's folder as a <code>.zip</code>. When the template
+names a bundle that is in your bundle library, the bundle goes into the zip
+too, so the other PC gets everything it needs; when the bundle is not in your
+library, it is left out and the other PC must already have it.</p>
+<p><strong>Import zip…</strong> reads a zip that holds a <code>config.json</code> and adds the template
+to Local under the name in its manifest.
+A bundle inside the zip is installed into your bundle library first. A template
+with the same name already in Local is not replaced: the import fails.</p>
+<p>To carry a template together with skills, wizards, tools or capabilities, use
+<em>Packages › Create Package…</em> instead.</p>
+<h2 id="applying-a-template-to-a-project">Applying a template to a project</h2>
+<p><em>Project › Project Configuration… › Apply a configuration template…</em> lists the
+templates of the switched-on packages. After you confirm, the staged
+configuration is replaced by the template's: equipment profiles and patterns,
+workflows, imaging settings, templates and default report and export templates (one the template does
+not name is cleared). Nothing is written until you press <strong>Apply</strong>.</p>
+<p>A template can carry rule documents (<code>project_rules/</code>). Applying it replaces the
+project's <code>config/project_rules/</code> only when the template has at least one
+document, and the confirmation warns first; otherwise the project keeps its own.
+Saving a project as a template copies them, and Export zip / Import zip include
+them.</p>
+<p><strong>A template needs its bundle.</strong> When the template names a bundle, that bundle
+must already be in your bundle library. If it is not, the template is not
+applied and nothing is staged (<em>Bundle Not Available</em>): install it with
+<em>Packages › Library… › Install from file…</em> (or download it from the
+server), then apply again. This keeps a project from getting a configuration its
+bundle cannot read. On <strong>Apply</strong>, the bundle is imported into the project and
+this PC's Python environment for it is made sure of.</p>
+<h2 id="the-default-template">The default template</h2>
+<p><strong>⋯ › Set as default</strong> makes a template the default. It is stored in the app's
+settings, for every project on this PC:</p>
+<ul>
+<li><strong>New Project</strong> preselects it in its <em>Template</em> list (otherwise the last one
+used).</li>
+<li><strong>Filling in missing sections.</strong> When a project is opened or created, a
+<code>config.json</code> that lacks its equipment profiles or patterns gets them from the
+default template — or from <em>App base</em> when no default is set or it cannot be
+found. Nothing that exists is ever overwritten. Report and export templates
+are not copied this way: the app's builtin ones serve every project directly.</li>
+</ul>
+<h2 id="per-project-template-defaults">Per-project template defaults</h2>
+<p>On <em>Project › Project Configuration… › Reports and exports</em>, select a report or
+export template and press <strong>Set as default</strong>, then <strong>Apply</strong>. The default is stored in the
+project's <code>config/config.json</code> under <code>origin</code> (<code>default_report_package</code> /
+<code>default_export_package</code>). It is used when generating reports or exporting
+procedures, unless you pick another one there. The template in effect is shown
+in <strong>bold</strong> with a ★: the project's default, else the one used without it (the
+builtin HTML report for reports, the builtin Word report for exports; see <em>Default
+templates</em> in the <a href="help-config_structure.html">Configuration system</a> topic).</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

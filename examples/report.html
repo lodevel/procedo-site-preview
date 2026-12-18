@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Test Report - 2026-12-17 10:02</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .meta {
+            color: #666;
+            font-size: 14px;
+        }
+        .overall {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .overall.pass {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .overall.fail {
+            background-color: #f44336;
+            color: white;
+        }
+        .overall.skip {
+            background-color: #9e9e9e;
+            color: white;
+        }
+        .overall.partial {
+            background-color: #ff9800;
+            color: white;
+        }
+        .overall.error {
+            background-color: #e64a19;
+            color: white;
+        }
+        .overall.aborted {
+            background-color: #1565c0;
+            color: white;
+        }
+        .group-head {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 14px 0 6px 0;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #c9d2df;
+            color: #2f3a4a;
+        }
+        .group-head h2 { margin: 0; font-size: 20px; }
+        .group-head h3 { margin: 0; font-size: 16px; }
+        .group-head.sub { border-bottom-width: 1px; }
+        .group-path { color: #666; font-weight: 400; }
+        .group-counts { font-size: 13px; color: #666; font-variant-numeric: tabular-nums; }
+        .group-none { margin: 14px 0 6px 0; font-size: 13px; color: #666; }
+        .test-section {
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fafafa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .test-header:hover {
+            background-color: #f0f0f0;
+        }
+        .test-name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-right: auto;
+        }
+        .test-verdict {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .test-verdict.pass {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .test-verdict.fail {
+            background-color: #f44336;
+            color: white;
+        }
+        .test-verdict.skip {
+            background-color: #9e9e9e;
+            color: white;
+        }
+        .test-verdict.partial {
+            background-color: #ff9800;
+            color: white;
+        }
+        .test-verdict.error {
+            background-color: #e64a19;
+            color: white;
+        }
+        .test-verdict.aborted {
+            background-color: #1565c0;
+            color: white;
+        }
+        .test-details {
+            display: none;
+            padding: 20px;
+        }
+        .test-section.expanded .test-details {
+            display: block;
+        }
+        .steps-list {
+            padding-left: 25px;
+            line-height: 1.8;
+        }
+        .steps-list li {
+            margin-bottom: 8px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+        .measurements-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .measurements-table th {
+            background-color: #f5f5f5;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+        .measurements-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .criteria-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            table-layout: fixed;
+        }
+        .criteria-table th {
+            background-color: #f5f5f5;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+        .criteria-table th:nth-child(1) { width: 25%; }
+        .criteria-table th:nth-child(2) { width: 25%; }
+        .criteria-table th:nth-child(3) { width: 18%; }
+        .criteria-table th:nth-child(4) { width: 32%; }
+        .criteria-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .criteria-table td.expr-cell {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+        }
+        .criteria-table td.meas-values-cell {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+        }
+        .verdict-pass {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .verdict-fail {
+            color: #f44336;
+            font-weight: bold;
+        }
+        .verdict-skip {
+            color: #9e9e9e;
+            font-style: italic;
+        }
+        .verdict-partial {
+            color: #e65100;
+            font-weight: bold;
+            font-style: italic;
+        }
+        table.dimensioned td, table.dimensioned th {
+            border: 1px solid #ddd;
+            padding: 2px 6px;
+        }
+        .run-provenance {
+            color: #757575;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .bundle-modified {
+            color: #e65100;
+            font-weight: 600;
+        }
+        .run-draft {
+            background-color: #fff6e8;
+            border: 1px solid #f0d9b5;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .run-problems {
+            border-left: 4px solid #e64a19;
+            background-color: #fbe9e7;
+            border-radius: 4px;
+            padding: 6px 14px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .run-problems h3 {
+            margin: 4px 0;
+            color: #e64a19;
+        }
+        .run-problems ul {
+            margin: 4px 0;
+            padding-left: 20px;
+        }
+        .verdict-error {
+            color: #e64a19;
+            font-weight: bold;
+        }
+        .verdict-aborted {
+            color: #1565c0;
+            font-weight: bold;
+        }
+        .verdict-unknown {
+            color: #ff9800;
+        }
+        .ann-mark {
+            display: block;
+            color: #5b6675;
+            font-size: 12px;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+        .test-header .ann-mark {
+            display: inline;
+            margin: 0 0 0 10px;
+        }
+        .ann-mark a {
+            color: #2f7dd3;
+        }
+        .comment-box {
+            background-color: #fffde7;
+            border: 1px solid #fff9c4;
+            border-radius: 4px;
+            padding: 10px 14px;
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 20px;
+            color: #555;
+        }
+        .comment-cell {
+            vertical-align: top;
+        }
+        .collapsible-section {
+            margin-top: 25px;
+        }
+        .collapsible-header {
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+            margin-bottom: 0;
+        }
+        .collapsible-header:hover {
+            color: #333;
+        }
+        .toggle-icon {
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+        .collapsible-section.sec-expanded .toggle-icon {
+            transform: rotate(90deg);
+        }
+        .collapsible-content {
+            display: none;
+            margin-top: 10px;
+        }
+        .collapsible-section.sec-expanded .collapsible-content {
+            display: block;
+        }
+        .log-content {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .evidence-gallery {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .evidence-item {
+            margin-bottom: 12px;
+            background-color: #fafafa;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 3px solid #2196F3;
+        }
+        .evidence-label {
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .evidence-image {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .evidence-missing {
+            color: #757575;
+            font-style: italic;
+            font-size: 13px;
+            padding: 10px;
+            border: 1px dashed #bdbdbd;
+            border-radius: 4px;
+        }
+        .evidence-file {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+        }
+        .calls-table td {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 12px;
+            word-break: break-word;
+        }
+        .calls-packages {
+            font-size: 13px;
+            color: #555;
+        }
+        .ungrouped-evidence-section {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fffde7;
+            border-radius: 4px;
+            border: 1px solid #fff9c4;
+        }
+        .ungrouped-evidence-section h4 {
+            margin-top: 0;
+            color: #555;
+            font-size: 15px;
+        }
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .evidence-grid-item {
+            background-color: white;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .evidence-grid-item .evidence-label {
+            margin-bottom: 8px;
+        }
+        .terminal-section {
+            background: white;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .terminal-header {
+            padding: 20px;
+            cursor: pointer;
+            background-color: #fafafa;
+            border-bottom: 1px solid #e0e0e0;
+            user-select: none;
+        }
+        .terminal-header:hover {
+            background-color: #f0f0f0;
+        }
+        .terminal-header h2 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+        }
+        .terminal-content {
+            display: none;
+            padding: 20px;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .terminal-section.terminal-expanded .terminal-content {
+            display: block;
+        }
+        .terminal-section.terminal-expanded .toggle-icon {
+            transform: rotate(90deg);
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <div class="header">
+        <h1>Test Report</h1>
+        <div class="meta">
+            <div>Generated: 2026-12-17 10:02</div>
+            <div>Scenario: Power-up</div>
+            <div>Board: AX-2210 rev B</div>
+            <div>Serial Number: SN0042</div>
+            
+            
+            
+            <div>Operator: Demo</div>
+            <div>Tests: 1</div>
+        </div>
+        
+        <div class="overall pass">Overall: PASS</div>
+        
+        
+    </div>
+    
+
+    <div class="tests-container">
+        
+        
+        
+        <div class="test-section">
+            <div class="test-header" onclick="this.parentElement.classList.toggle('expanded')">
+                <span class="test-name">Input voltage check</span>
+                
+                <span class="test-verdict pass">✅ PASS</span>
+                
+                
+            </div>
+            <div class="test-details">
+                
+                
+                <div class="run-provenance" title="Procedure fingerprint: ">Bundle Demo 1.0.0 &middot; Test version: v1</div>
+                
+                
+                
+                
+                <h3>Details</h3>
+                <table class="criteria-table">
+                    <thead>
+                        <tr>
+                            <th>Expression</th>
+                            <th>Measured Values</th>
+                            <th>Verdict</th>
+                            <th>Comment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        
+                        <tr>
+                            <td class="expr-cell">{Vin} in [27.5, 28.5]</td>
+                            <td class="meas-values-cell">{Vin} = 28.02 V</td>
+                            
+                            <td class="verdict-pass">PASS</td>
+                            
+                            
+                            <td class="comment-cell"></td>
+                            
+                        </tr>
+                        
+                        
+                    </tbody>
+                </table>
+
+                <div class="collapsible-section">
+                    <h3 class="collapsible-header" onclick="this.parentElement.classList.toggle('sec-expanded')">
+                        Measurements <span class="toggle-icon">&#9654;</span>
+                    </h3>
+                    <div class="collapsible-content">
+                        <table class="measurements-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                
+                                <tr>
+                                    <td>Vin</td>
+                                    <td>
+                                        <div>28.02 V</div>
+                                        
+                                    </td>
+                                </tr>
+                                
+                                
+                            </tbody>
+                        </table>
+                        
+                    </div>
+                </div>
+
+                
+
+                <div class="collapsible-section">
+                    <h3 class="collapsible-header" onclick="this.parentElement.classList.toggle('sec-expanded')">
+                        Procedure Steps <span class="toggle-icon">&#9654;</span>
+                    </h3>
+                    <div class="collapsible-content">
+                        
+                        <ol class="steps-list">
+                            
+                            <li>Set PSU1, channel 1, to 28 V.</li>
+                            
+                            <li>Switch on the output of PSU1, channel 1.</li>
+                            
+                            <li>Measure the DC voltage at VIN with DMM1.</li>
+                            
+                            <li>Switch off the output of PSU1, channel 1.</li>
+                            
+                        </ol>
+                        
+                    </div>
+                </div>
+
+                <div class="collapsible-section">
+                    <h3 class="collapsible-header" onclick="this.parentElement.classList.toggle('sec-expanded')">
+                        Test Logs <span class="toggle-icon">&#9654;</span>
+                    </h3>
+                    <div class="collapsible-content log-content">
+                        No logs available
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+
+    
+
+    
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentences in exports | Procedo</title>
+<meta name="description" content="Choose how steps read in procedure exports.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#which-sentence-a-line-gets">Which sentence a line gets</a><a href="#the-list">The list</a><a href="#changing-a-sentence">Changing a sentence</a><a href="#after-a-new-bundle">After a new bundle</a><a href="#where-it-is-saved">Where it is saved</a><a href="#sharing-your-sentences">Sharing your sentences</a><a href="#languages">Languages</a><a href="#with-an-assistant">With an assistant</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Sentences in exports</h1><p>An export with <strong>Readable text</strong> writes each step and each Expected line as a
+sentence, in the language you picked: <code>Set PSU1 CH1 voltage = 5.0 V</code> becomes
+<em>Set PSU1, channel 1, to 5 V</em>. The <strong>Wording</strong> window shows these sentences and
+lets you change them. It opens from <strong>Wording…</strong> in the export windows of Bench
+and of Studio.</p>
+<h2 id="which-sentence-a-line-gets">Which sentence a line gets</h2>
+<p>For each line, the first of these that fits:</p>
+<ol>
+<li>your sentence, from the one set of sentences this project uses (below);</li>
+<li>the sentence of the instrument pack, or Procedo's;</li>
+<li>the test's own line, as it is written.</li>
+</ol>
+<p>The set a project uses is:</p>
+<ul>
+<li>the one the project names: <em>This project's sentences</em>, the copy made by <strong>For
+this project only</strong>, or a set shared under a name (the project's own first, then
+the one on this PC, in Local or in a package);</li>
+<li>when it names none: this PC's own sentences, <em>My sentences</em>.</li>
+</ul>
+<p>When the project names a set that this PC does not have, the window says which.
+The export then uses the pack's sentences, and nothing can be saved until the set
+is here. <strong>Server Library…</strong> beside that message gets it from the server.</p>
+<p>So a step without a sentence is never lost: the document shows the test's line.</p>
+<h2 id="the-list">The list</h2>
+<p><strong>Show</strong> picks the lines: <strong>Used in this project</strong>, <strong>All steps</strong> (those this
+project uses come first), <strong>To write</strong>, <strong>Needs a look</strong>. The <strong>From</strong> column
+says whose sentence the document shows:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project</strong></td>
+<td>your sentence, kept in this project</td>
+</tr>
+<tr>
+<td><strong>This PC</strong></td>
+<td>your sentence, kept on this PC for all your projects</td>
+</tr>
+<tr>
+<td>a package's name</td>
+<td>a sentence of the wording set of that package</td>
+</tr>
+<tr>
+<td><strong>Pack</strong>, <strong>Procedo</strong></td>
+<td>the sentence that came with the pack or with Procedo</td>
+</tr>
+<tr>
+<td><strong>To write</strong></td>
+<td>no sentence yet: the test's own line is shown</td>
+</tr>
+<tr>
+<td><strong>No longer fits</strong></td>
+<td>this project's sentence does not fit its step any more</td>
+</tr>
+<tr>
+<td><strong>Not for this project's pack</strong></td>
+<td>this PC's sentence does not fit the pack of this project; it may fit another project's, so it is kept</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two use the pack's sentence, or the test's line, until you change them.
+<em>Not used here</em> marks a step no test of this project uses.</p>
+<h2 id="changing-a-sentence">Changing a sentence</h2>
+<p>Pick a line and type in <strong>Sentence</strong>. The names in braces, such as <code>{channel}</code>,
+are the values of the step: the buttons under the sentence insert them. Put
+<code>[</code> and <code>]</code> around a value that not every step has, with the words that go with
+it: <code>Operator: {text}[, record as {ref}]</code>.</p>
+<p>Some steps also have <strong>words</strong> (what the document says for <code>ON</code> and for <code>OFF</code>)
+and <strong>options</strong> (one phrase each, with <code>{value}</code> where the value goes). An
+emptied field uses the pack's word again. They go with your sentence: changing a
+word of a pack's step saves the pack's sentence as yours, with that word.</p>
+<p>Under <strong>In this project</strong>, lines of your tests stand beside what the document
+will say. A value that is left out turns its button red, and the sentence cannot
+be saved. <strong>Save</strong> checks every line of the project that uses the step, not only
+the ones shown.</p>
+<p><strong>What the check cannot see:</strong> it sees that <code>5 V</code> is in the sentence. It does not
+see that &quot;on&quot; was written &quot;off&quot;. Compare the test's line and the document's line
+before you save.</p>
+<p>When a step of the pack changed and one of its values has a new name, a
+<strong>Proposal</strong> shows your sentence with the new name. It is a guess: <strong>Use this</strong>
+puts it in the sentence, and nothing changes until you save it.</p>
+<p><strong>Reset</strong> drops what you typed; pressed again, it takes out your sentence and the
+pack's is used again. Your other sentences stay. The words and options of the step
+go with its last sentence. A sentence whose step is not in the pack has <strong>Delete</strong>
+instead. Both act where the choice above them says: with <strong>For this project only</strong>,
+the project gets its copy without the sentence, and your sentence stays for all your
+other projects. The line beside the button says what it does and where, before you
+press it.</p>
+<p>What you type is kept while you look at other lines. Choosing another language,
+removing one or closing asks first when something is not saved.</p>
+<h2 id="after-a-new-bundle">After a new bundle</h2>
+<p>A new bundle may change the steps of its packs. After an import, a <em>Change…</em>, a
+<em>Restore original…</em> or an applied configuration template, the app looks at the
+sentences the project uses, in every language, and says how many do not fit the steps
+of the bundle. <strong>Review now</strong> opens this window on them, in the first language that has
+one; <strong>Later</strong> leaves them, and they stay under <strong>Needs a look</strong>. When all fit, or the
+bundle is the one the project had already (the same version with the same content),
+nothing is asked. From <em>Project
+Configuration</em>, it asks once that window is closed.</p>
+<p>A sentence of this PC whose step is not in this project's pack is not counted: it is
+there for another project's. You find it under <strong>All steps</strong>.</p>
+<h2 id="where-it-is-saved">Where it is saved</h2>
+<ul>
+<li><strong>For all my projects</strong> (chosen first): on this PC, for every project that uses
+this PC's sentences.</li>
+<li><strong>For this project only</strong>: the project gets its own copy of the sentences it uses,
+called <em>This project's sentences</em>, and uses that copy from then on. Whoever opens
+the project gets the same document.</li>
+</ul>
+<p>A save, a <strong>Reset</strong> or a language added or removed goes in the set the window shows,
+on top of what its files hold at that moment. When the project was given another set
+meanwhile, in Studio for example, nothing is written: the window says so and shows
+the sentences used now, with what you typed. Press the button again to save it there.</p>
+<p>To go back to this PC's: <em>Project › Project Configuration… › Reports and exports</em>,
+<strong>Set as default</strong> on <em>My sentences</em>. The project's copy stays in that list, not
+used. The next change that would put a new copy in its place asks first, and the old
+one stays until the new one is complete.</p>
+<p>A project that has its own sentences, or uses those of a package, saves in the
+project only; the window says so. So does any project while the <strong>Local</strong> package
+is switched off.</p>
+<h2 id="sharing-your-sentences">Sharing your sentences</h2>
+<p>A wording set is your sentences under a name, so that other people and other
+projects can use them. Working alone you need none: your own sentences already
+serve all your projects.</p>
+<ol>
+<li><strong>Wording…</strong>: write your sentences and save them.</li>
+<li><strong>To library…</strong>, in that window: give a name. A copy of the saved sentences,
+every language in it, goes to this PC's library, and you are asked whether to
+publish it to your server too.</li>
+<li><em>Project › Project Configuration… › Reports and exports</em>, <strong>Wording</strong> list: pick
+the set, <strong>Set as default</strong>. The project uses it, on every PC that has the set.
+Until then it goes on with your own sentences.</li>
+</ol>
+<p>A name that a set has already, on this PC or on the server, is refused, so one
+person's sentences never replace another's. With the name of a set you shared from
+this PC before, the copy is its next version (1.0.0, then 1.0.1). A set you shared on
+this PC only has no claim on the server: if somebody published that name there
+meanwhile, choose another.</p>
+<p>In the <strong>Wording</strong> list:</p>
+<ul>
+<li>A line under the list says which set the project names; <strong>Stop using it</strong> goes back
+to each PC's own sentences, as <strong>Set as default</strong> on <em>My sentences</em> does.</li>
+<li><strong>Add…</strong> copies the set picked in the list into the project, so that it travels with
+it. With none picked, it asks for the folder of a set (below).</li>
+<li><strong>Remove</strong> deletes a set of the project (a <code>[project]</code> row).</li>
+<li><strong>To library…</strong> shares a set of the project, as in step 2.</li>
+<li><strong>Server Library…</strong> under the lists shows the sets on the server: <strong>Download</strong>
+brings one here.</li>
+</ul>
+<h3 id="the-folder-of-a-set">The folder of a set</h3>
+<p><strong>To library…</strong> makes it; you never have to write one by hand. It holds a
+<code>schema.json</code> and one <code>wording.&lt;language&gt;.json</code> per language, with only the sentences
+you wrote. For example <code>schema.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;package_id&quot;: &quot;lab_sentences&quot;,
+  &quot;package_version&quot;: &quot;1.0.0&quot;,
+  &quot;title&quot;: &quot;Lab sentences&quot;,
+  &quot;kind&quot;: &quot;wording&quot;
+}
+</code></pre>
+<p>and <code>wording.en.json</code>, a step of the pack a line:</p>
+<pre><code class="language-json">{
+  &quot;Op_wait&quot;: {&quot;text&quot;: [&quot;Let it settle for {duration}&quot;]},
+  &quot;Op_connect&quot;: {&quot;text&quot;: [&quot;Plug in {text}&quot;]}
+}
+</code></pre>
+<h2 id="languages">Languages</h2>
+<p><strong>Add a language…</strong> adds an empty language; its steps are then <em>To write</em>.
+<strong>Remove language…</strong> takes out your sentences in the language shown. It first says
+from where, how many sentences, words and phrases, and what stays: the pack's
+sentences, and any other copy.</p>
+<h2 id="with-an-assistant">With an assistant</h2>
+<ol>
+<li><strong>Copy for an assistant</strong> gives a text with the sentences to write. Paste it
+to the assistant of your choice.</li>
+<li><strong>Paste the answer</strong> checks the answer and shows the lines of your tests that it
+changes, beside the new text, with each word it changes. A sentence that changes
+no line of the project says so. Those that do not fit come first, with the reason.</li>
+<li>Compare the lines, then <strong>Save</strong>. <strong>Back</strong> returns to the text you pasted, to
+correct it. Nothing is saved before, and the refused
+sentences never are.</li>
+</ol>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

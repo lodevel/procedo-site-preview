@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procedo Studio | Procedo</title>
+<meta name="description" content="Write steps, use boxes, call functions and release tests.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#opening-studio-from-bench">Opening Studio from Bench</a><a href="#settings">Settings</a><a href="#studios-ai-backend">Studio&#x27;s AI backend</a><a href="#when-studio-does-not-start">When Studio does not start</a><a href="#writing-tests-text-or-code">Writing tests: text or code</a><a href="#the-boxes-view">The Boxes view</a><a href="#functions-and-phases">Functions and phases</a><a href="#release-a-test">Release a test</a><a href="#projects-on-a-server-in-studio">Projects on a server in Studio</a><a href="#studios-menus">Studio&#x27;s menus</a><a href="#board-data-in-the-chat">Board data in the chat</a><a href="#the-power-regulator-test-wizard">The Power Regulator test wizard</a><a href="#project-rule-documents">Project rule documents</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Procedo Studio</h1><p><strong>Procedo Studio</strong> is the application where tests are written and changed. Bench
+runs the tests; Studio writes them into the same project folder. Studio is a
+separate program with its own window and menus; Bench opens it. This page covers
+opening Studio from Bench, its settings, what Studio offers, and how its menus
+compare with Bench's.</p>
+<h2 id="opening-studio-from-bench">Opening Studio from Bench</h2>
+<ul>
+<li><em>Test › Open Procedo Studio…</em> opens Studio on the open project. With no project
+open, Studio starts without one.</li>
+<li><em>Test › Edit…</em> opens Studio on the selected test. The same is offered by
+right-clicking a test (<strong>Edit in Procedo Studio</strong>) and by <strong>✎ Edit</strong> in Test
+Details. A code test opens in Studio's code view, a text test in its text views.</li>
+<li>One Studio per project on this PC: when Studio is already open on the project
+(opened from Bench, or switched to it in Studio), Bench does not start a second
+one. That Studio comes to the front and opens the selected test (with <em>Open
+Procedo Studio…</em>, it only comes to the front). If it does not answer (it was
+closed, or it stopped), Bench starts a new one.</li>
+<li>While Studio starts, the bottom line of Bench's window says <strong>Starting Procedo
+Studio…</strong> beside the loading bar, and <strong>Edit…</strong>, <strong>✎ Edit</strong>, <strong>Open Procedo
+Studio…</strong> and <strong>Edit in Procedo Studio</strong> are greyed: another click starts
+nothing. They come back once Studio's window is open (<strong>Procedo Studio
+started</strong>), or when it stops before it started (Bench then says why, see <em>When
+Studio does not start</em>). If Studio takes more than a minute, they come back with
+<strong>Procedo Studio is taking long to start</strong>; Bench still reports Studio's start
+or its failure when it comes.</li>
+<li>Studio uses Bench's theme and verdict indicators (<em>File › Settings…</em> ›
+<strong>Appearance</strong>), as they are when Bench opens it.</li>
+<li>What you save in Studio is in the project folder: Bench shows it when it reads
+the tests again. On a shared folder that does not report changes, use <em>Project ›
+Refresh</em> (F5).</li>
+<li>A project on a server or on a share has one working copy on this PC, and Bench and
+Studio both work in it. When a pass of one app brings files from the server, the
+other reads them again at once: Bench reads the tests again and shows <em>Updated from
+the server</em>; Studio reloads the open files and lists the tests again (see <a href="#projects-on-a-server-in-studio">Projects
+on a server in Studio</a>).</li>
+<li>A test renamed in Bench while Studio is open may still show under its old name
+in Studio until Studio reads the project again.</li>
+<li>Renaming a test, in Bench or in Studio, keeps its results and its releases: they
+are kept under the test's hidden id, which a rename does not change.</li>
+</ul>
+<p><strong>Edit…</strong>, <strong>Open Procedo Studio…</strong> and <strong>Edit in Procedo Studio</strong> are offered only
+once Studio is set up: its location found and the settings below saved. On a new
+PC, open <em>Test › Studio launch settings…</em> and click <strong>Save</strong> once.</p>
+<h2 id="settings">Settings</h2>
+<p><em>Test › Studio launch settings…</em> opens <em>File › Settings…</em> on its <strong>Studio launcher</strong> page.</p>
+<ul>
+<li>
+<p><strong>Location</strong>: the Procedo Studio folder. <strong>Browse…</strong> picks it; <strong>Auto-detect</strong>
+looks for it in its usual place in Bench's own folder. A relative location is
+read from Bench's folder.</p>
+</li>
+<li>
+<p><strong>Launch command</strong>: the command that starts Studio. The default is
+<code>&quot;{python}&quot; -m procedo.studio</code>. It can use these placeholders:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Replaced with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{python}</code></td>
+<td>Bench's Python program</td>
+</tr>
+<tr>
+<td><code>{editor_path}</code></td>
+<td>The Procedo Studio folder</td>
+</tr>
+<tr>
+<td><code>{project_root}</code></td>
+<td>The open project's folder</td>
+</tr>
+<tr>
+<td><code>{test_name}</code></td>
+<td>The test, when Studio opens on one</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bench adds the project and the test to the command itself, so the default needs
+no placeholder for them.</p>
+</li>
+<li>
+<p><strong>Test configuration</strong> checks that the folder holds Procedo Studio and shows an
+example of the command.</p>
+</li>
+</ul>
+<p><strong>Save</strong> keeps the page (with the rest of Settings). A location that does not
+exist is saved only if you confirm it.</p>
+<h2 id="studios-ai-backend">Studio's AI backend</h2>
+<p>Studio's Assistant, skill chats and wizards talk to an AI model through OpenCode:
+OpenCode 1 (<code>npm i -g opencode-ai</code>) or OpenCode 2 (<code>npm install -g @telekom/opencode-cli</code>,
+tried with 2.4.4-aie). Studio reads <code>opencode --version</code> and speaks the matching OpenCode
+API; an OpenCode 2 server gets a password Studio picks, which Studio's own requests send.
+Other versions (0.x, 3.x…) are refused: the server pill says <strong>unsupported version</strong>;
+install OpenCode 1 or 2, then use <strong>Restart server</strong>. Studio starts its own OpenCode
+server and keeps it for the session.</p>
+<p><strong>Which OpenCode.</strong> On Windows, Studio runs OpenCode for Windows (<code>opencode</code> on the
+Windows PATH, npm's included) or the one in WSL; the <strong>OpenCode</strong> row of the settings
+chooses: <strong>Automatic</strong> (the default) tries OpenCode for Windows first, then WSL's when
+Studio cannot use the Windows one (none, or a version it does not speak); <strong>Windows</strong> or
+<strong>WSL</strong> takes only that one. Saving another choice restarts the server with it. Studio
+looks once per server start and keeps what it found: it never moves to the other one by
+itself. Under the choice, <strong>Using:</strong> says what runs (so does the server pill's tooltip),
+e.g. <em>Windows · OpenCode 2.4.4</em>, or <em>WSL · OpenCode 1.19.5 — Windows: not installed</em> when
+Automatic passed over Windows, or <em>none —</em> and why. On Linux (WSL included) there is no
+choice: Studio runs the <code>opencode</code> on the PATH, and the row only says what it uses.
+When no OpenCode can run, the server pill says <strong>not installed</strong> (or <strong>no WSL</strong>,
+<strong>unsupported version</strong>); its tooltip names each place looked at and the one thing to
+do, such as installing OpenCode for Windows or choosing WSL.</p>
+<p>Set it up in Studio's <em>File › Settings…</em> › <strong>LLM backend</strong> (the backend <strong>none</strong>
+switches the AI off):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenCode</strong></td>
+<td>Automatic</td>
+<td>Windows only: <strong>Automatic</strong>, <strong>Windows</strong> or <strong>WSL</strong>; then <strong>Using:</strong> what runs</td>
+</tr>
+<tr>
+<td><strong>Host · port</strong></td>
+<td><code>127.0.0.1</code> · <code>4096</code></td>
+<td>Where the OpenCode server Studio starts listens: this PC only (<code>127.0.0.1</code> or <code>localhost</code>). Another address is refused: whoever reaches the server uses your AI accounts</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>empty</td>
+<td><code>provider/model</code>; empty means OpenCode's own default. <strong>Refresh</strong> lists the server's models (on OpenCode 2 the list can be empty for a moment after the server starts: <strong>Refresh</strong> again)</td>
+</tr>
+<tr>
+<td><strong>Startup timeout</strong></td>
+<td>60 s</td>
+<td>How long a request waits for the server to start; a server still starting then keeps starting</td>
+</tr>
+<tr>
+<td><strong>Wizard sessions</strong></td>
+<td>5</td>
+<td>How many AI sessions a wizard may run at once</td>
+</tr>
+<tr>
+<td><strong>Config</strong></td>
+<td></td>
+<td><strong>Open…</strong> opens Studio's OpenCode configuration, <code>master.json</code>; its path is shortened in the middle when long (whole on hover; right-click › <strong>Copy path</strong>)</td>
+</tr>
+<tr>
+<td><strong>Server</strong></td>
+<td></td>
+<td><strong>Start server</strong> and <strong>Test connection</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The same page holds the <strong>Request timeout</strong> (300 s; raise it for slow models).</p>
+<p><strong>The context line</strong> under the Assistant's chat and a skill chat's says how much of the
+model's context the conversation fills: the tokens used out of the model's size, with
+the share, when the AI server gives that size; else only the tokens used
+(<code>Context 18,646 tokens</code>, no bar), for you to judge.</p>
+<p><em>File › Settings…</em> › <strong>Views</strong> › <strong>Generated files</strong>: <strong>Show the generated files
+(procedure.json, test.py) — advanced</strong> adds the <strong>Text–JSON</strong> and <strong>JSON–Code</strong> views,
+where both files are read-only (the engine makes them from the text). Off by default; saved
+for you on this PC (<code>settings.json</code>); it takes effect at <strong>Save</strong>, no restart.</p>
+<p><strong>Save</strong> writes only the fields you changed: a value saved meanwhile from another Settings window
+(or by a wizard) is kept.</p>
+<p><strong>The Model.</strong> The text before the first <code>/</code> is the OpenCode provider, the rest is
+the model: <code>my_vllm/org/model-27b</code> is provider <code>my_vllm</code>, model <code>org/model-27b</code>. A
+model with no <code>/</code> is ignored and OpenCode's default answers instead.</p>
+<p><strong>Your own server</strong> (vLLM, Ollama or any OpenAI-compatible address): add it as a
+provider in <code>master.json</code> (in <code>%APPDATA%\Procedo\studio\opencode\</code>, <strong>Config ›
+Open…</strong>), then use its name before the <code>/</code>:</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;provider&quot;: {
+    &quot;my_vllm&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;name&quot;: &quot;My vLLM&quot;,
+      &quot;options&quot;: { &quot;baseURL&quot;: &quot;http://127.0.0.1:8000/v1&quot; },
+      &quot;models&quot;: { &quot;org/model-27b&quot;: { &quot;name&quot;: &quot;Model 27B&quot; } }
+    }
+  }
+}
+</code></pre>
+<p>This <code>master.json</code> works with OpenCode 1 and 2 alike. Built-in providers (<code>anthropic</code>,
+<code>openai</code>…) need only their API key in OpenCode. On OpenCode 2 with the aifs provider, log
+in once with <code>opencode auth login</code> where Studio's OpenCode runs (Windows or WSL; or
+<code>/connect</code> in OpenCode's own window), then set a <strong>Model</strong> such as <code>aifs/GLM-5.3</code>.
+Studio makes <code>master.json</code> at its first server start, with no provider in it, and builds
+each server start's configuration from it. A project's <code>opencode.json</code> is never read: a
+project does not choose where your requests go. To use a provider written in one, copy its
+<code>provider</code> block into <code>master.json</code> yourself, after checking its address (<code>baseURL</code>). If
+you did not write the providers in your <code>master.json</code>, check their addresses too. After
+editing <code>master.json</code>, use <strong>Restart server</strong> (the server pill's menu in the header).</p>
+<p><strong>A key your own server asks for.</strong> Sign in in OpenCode, or write it in the provider's
+<code>options</code> as <code>&quot;apiKey&quot;</code>. Written there, it stays readable in <code>master.json</code> on this PC, and
+Studio hands it to OpenCode without copying it into another file. To keep it out of
+<code>master.json</code> too, put it in an environment variable where OpenCode runs, and write
+<code>&quot;apiKey&quot;: &quot;{env:MY_LAB_KEY}&quot;</code>. Never put a key inside the address (<code>baseURL</code>): there it is
+copied with the address and is not hidden.</p>
+<p><strong>When the AI server restarts by itself.</strong> Studio starts the server for the open
+project, with its bundle's rules and tools and the tools of the packages switched on.
+It restarts it only when one of these changes: another project opened, the project's
+bundle imported again with other content, a package switched on or off or updated
+with other tool code. Reopening the same project, a wizard's Finish or any other
+setting keeps it, so an answer being written is never cut for nothing. A server that has
+stopped is started again (the pill says <strong>down</strong>, then <strong>recovering…</strong>); one that is slow
+to answer is left alone: still starting, the pill says <strong>starting…</strong> (a message sent
+meanwhile answers <em>still starting: send again in a moment</em>); busy with a request, it keeps
+what it said (a reply still arriving counts as an answer). Silent for longer than the
+<strong>Request timeout</strong>, no reply arriving either, the pill says <strong>not answering</strong>: use
+<strong>Restart server</strong>. A skill chat's restart button (in a wizard's chats too) is the same
+<strong>Restart server</strong>: every skill chat's request on the old server ends, saying <em>the AI
+server is restarting</em>; an Assistant reply being written is cancelled, and the Assistant's
+chat says <em>Restarting backend…</em>.</p>
+<p><strong>Start server</strong> waits until the server answers, at most 60 s, then lists its models.
+<strong>Test connection</strong> starts a separate test server with the <strong>OpenCode</strong> choice shown,
+checks it answers, then sends one short chat with the Model; it gives up at 90 s. It reads
+<strong>✓ OpenCode is working</strong> with the OpenCode it used (under <strong>Automatic</strong>, also what
+Windows and WSL each have, failed tests included), or:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>✗ OpenCode was not found</strong> (or <em>WSL is not available</em>, <em>not supported</em>)</td>
+<td>It names each place looked at and what to do: install OpenCode there, or choose the other place</td>
+</tr>
+<tr>
+<td><strong>✗ Could not start OpenCode</strong></td>
+<td>Check that <code>opencode --version</code> runs where Studio looks (Windows: a command prompt; WSL: <code>wsl bash -ic &quot;opencode --version&quot;</code>); free the port or choose another</td>
+</tr>
+<tr>
+<td><strong>✗ Server started but /health was not reachable</strong></td>
+<td>Raise the <strong>Startup timeout</strong>; check the host and port</td>
+</tr>
+<tr>
+<td><strong>✗ No answer within 90 s</strong></td>
+<td>Check that <code>opencode</code> runs (see above); the test server is stopped by itself</td>
+</tr>
+<tr>
+<td><strong>✗ Chat test failed</strong> (<code>ProviderModelNotFoundError</code>; on OpenCode 2 <em>Model unavailable: provider/model</em>)</td>
+<td>The provider before the <code>/</code> is not in the configuration, or the model is not listed under it; or leave <strong>Model</strong> empty</td>
+</tr>
+</tbody>
+</table></div>
+<p>A request that times out: send it again, or raise the <strong>Request timeout</strong>; if the server
+stays silent, <strong>Restart server</strong>. <em>Context
+length exceeded</em>: send less context, or use a model with a larger window.</p>
+<h2 id="when-studio-does-not-start">When Studio does not start</h2>
+<p>Bench reports a Studio that stops before its window opens, however long that
+took (on a busy PC it can take a while):</p>
+<ul>
+<li><strong>Missing Dependencies</strong>: a Python module Studio needs is not installed. Bench
+asks before doing anything; <strong>Yes</strong> runs <code>pip install -e &lt;Procedo Studio folder&gt;</code> in Bench's own Python environment, then starts Studio again. Nothing is
+installed without that answer.</li>
+<li><strong>Outdated Launch Command</strong>: the launch command names Studio's old module
+name. Settings opens on the <strong>Studio launcher</strong> page to change it.</li>
+<li><strong>Launch Failed</strong>: any other error, with Studio's message and the command run.</li>
+</ul>
+<p>Studio itself runs in Bench's Python environment. To check a test against the
+project's bundle, it uses the project's own Python environment (see <em>Virtual
+environments</em>).</p>
+<h2 id="writing-tests-text-or-code">Writing tests: text or code</h2>
+<p>In Studio's <strong>Workspace</strong> column, <strong>+ New test…</strong> opens <strong>New test</strong>: the <strong>Test
+folder name</strong> and how the test is <strong>Written as</strong>:</p>
+<ul>
+<li>
+<p><strong>Text procedure</strong>: the procedure written as text (<code>procedure_text.md</code>), from
+which Studio's engine produces the procedure (<code>procedure.json</code>) and the
+test script (<code>test.py</code>). A new one opens with no finding: its <code>## Meta</code> already
+holds the packs' versions (Studio keeps it so, as it keeps <code>## Equipment</code>), its other
+sections are empty. Bench can run it automatically or step by step with
+<em>Test › Run Interactively…</em>. Studio's views are <strong>Text</strong> and <strong>Traceability</strong>
+(Ctrl+1 and Ctrl+4). The advanced setting <em>File › Settings…</em> › <strong>Views</strong> › <strong>Show the
+generated files</strong> adds <strong>Text–JSON</strong> and <strong>JSON–Code</strong> (Ctrl+2, Ctrl+3), where
+<code>procedure.json</code> and <code>test.py</code> are read-only: see <em>The generated files</em> below.
+<strong>Text</strong>, <strong>Text–JSON</strong> and <strong>JSON–Code</strong> each have their own conversation in the
+Assistant's chat: coming back to one shows its chat scrolled where you left it.
+<strong>Traceability</strong> shows the chat of the view you came from. Each test procedure keeps
+its own conversations and AI session until Studio closes: another one opens on its
+own chat (empty the first time), and back on the first, its chat and its AI session
+go on, a reply still being written landing there (or &quot;No reply: …&quot; when it failed).
+A change the AI proposed that you had not accepted shows &quot;Discarded&quot; when you come
+back: ask again. A renamed test procedure keeps its chat; a deleted one's chat goes
+with it. Another project opens on empty chats.
+<strong>Text</strong>, <strong>Text–JSON</strong> and <strong>JSON–Code</strong> each send the AI their own choice of rule
+documents, set in the rules picker (<strong>Rules · n of N</strong> in the assistant panel): all
+of them by default.
+Fewer rules use fewer tokens.
+The AI works on the text: its tasks are <strong>Review Text</strong> (in <strong>Text</strong> and <strong>Text–JSON</strong>)
+and <strong>Review Code</strong> (in <strong>JSON–Code</strong>: a review only, its findings in the chat and the
+<strong>Findings</strong> tab, a fix told as a change of the text), with the chat beside them. The
+JSON always comes from the engine (<strong>⚡ Text → JSON</strong>, <strong>⚡ Parse + Generate</strong>, the Boxes
+view's Save), and the test script from the JSON (<strong>⚡ Parse + Generate</strong>, <strong>⚡ Quick
+Code</strong>): the AI tasks that wrote, reviewed or converted the JSON are gone. Asked in the
+chat for a change, the AI changes the text (in <strong>JSON–Code</strong> it proposes nothing: it
+answers, and says which line of the text to change). A reply that still proposes a file the
+view does not take is shown without it, and the <strong>Findings</strong> tab says so (<em>procedure.json is
+the engine's: the proposal was ignored</em>).</p>
+<p><strong>The generated files.</strong> With the setting on (it takes effect at <strong>Save</strong>, no restart),
+<strong>Text–JSON</strong> shows the text beside its <code>procedure.json</code>
+(<code>procedure_text.md → procedure.json</code>), and <strong>JSON–Code</strong> shows <code>procedure.json</code> beside
+<code>test.py</code> (<code>procedure.json → test.py · read-only</code>), each under a grey line saying the
+engine makes them from the text. The generated files are read-only there: you can click,
+select (mouse and Shift+arrows), copy, search (<strong>Ctrl+F</strong>; <strong>Ctrl+H</strong> finds only, it
+replaces nothing in them) and scroll, never type; their right-click menu has <strong>Copy</strong> and
+<strong>Select All</strong>. The text in <strong>Text–JSON</strong> stays yours to type in, and its <strong>Save Both</strong>
+saves the text (and a <code>procedure.json</code> generated by <strong>⚡ Text → JSON</strong>). <strong>JSON–Code</strong>
+has nothing to save: <strong>⚡ Quick Code</strong> saves the <code>test.py</code> it makes at once (no card to
+accept), with the <code>procedure.json</code> it was made
+from when that was not saved yet, and says which files it saved. If one of them
+changed on disk since Studio read it (another program, a colleague), it writes
+nothing, says which file changed, and shows what the disk holds (the bar asks first
+when you edited it here). When <code>test.py</code> has
+unsaved edits (typed in <strong>Traceability</strong>), it asks first: <strong>Discard</strong> replaces them,
+<strong>Cancel</strong> writes nothing and keeps them. A <code>procedure.json</code> not
+saved yet (generated by <strong>⚡ Text → JSON</strong>) shows <strong>● Modified</strong> in <strong>JSON–Code</strong>: <strong>Save
+all</strong> (Ctrl+S) or <strong>⚡ Quick Code</strong> saves it. After a text changed since the JSON and the
+code were last acknowledged in sync, <strong>⚡ Quick Code</strong> leaves the test out of sync (the
+JSON may not say the text any more). Turning the setting off while one of these views is
+shown goes to <strong>Text</strong>; nothing is lost (text not yet saved in <strong>Text–JSON</strong> is the same
+file <strong>Text</strong> shows, still not saved).</p>
+</li>
+<li>
+<p><strong>Python (OpenHTF)</strong>: the test written directly as code, <code>openhtf/test.py</code>,
+started from a small example (one phase, one measurement, one instrument, one
+sub-step). The phase is given its instrument as an argument
+(<code>@htf.plug(psu=Psu)</code>); the code names no address: Bench gives the plug the
+instrument set there (<strong>PSU1</strong>, its address in <strong>Addresses &amp; settings…</strong>). Bench
+runs it automatically; it has no step-by-step run.</p>
+</li>
+</ul>
+<p>A name Windows keeps for itself (<code>CON</code>, <code>NUL</code>, <code>COM1</code>…) is refused, with the reason,
+as in Bench: when a test is made, duplicated or renamed.</p>
+<p>In a text procedure, a comment is a note: a line starting with <code>&gt; </code> in <code>## Steps</code> or
+<code>## Expected</code>. A note is kept in <code>procedure.json</code> and shown to the operator. A <code>#</code>
+comment in <code>## Expected</code> (a whole line, or after a check) is a warning that stops
+Parse and Generate: write it as a note, <code>&gt; …</code>, on a line of its own.</p>
+<p>In the <strong>Text</strong> and <strong>Text–JSON</strong> views, Studio keeps <code>## Equipment</code> and <code>## Meta</code> in step
+by itself, as in Bench's Sandbox: about a second after you stop typing, an instrument your
+steps use is declared in <code>## Equipment</code> (a step asking a higher rating or another channel
+updates its line), and <code>## Meta</code> gets the packs' versions. A short blue line under the text
+says what was added (<em>Equipment: <code>ELOAD1</code> added. Ctrl+Z takes it back.</em>); it goes at your
+next key, or after a few seconds. One <strong>Ctrl+Z</strong> takes back what you typed and what Studio added for it together.
+A completion list you are choosing in stays open beside its line while Studio writes above it.
+While you fill the values of a line the completion wrote (<strong>Tab</strong>, <strong>Shift+Tab</strong>), Studio
+writes nothing: what it adds comes at the pause after the values are filled (Enter, Esc, or
+the caret leaving the line), from the line as you finished it.
+Saving right after typing (Ctrl+S, <strong>Save All</strong>, <strong>Save Both</strong>, the text's own <strong>Save</strong>, in this
+view or the other Text view) first waits for that pause's check (<em>Checking…</em>), so what Studio adds is saved with your
+text and the file shows saved.
+An equipment line Studio leaves unchanged stays as you wrote it (<code>24 V</code> stays <code>24 V</code>, never
+<code>24.0 V</code>), and a value you raised by hand is kept. A line it adds, or changes, is written
+again whole in the pack's own form, its other values too (<code>max_current=5.0 A</code>).</p>
+<p>At the same pause the whole test is checked: its lines, <code>## Expected</code>, the references and
+<code>## Meta</code>. An error the engine places on its line (a value it does not take, a word missing)
+is underlined with a red wave on the faulty piece, and the first one is said under the text
+(<em>Line 38: …</em>). The line a completion list is open on is still being written: nothing on it
+is underlined, counted or said until the list closes (the next pause then shows it); the
+other lines' errors show. When all the check found is on that line, the text card's header
+says <em>Checking…</em> until the list closes, never <em>No findings</em>. Point at the wave to read its message, and its hint when the engine gives
+one. The <strong>Findings</strong> tab of the Assistant lists every finding, with where it is (line and
+column, <code>line=38 column=11</code>), and the text card's header says <em>Checked by the engine</em> with
+the number of errors and warnings. Fix it and the wave, the message and the finding go at
+the next pause. Nothing is checked while the Boxes view or another view is shown, or while
+the project has no environment on this PC yet.</p>
+<p><strong>Parse + Generate</strong> brings <code>## Equipment</code> and <code>## Meta</code> in step if they are not yet (a
+test never opened since) and checks the test once more, the same whole check: it refuses
+while that check finds anything, an error as a warning, wherever it is (a faulty line, or
+<code>## Meta</code> with an empty <code>board:</code>); the findings show in a window, the text shows
+<code>## Equipment</code> and <code>## Meta</code> as Studio brought them (the lines the findings name; one Undo
+takes them back) and no file is written.
+Otherwise it saves the text and the generated JSON and Python together.</p>
+<p>Saving a test's files keeps their line endings, and so do renaming and duplicating a
+test (its <code>test.json</code> and the project's <code>config.json</code> too): a file written with
+Windows line endings (CRLF) keeps them, and in a file that mixes both, each line you
+did not change keeps its own (in the Boxes view, each line keeps its own even when
+two lines read the same, and <strong>↶ Undo</strong> gives back the endings the lines had). A file
+whose line endings alone were changed on disk by another program counts as changed
+on disk.</p>
+<p>While Studio reads or writes a test's files (opening a test, making a new one,
+saving, renaming or deleting one), it takes no click and no key: what you press
+meanwhile is dropped, it is not played back afterwards. When that lasts, after a
+moment a small window says what Studio does (<em>Opening the test…</em>, <em>Saving…</em>,
+<em>Deleting…</em>; <em>Creating</em> or <em>Renaming</em> and the test's name), with a bar. Saving
+<code>procedure.json</code> works out its step pictures in that same save. A save's wait ends once
+the files are written: the test's row in the tests list and its version follow a moment
+later, worked out from what was just written (Studio does not read it back).</p>
+<p>Every action you start whose result Studio needs before it goes on waits the same way:
+the engine's buttons of the views (<strong>Renumber steps</strong>, ⚡ <strong>Text → JSON</strong>, <strong>Quick
+Code</strong>, <strong>Parse + Generate</strong>: you cannot type meanwhile, so what they give is always for
+the text you see; should the text (or, for ⚡ <strong>Text → JSON</strong>, the JSON it replaces) be read
+again from disk meanwhile, <strong>Renumber steps</strong> and ⚡ <strong>Text → JSON</strong> write nothing and the
+status line says <em>The text changed while it ran; run it again.</em>), the <strong>Runs</strong> switch,
+<strong>Duplicate Test…</strong>, <strong>Release…</strong>, <strong>Versions…</strong> and <strong>Release</strong>, a
+picked rules folder, the exports, the Settings window (its values are read before it
+opens, then saved once at <strong>Save</strong>), <strong>Select rules</strong> (saved once at <strong>OK</strong>) and a
+skill chat's <strong>Run skill</strong> and <strong>Send</strong> while the context you ticked is read (a
+datasheet PDF decoded, the board read: <em>Reading the context…</em>). A wait
+that can take long has a button: <strong>Stop waiting</strong> for a code test's <strong>Check</strong>,
+<strong>Compact session</strong> and <strong>Start server</strong> (the work goes on, its answer is not shown),
+<strong>Cancel</strong> for <strong>Test connection</strong> (its test server is still stopped: until then a new
+test or <strong>Start server</strong> says so and starts nothing) and the Word report (the export
+stops; a report of the same name already in the folder, and its fields, stay as they
+were).</p>
+<p>What Studio checks by itself starts no wait and does not drop what you type: the
+validator's dot after a send, a reply or a change of the project's configuration, the
+check of the text and its <code>## Equipment</code> and <code>## Meta</code> once you stop typing, the buttons
+the text allows (<strong>Parse + Generate</strong> and the like) while you type, and the open files when you come back to Studio from another program. Each
+is read in the background and shown when it is known. A file changed on disk with no
+edit of yours shows its new text (<em>Updated from disk at 09:14</em>), and its sync state
+and its row in the tests list follow a moment later. The status line at the bottom is
+then refreshed by reading a few of the project's files, which can hold the window for
+a moment on a slow disk. A file you edited keeps your edits and shows a bar
+(<strong>Reload</strong> / <strong>Keep mine</strong>).</p>
+<p>In the text and code editors, <strong>Ctrl+Z</strong> undoes and <strong>Ctrl+Y</strong> redoes. A change Studio
+makes in the editor for you (an accepted Assistant proposal, <strong>Renumber steps</strong>, a skill's
+<strong>Insert into procedure</strong>) is one Undo step, and what you typed before stays in the
+history. What Studio adds to <code>## Equipment</code> and <code>## Meta</code> after a pause goes with what you
+typed before it: one Undo takes back both. So is a change that
+reaches the editor from elsewhere: an edit made in another view, a save that corrects the
+test's id, the file read again from disk (<strong>Parse + Generate</strong> writing it, a change made
+outside Studio, a sync). Only opening a test or a file starts a new history.</p>
+<p>The header above the views names the open test and its number of steps: for a text
+test, the numbered steps of its <code>## Steps</code> as the text holds them now (its
+<code>procedure.json</code> may not be made yet); for a code test, its number of phases.</p>
+<p>A code test opens in Studio's code view: the file's editor with <strong>Open in my
+editor</strong> and <strong>Save</strong>, then <strong>Check</strong>, which checks the file and lists what is
+wrong. The <strong>Phases</strong> tab on the right lists the test's phases; click one to go to
+it. After a <strong>Check</strong>, its <strong>Equipment</strong> line names each instrument the loaded test plugs
+and the instrument Bench gives it (<code>Equipment (last Check): Psu (PSU1)</code>): which plugs are
+instruments is the loaded test's answer, never read from the text. The line stays while
+you edit the code (the results line then says <em>Not checked since the last edit</em>), until
+the next <strong>Check</strong>. In the Workspace column a code test's row shows its
+<strong>HTF</strong> badge only (no text, JSON or code mark). Phases shared between tests are kept in the files of <code>functions/</code>, listed in the
+<strong>Functions</strong> tab (see <em>Functions and phases</em>). The Assistant does not work on code
+tests.</p>
+<p>The <strong>Runs</strong> Text | Code switch in Studio's header chooses which version of the test
+Bench runs. Switching converts nothing: a version the test does not have yet is
+started from the example, and the other version is kept as it is, marked
+<em>inactive, not updated</em>. In Bench's Tests list, a test shows <strong>TXT</strong> or <strong>HTF</strong>
+for the version it runs.</p>
+<p>To copy a test, right-click it in the Workspace column and choose <strong>Duplicate
+Test…</strong>. Type the copy's name (Studio proposes <code>&lt;name&gt;_copy</code>) and click
+<strong>Duplicate</strong>. The copy gets its own id, so its releases and results are its own:
+it starts as a <strong>Draft</strong> with no releases and no results. It keeps the source's
+format, its files, its instrument addresses on this PC and its connection settings;
+Studio's AI conversation is not copied. If the test is open with unsaved changes,
+Studio first asks to save them (<strong>Save</strong>: the copy has them; <strong>Discard</strong>: the copy
+is what is saved). The copy is listed at the end of its source's group and opens.
+A test's name cannot start with a dot: a folder of <code>tests/</code> named so is not a test.
+New test and Duplicate check a name as Bench's <em>Rename Test…</em> does: it cannot hold
+<code>&lt; &gt; : &quot; / \ | ? *</code>, and is at most 200 characters.</p>
+<p><strong>+ New group…</strong> in the Workspace column makes a test group, as in Bench.</p>
+<h2 id="the-boxes-view">The Boxes view</h2>
+<p>The <strong>Text | Boxes</strong> switch in the header, beside the test's name, shows a text test
+as boxes: the <strong>Boxes mode</strong>. It is the same file, <code>procedure_text.md</code>: one mode shows
+it at a time, and a change made in the boxes changes the text as typing would (the
+pill beside the switch says <strong>● Modified</strong>). Only the lines of the boxes you change are
+rewritten; every other line stays as you wrote it.</p>
+<p>In the Text mode the header sums up the test in one pill: <strong>✓ All in sync</strong> when the
+text, <code>procedure.json</code> and <code>test.py</code> are saved and the JSON and the code agree, else the
+first thing that is not (<strong>● Text modified</strong>, <strong>○ No JSON yet</strong>, <strong>⇄ Sync unconfirmed ·
+acknowledge</strong>…); point at it to read each one. When it shows the sync unconfirmed,
+clicking it acknowledges that the JSON and the code agree. Leaving a test out of sync asks
+first, and says what was changed: the text alone, saved without <strong>Parse + Generate</strong> (the
+test runs without that change until you use it), or <code>procedure.json</code> and <code>test.py</code> one
+without the other. When the change was undone since, it only asks whether the three agree.</p>
+<p>In the Boxes mode Studio shows only the boxes: the views' switch (Text–JSON, JSON–Code,
+Traceability), the Assistant and File bars, the editor's own header, the status pill,
+the <strong>Runs</strong> switch, the LLM pill and <strong>Skill chat</strong> are hidden. The Assistant stays in
+the right-hand side panel. After each change the boxes keep the test tidy themselves,
+with no button: the steps are numbered 1, 2, 3… again, the packs' versions in <code>## Meta</code>
+are pinned to the bundle, an instrument a step uses that
+<code>## Equipment</code> lacks is added to it, and an instrument a step now asks more of (a higher
+rating, another channel) has its line written as the Text mode writes it (where
+<strong>Renumber steps</strong> numbers the steps, and <code>## Equipment</code> follows by itself). Deleting the
+last box that uses an instrument also removes its equipment line. An
+equipment line that was already unused stays in the test. Other lines of
+Equipment and Meta stay as you wrote them (<code>15 V</code> stays <code>15 V</code>). A supply or load channel
+that no step gives a voltage, current or power is written as its bare number
+(<code>PSU1 : psu channels=[1]</code> for a test that only switches PSU1's output on): a rating is
+information, never required.
+A step written with a <code>${…}</code> from a <code>@FOR</code> loop counts once per value of the loop:
+<code>@FOR v IN [5, 12]</code> with <code>Set PSU1 CH1 voltage = ${v} V.</code> rates CH1 at 12 V, and
+<code>@FOR psu IN [PSU1, PSU2]</code> with <code>Set ${psu} CH2 …</code> gives both supplies CH2.
+One pause is enough, even when PSU1 is not in <code>## Equipment</code> yet. The supplies a loop goes through (<code>${psu}</code>) must be in <code>## Equipment</code> already,
+or set by another step (<code>Set PSU2 CH1 output = OFF.</code>).
+A supply or load missing from <code>## Equipment</code> whose steps only set or switch a channel
+(a voltage, a current, an output: what both take, even a <code>${V}</code> value) gets the type its
+name follows: <code>ELOAD1</code> becomes a load (<code>eload</code>), <code>PSU2</code> a supply (<code>psu</code>). A name that
+follows neither (<code>LOAD9</code>) becomes a supply. The Text mode says so with a warning in the
+findings; the Boxes mode adds the line with no warning, so check its type. If it is a
+load, change its type in <code>## Equipment</code>, and Studio keeps it.
+Steps the loaded packs do not recognize do not set a type or rating, and do not stop
+other steps from identifying the instrument. A type that requires a profile, such as a
+controller, also needs an ID that matches one of its profiles.
+A name with no digit and no underscore (<code>PSUX</code>) is no instrument ID: no line is added
+for it, and the Text mode says so with a warning in the findings. Only numbered
+steps count: a note (<code>&gt; …</code>) that quotes a step adds nothing to <code>## Equipment</code>.
+<strong>Save</strong> in the header (or Ctrl+S) first writes what you are typing in a field and waits
+for the box changes still being made, puts the test folder's name in the test's ID line
+(as every save does), pins the packs' versions in <code>## Meta</code> to the bundle's, saves the test and makes its <code>procedure.json</code> and <code>test.py</code> with
+that ID: after a moment a small window says <em>Writing the test…</em>, <em>Generating the
+JSON…</em>, then <em>Generating the test code…</em>, with a bar; Studio takes no click meanwhile
+and never freezes. If the engine refuses to make them (a warning or an error in the
+test), Studio says why; the text stays saved. If the test changed while it was being
+saved, Studio says its JSON and code do not match it: save again. If <code>procedure.json</code> or
+<code>test.py</code> changed on disk since Studio read them (another program, a colleague), Studio
+writes neither and says so; it then shows what the disk holds (when you edited the file
+here, the bar asks first: <strong>Reload</strong> or <strong>Keep mine</strong>), and saving again writes them over
+the changes made outside. A file that is no longer
+text Studio can read is not shown: put it back as text, or delete it, outside Studio, then
+come back to Studio and save again. <strong>Text</strong> in the switch goes back to the Text mode, as it
+always was; so does choosing another view (Ctrl+2…).</p>
+<ul>
+<li>
+<p><strong>Each change</strong> is made in turn, on the box you changed, even when a box above it
+was added, deleted or moved meanwhile, and even when another box reads exactly the
+same. A change that can no longer be made (its box was deleted, the text was changed
+in the Text view, a proposal was accepted) is dropped, and Studio says so. Back in
+the <strong>Text</strong> view, each box change is one step of <strong>Undo</strong> (Ctrl+Z), and what you
+typed before stays in its history. Switching to the Text view drops the box changes
+still waiting; the status line says how many.</p>
+</li>
+<li>
+<p><strong>What you are doing stays put</strong> while the boxes redraw: the box you selected stays
+selected (a delete or an add still waiting does not move the selection when you
+clicked another box meanwhile, or while you are typing in a field), and a field you
+are typing in, in the form, the Test card or a frame's condition, keeps its text,
+the focus and the caret. Two boxes added quickly one after the other land in that
+order, the last one selected.</p>
+</li>
+<li>
+<p><strong>While new boxes are being drawn</strong>, what still shows the boxes before them is
+greyed for that moment (the form after a change, the rows of another text being
+read); clicking it does nothing, and Studio says the boxes are being drawn again. A
+value you left there is not written and stays typed: it is in the form drawn for
+the new boxes, and leaving the field again writes it. A box that cannot be drawn
+shows a line saying so in its place (its line is in the Text view); the other boxes
+are drawn as usual.</p>
+</li>
+<li>
+<p><strong>The equipment</strong> is at the top and never scrolls away: each instrument in its colour
+and its type. Its id always shows whole; when the boxes are too narrow for them all,
+the line goes on to a second one, and a type's name ends with &quot;…&quot; only when the line
+is narrower than its instrument (point at it to read it). On the boxes, the
+instrument's tag is as wide as the test's longest id, the same on every line; a very
+long id ends with &quot;…&quot; there: point at it to read it whole. <strong>Edit…</strong> shows the <strong>Test
+card</strong> above the boxes (<strong>Hide</strong> hides it again); a red or amber dot says the card has
+a finding, and clicking that finding shows the card.</p>
+</li>
+<li>
+<p><strong>The Test card</strong>: the test's ID (shown, never edited), its Title,
+Description, Requirement, Author and Equipment. A test is for every part number of its
+project: there is no board to write. <strong>+ Add instrument</strong> takes
+an id and a type of the bundle (an id already declared, even by an <strong>Add</strong> still
+waiting, is refused under the row; a first power supply or load is declared on its
+channel alone, <code>PSU1 : psu channels=[1]</code>, its rating added when the test needs one);
+<strong>✕</strong> deletes an instrument no box uses (one
+boxes use stays, and Studio says how many: Equipment always keeps the steps'
+instruments). The pack-version lines of <code>## Meta</code> are pinned to the bundle by <strong>Save</strong>
+and are not shown. An error the engine names on an instrument's line (a rating written
+<code>max_voltage=abc V</code>, for an instrument whose pack declares how its lines are written)
+turns that line red, still showing it as written and still editable, the engine's reason
+when you point at it; the other errors of these lines show only as the card's dot.</p>
+</li>
+<li>
+<p><strong>Steps</strong> and <strong>Expected</strong> follow, one line per box, top to bottom, each read as a
+short sentence: the step number, 👤 when the operator does it by hand, the
+instrument, the action in bold and its values, → the reading it keeps, and on the
+right its limit as Bench shows it during a run (<code>4.9 … 5.1 V</code>, <code>≤ 1.2 A</code>,
+<code>≤ 0.0000157 s</code>, <code>= &quot;ON&quot;</code>, every digit; a limit Bench shows as its line shows its line
+as written: a strict bound such as <code>{2} &lt; 0.8 A</code>, a difference or another calculation,
+<code>and</code> / <code>or</code>, <code>not in</code>). The words come from the packs: a pack can give each action its
+own short wording; without it the line says the action's name, then each value it sets
+named, in order (<code>channel type analog · channel 1 · V/div 0.5 V · offset 0.2 V · coupling DC · enabled ON</code>),
+so two numbers in the same unit are told apart. <strong>If</strong>, <strong>Repeat for each</strong> (↻) and <strong>Repeat</strong> (↻) are a header line with
+their boxes indented under it; ▾ folds one. A finding shows under its box.</p>
+</li>
+<li>
+<p><strong>Readings</strong>: click a reading such as <code>{3}</code> to light up the step that measures it
+and the limits that use it. Click a limit to edit it (its line of <code>## Expected</code>). A
+limit on several readings shows once, at the last of them. Right-click a step for
+<strong>Add a limit on {N}</strong> when a reading has none (a check of the reading's kind: a
+verdict on an operator's judge). A reading or a limit always shows whole: in a
+narrow list a crowded box puts its readings and limits on a line under its words (a
+limit's own line keeps the limit whole, under its words when the line is short, its
+note after it). Only a value wider
+than the whole list gives way, by whole words, ending with &quot;…&quot; (point at it to read
+it whole); a box's words that give way end with &quot;…&quot; too.</p>
+</li>
+<li>
+<p><strong>Moving boxes</strong>: drag a box from anywhere on it (its ⠿ handle, its words; not a
+reading, a limit, a fold arrow or a condition field, which keep their own clicks): a
+plain click still only selects (on the handle too), and the drag starts once the mouse
+has moved a little. Pressing a box already selected (one of several, or with Ctrl)
+changes the selection only when you let go without dragging, so dragging it moves all
+the boxes selected. A blue line shows where it will go —
+between two boxes, first inside an If or a Repeat (under its header line), or at the
+end. To put a box just after an If or a Repeat (when it ends another one), point at
+the block's indent, left of its boxes, beside its last line. Ctrl+click adds a box to the
+selection (or takes it out: the only one taken out leaves nothing selected) and
+Shift+click selects the boxes between: they move together, in their order. An If's or
+a Repeat's header line is clicked, Ctrl+clicked and right-clicked like a box.
+<strong>Alt+↑</strong> / <strong>Alt+↓</strong>, or <strong>Move up</strong> / <strong>Move down</strong> in the right-click menu, move the
+selection one line (into a block next to it, out of a block at its top or bottom). A
+move that would break the test is refused: the engine reads the test as it would be
+after the move, and when it finds an error the test did not have before (a reading
+used before the step that measures it, in a step or in an If's or a Repeat's
+condition; a step taken out of the loop whose variable it uses…), Studio says why in
+plain words (<em>Not moved: it uses {4} before the step that measures it.</em>) and nothing
+moves. While you drag, the line turns red where
+that seems likely, the reason in the bar above the boxes (where <em>Checked by the
+engine</em> is); the engine has the last word when you let go — a line that cannot be at
+all (a box out of its section, a block into itself) moves nothing. Boxes move only
+once the engine has read the test as it is now: just after it opens, Studio says to
+wait a moment. Each move is
+one change: <strong>↶ Undo</strong> puts it back. Esc stops a drag; boxes redrawn under a drag
+stop it too, and Studio says so when you let go.</p>
+</li>
+<li>
+<p><strong>Conditions</strong> of an If or a Repeat are typed: the field turns green when the engine
+reads them, red with ✕ when it does not, the reason in plain words under the field
+(<em>The condition is not complete.</em>); point at the field for the engine's own words.
+Once written, a condition that reads a reading no step measures before it is red too
+(<em>{9} is not measured before this box</em>): the engine's check of the test. An emptied
+condition is not written: the field turns red, the test keeps the condition it had, and
+<strong>Save</strong> refuses until the field holds a condition again (or the one it had).
+<strong>+ reading ▾</strong> lists the readings measured before the box, as the engine counts
+them (a loop's <code>{100+ch}</code> is <code>{101}</code>, <code>{102}</code>…), and puts one at the cursor. The
+condition is written into the text when you leave the field (opening <strong>+ reading ▾</strong>
+does not leave it).</p>
+</li>
+<li>
+<p><strong>Checks</strong>: every line of <code>## Expected</code> is a <strong>Check</strong>, a success condition. Its form
+says <strong>Check</strong>, with the name of its helper under it (<strong>Less than</strong>, <strong>Range</strong>,
+<strong>Difference</strong>, <strong>Statistic</strong>, <strong>Rising or falling</strong>, <strong>Text equals</strong>…, <strong>Operator's
+verdict</strong>, <strong>Logic level</strong>, or <strong>Custom</strong>). At the bottom, the <strong>Line</strong> holds the whole
+line and is the truth: you can always type in it, and the engine checks it as you type —
+a ✓ when it reads it as a check, red with ✕ and its reason when it does not (<em>Not a
+check yet: …</em>; point at the field for the engine's own words). It is written when you
+leave the field (Enter, Tab or a click elsewhere). A red line is never written: the test
+keeps the line it had (the field says which), the helper's fields are greyed until the
+line is right, and what you typed stays typed, even when you select another box before
+the engine answered; an emptied line is not written either. While a Line you typed is red
+and not written, <strong>Save</strong> refuses (as for a condition): correct it, or put back the line
+it had. A line that is already red in the file (written by hand in the Text view) never
+stops Save: it shows as a finding, as before; correct it in the Line or the Text view.
+Findings name a Check with its helper (<em>Expected · Check — Less than</em>).
+Retype the line to another shape (<code>{5} &lt; 5.5 V</code> to <code>{5} in [4.75, 5.25] V</code>) and the
+helper changes with it (Less than becomes Range): the box stays a Check. The helper is
+the fields above the line, a guided way to write it: change one and the line is
+rewritten; write the line and they show its values.
+A reading is chosen in a list: <strong>Reading</strong>; a Difference's <strong>First reading</strong> and
+<strong>Minus reading</strong>; a Statistic's or a Rising or falling's <strong>First reading</strong> and <strong>Last
+reading</strong>, with the readings the range holds under them (<em>5 readings: {3} {4} {5} {6}
+{7}</em>, red when the last one comes before the first or a reading in between is measured
+by no step); a Statistic's <strong>Minus reading</strong> starts at <strong>(not set)</strong>. The list holds
+every reading the steps measure, top to bottom, each with its number, its name (a
+Call's), its step and what the step does, marked <em>(only if its If runs)</em>, <em>(in For
+each)</em> or <em>(in Repeat)</em>; a long entry is cut in the closed list: point at it, or open
+the list, to read it whole. A reading no step measures any more stays the check's own,
+first in the list and red (<em>{5} — no step measures it</em>), until you pick another one:
+nothing is replaced for you.
+<strong>Is one of</strong>, <strong>Text is one of</strong>, <strong>Text contains one of</strong> and <strong>Text contains all of</strong>
+compare a reading with a list: one value per row, each with its ✕, <strong>+ Add value</strong> (<strong>+
+Add text</strong>) under the last row. A row is written when you press Enter or leave it, and
+the Line is rewritten (<code>{3} one of [1, 2, 4] V</code>); Enter in the last row adds a row, in
+another row goes to the next. Numbers are written <code>5</code>, <code>2.5</code>, <code>-1e-3</code> or <code>0x04</code> (the hex
+spelling is kept, and a check whose numbers are all written so shows its reading in
+hexadecimal); texts are typed without quotes, the Line adds them. An empty row says
+what it takes (<em>a number</em>, <em>a text</em>). A row left empty, or a value the list refuses (<code>abc</code>
+among numbers, a number too big), is red with its reason under the list, naming the row
+(<em>Values: row 3 is empty…</em>), and nothing is written (the Line keeps the last good list);
+a list needs two values or more, fewer outline it red. A new check of this kind starts
+with <code>[0, 1]</code> or <code>[&quot;A&quot;, &quot;B&quot;]</code>. A text list on a number reading (or numbers on a text
+reading) keeps its line and is a finding of the engine, which names the list of the right
+kind.
+In the Line, typing <code>{</code> lists the readings under the cursor; a word lists the words of
+a check that start with it (<code>mean(</code>, <code>min(</code>, <code>max(</code>, <code>in [</code>, <code>not in [</code>, <code>one of [</code>,
+<code>contains &quot;</code>, <code>matches /</code>, <code>monotonic</code> and its directions, <code>TRUE</code>, <code>and</code>, <code>or</code>…, read from
+the checks' own forms), a letter after a number every unit (<code>mV</code>, <code>mA</code>, <code>ms</code>, <code>µs</code>, <code>kΩ</code>,
+<code>degC</code>, <code>g</code>…, each spelling) and <code>%</code>, a <code>+</code> the tolerance <code>+/-</code>: ↑ / ↓ choose,
+Enter or Tab puts it in, Esc closes the list (the line is not left). <strong>+ reading ▾</strong>
+puts a reading at the cursor too. A line no helper can show (a calculation such as
+<code>{5} &lt;= {3} * 2 + 0.8 V</code>, or <code>and</code> / <code>or</code>) is <strong>Custom</strong>: the Line alone, an example
+under it. The engine's unit rules apply (a number added to a reading takes the line's
+unit, a factor of <code>*</code> or <code>/</code> takes none); a missing unit is not refused.</p>
+</li>
+<li>
+<p><strong>Add boxes</strong>, a tab of the right-hand panel, is where you add a box. It shows in the
+Boxes mode only: switching a test to Boxes shows the panel and opens it on the tab,
+and back in the Text mode the panel gets again the tab and the fold it had (hidden
+again if it was). <strong>Adds to Steps | Expected</strong> follows the section of the selected
+box: Steps lists a group for each equipment type the bundle knows (<strong>Power supply</strong>,
+<strong>Oscilloscope</strong>…; the types the test declares first, a type with no box of its own
+last), where you just pick the operation, then Operator, Wiring and timing, Values,
+Flow and Note; Expected lists the starting points of a Check by what they read (<strong>One
+reading</strong>, <strong>Two readings</strong>, <strong>Several readings</strong>, <strong>Text and operator</strong>), then
+<strong>Custom</strong> and Note (each adds a Check, its line started in that shape; <strong>Custom (type
+the line)</strong> starts as the last reading compared with the one before it, <code>{5} &lt;= {3}</code>).
+Click the other one to choose
+it yourself (until you select another box). Each type's group names the instrument its
+new boxes get: the first one of that type the test declares (the form's instrument
+list changes it), then <strong>+PSU2</strong> for the others of that type declared. A type the test
+declares none of says <strong>adds</strong> and the next free id of the type (<strong>IOBOX1</strong>): its box
+gets that id, and the same change declares that instrument in Equipment, as <strong>+ Add
+instrument</strong> does (one <strong>↶ Undo</strong> takes both back). A power supply's or a load's
+rating is the box's own value when it sets one (<strong>Set voltage</strong> 5 V declares
+<code>max_voltage=5.0 V</code>; <strong>Set output</strong> declares <code>PSU1 : psu channels=[1]</code>), a scope's
+channel the one the box names (else 1). Adding a box is never refused for what it
+leaves incomplete: like a text procedure under construction, the box lands and
+whatever is not complete yet shows red where it is (in the box, on another line, in
+Equipment: a half-typed line there, or a type no pack knows, stops neither a box of
+another instrument, nor its form, nor a move; a box of the instrument whose line is in
+error names that line instead of its form, and its own line can still be edited there);
+complete it in its form. Only a box Studio cannot write at all (a value no schema
+gives, a type no pack writes a line for) is not added, and Studio says why. Each entry is its name and its one-line help, from the
+packs' and the engine's labels; a help too long ends with &quot;…&quot;: point at the entry to
+read it whole. A group folds with a click on its name (or ← / →); all start open and
+stay as you leave them while Studio runs. The search keeps only the boxes whose name
+or help holds what you type, folded groups too, and marks it in them. <strong>Double-click</strong>
+an entry, or press <strong>Enter</strong> on it, to add its box after the selected box (into an
+empty If or Repeat when that block is selected, at the end of the section when no box
+of it is selected); <strong>Enter</strong> in the search adds the first match. The foot of the tab
+says where the box will go (<em>after step 7</em>). Or drag an entry into the boxes, from
+anywhere on its line: a blue line shows where it lands and the bar above the boxes
+says where (<em>Adds after step 4</em>); in the wrong section (a limit in Steps) the line
+turns red with the reason there, and letting go adds nothing; let go off the boxes,
+nothing is added either (Studio says so). Esc stops the drag. Once a box is added,
+Studio says what and where (<em>Added Set voltage (PSU1) after step 4</em>, and <em>· ELOAD1
+added to Equipment</em> when it declared one), and the new box takes the keyboard: the
+<strong>Delete</strong> key, ↑ / ↓, Ctrl+C and Ctrl+V act on it at once, with no click first (to add
+another one with the keys, click the <strong>Add boxes</strong> list again; a double-click adds as
+before). A box pasted, or a limit added with the right-click menu's <strong>Add a limit on
+{N}</strong>, takes it the same way; a box added into a folded block unfolds it, so the box
+shows. The instrument is the one declared when the box is added (none left: a new one is
+declared with it). Adding, moving or deleting a box renumbers the steps;
+readings keep their numbers. Studio says which steps (<em>Steps renumbered: 4 to 17</em>, or
+<em>4</em> when one step moved). <strong>Delete</strong> (the toolbar's, the right-click menu's, or the
+<strong>Delete</strong> key on the boxes)
+deletes the boxes selected, as one change; right-clicking a box that is not selected
+selects it alone first. <strong>↶ Undo</strong> (Ctrl+Z) goes back one change; <strong>↷ Redo</strong> (Ctrl+Y)
+goes forward again to the change last undone, and is greyed when there is none (any
+new change empties it). Ctrl+Z and Ctrl+Y act on the boxes while the focus is in the
+Boxes view, the Delete key only while it is on the boxes themselves (a box you
+clicked, or the box just added); none of them while you type in a field (the form's,
+the Test card's, a condition) or a list is open: there they are the field's.</p>
+</li>
+<li>
+<p><strong>Copy and paste boxes</strong>: on the boxes (a box you clicked), <strong>Ctrl+C</strong> copies the
+boxes selected, <strong>Ctrl+X</strong> cuts them (copied, then deleted as one change) and <strong>Ctrl+V</strong>
+pastes after the selected box (at the end of its section when none is selected), as
+one change: one <strong>↶ Undo</strong> takes it back. What is copied is the boxes' lines as the
+Text view shows them (a block with everything in it), so they also paste in the Text
+view or in another test. A pasted box's numbered reading keeps its number when it is
+free in the test, else takes the next free one, and the pasted lines that read it
+follow (a limit copied with its step reads the new step's reading); so a cut and paste
+moves a step with its limits. A named reading ({Vout}, {Ripple[i]}) keeps its name when it
+is free in the test, else takes the next free one ({Ripple_2[i]}, then {Ripple_3[i]}), and
+the pasted lines that read it follow; computed readings and @ALLOC paste as written.
+The steps are renumbered, and an instrument the test does not
+declare is added to Equipment when Studio can write its line, else its boxes show red
+until you declare it (their readings keep their numbers, as when the test's Equipment
+has an error). Steps copied with their Expected lines paste the steps after the
+selected step and the Expected lines at the end of Expected. A step does not paste
+under Expected, nor an Expected line alone in Steps (Studio says why); notes paste in
+either. Lines copied in the Text view paste the same way; text that is not a test's
+lines is refused. In a field or the Text panel,
+Ctrl+C, Ctrl+X and Ctrl+V are the field's own.</p>
+</li>
+<li>
+<p><strong>The form</strong> on the right edits the selected box, and only that box: it sets, changes
+or removes the box's own settings and never turns it into another kind of box (in the
+Text mode, rewriting the line changes the box as you wish; a Check's Line is its line:
+see <strong>Checks</strong> above). <strong>Settings</strong> lists what the
+box needs, <strong>Optional settings</strong> what it may have (a heading shows only when it has
+something under it). The lists offer only what fits the box: the instruments of its
+type declared in the test,
+the channels that instrument declares, the coded choices of the pack. An optional list
+starts with <strong>(not set)</strong>, and an optional number, line or text that is set has a small
+<strong>✕</strong> (<em>Remove … from this box</em>): both take the setting out of the box's line, in one
+change (what you typed in that field and did not write is dropped). A required setting
+has neither. A setting the pack refuses for the box's current choice (a scope's math
+channel has no coupling) is not shown; one the line still holds shows in red saying why,
+until you take it out.
+A number field refuses what is not a number and keeps what you typed.
+A step written with a wrong or empty value is still that box, with the engine's finding:
+whether the line was written in the form, in the Text view or in the file, its form shows
+the values the engine read and the finding shows under the form (the box gets its red
+dot and is listed under the boxes); a loop whose @FOR or @DO line is half typed keeps its
+boxes and their forms too. When the engine names the setting a wrong value is in, that
+field shows the value as typed, in red, with the engine's reason under it (each wrong piece
+is outlined: the unit list for <code>Wait 2 h</code>, the number and the unit list for
+<code>Wait 5ms later</code>); every field stays editable. A change in the form of a line holding a
+value the engine could not read writes the line anew from what the engine read plus your
+change: a wrong value (a scale written <code>abc V/div</code>, an output written MAYBE, a screenshot
+named <code>a.jpg</code>, a Wait of <code>abc s</code> whose unit you change) is written back as you typed it,
+still flagged, until you set that field: you can replace that value, or remove it with
+its <strong>✕</strong> or <strong>(not set)</strong> (it goes whole, its unit too). Changing only the number beside
+a unit the engine refused keeps that unit as you typed it (<code>Wait 2 h</code> set to 4 gives
+<code>Wait 4 h</code>, still flagged: choose a unit in its list to fix it). Other text the engine
+could not read (a piece that is no option at all, an option written twice, the rest of a
+line it read only partly) goes away: Studio says so whenever text may have gone, and one
+Undo brings the line back as you typed it. Studio never fills in a value you did not
+type: setting a required value the engine could not read (a voltage, an output's
+ON / OFF) fixes the line, with nothing lost when that value was the line's only problem
+(else Studio says other text went), so set it first: another change of a line missing it
+is not applied (Studio cannot write the line without it; <code>Set PSU1 CH1 output ON</code>, its
+<code>=</code> missing, stays as typed rather than becoming <code>output = OFF</code>). When the engine refuses a
+value a change in the form wrote, the box keeps what you typed: the field you changed shows the engine's
+reason in red, so you can fix it there. When the engine fails on a change itself (writing
+its line or reading it back), the change is not applied and Studio says it cannot write
+the line (naming the type when no pack writes lines for it), never the engine's own text.
+Removing every optional setting of a box that needs one (a scope's Configure) gives the
+box the engine's finding, never a broken box. Instruments and channels come from Equipment,
+numbers with their unit. A channel list also takes a channel you type that Equipment
+does not declare (3, 8): it is written as typed, and the field turns red with the
+engine's reason when the engine refuses it. A scope channel is a type (analog or math)
+then a number: MATH2 is type math, number 2. A box that takes one of two sets of
+settings switches between them: a trigger's source is a channel or its external input,
+so choosing a <strong>Source type</strong> takes <strong>External input</strong> out and fills a <strong>Source</strong>
+channel, ticking <strong>External input</strong> takes the channel out, and unticking it puts channel
+1 back. A field is
+written when you leave it (Enter, Tab or a click elsewhere) with a new value; leaving
+it unchanged writes nothing, and what you are typing stays typed while the boxes
+redraw. Changing a unit keeps the number (both bounds of a range, which share
+their unit); <strong>Convert</strong> writes the same quantity in the new unit (two units of one
+quantity: <code>mV</code> and <code>V</code>, <code>g</code> and <code>kg</code>), unless the number was changed since. With no number beside the unit (one the engine could not read,
+<code>voltage = banana</code>), Studio asks you to type the number first. A free text (a Connect's wiring, an instruction, a prompt, a note) gets
+a small box under its label that wraps it and grows as you type, up to six lines, then
+scrolls; it is still one line of
+the test, so Enter writes it and a line break you paste becomes a space. A text refuses
+what would read as more than text: <code>as {…}</code> at its
+end (a new reading) or <code>${…}</code> outside a loop; a value the engine would read back
+otherwise is not written, and Studio says so. A <strong>Call</strong> box shows its function or
+phase (the Functions tab's list), one list per instrument slot (a driven slot offers
+the instruments of its type that Procedo can drive, a Manual slot any instrument),
+its values as written and the readings it binds: a value written by position is
+changed where it stands, and emptying a value takes it out (its default then
+applies). A value that would read as more than one value (a comma, a closing
+parenthesis, <code>as {…}</code>) is not written, and Studio says so. A function that returns a
+list is bound to a range of one when you pick it (<code>as {7..7}</code>, flagged until you say
+the list's length); its <strong>Count</strong> field, under the Result, is how many values it
+returns: Count 3 binds <code>{7..9}</code> from the same first reading (<code>{H[1..3]}</code> for a named
+range), and anything but a whole number from 1 is not written. A Count that would take a
+reading another step binds moves the list to the next free readings, and the lines that
+read its readings follow (limits, calculations, conditions); Studio says it
+(<code>{7..9} moved to {12..14}: {8} is used by step 17</code>). A value you typed that the
+engine refuses stays in its field only while the test stays open in Studio and its line
+is the one the form wrote (↶ Undo, a change elsewhere in the Text mode and another view
+of the same test keep it; opening another test, even a copy, starts afresh); a line
+rewritten in the Text view, or the test opened again, shows what the engine reads. Only
+a line the engine cannot read at all (an action its instrument does not have, an
+instrument not declared) shows its line instead of a form: fix it there or in the Text
+view. A Check the engine cannot read shows its Line alone (Custom): fix it there.</p>
+</li>
+<li>
+<p><strong>Findings</strong> of the engine show on their box (a red or amber dot and the message),
+on the frames around it and in the list under the boxes; click a finding to select
+its box.</p>
+</li>
+<li>
+<p><strong>Text</strong>, under the form, shows the text read-only, the lines changed since the last
+save marked ▌.</p>
+</li>
+<li>
+<p><strong>An Assistant proposal</strong> for the text shows on the boxes while they are open: new
+boxes green, changed ones amber with what they were, removed ones struck through.
+The Test card shows the proposal's header, each field it changes marked <em>changed</em>
+with what it was, and the banner names them. <strong>Accept</strong> applies it, <strong>Reject</strong> drops
+it, <strong>Text diff</strong> shows it as a diff. When it shows, the boxes scroll to its first
+change, even while you type in a form field. While a newer proposal's boxes are being
+prepared, the banner says <em>preparing the new proposal…</em> and <strong>Accept</strong> and
+<strong>Reject</strong> wait for it: <strong>Accept</strong> always applies the proposal whose boxes you see.
+The changes you made before it are written first and the proposal is compared with
+them; a box change asked while it is prepared is not made (Studio says so, and what
+you typed stays typed). When that proposal is decided in the chat or cannot be shown,
+the banner shows the proposal on the boxes again, or goes when there is none. A
+proposal still being prepared when you switch to the <strong>Text</strong> view or open another
+test is dropped: its card stays in the chat, to show again.</p>
+</li>
+</ul>
+<p>The boxes need the project's engine; without it they show the lines, with no forms.
+The boxes and functions are read again each time the Boxes view opens, so a bundle
+installed or a function added since shows at once, even while a change is being
+made. A long test opens at once: its boxes are drawn as they scroll into view, and
+clicking a finding or a &quot;step N&quot; link draws its box first. The window never waits
+for the boxes: after a change made elsewhere (an accepted proposal, a
+reload), the boxes shown stay until the new ones are ready, and a box change made
+meanwhile is not made (Studio asks you to wait a moment, and what you typed stays
+typed); a lit reading, a folded frame and an Assistant proposal show as soon as they
+are drawn, a moment later on a long test. Each change is worked out one at a time, a
+moment after the window drew the one before: quick changes in a row land one after
+the other without freezing the window. While the engine reads a change (or the
+project's functions), the next one goes on: a lit reading, a folded frame or another
+test's boxes show without waiting for it, and work for a text no longer shown is
+dropped — a check the engine has not started yet is not even sent; the others run in
+the order you asked them. Step numbers up to 9999 show whole. <strong>↶ Undo</strong> after a
+change made elsewhere (an accepted proposal, a reload, <strong>Keep mine</strong>) gives each line its
+own line ending back, all along the Undo history. The <strong>Text</strong> view
+colours the lines changed in the boxes a little after you switch back to it, even
+when you switch again before it is done. A long file's colours also come a little after its
+text when a test is opened or a view is shown for the first time: the text is there at once.</p>
+<h2 id="functions-and-phases">Functions and phases</h2>
+<p>The <strong>Functions</strong> tab of the Workspace column lists the project's functions and
+phases: the Python files of <code>functions/</code>, its folders too (<code>functions/dsp/filters.py</code>
+is <code>dsp.filters</code>). It is there for text and code tests. <strong>Search functions…</strong>
+filters the list by name, title or description.</p>
+<p>The list is grouped by file. Each card shows:</p>
+<ul>
+<li><strong>PHASE</strong> (an OpenHTF phase: it drives instruments and takes readings) or
+<strong>FUNCTION</strong> (a calculation), and its title (a long one ends in …; its tooltip
+shows it whole);</li>
+<li>the line a text test writes, for example
+<code>Call power.power_up(supply=…, voltage=28 V)</code>; a function that returns a value
+ends in <code>as {n}</code>, one that returns a list in <code>as {n..m}</code>. A function returns a list
+when its return annotation says <code>list</code> (<code>-&gt; list[float]</code>, the sure way: annotate it),
+or when each of its <code>return</code>s gives a <code>[...]</code> or a list comprehension
+(<code>[v * 2 for v in values]</code>); a list built in a loop is not seen: annotate the
+function. Annotate only a function that returns the list itself: one that returns
+a tuple carrying a list (<code>return devs, mean</code>) is bound by hand (<code>as {6..8}, {9}</code>);</li>
+<li>its description;</li>
+<li>for a phase, its <strong>Slots</strong> (each instrument it uses, with the equipment type it
+needs; a <em>Manual</em> slot takes any instrument) and its <strong>Readings</strong> with their
+limits (<em>none</em> when it takes none), a number far from its unit in engineering notation
+(<code>≤ 15.7e-6 s</code>; <code>0 … 0.4 A</code> and a counter's <code>≤ 10000052 ns</code> as written); a reading checked
+against one value reads as
+its <code>## Expected</code> line does: <code>eye = TRUE</code>, <code>status = &quot;OK&quot;</code>;</li>
+<li>how many tests use it (<em>not used</em> when none does). A text test counts as soon as
+its text has the <code>Call</code> line, before you Parse and Generate it.</li>
+</ul>
+<p>Click a card to open its file in Studio's editor, at the function. The selected card,
+and the card under the mouse, show their buttons:</p>
+<ul>
+<li><strong>⧉ Copy line</strong> copies the <code>Call …</code> line, to paste in a text test. While a code
+test is open it reads <strong>⧉ Copy import</strong> and copies the line a code test imports
+it with.</li>
+<li><strong>✎ Edit</strong> opens its file at the function.</li>
+<li><strong>Rename…</strong> asks the <strong>New name</strong> and the <strong>Tests to update</strong>: the text tests
+whose <code>Call</code> lines use it, ticked, with their step numbers. Until you type a new
+name, the dialog asks for one and <strong>Rename</strong> stays greyed. Their lines get the
+new name; a test left unticked keeps the old line, which then finds no function:
+that test cannot run until you fix it (it shows <em>Unknown function</em>). A code test
+that imports it is listed too: update its import by hand.
+So is a test whose <code>procedure.json</code> calls it but whose text does not (or that has
+no text): <em>its procedure.json calls it: update by hand</em>.
+A renamed test's text changed, so the Tests list shows it out of sync until you
+Parse and Generate it.</li>
+<li><strong>🗑 Delete</strong> removes the function, and its decorators, from its file. When tests
+use it, Studio says how many and lists them first: after the delete they show the
+error <em>Unknown function</em> and cannot run until fixed. When nothing else is left in
+the file, <strong>Also delete functions/….py</strong> deletes the file too.</li>
+</ul>
+<p>Save or discard your changes to the file, or to a test to update, before Rename or
+Delete.</p>
+<p><strong>+ New…</strong> writes a new one. Choose its <strong>Kind</strong>, <strong>Phase</strong> or <strong>Function</strong>, its
+<strong>Name</strong>, its <strong>Function</strong> (filled from the name) and its <strong>File</strong>: an existing file
+of <code>functions/</code>, or a new one (<code>dsp/filters</code> makes <code>functions/dsp/filters.py</code>). A
+file and a folder of the same name are refused, and so is a file or first folder
+named as one of Python's own modules or the bundle's (<code>signal</code>, <code>json</code>, <code>os</code>…): a test
+would get that module instead, so Studio says <em>functions/signal.py would hide
+Python's own <code>signal</code> module: pick another name</em>. Such a file already there is a
+warning line at the top of the list, with the same words. Studio adds a starter to the file in
+its editor: a phase with one instrument slot, one reading with a limit and one
+sub-step; a function with one parameter, its description and its return. Nothing is
+written until you save.</p>
+<p>Phases run on OpenHTF, which every bundle ships. A file of <code>functions/</code> Studio cannot
+read is shown as a warning line at the top of the list.</p>
+<p>A bundle built for an older version of the app has an engine that lacks what this Studio
+asks of it. Opening the project then says in the footer <em>This project's bundle is older than
+this app needs: rebuild it with Packages › Library › Build bundle…</em>, and Studio's
+checks, its Boxes view and everything else that asks the engine answer the same sentence
+instead of running it. Build the bundle again and import it into the project (see <em>A bundle
+older than the app</em> in <a href="help-packages.html">Packages and bundles</a>).</p>
+<p>In a text test, a phase's <code>test</code> has <code>measurements</code>, <code>logger</code>, <code>attach</code> /
+<code>attach_from_file</code>, <code>state</code> (one for the whole run, the interactive run too) and
+<code>test_record</code>: <code>dut_id</code> (the board's serial number), <code>station_id</code>, <code>start_time_millis</code>
+and <code>metadata</code>, read-only. Anything else stops the step in ERROR, naming it. Each value
+of the <code>Call</code> reaches the phase, keyword-only parameters too. An instrument slot takes
+only an instrument of its plug's type.</p>
+<h3 id="ask-the-assistant-about-a-function-or-phase">Ask the Assistant about a function or phase</h3>
+<p>In <strong>Workspace → Functions</strong>, open a function or phase with <strong>Edit</strong>. Open the
+<strong>Assistant</strong> on the right, then ask a question or describe what to change. It sees
+the code in the editor, including unsaved edits, the project's function list, and
+the installed instrument plugs and their driver methods. This chat is separate
+from procedure chat. <strong>Board data</strong>, <strong>Force: resend all</strong> and <strong>Rules</strong> are not
+used here; Python proposals are always checked.</p>
+<p>Open <strong>View diff…</strong> to compare the original and proposed Python. <strong>Accept
+changes</strong> puts the new text in the editor as one Undo step; <strong>Save</strong> writes it to
+the file. <strong>Reject</strong> leaves the editor and file alone. If you edit, switch, or
+reopen the file while a proposal is waiting, ask again before applying it.</p>
+<p>Studio checks Python syntax and the phase's instrument slots. A saved phase that
+tests use keeps its existing instrument bindings. If the Assistant cannot produce
+a valid proposal, Studio explains why in Chat and lists the problems in
+<strong>Findings</strong>, without showing the raw reply. <strong>Cancel</strong> stops the current
+request without starting a new conversation. When the Assistant reports
+token usage, <strong>Context</strong> shows the last reply’s usage for this conversation.
+Studio does not run the proposed code or test it on an instrument. Review
+the logic and the driver's limits before running a test.</p>
+<p>A plain function can also take a matching instrument. Import its pack's plug class
+and annotate the parameter, for example <code>def sweep(supply: Psu, vmax: float)</code>.
+Write <code>Call tools.sweep(supply=PSU1, vmax=5 V) as {1}.</code> with <code>PSU1</code> in <strong>Equipment</strong>.
+The function receives the open driver: call <code>supply</code> directly, not <code>supply.device</code>,
+and leave opening and closing to Procedo. Sync counts
+the instrument as used; Call completion and the Call box offer matching instruments.
+In Manual, the pack must declare that the driver handles manual mode itself.</p>
+<p>Functions taking a driver run in the test process, with no worker isolation or Call
+timeout. Value-only functions still run in the worker (60 s by default).</p>
+<h3 id="python-autocompletion">Python autocompletion</h3>
+<p>In a Python test or project function, type a name or a dot, or press <strong>Ctrl+Space</strong>.
+For example, type <code>Us</code> after <code>from openhtf.plugs.user_input import</code> to complete
+<code>UserInput</code>. In a phase declared with <code>@htf.plug(operator=Manual)</code>, type
+<code>operator.</code> for methods such as <code>prompt</code>, <code>read</code> and <code>judge</code>. In a plain
+function declared with <code>supply: Psu</code>, type <code>supply.</code> for the driver's methods.
+Which packages and instrument types are available depends on the project's bundle
+and its local environment. Use the arrow keys to select, Enter to insert, or Esc
+to dismiss the list. The <strong>Autocomplete</strong> switch controls suggestions while typing.</p>
+<h3 id="autocompletion-of-call-lines">Autocompletion of Call lines</h3>
+<p>Use the <strong>Autocomplete</strong> switch next to <strong>Save</strong> to turn suggestions while typing
+on or off. Studio remembers your choice between sessions. <strong>Ctrl+Space</strong> still
+opens suggestions on demand.</p>
+<p>In the <strong>Text</strong> and <strong>Text–JSON</strong> views, a step can call one of the project's
+functions or phases (the files of <code>functions/</code>). Type <code>Call </code> at the start of a
+step, or press <strong>Ctrl+Space</strong> anywhere on a step line: a list opens under the
+cursor. It lists the functions and phases, each with a <strong>PHASE</strong> or <strong>FUNCTION</strong>
+label and its one-line description (a long one ends in …, whole in its tooltip), and
+filters as you type the name. It opens over the line when there is no room under it,
+and is made shorter when it fits on neither side, so the line stays in sight. The
+right side shows the selected one: its parameters (an instrument slot with its type,
+a value with its default), its readings with their limits, and its file and line.
+A long line wraps at the width of that side, and a reading never splits from its limit,
+unless the reading alone is wider than that side: then it may break between its name and
+its limit, and a long name after its underscores.
+When the list is made shorter, that side scrolls; clicking or scrolling it leaves the
+list open and the cursor in the text.</p>
+<ul>
+<li><strong>↑</strong> and <strong>↓</strong> choose, <strong>Enter</strong> writes the whole step, <strong>Esc</strong> closes the list.
+With Ctrl+Space on a step that already has text, Enter replaces that text; the
+step keeps its number.</li>
+<li>A line of <code>## Steps</code> with no number yet is a step being written: type <code>Call </code>
+there too, and Enter writes it with the next number after the step above.</li>
+<li>The step is written in full: <code>3. Call power.power_up(supply=PSU1, load=ELOAD1, voltage=28 V) as Vin={2}, Iin={3}.</code> Each value has its default; an instrument slot
+of one type gets the instrument of that type, and a manual slot (any instrument) is
+written <code>…</code> for you to pick its instrument from the list. The readings
+(a function's results) take the next free numbers: after every number the
+procedure already uses, its ranges, the numbers computed in its <code>@FOR</code> loops and
+its <code>@ALLOC</code> blocks whole. A function that returns a list is bound to a range whose
+end is left to fill, <code>as {6..…}</code>, the last value <strong>Tab</strong> selects: type the list's
+last number (<code>7</code> for a list of two). Until it is typed, <strong>Check</strong> refuses the line,
+as it refuses a value left <code>…</code>. <strong>Check</strong> warns when a list is bound to one
+reading (<code>as {6}</code>): the run would store no value; and when it is bound to a range
+of one (<code>as {6..6}</code>): its end is likely left as written.</li>
+<li>For a phase, the <code>## Expected</code> lines of its own limits are added too, such as
+<code>{2} in [27.5, 28.5] V</code> (<code>&lt;=</code> or <code>&gt;=</code> for a limit on one side only; no line for a
+reading without limits; <code>{4} = &quot;OK&quot;</code> for a reading checked against one value; one
+range for a reading with two, both bounds kept: <code>in_range(0, 10).in_range(maximum=5)</code>
+is <code>{5} in [0, 5] V</code>), each number with every digit, worded as the run's record words
+the same limit. No line is added for a limit no line reads back as the phase judges it:
+a pattern, a percent, a check of the project's own, a range of texts or of truths, two
+ranges that share no value, a number that is not finite, a text on several lines.
+The <code>## Expected</code> section is created if it is missing. A reading whose name is not
+a plain word is written in quotes: <code>as &quot;rise time&quot;={4} s</code>. The phase's limit tests its
+reading by itself: a reading bound with no <code>## Expected</code> line on it is no warning (a
+test made from the Sandbox writes none); a line written tests it too.</li>
+<li><strong>Tab</strong> goes to the next value to fill (they are shown in boxes), <strong>Shift+Tab</strong> to
+the one before. Type over a value to change it. <strong>Enter</strong> or <strong>Esc</strong> stops.</li>
+<li>On an instrument slot, a small list shows the instruments of <code>## Equipment</code> that
+the slot can take: for a slot driven by Procedo, only those of the right type that
+Procedo can drive; for a <code>Manual</code> slot, every instrument. Choose with <strong>↑</strong> <strong>↓</strong>
+and <strong>Enter</strong>. A value nothing fills shows <code>…</code>: type it.</li>
+<li><strong>Ctrl+Z</strong> undoes the whole written step at once.</li>
+</ul>
+<p>Hovering over a written Call step shows the same details and the description.
+The list is read again each time the view is shown, so a function added since
+appears there.</p>
+<p>A pack step that returns a numeric list can bind every value at once, for example
+<code>Capture SCOPE1 CH1 waveform as {Wave[*]}.</code>. Check a single point with <code>{Wave[3]}</code>,
+a range with <code>{Wave[3..7]}</code>, or the whole capture with <code>max({Wave[*]}) &lt; 5.3 V</code>.
+List indexes start at 1.</p>
+<h3 id="autocompletion-of-instrument-steps">Autocompletion of instrument steps</h3>
+<p>The same list helps write an instrument's step. At the end of a step line, type the
+verb and an instrument of <code>## Equipment</code>, then a space (<code>3. Set PSU1 </code>): the list
+opens by itself. It is a short list of the steps the instrument's pack offers for
+its type that start with that verb: the rest of each line, a value shown as <code>…</code> and
+a choice as its words (<code>CH… voltage = … V</code>, <code>CH… output = ON | OFF</code>). It filters as
+you type the rest (<code>CH1 vol</code>), or a word of it (<code>vol</code>), and closes when nothing fits
+what you typed (a value written in a way the step does not take, such as
+<code>output = X</code>). A step whose option can be written several ways is listed once for
+each way (<code>trigger: source=EXT, …</code> and <code>trigger: source=…, …</code>). An instrument that
+<code>## Equipment</code> does not declare opens nothing.
+<strong>Ctrl+Space</strong> after an instrument opens the list anywhere on the line. The list
+checks only how a value is written, never its limits: a value out of range (<code>CH0</code>)
+is kept as you typed it, and the step is then flagged like any line you type.</p>
+<ul>
+<li><strong>↑</strong> and <strong>↓</strong> choose, <strong>Enter</strong> writes the whole step, <strong>Esc</strong> closes the list.
+A value you already typed (the channel of <code>CH2</code>) is kept; the others have an
+example value: <code>3. Set PSU1 CH2 voltage = 1.5 V.</code> A value you began is completed:
+<code>O</code> becomes <code>ON</code>, <code>12</code> becomes <code>12 V</code>, a channel's own word too (<code>on E</code> becomes
+<code>on EXT</code>). A reading takes the next free number:
+<code>3. Measure PSU1 CH1 voltage as {4}.</code> A step with several named readings gives each
+its own:
+<code>3. Autoscale BOX1 CH1 as scale={4}, offset={5}.</code></li>
+<li><strong>Tab</strong> goes to the next value to fill (they are shown in boxes), <strong>Shift+Tab</strong> to
+the one before. Type over a value to change it. <strong>Enter</strong> or <strong>Esc</strong> stops.</li>
+<li>On a line with no number yet (<code>Set PSU1 </code>), Enter writes the step with the next
+number after the step above.</li>
+<li><strong>Ctrl+Z</strong> undoes the whole written step at once.</li>
+</ul>
+<p>The list is read again each time the view is shown, from the packs of the project's
+bundle.</p>
+<h2 id="release-a-test">Release a test</h2>
+<p>The chip beside the test's name says what its files are: <strong>v4</strong> (exactly release
+4), <strong>Draft (from v4)</strong> (changed since v4) or <strong>Draft</strong> (never released).</p>
+<p><strong>Release…</strong> keeps the test's files as they are now as its next version, with the
+<code>functions/</code> files its Call steps name and those its Python imports: a change to one of
+them makes the test a draft again. It shows
+the number it will take, the files changed since the last release, and a box for
+an optional note (<em>What changed</em>). A release is never changed afterwards.</p>
+<p><strong>Released by</strong> names who releases, on which PC: this PC's Windows login name. In the copy
+of a project on a web server that lists its users, it is a list of the server's users
+instead (by name; the login name small and grey in the open list), and the release records
+the login name picked. Picked first is the user you sign in to the server as, else the one
+whose login name is your Windows login name, else the one you picked last in Studio on this
+PC. When none of them is listed the list reads <em>Pick…</em> and <strong>Release</strong> waits (&quot;Pick who
+releases.&quot;); while the list is read it says <em>Loading users…</em>. A server that lists no users
+says &quot;The server lists no users: ask its administrator.&quot; and <strong>Release</strong> waits. When the
+server cannot be reached the amber line says <em>&quot;The server can't be reached: release it once
+it's back.&quot;</em>; when it refuses this PC's sign-in, the line says so and where the sign-in is
+kept (Procedo Bench, <strong>File › Settings… › Server</strong>); a certificate this PC does not trust
+says why and where its settings are, in Procedo Bench. <strong>Release</strong> then stays greyed.</p>
+<p><strong>Versions…</strong> lists the test's releases, newest first. A renamed test keeps its
+releases, and its next release follows the last one.</p>
+<p>Release works in every project: on this PC, on a share, and in the copy of a
+project on an FTPS, SFTP or web server. On a server, the server gives the number. If
+the test changed on the server since your last sync, Release says <em>&quot;This test
+changed on the server since your last sync: sync first, then release.&quot;</em> Sync,
+then release again. It asks the same when you changed the test here and did not
+sync it yet. In Studio, sync is <strong>Refresh from server</strong> in the <em>Project sync</em> dialog,
+which the footer's <strong>Project:</strong> item opens (see <a href="#projects-on-a-server-in-studio">Projects on a server in
+Studio</a>).</p>
+<h2 id="projects-on-a-server-in-studio">Projects on a server in Studio</h2>
+<p>Studio opens and syncs a project kept on one of this PC's servers as Bench does, in
+the same working copy on this PC (<code>%LOCALAPPDATA%\Procedo\working_copies\…</code>): one
+working copy per project per PC, whichever app made it.</p>
+<ul>
+<li><strong>File › Open Project from Server…</strong> is Bench's window: every project on every
+server of this PC, and in its database (<strong>File › Settings… › Database</strong> in Procedo Bench),
+in one list, with a <strong>Server</strong> column, a search box and a server filter. While servers are still answering, the line under the list says which
+(<em>Asking Lab FTPS, Company web server…</em>). <strong>Open</strong> downloads the project into a
+working copy, or opens the copy this PC already has.</li>
+<li><strong>File › New Project…</strong> offers this PC's servers and its database as Bench's does. After
+<strong>Create project</strong>, Studio opens the working copy it made, and the <em>Project Created</em> box
+names the place: <em>Project created on Lab FTPS: /bench-projects/PSU-Board. This PC keeps a
+working copy of it.</em>, or <em>Project created in the database (db.lab.local:5432/procedo).
+…</em></li>
+<li><strong>On open</strong>, the working copy is refreshed from the server first: the opening page
+says <em>Refreshing from the server…</em>. <strong>Cancel</strong>, a server that does not answer, or a
+sign-in this PC lacks opens the copy on this PC as it is, marked <em>offline</em>; nothing
+made meanwhile is lost. <em>Open Recent</em> opens a working copy the same way; it lists one
+by the project's name, followed by the server it came from, as Bench does.</li>
+<li><strong>The footer</strong> shows <strong>Project: &lt;state&gt;</strong> after <em>Bundle</em>, with Bench's words and
+colours: <em>synced</em> (green), <em>N to push</em>, <em>syncing…</em>, <em>N conflicts</em> (bold, with ⚠),
+<em>offline</em>, <em>pull needed</em>, <em>N missing here</em>, <em>N updates wait for the run to end</em>,
+<em>N updates wait for the export to end</em>, <em>synced by another window</em>. Its tooltip says more. It shows only for a working copy.</li>
+<li><strong>Pushes</strong>: what you save goes up a few seconds after the saving stops, and once
+more when Studio closes the project or quits.</li>
+<li><strong>Clicking the item</strong> opens the <em>Project sync</em> dialog: <strong>Refresh from server</strong>,
+<strong>Push now</strong>, <strong>Forget this working copy</strong> (the project closes and this PC's copy is
+removed; the server is not touched). With files missing here, it opens their list
+first; with conflicts, the <em>Changed on this PC and on the server</em> window, which is
+not modal: <strong>Keep mine</strong>, <strong>Take theirs</strong>, <strong>Compare</strong>.</li>
+<li><strong>While Bench runs a test</strong> from the copy, nothing lands in it: the item says <em>N
+updates wait for the run to end</em>, and they come once the run ends.</li>
+<li><strong>While Bench exports the project to a zip</strong> from the copy, nothing lands in it
+either: the item says <em>N updates wait for the export to end</em>, and they come once the
+export ends, so the zip holds one version of the project. A run and an export at
+once: the item names the run.</li>
+</ul>
+<h3 id="bench-and-studio-both-open-on-the-project">Bench and Studio both open on the project</h3>
+<p>One app syncs the copy at a time: the one that opened it first.</p>
+<ul>
+<li>The other one reads and writes the same copy and syncs nothing. Its item says
+<em>Project: synced by another window</em>, and the tooltip names the app that syncs it
+(<em>Procedo Bench syncs this project; this window reads and writes the same copy on
+this PC and takes over when Bench closes it.</em>). In its <em>Project sync</em> dialog the
+three buttons are off and say which app syncs.</li>
+<li>Studio opened from Bench: Bench syncs; Studio's saves are pushed by Bench.</li>
+<li>When the app that syncs closes the project, the other one takes the sync over a few
+seconds later: it refreshes, pushes what waits, and syncs from then on.</li>
+<li>After a pass that brought files, the other app reads them at once, without waiting
+to be in front again. In Studio, a file with no edits reloads (<em>Updated from disk at
+09:14</em>); a file with edits keeps them and shows the bar (<strong>Reload</strong> / <strong>Keep mine</strong>).</li>
+<li>Conflicts are answered in the app that syncs. The other one's tooltip says where:
+<em>2 conflicts: answer them in Procedo Bench.</em></li>
+</ul>
+<h3 id="sign-ins-are-saved-in-bench">Sign-ins are saved in Bench</h3>
+<p>Studio has no server settings of its own. A server's sign-in is saved in Procedo
+Bench: <em>File › Settings… › Server</em>. <strong>Credentials…</strong> in Studio says so, and a project
+whose server has no sign-in on this PC opens offline, its tooltip saying where to add
+it. A project whose server's certificate this PC refuses opens as it is on this PC, marked
+<em>certificate refused</em>, its tooltip saying why and where the server's settings are: <em>File › Settings… › Server › Advanced connection
+settings</em> in Bench (the CA bundle and Save sign-in, or Accept any certificate). Once they are saved there,
+click the item, then <strong>Refresh from server</strong>.</p>
+<h2 id="studios-menus">Studio's menus</h2>
+<ul>
+<li><strong>File</strong>: <strong>New Project…</strong>, <strong>Open Project…</strong>, <strong>Open Project from Server…</strong>,
+<strong>Open Recent</strong>, <strong>Save</strong>, <strong>Save All</strong>, <strong>Export</strong> › <strong>Procedure to Markdown…</strong> /
+<strong>Procedure to Word…</strong>, <strong>Settings…</strong>, <strong>Exit</strong>. Studio's <strong>Settings…</strong> is its own, with the pages <strong>LLM
+backend</strong>, <strong>Skills</strong>, <strong>Views</strong>, <strong>Validator</strong> and <strong>Licence</strong> (the same page as in Bench's
+Settings, see <a href="help-index.html">Getting started</a>); Bench's other settings are not there.
+While a project is read, <strong>Cancel</strong> (or a read that fails) leaves no project open,
+except when the project read is the one already open (<strong>Open Recent</strong> of it, or the end
+of a wizard): it stays as it was, unsaved changes included.
+<strong>Procedure to Word…</strong> writes the steps as Bench's export does: <strong>Step text</strong> at the top of
+its form has <strong>Readable text</strong>, <strong>Step language</strong> and <strong>Wording…</strong>. It leaves out the same
+tests as Bench's export (see <em>Export Procedures</em> in the <a href="help-word_export.html">Word export workflow</a> topic): once
+the report is saved, a message names them and says why (<em>&quot;Not in the document: …&quot;</em>); the
+footer says how many tests the report has. With no test left, a message says so and nothing is written. On a project with
+no bundle, <strong>Export anyway?</strong> gives a report without steps; only a test that cannot be
+read is left out.</li>
+<li><strong>Edit</strong>: <strong>Find…</strong>, <strong>Replace…</strong> (on a read-only generated file: find only),
+<strong>Mark Artifacts In Sync</strong> (confirms that the
+procedure and the test script agree).</li>
+<li><strong>View</strong>: <strong>Show Workspace</strong>, <strong>Show Assistant</strong> (the left and right columns).</li>
+<li><strong>Project</strong>: <strong>Project Configuration…</strong>, <strong>Template Manager…</strong>, <strong>Scenarios…</strong>
+(create, load or delete scenarios; Bench runs them), <strong>Regenerate Test Procedures…</strong>
+(greyed while no project is open). <strong>Regenerate Test Procedures…</strong> makes <code>procedure.json</code>
+and <code>test.py</code> again from the text of every test procedure you tick, each one as
+<strong>Parse + Generate</strong> does it: from the saved text, its <code>## Equipment</code> and <code>## Meta</code>
+brought in step first (the text is saved with them when they change). Regeneration uses the
+shared settings in <code>equipment.json</code> and initializes that file on first
+generation. Bench keeps this PC's addresses and Manual / Remote settings
+separately. Its window lists the project's test procedures in the order
+of the tests list. One with a text is ticked. One whose <code>procedure.json</code> or <code>test.py</code> was
+changed by hand (or by an accepted Assistant proposal) since it was last in sync is left
+unticked, its line saying &quot;JSON changed by hand&quot; or &quot;code changed by hand&quot;: regenerating
+replaces that change, so the tick is yours. A code test and a test procedure with no
+text are greyed and never touched. While it works, a wait over the window says which
+test procedure it is on; <strong>Stop after this one</strong> finishes that one and starts no other,
+and the ones already done stay done. The window then says what was done with each
+ticked one: <em>regenerated</em> (the two files written again), <em>no change</em> (the files made are
+the ones on disk: they are not written again; one that was flagged out of sync is
+recorded in sync) or <em>refused</em> (nothing is written: an error or a warning in its text,
+the first one shown under its name; &quot;open with unsaved changes&quot; for the test open in the
+editor; &quot;changed since the list was read&quot; when one of its files was changed meanwhile,
+by you elsewhere or by a colleague). One exception: a write that could not be finished
+(<code>procedure.json</code> written and <code>test.py</code> not, on a full disk or a share that went away; or
+an edit of yours landing in the open test while its files were being saved): the line
+says so, and a test procedure whose files it changed is left flagged out of sync (one
+whose files are as they were stays as it was). A released test procedure whose files
+change becomes a draft of its release, as after any edit.</li>
+<li><strong>Skills</strong>: <strong>Skill chat…</strong> (run an authoring skill), <strong>Open skills folder…</strong>,
+<strong>How to write a skill…</strong>. In a skill chat, <strong>Insert into procedure</strong> copies the
+latest reply into the open test's procedure text: the whole reply, or, for a skill that
+declares an output contract, only what the contract names — the <em>Power Regulator test
+builder</em> inserts its test (its <code>procedure</code> block), never its explanations. A reply with
+nothing to insert greys the button, and the window says &quot;No test draft in this reply.&quot;
+A draft that starts with a section heading (<code>## Equipment</code>, for example) goes into the
+test's own sections: the lines of each of its sections go at the end of the test's
+section of the same name, so a new test's empty sections are filled, not written twice,
+and lines already there stay, the draft's after them (in <strong>Description</strong>, as a paragraph
+of their own). A section the test lacks goes at the end of the text. Any other draft (a
+whole reply with its explanations, for example) goes at the end of the text as it is.
+A skill chat has the same three tool boxes as a wizard (<strong>🌐 Web access</strong>, <strong>🔧 Project
+data tools</strong>, <strong>💾 Save datasheets</strong>): each starts as Studio's Settings say, unless the
+skill asks for it ticked; you can still untick it in that chat.
+A skill chat shows its conversation as the Assistant does: your messages and its replies
+as bubbles, its own lines (the skill starting, a message not sent) as pills, each reply
+with its tokens and <strong>Details…</strong> (what was sent, what came back), the reply being written
+in a bubble of its own. A block of a reply written between two <code>```</code> lines (the
+builder's test) is drawn as a code block on a shade, its <code>```</code> lines not shown and
+a line too long for the bubble wrapped, its JSON laid out one field per line, in the
+Assistant's replies too. Stop ends the turn at once: what the AI still sends for it is
+dropped.</li>
+<li><strong>Wizards</strong>: <strong>Choose a wizard…</strong>.</li>
+<li><strong>Packages</strong>: <strong>Library…</strong>, with <strong>Package Sources…</strong> on <strong>On this PC</strong>.</li>
+<li><strong>Help</strong>: <strong>Documentation…</strong>, <strong>DSL Syntax Reference</strong> (F1), <strong>Word Export Keywords…</strong>,
+<strong>Log</strong>, <strong>Buy me a coffee…</strong> (until a licence is added), <strong>About</strong> (Studio's version and your use of
+Procedo; <strong>Licence…</strong> opens the Settings page). <strong>Documentation…</strong> opens this help, as in Bench. <strong>Log</strong> opens the same Log window as Bench's (see <em>The log</em> in <a href="help-index.html">Getting started</a>) on
+Studio's own log, <code>studio.log</code> in <code>%LOCALAPPDATA%\Procedo\studio\</code>, written line for line
+as Bench's: Studio's errors, its Qt warnings, what it prints on its error output
+(<code>stderr: …</code>, a printed trace as one entry) and the calls it makes to a server.</li>
+</ul>
+<p>The shortcuts are listed in the <a href="help-ui_tips.html">Tips and shortcuts</a> topic.</p>
+<h3 id="same-windows-different-names">Same windows, different names</h3>
+<p>Some entries open the same window as a Bench entry under another name:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Procedo Bench</th>
+<th>Procedo Studio</th>
+<th>Window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Packages › Library… › Package Sources…</em></td>
+<td><em>Packages › Library… › Package Sources…</em></td>
+<td><strong>Packages</strong></td>
+</tr>
+<tr>
+<td><em>Packages › Library…</em></td>
+<td><em>Packages › Library…</em></td>
+<td><strong>Library</strong>, on <strong>On this PC</strong></td>
+</tr>
+<tr>
+<td><em>Project › Configuration Templates…</em></td>
+<td><em>Project › Template Manager…</em></td>
+<td><strong>Template Manager</strong></td>
+</tr>
+<tr>
+<td><em>Project › Project Configuration…</em></td>
+<td><em>Project › Project Configuration…</em></td>
+<td><strong>Project Configuration</strong></td>
+</tr>
+<tr>
+<td><em>File › Open Project from Server…</em></td>
+<td><em>File › Open Project from Server…</em></td>
+<td><strong>Open Project from Server</strong></td>
+</tr>
+<tr>
+<td><em>Help › Log</em></td>
+<td><em>Help › Log</em></td>
+<td><strong>Log</strong>, each on its own app's log</td>
+</tr>
+<tr>
+<td><em>Help › About…</em></td>
+<td><em>Help › About</em></td>
+<td>About</td>
+</tr>
+</tbody>
+</table></div>
+<p>In either app, the switch at the top of the Library shows <strong>On the server</strong> (greyed, its tooltip saying &quot;This server does not offer a library.&quot;,
+when the library's web server offers none; see the <a href="help-packages.html">Packages and bundles</a> topic). Scenarios are made in Studio's <em>Project ›
+Scenarios…</em> or Bench's ⋯ button beside the scenario list.</p>
+<p>The <strong>AI assistant</strong> page of <em>Project › Project Configuration…</em> holds the project's
+Studio workflows (for each Studio view, the Assistant's tasks and chat) and
+its rule documents.</p>
+<p>The Assistant reads the project's functions and phases only when a step calls one (its
+tools <code>list_functions</code> and <code>read_function</code>): it writes the <code>Call</code> line and, for a phase, the
+<code>## Expected</code> lines with the phase's own limits. It never writes a file of <code>functions/</code>: it
+proposes the code in the chat, and you add it with <strong>+ New…</strong>.</p>
+<h2 id="board-data-in-the-chat">Board data in the chat</h2>
+<p>On the <strong>Text</strong> view, the Assistant's chat has a <strong>Board data</strong> box. It is off by default
+and not saved: it is off again when another project opens. It is greyed when the project
+has no board. Ticked, the chat can read the project's board when a question needs it:</p>
+<ul>
+<li>one net, one component, the components list, the property fields or the test points,
+for a question about a few parts or nets;</li>
+<li>the whole board at once (every net and the components' identities), for a question
+about the whole board.</li>
+</ul>
+<p>Ticking the box reads nothing: the chat reads the board only when it needs it.
+Unticking it stops new reads; what the chat already read stays in the conversation.</p>
+<p>With the board comes the <strong>net guide</strong>: the rules for following a net that the chat, the
+skills and the wizards share. Pins on one net are a direct connection. A rail goes on
+through any part that passes its voltage unchanged: a 0 Ω link, a ferrite bead, an
+inductor, a sense resistor, a fuse, and an e-fuse, a current-sense IC, a load switch or a
+protection FET or diode once its datasheet confirms it. A split ends nothing: the rail
+goes on in every branch. A rail stops only at a part that changes its voltage (a
+regulator, a converter) or isolates it. A switching regulator's rail starts after its
+output inductor: the switching node is never the rail. To name a rail, the AI walks the whole rail and
+prefers, in this order: a named net with a test point, a named net, an unnamed net with a
+test point, an unnamed net; the net closest to the regulator breaks a tie, and two equally
+close in different branches make it ask you. It chooses the rail's probe point in the same
+walk: a named net's test point when that gave the name, otherwise by the task's own rule,
+always on the same rail. The AI reads the guide before it traces a rail or a net. A skill chat or a wizard gets the same board reads and the guide with its
+<strong>🔧 Project data tools</strong> box.</p>
+<h2 id="the-power-regulator-test-wizard">The Power Regulator test wizard</h2>
+<p><em>Wizards › Choose a wizard… › Power Regulator test wizard…</em> writes a scope test for each power IC (LDO
+or DC-DC) on the board, in four pages:</p>
+<ol>
+<li>
+<p><strong>Classify power ICs</strong>: the AI lists the board's power ICs; tick the ones to test.</p>
+</li>
+<li>
+<p><strong>Identify the rails</strong>: <strong>🔌 Read checked rails</strong>, or <strong>🔌 Read rail</strong> on one IC, asks
+the AI for each IC's output rail and its probe point, where the scope probe goes on
+that rail. The IC's conversation shows the request as one short line, &quot;Read the output
+rail of U12 — TPS62130 (DC-DC) and its probe point.&quot;, with your common instructions
+under it (page 3's build: &quot;Build the test of U12 on +AUX_5V0, probe TP7.&quot;); a
+double-click on it shows everything the AI was sent. The list shows each IC as
+<code>U12 TPS62130 → +AUX_5V0 (TP7)</code>; <code>(…)</code> means it
+has no probe point yet. Under each IC's conversation, <strong>Rail:</strong> and <strong>Probe:</strong> show the
+AI's choice; correct either one by typing (the list filters) or by picking from the
+list. <strong>Probe:</strong> lists the chosen rail's test points (its single-pin parts), then its
+component pins. Changing the rail clears the probe point, and a grey line under the
+fields asks you to pick one of the new rail's points. A probe point that is not on
+the chosen rail gets a grey line too (for example &quot;TP3 is on +5V0_USB, not on
++AUX_5V0.&quot; or &quot;TP99 is not on this board.&quot;); it is only a warning. <strong>Next</strong> stays
+greyed until every ticked IC has a rail and a probe point.</p>
+<p><strong>The AI's answer.</strong> For each IC the conversation shows the AI's explanation and its
+answer as a line such as <code>U12 → +AUX_5V0 (probe: TP7)</code> (a module with several outputs
+gives one line each; the fields take the first). When the rail has no test point, the
+AI picks a pin on the rail, of an IC (the regulator's own included) or of a passive, for
+example <code>U5.11</code>. When it is not sure, it asks a question: the IC shows
+<strong>unsure — see chat</strong> and waits for your answer in its chat. An answer the wizard cannot
+read is sent back to the AI once, to be written again; if it still cannot be read, the IC
+shows <strong>unsure — see chat</strong> and its fields keep what they show.</p>
+<p>An answer fills <strong>Rail</strong> and <strong>Probe</strong> even when the cursor is in one of them. Only a rail
+you are typing holds it back: when you stop typing on the rail that was there, the
+answer fills both fields; on the answer's rail, its probe point comes with it; on
+another rail, yours is kept. A probe point given as one pin number of a pad that joins
+several (<code>U20.36</code> for the pad <code>U20.29-36-37</code>) counts as that pad: no grey line, and
+opening the list shows that pad.</p>
+</li>
+<li>
+<p><strong>Build the tests</strong>: tick the ICs to build, then <strong>🔨 Build checked</strong>; the AI builds
+each test on the rail and probe point you confirmed; validate or abandon each. On
+entering the page the ICs without a test are ticked. A ticked IC that already has a
+test, asked a question, is building or was abandoned is built again in a new, empty
+conversation on the same rail and probe point, its test and acceptance dropped; an
+accepted test or a running build is asked about first (<em>Build Again</em>). To refine a
+test instead, type in its chat. When something on the board can switch the IC's
+enable (a transistor or another IC on its EN net), the AI traces that command, and if
+nothing it was given says who drives it on the bench, it asks you in the IC's chat (for
+example &quot;who drives <code>J3.12</code> on the bench, and how?&quot;) before it builds. The IC shows
+<strong>❓ needs input</strong>; answer in its chat and the test appears when the AI has built it. The
+test is the AI's <code>procedure</code> block alone; its remarks stay in the chat.</p>
+</li>
+<li>
+<p><strong>Create the tests</strong>: name each accepted test, or choose an existing test to update;
+<strong>Finish</strong> writes them. A new test is named after its rail, for example <code>PSU_12V</code>, so its
+<code># PSU_12V</code> heading reads the same; a negative rail's minus is written <code>N</code> (<code>-12V</code> →
+<code>PSU_N12V</code>). A name the project already has, or one an earlier new test in the list has,
+is flagged beside the name: Finish adds a number (<code>PSU_12V_2</code>), and the heading follows. Its
+<strong>Title</strong> names the IC and its rail (<code>U4 AXB-1203 → 12V</code>) and its <strong>Description</strong> says
+what the test checks. When a test's text cannot be parsed, the page stays open and says
+why in red: the test is made with its text only. Go <strong>Back</strong>, ask the AI to correct it
+and press <strong>Validate</strong> again (page 4 then updates that test, and leaves the tests already
+made with the same text as they are), or press <strong>Finish</strong> again and correct the text in
+Studio.</p>
+</li>
+</ol>
+<p><strong>Which copy runs.</strong> <em>Choose a wizard…</em> lists each copy of the wizard with where it
+comes from, for example <em>— Procedo</em> or <em>— Bundle</em> (the copy frozen in the project's
+bundle when it was built). The copy you pick runs its own steps: the <em>Procedo</em> copy
+asks the AI with the <em>Procedo</em> steps, even when the project's bundle holds older ones.
+A step missing from that copy is taken from the project, then the bundle, then the
+packages, and Studio's log says so.</p>
+<p><strong>The wizard's tools.</strong> Pages 1, 2 and 3 show one row, <strong>Tools for this wizard:</strong>, with
+three boxes: <strong>🌐 Web access (search + fetch)</strong>, <strong>🔧 Project data tools (pull)</strong> and
+<strong>💾 Save datasheets</strong>. The row is for the whole wizard: the classifier's conversation and
+every IC's conversation use it, and their own chat has no boxes. The three boxes start
+ticked: the wizard's skills ask for them. A change applies from each conversation's next
+message; a message already being answered keeps its tools. Save datasheets needs the web:
+with Web access unticked, it is greyed and keeps its tick, and it works again when you
+tick Web access.</p>
+<p><strong>Web access and the OpenCode version.</strong> Web access switches reading web pages
+(<code>webfetch</code>) and web search on or off, on OpenCode 1 and 2. On OpenCode 2, a provider
+whose configuration forbids web search (aifs does) keeps it forbidden: Web access then
+gives reading web pages only. Otherwise OpenCode 2 searches with a provider it picks
+itself, so no question about one stops the answer.</p>
+<p><strong>Reading again.</strong> On page 2:</p>
+<ul>
+<li><strong>🔌 Read checked rails</strong> reads only the ticked ICs that need it: never read, a read that
+failed with an error, or a read that was stopped. An IC already railed keeps its rail and
+its mark, and an IC whose AI asked a question (&quot;unsure — see chat&quot;) waits for your answer
+in its chat.</li>
+<li><strong>↻ Ask again</strong> under an IC asks the AI to read its rail and probe point again, in the
+same conversation: it keeps what it already read, and a rail you typed is sent to it as a
+hint.</li>
+<li><strong>↻ Ask again for all checked</strong> does the same for every ticked IC, an IC with a pending
+question included.</li>
+<li>The trash button under an IC's conversation starts that IC over: a new, empty
+conversation.</li>
+</ul>
+<p>A rail or a probe point you corrected by hand is kept when an answer comes; <strong>↻ Ask again</strong>
+sends the rail you typed as a hint, and its answer replaces it.</p>
+<p><strong>Stopped reads and builds.</strong> <strong>Next</strong> and <strong>Back</strong> stop the conversations still running on
+the page you leave. <strong>Next</strong> stays usable while reads run, as long as every ticked IC has a
+rail and a probe point. A stopped IC keeps the rail and probe point its fields show and is
+marked <strong>⏹️ stopped</strong> in the list, in the summary line and beside its button; its
+conversation says &quot;Stopped: you moved to another page.&quot; The page you land on names the
+stopped ICs on a grey line, for example &quot;U12's and U18's reads were stopped: their earlier
+rails and probes are used.&quot; <strong>🔌 Read checked rails</strong> starts a stopped IC over in a new,
+empty conversation; its fields keep the earlier rail and probe point until the new answer
+replaces them. A build stopped on page 3 is built again by <strong>🔨 Build checked</strong> (ticked).</p>
+<h2 id="project-rule-documents">Project rule documents</h2>
+<p>A project can carry its own rule documents, sent to the AI alongside the bundle's rules.</p>
+<ul>
+<li>They live in <code>&lt;project&gt;/config/project_rules/</code>, as <code>.md</code>, <code>.txt</code> or <code>.pdf</code> files.</li>
+<li>The rules picker (<strong>Rules · n of N</strong> in the assistant panel) lists them under <strong>Project</strong>, each with its size. What you tick is saved when you click <strong>OK</strong>; <strong>Cancel</strong> keeps the selection as it was.</li>
+<li><strong>Add document…</strong> copies a file into that folder and never overwrites: a document with the same name must be removed first.</li>
+<li><strong>Open folder</strong> opens the folder, to edit or delete documents by hand.</li>
+<li>In procedure chat, the selected documents are sent with the first message, then again only when the selection or a document in it changes (a different task can select other documents), when you click <strong>OK</strong> in the rules picker, when a test is opened, or while <strong>Force: resend all</strong> is ticked; in between, the conversation remembers them. The skill chat sends them with its first message and again when its checked context changes.</li>
+<li>A text document you add must be UTF-8 text: above 16 KB you get a warning, above 64 KB it is refused, because large documents leave less room for the rest of the conversation.</li>
+<li>A PDF is attached as it is, at the same moments (a warning above 2 MB, for the same reason). A model without PDF input cannot read it: OpenCode tells the AI so and asks it to tell you, but nothing makes sure the AI does.</li>
+<li>Where a project document and a bundle rule conflict, the project document wins.</li>
+<li>A project document is sent as you wrote it, apart from the routing fields <code>audience</code> and <code>related</code> of a <code>---</code> header at its top (they say where a document goes, they are not sent): nothing else rewrites or checks it. Only a capability's own documents have parts the engine writes (between <code>&lt;!-- generated: … --&gt;</code> and <code>&lt;!-- end --&gt;</code>, see <em>A capability's rule documents</em> in the AI kit's <code>packaging_authoring_guide.md</code>); a capability's extra documents with no such marker are sent as they are too.</li>
+<li>A new document is ticked in every view's rule selection; a task set to send no rules stays at none.</li>
+<li>The skill chat's Rules list and the AI's rule tools (<code>list_rules</code>, <code>read_rule</code>) see them too, as <code>project/&lt;name&gt;</code>.</li>
+<li>Configuration templates carry them: see <a href="help-config_advanced.html">Advanced configuration</a>.</li>
+</ul>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

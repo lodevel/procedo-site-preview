@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrument packs | Procedo</title>
+<meta name="description" content="Connect a driver and check an instrument pack.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-a-pack-goes">Where a pack goes</a><a href="#the-example-an-electronic-load">The example: an electronic load</a><a href="#the-folders">The folders</a><a href="#what-each-file-does">What each file does</a><a href="#steps-and-their-forms">Steps and their forms</a><a href="#sentences-for-exported-procedures">Sentences for exported procedures</a><a href="#the-device-declaration">The device declaration</a><a href="#starting-procedo-kit">Starting procedo-kit</a><a href="#checking-and-bundling-a-pack">Checking and bundling a pack</a><a href="#trying-it-without-the-instrument">Trying it without the instrument</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Instrument packs</h1><p>An <strong>instrument pack</strong> (in the menus, a <strong>capability</strong>) links an instrument's driver to
+Procedo. The driver is the Python library that talks to the instrument. The pack says:</p>
+<ul>
+<li>how each step of the instrument is written in a test procedure (its <strong>forms</strong>);</li>
+<li>which driver method each step calls;</li>
+<li>how the instrument is created, opened, switched off and closed, and which settings
+(an address, a timeout) it needs;</li>
+<li>what Procedo Studio's assistant reads about the instrument.</li>
+</ul>
+<p>Apart from the engine's own multimeter type (<code>dmm</code>), every instrument type comes from a pack,
+through the project's bundle. This page shows a pack's folders and files on a
+small example. The complete list of keys, file by file, is the AI kit's <em>pack format</em>
+reference: <code>ai_kit/reference/pack_format.md</code> in the app's folder, or
+<code>procedo-kit help pack_format</code> (<a href="#starting-procedo-kit">Starting procedo-kit</a>).</p>
+<h2 id="where-a-pack-goes">Where a pack goes</h2>
+<p>A pack is a folder in the <code>capabilities/</code> folder of a package (see the <em>Packages and
+bundles</em> topic). For your own packs, use the Local package:
+<code>packages/local/capabilities/&lt;pack&gt;/</code>, in the app's own package library
+(<code>%LOCALAPPDATA%\Procedo\packages</code> in an installed app), not the installation folder.
+A new installation has no <code>local</code> folder yet. Opening the Packages window
+(<em>Packages › Library… › Package Sources…</em>) makes it, or make it with the pack's folder, in a
+Command Prompt:</p>
+<pre><code>mkdir &quot;%LOCALAPPDATA%\Procedo\packages\local\capabilities\demoload_pack&quot;
+</code></pre>
+<p>The folder's name is the pack's id. Nothing else is
+registered: <strong>Build bundle…</strong> finds every pack of the switched-on packages by scanning their
+<code>capabilities/</code> folders.</p>
+<h2 id="the-example-an-electronic-load">The example: an electronic load</h2>
+<p>The example is a small electronic load, the DemoLoad DL-1. Its driver is one Python file,
+<code>demoload.py</code>, with one class:</p>
+<pre><code class="language-python">class DemoLoad:
+    def __init__(self, resource: str, timeout_ms: int = 2000): ...
+    def connect(self) -&gt; None: ...          # opens the VISA resource
+    def close(self) -&gt; None: ...            # safe when never opened
+    def set_current(self, amps: float) -&gt; None: ...
+    def output_on(self) -&gt; None: ...
+    def output_off(self) -&gt; None: ...
+    def measure_voltage(self) -&gt; float: ...
+    def measure_current(self) -&gt; float: ...
+    def identify(self) -&gt; str: ...
+</code></pre>
+<p>The AI kit holds these files, so that you can do the same on your PC (<code>procedo-kit help</code> prints
+the folder of its examples):</p>
+<ul>
+<li><code>demoload_driver/demoload.py</code>: the driver alone, to start from;</li>
+<li><code>demoload_driver/demoload_simulator.cmd</code>: a simulator of the load, see
+<a href="#trying-it-without-the-instrument">Trying it without the instrument</a>;</li>
+<li><code>demoload_pack/</code>: the finished pack.</li>
+</ul>
+<p>Its pack, <code>demoload_pack</code>, gives a test procedure five kinds of step:</p>
+<pre><code>1. Set DEMOLOAD1 current = 1 A.
+2. Switch DEMOLOAD1 input on.
+3. Measure DEMOLOAD1 current as {1}.
+4. Measure DEMOLOAD1 voltage as {2}.
+5. Switch DEMOLOAD1 input off.
+</code></pre>
+<h2 id="the-folders">The folders</h2>
+<pre><code>demoload_pack/                       the pack (its folder name is its id)
+  pyproject.toml                     the pack's Python package
+  lib/                               the driver, unchanged
+    pyproject.toml                   the driver's own Python package
+    demoload.py
+  src/demoload_pack/
+    __init__.py                      the pack's version and rules version
+    htf.py                           the instrument as an OpenHTF plug (optional: code tests)
+    rules/
+      __init__.py                    empty
+      2.0.1/                         the data: the rules version, with dots
+        rules_index.json             the manifest and the device declaration
+        schema_fragment.json         every step: its own fields and its forms
+        pack_workflow_defaults.json  the equipment profile (name, ID pattern)
+        examples.json                examples and mistakes
+        examples/demoload_demo.md    a whole worked test procedure
+        wording.en.json              each step's sentence in an exported procedure (optional),
+        wording.fr.json              one file per language
+        DEMOLOAD_Text_Procedure_v2.md  the rule document the assistant reads
+      v2_0_1/                        the code: the same version, with underscores
+        __init__.py                  empty
+        parser/
+          __init__.py                the pack's parser, made by the engine
+          demoload_codegen.py        each step's driver call
+  tests/                             the pack's own tests (optional: procedo-kit pack test)
+</code></pre>
+<p>The version appears twice: <code>2.0.1/</code> holds the data files, <code>v2_0_1/</code> the Python code
+(a Python package name cannot hold dots). Both are the pack's <strong>rules version</strong>, the
+<code>__rules_version__</code> of <code>src/demoload_pack/__init__.py</code>. Keep one version folder: the app,
+the bundle and the checks all take the newest.</p>
+<p>The files marked optional may be left out: a pack without <code>htf.py</code> cannot be used by code
+tests, <code>pack test</code> needs <code>tests/</code>, and a pack without <code>wording.&lt;code&gt;.json</code> exports each step as the test
+writes it. Every other file is needed.</p>
+<h2 id="what-each-file-does">What each file does</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>The pack's Python package: its name (<code>demoload_pack</code>), its version, what it needs (<code>rules_packager_base</code> and the driver), and the data files it carries</td>
+</tr>
+<tr>
+<td><code>lib/</code></td>
+<td>The driver as you received it, with its own <code>pyproject.toml</code>: the bundle builds it as a second Python package. You never change the driver's code. A driver that is one Python file has no <code>pyproject.toml</code>: write it there, or the bundle would not hold the driver</td>
+</tr>
+<tr>
+<td><code>src/&lt;pack&gt;/__init__.py</code></td>
+<td><code>__version__</code> (the package's version) and <code>__rules_version__</code> (the folder version, <code>2.0.1</code>)</td>
+</tr>
+<tr>
+<td><code>rules_index.json</code></td>
+<td>The manifest: which equipment types the pack owns, the names of its steps, its Python modules, its rule documents, the name of its <code>## Meta</code> pin (<code>meta_pin</code>), and the <strong>device declaration</strong> of each type</td>
+</tr>
+<tr>
+<td><code>schema_fragment.json</code></td>
+<td>One entry per step: its own fields, the line it is written as (<code>x-forms</code>) and one sentence on what the step does (<code>x-hint</code>; Studio does not show it today). An entry for the equipment line only when the line carries more than <code>&lt;ID&gt; : &lt;type&gt;</code>. The lines every pack repeats (each step's number, op and instrument fields, the lists of steps, the <code>## Meta</code> pin's rule) are not written: the engine adds them when it reads the file, and <code>pack check</code> refuses them</td>
+</tr>
+<tr>
+<td><code>pack_workflow_defaults.json</code></td>
+<td>The type's display name, category and ID pattern (<code>DEMOLOAD1</code> is a <code>demoload</code>)</td>
+</tr>
+<tr>
+<td><code>examples.json</code></td>
+<td>What an operator typed and the line to write; wrong lines with the right ones and why</td>
+</tr>
+<tr>
+<td><code>examples/*.md</code></td>
+<td>Whole test procedures that use the steps</td>
+</tr>
+<tr>
+<td><code>wording.&lt;code&gt;.json</code></td>
+<td>The sentence an exported procedure shows for each step, one file per language (see <em>Sentences for exported procedures</em> below)</td>
+</tr>
+<tr>
+<td><code>&lt;TYPE&gt;_Text_Procedure_v2.md</code></td>
+<td>The rule document: how to write the instrument's steps, for the assistant</td>
+</tr>
+<tr>
+<td><code>parser/__init__.py</code></td>
+<td>Two lines: <code>PACK_PARSER = pack_parser(__file__, emit=...)</code> tells the engine to read the steps from the schema and which code writes each type's driver calls; <code>BINDING_KINDS</code> names the steps that take a reading</td>
+</tr>
+<tr>
+<td><code>parser/&lt;type&gt;_codegen.py</code></td>
+<td>For each step, the driver call written into the generated <code>test.py</code></td>
+</tr>
+<tr>
+<td><code>htf.py</code></td>
+<td>The instrument as an OpenHTF plug, for code tests and phases</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Tests that run the pack's contract checks and its worked test procedures</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pack's code imports the engine from <code>rules_packager_base.pack_api</code> only (<code>pack_parser</code>, and
+<code>number_expr</code>, <code>driver_number</code>, <code>fstring</code>, <code>shown</code> for the driver calls): those names stay the same
+when the engine moves to a new rules version. <code>pack check</code> refuses an import of
+<code>rules_packager_base.rules.…</code> in the pack. The one other engine module a pack imports is
+<code>rules_packager_base.htf_plug</code>, in <code>htf.py</code> (the OpenHTF plug base); it has no version in its name either.</p>
+<h2 id="steps-and-their-forms">Steps and their forms</h2>
+<p>Each step has an entry in <code>schema_fragment.json</code>. Its <strong>form</strong> is the line as a test
+procedure writes it: fixed words, and a <code>{field}</code> for each value. The engine reads the
+lines and writes them back from the forms; a pack holds no reader of its own.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>A line it reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Set {device} current = {amps} {amps_unit}</code></td>
+<td><code>Set DEMOLOAD1 current = 500 mA.</code></td>
+</tr>
+<tr>
+<td><code>Switch {device} input on</code></td>
+<td><code>Switch DEMOLOAD1 input on.</code></td>
+</tr>
+<tr>
+<td><code>Measure {device} voltage as {ref}</code></td>
+<td><code>Measure DEMOLOAD1 voltage as {2}.</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>{device}</code> is the instrument's ID from <code>## Equipment</code>.</li>
+<li>A value with a unit is two fields side by side: <code>{amps} {amps_unit}</code>. The units a line
+may use are the unit field's list (<code>A</code>, <code>mA</code>); the driver gets the value in the base unit
+(<code>500 mA</code> gives <code>amps=0.5</code>) unless the pack's code asks for another unit.</li>
+<li><code>{ref}</code> is the reading the step keeps (<code>{1}</code>, <code>{2}</code>), checked in <code>## Expected</code>.</li>
+<li>A form ends with the line's period or not: every line is written with exactly one.</li>
+<li>A choice written with words of its own (<code>ON</code> / <code>OFF</code>) lists its words in <code>x-words</code>.</li>
+<li>A part a line may leave out goes in brackets: <code>Send {device} SPI {cs}[ mode {mode}]</code>
+reads <code>Send BOX1 SPI CS1.</code> and <code>Send BOX1 SPI CS1 mode 3.</code></li>
+<li>Two wordings of one step each give the field a fixed value:
+<code>Enable {device} output</code> and <code>Disable {device} output</code>.</li>
+<li>A value may carry its limits from the driver's documentation (<code>x-limits</code>, 0 to 30 A; a
+channel too, <code>CH1</code> to <code>CH2</code>): a line outside them is refused, in whatever unit it is typed.</li>
+</ul>
+<p>The equipment entry says what follows <code>&lt;ID&gt; : &lt;type&gt;</code> on the equipment line. For the load,
+nothing: <code>DEMOLOAD1 : demoload</code>.</p>
+<p>Optional words for Studio's <strong>Boxes</strong> view: a <code>title</code> and a <code>description</code> on a step and its
+fields, and <code>x-summary</code>, the words of the step's one-line row.</p>
+<h2 id="sentences-for-exported-procedures">Sentences for exported procedures</h2>
+<p>An exported procedure can show each step as a plain sentence instead of the test's own line. The
+pack gives these sentences, in one file per language beside <code>schema_fragment.json</code>:
+<code>wording.en.json</code>, <code>wording.fr.json</code>. With this entry of the example's <code>wording.en.json</code>:</p>
+<pre><code>&quot;Op_demoload_set_current&quot;: {&quot;text&quot;: [&quot;Set the current drawn by {device} to {amps}&quot;]}
+</code></pre>
+<p><code>Set DEMOLOAD1 current = 500 mA.</code> becomes <em>Set the current drawn by DEMOLOAD1 to 500 mA</em>.</p>
+<ul>
+<li><code>procedo-kit pack wording &quot;demoload_pack&quot;</code> writes the model of every missing sentence, marked
+<code>todo</code>. Write it as a sentence and move it into <code>text</code> (rename <code>todo</code> to <code>text</code> when the step has no
+<code>text</code> yet). <code>procedo-kit pack wording &quot;demoload_pack&quot; de</code> adds German. No sentence you wrote is changed.</li>
+<li>Keep every <code>{value}</code> of the model: a sentence that leaves one out is not used, and the step is
+exported as the test writes it. So is a step without a sentence.</li>
+<li><code>pack check</code> lists, as <code>NOTE WORDING</code> lines, the sentences missing or not fitting. It sees that a
+value is left out, not that &quot;on&quot; was written &quot;off&quot;: read each sentence against its line, as
+<code>pack check --show-calls</code> prints them.</li>
+</ul>
+<p>The words and options of a step (<code>ON</code> shown as <em>Switch on</em>) are in the AI kit's <em>pack format</em>.</p>
+<h2 id="the-device-declaration">The device declaration</h2>
+<p>The <code>devices</code> block of <code>rules_index.json</code> says, for each type, how its device lives. No
+connection code is written: Bench, Studio and the generated test do these steps
+themselves from the declaration.</p>
+<ul>
+<li><strong>settings</strong>: the values the instrument needs, each kept <strong>on this PC</strong> (an address) or
+<strong>with the project</strong> (a timeout). They are the fields of <em>Bench › Configure Equipment…</em>.</li>
+<li><strong>connection</strong>: how the instrument is reached: <code>visa</code>, <code>serial</code>, <code>ble</code> or <code>custom</code>
+(see <a href="#connection-types">Connection types</a>).</li>
+<li><strong>drive modes</strong>: Remote (the driver), Manual (the operator is asked), or both; with both,
+the Equipment card shows the <strong>✋ Manual | 📶 Remote</strong> switch. A device whose declaration
+gives none is Manual only.</li>
+<li><strong>driver</strong> and <strong>create</strong>: the class to build and the settings it is built with.</li>
+<li><strong>open</strong>, <strong>reset</strong>, <strong>close</strong>: the driver calls that open it, set it up at a test's start
+and close it.</li>
+<li><strong>safe_off</strong>: what switches it off at the end of a test and of a bench session (the load:
+<code>output_off</code>), or <code>null</code> for an instrument that holds nothing on, such as a meter.</li>
+<li><strong>identify</strong> and <strong>raw</strong>: what <em>Test connection</em> and a bench session's terminal call.</li>
+</ul>
+<p>The load's declaration, shortened:</p>
+<pre><code class="language-json">&quot;connection&quot;: {&quot;type&quot;: &quot;visa&quot;, &quot;address&quot;: &quot;$visa&quot;, &quot;timeout_ms&quot;: &quot;$timeout_ms&quot;},
+&quot;drive_modes&quot;: [&quot;remote&quot;, &quot;manual&quot;],
+&quot;driver&quot;: {&quot;module&quot;: &quot;demoload&quot;, &quot;call&quot;: &quot;DemoLoad&quot;},
+&quot;open&quot;: [{&quot;call&quot;: &quot;connect&quot;}],
+&quot;close&quot;: [{&quot;call&quot;: &quot;close&quot;}],
+&quot;safe_off&quot;: {&quot;order&quot;: 10, &quot;calls&quot;: [{&quot;call&quot;: &quot;output_off&quot;}]}
+</code></pre>
+<h3 id="connection-types">Connection types</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>For</th>
+<th>Fields it names</th>
+<th>What the app gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>visa</code></td>
+<td>An instrument with a VISA address: network, USB, GPIB</td>
+<td><code>address</code></td>
+<td>The VISA terminal and the scan</td>
+</tr>
+<tr>
+<td><code>serial</code></td>
+<td>A serial port (<code>COM3</code>)</td>
+<td><code>port</code>, <code>baud</code></td>
+<td>The serial terminal and the scan (the PC's ports)</td>
+</tr>
+<tr>
+<td><code>ble</code></td>
+<td>A Bluetooth LE device with a text terminal (the Nordic UART service), written <code>ble:&lt;name&gt;</code></td>
+<td><code>device</code></td>
+<td>The Bluetooth terminal and the scan</td>
+</tr>
+<tr>
+<td><code>custom</code></td>
+<td>Anything else, such as a maker's own protocol: only the driver knows how to connect</td>
+<td><code>label</code>, the name the app shows</td>
+<td>No terminal, no scan</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an instrument that speaks SCPI over the network or USB, take <code>visa</code>: it can then be used
+from the terminal, and the scan lists it when VISA finds it.</p>
+<p>Each field of a <code>visa</code>, <code>serial</code> or <code>ble</code> connection names one of the settings (<code>&quot;$port&quot;</code>);
+the <code>label</code> of a <code>custom</code> one is plain text, and is required. Any type may also name its
+reply timeout (<code>timeout_ms</code> or <code>timeout_s</code>), as the load does.</p>
+<p><strong>A serial instrument</strong>, whose driver is built as <code>OvenController(port, baud, timeout_s=2.0)</code>:</p>
+<pre><code class="language-json">&quot;connection&quot;: {&quot;type&quot;: &quot;serial&quot;, &quot;port&quot;: &quot;$port&quot;, &quot;baud&quot;: &quot;$baud&quot;},
+&quot;settings&quot;: [
+  {&quot;name&quot;: &quot;port&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Serial port&quot;, &quot;keep&quot;: &quot;pc&quot;,
+   &quot;required&quot;: &quot;remote&quot;, &quot;default&quot;: &quot;&quot;},
+  {&quot;name&quot;: &quot;baud&quot;, &quot;type&quot;: &quot;integer&quot;, &quot;label&quot;: &quot;Baud rate&quot;, &quot;keep&quot;: &quot;pc&quot;, &quot;default&quot;: 115200},
+  {&quot;name&quot;: &quot;timeout_s&quot;, &quot;type&quot;: &quot;number&quot;, &quot;label&quot;: &quot;Timeout (s)&quot;, &quot;keep&quot;: &quot;project&quot;, &quot;default&quot;: 2.0}
+],
+&quot;create&quot;: {&quot;args&quot;: [&quot;$port&quot;, &quot;$baud&quot;], &quot;kwargs&quot;: {&quot;timeout_s&quot;: &quot;$timeout_s&quot;}}
+</code></pre>
+<p><em>Bench › Configure Equipment…</em> then shows, besides the Drive switch and once the port is typed:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Beside it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection type</td>
+<td>Serial</td>
+<td><strong>Open terminal…</strong></td>
+</tr>
+<tr>
+<td>Serial port</td>
+<td><code>COM3</code></td>
+<td>this PC</td>
+</tr>
+<tr>
+<td>Baud rate</td>
+<td><code>115200</code></td>
+<td>this PC</td>
+</tr>
+<tr>
+<td>Timeout (s)</td>
+<td><code>2.0</code></td>
+<td>project</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A custom connection</strong>: a box reached at an IP address and a unit number, with the maker's
+own protocol. Its driver is built as <code>TempBox(ip, unit, timeout_s=2.0)</code>:</p>
+<pre><code class="language-json">&quot;connection&quot;: {&quot;type&quot;: &quot;custom&quot;, &quot;label&quot;: &quot;Ethernet (maker's protocol)&quot;},
+&quot;settings&quot;: [
+  {&quot;name&quot;: &quot;ip&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;IP address&quot;, &quot;keep&quot;: &quot;pc&quot;,
+   &quot;required&quot;: &quot;remote&quot;, &quot;default&quot;: &quot;&quot;},
+  {&quot;name&quot;: &quot;unit&quot;, &quot;type&quot;: &quot;integer&quot;, &quot;label&quot;: &quot;Unit number&quot;, &quot;keep&quot;: &quot;pc&quot;, &quot;default&quot;: 1},
+  {&quot;name&quot;: &quot;timeout_s&quot;, &quot;type&quot;: &quot;number&quot;, &quot;label&quot;: &quot;Timeout (s)&quot;, &quot;keep&quot;: &quot;project&quot;, &quot;default&quot;: 2.0}
+],
+&quot;create&quot;: {&quot;args&quot;: [&quot;$ip&quot;, &quot;$unit&quot;], &quot;kwargs&quot;: {&quot;timeout_s&quot;: &quot;$timeout_s&quot;}}
+</code></pre>
+<p>Configure Equipment then shows, once the IP address is typed:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Beside it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection type</td>
+<td>Ethernet (maker's protocol)</td>
+<td>custom · no terminal for this connection</td>
+</tr>
+<tr>
+<td>IP address</td>
+<td><code>10.0.0.40</code></td>
+<td>this PC</td>
+</tr>
+<tr>
+<td>Unit number</td>
+<td><code>1</code></td>
+<td>this PC</td>
+</tr>
+<tr>
+<td>Timeout (s)</td>
+<td><code>2.0</code></td>
+<td>project</td>
+</tr>
+</tbody>
+</table></div>
+<p>Everything else is declared and works as for the other types: <em>Test connection</em>, the
+Manual / Remote switch, bench sessions, the switch-off. Two rules for the settings of a
+custom connection:</p>
+<ul>
+<li>The app recognises the instrument by <strong>all</strong> its settings kept on this PC (<code>&quot;keep&quot;: &quot;pc&quot;</code>):
+two tests use the same instrument when all of them are equal. Keep on this PC only what says
+which instrument it is, and the rest (a timeout) with the project. Otherwise two tests with
+different timeouts would count as two instruments.</li>
+<li>The <strong>first</strong> of them must always have a value. While it is empty and has no default, the app
+does not know which instrument it is: Configure Equipment shows <code>address not set</code> and a bench
+session leaves the instrument out. Put the address first, with <code>&quot;required&quot;: &quot;remote&quot;</code>: a
+test in Remote then stops before its first step and names the missing setting.</li>
+</ul>
+<p>Whatever the type, <code>create</code> builds the driver and <code>open</code> connects it. For a driver that
+connects in its constructor, write a small class in the pack, <code>src/&lt;pack&gt;/glue.py</code>: it keeps
+the settings when built, and builds the maker's driver in the method <code>open</code> calls. Name it in
+<code>driver</code> (<code>&quot;module&quot;: &quot;&lt;pack&gt;.glue&quot;</code>), with its test <code>tests/test_glue.py</code> (a fake of the maker's
+driver, the declared calls run over it; <code>pack check</code> asks for it). A <code>glue.py</code> and a <code>test_glue.py</code>
+written beside a spec outside the pack are put in the pack by <code>procedo-kit pack scaffold</code> once it
+succeeds, when the pack has none yet (or with <code>--force</code>); after that, edit the pack's own files. <code>open</code>
+and <code>close</code> may be <code>[]</code> when there is nothing to call.</p>
+<h2 id="starting-procedo-kit">Starting procedo-kit</h2>
+<p><code>procedo-kit</code> is the command that checks a pack. It has no window and is not in the Start menu:
+you type it in a Command Prompt (Start menu, <code>cmd</code>). The Windows setup puts it in Procedo's
+installation folder; tell each new Command Prompt where that is, then see that it answers:</p>
+<pre><code>set &quot;PATH=%LOCALAPPDATA%\Programs\Procedo;%PATH%&quot;
+procedo-kit help
+</code></pre>
+<p>When Procedo was installed for all users, the first line is
+<code>set &quot;PATH=%ProgramFiles%\Procedo;%PATH%&quot;</code>. When Procedo runs from its source folder instead, the command is
+in its <code>.venv</code> (<code>.venv\Scripts</code> on Windows, <code>.venv/bin</code> on Linux).</p>
+<h2 id="checking-and-bundling-a-pack">Checking and bundling a pack</h2>
+<p><code>procedo-kit</code> checks a pack while you write it. Go to the folder that holds the pack first, so that its
+name is enough as <code>&lt;pack folder&gt;</code>:</p>
+<pre><code>cd /d &quot;%LOCALAPPDATA%\Procedo\packages\local\capabilities&quot;
+procedo-kit pack check &quot;demoload_pack&quot;
+</code></pre>
+<ul>
+<li><code>procedo-kit pack check &quot;&lt;pack folder&gt;&quot;</code> runs Bundle Conformance's checks on the pack's folder.
+It also checks every form, every example, every worked test procedure and the device declaration.
+It runs each step's driver calls against a stand-in of the driver where it can (nothing connects).
+It ends with <code>PACK CHECK: GREEN</code> or the list of what to fix; a <code>NOTE</code> names what it could
+not check, such as a step whose driver calls it could not run, or left out on purpose: a copy of a
+built-in package (a local LabSCPI) whose <code>package.json</code> says
+<code>&quot;replaces&quot;: {&quot;package&quot;: &quot;labscpi&quot;, &quot;capability&quot;: &quot;labscpi_pack&quot;}</code> is not compared with the built-in
+pack, nor with another copy saying the same. <code>--show-calls</code> prints the
+driver calls each worked test makes, then each line of the worked tests and examples with its sentence in
+each language. It compares the pack with every other pack of the
+package library, so two packs never claim the same equipment type. It also checks that the
+pack's <code>pyproject.toml</code> (its <code>[tool.setuptools.package-data]</code>) puts <code>rules_index.json</code> in the
+pack's wheel, as the bundle build does before it builds the wheel, and that the driver in
+<code>lib/</code> has its own <code>pyproject.toml</code>.</li>
+<li><code>procedo-kit pack rule-docs &quot;&lt;rules folder&gt;&quot;</code> rewrites the generated parts of the rule
+document (the forms table, the examples, the worked test) and its hash in
+<code>rules_index.json</code>. Do not edit between <code>&lt;!-- generated: … --&gt;</code> and <code>&lt;!-- end --&gt;</code>.
+Run it again after every change to the steps, the examples or the worked test:
+<code>pack check</code> says when the rule document is out of date.</li>
+<li><code>procedo-kit pack wording &quot;&lt;pack folder&gt;&quot;</code> adds the model of each missing sentence to the pack's
+<code>wording.&lt;code&gt;.json</code> files; a language code after the folder adds that language (see <em>Sentences for
+exported procedures</em>).</li>
+<li><code>procedo-kit pack show-driver &quot;&lt;driver&gt;&quot; &lt;Class&gt;</code> lists the driver class's methods,
+to sort them into the device declaration and the steps. <code>&lt;driver&gt;</code> is the driver's project
+folder (holding its <code>pyproject.toml</code>), its package folder, or its one <code>.py</code> file. <code>--draft-spec</code>
+adds a draft <code>spec.json</code> for <code>procedo-kit pack scaffold</code> after them.</li>
+<li><code>procedo-kit pack scaffold &quot;&lt;spec.json&gt;&quot;</code> writes the pack from the spec and copies the driver
+its <code>driver_source</code> names into the pack's <code>lib/</code>, whatever its shape: a project folder as it
+is; a package folder (<code>lib/src/&lt;package&gt;/</code>), a one-file driver (<code>lib/demoload.py</code>) or a folder
+of loose <code>.py</code> files (each in <code>lib/</code>) with a <code>lib/pyproject.toml</code> the scaffold writes. It then prints a <code>DRIVER:</code> line: add the libraries
+the driver imports to that file's <code>dependencies</code>, and set <code>driver_source</code> to <code>&quot;lib&quot;</code>.</li>
+<li><code>procedo-kit pack test &quot;&lt;pack folder&gt;&quot;</code> runs the pack's own tests.</li>
+<li><code>procedo-kit pack bundle &quot;&lt;pack folder&gt;&quot; --out &quot;&lt;folder&gt;&quot;</code> builds a bundle holding only
+the engine, this pack and what they need, to try it.</li>
+<li><code>procedo-kit pack shrink &quot;&lt;pack folder&gt;&quot;</code> rewrites a pack written before the engine wrote the
+repeated lines itself (<code>pack check</code> then lists every line to delete): it keeps only the pack's
+own lines, moves the <code>## Meta</code> pin's name to <code>rules_index.json</code> and the imports to <code>pack_api</code>,
+then proves the engine reads the same schema from the new files as from the old ones, and says
+<code>SHRINK: OK</code>. If it cannot prove it before writing, it writes nothing and says what to convert
+by hand (<code>SHRINK: STOPPED</code>). While it writes, a copy of the pack waits beside it, in the hidden
+folder <code>.&lt;pack&gt;.before_shrink</code> (the library does not list it): deleted when all went well; if
+anything fails, the pack is put back from it and the copy is kept, and the message says whether
+the pack is back as it was or which files to copy back from there. Delete the copy before
+running <code>pack shrink</code> again. Run <code>pack check</code> after it.</li>
+</ul>
+<p>Then build the project's bundle in the app: <em>Packages › Library… › Build bundle…</em>, tick the
+pack, and <strong>Import into this project</strong> (see <em>Building a bundle</em> in the <em>Packages and
+bundles</em> topic). <em>Project › Project Configuration… › Bundle › Check Bundle Conformance…</em>
+shows the pack's checks on the project's bundle. A changed pack takes effect only in a bundle
+built after the change.</p>
+<h2 id="trying-it-without-the-instrument">Trying it without the instrument</h2>
+<p>In <strong>Manual</strong>, a test of the load runs with no instrument: Bench asks you for each step and each
+reading. For <strong>Remote</strong>, the AI kit has a simulator that plays the load on this PC:</p>
+<ol>
+<li>The project needs a bundle holding the pack (see above) and a test of the load. In Studio, make a
+new text test (<strong>+ New test…</strong>), replace its text with the pack's worked test,
+<code>src/demoload_pack/rules/2.0.1/examples/demoload_demo.md</code>, and click <strong>Parse + Generate</strong>.</li>
+<li>In the examples folder that <code>procedo-kit help</code> prints, open <code>demoload_driver</code> and double-click
+<code>demoload_simulator.cmd</code>. Leave its window open: it shows each command it receives. (On Linux:
+<code>python3 demoload_simulator.py</code>.)</li>
+<li>In <em>Bench › Configure Equipment…</em>, give DEMOLOAD1 the address
+<code>TCPIP0::127.0.0.1::5025::SOCKET</code>. <em>Test connection</em> answers <code>DemoLoad,DL-1,000123,1.0</code>.</li>
+<li>Run the test in <strong>📶 Remote</strong>. The simulator behaves as a load wired to a 12 V supply: at 1 A it
+reads 0.998 A and 11.995 V. At the end its window shows <code>INP OFF</code>.</li>
+</ol>
+<p>Close the simulator's window when you are done.</p>
+<p>The AI kit's instrument skill (<code>ai_kit/skills/add-instrument/</code>) writes a pack from a driver
+for you, from a short spec, and runs these checks.</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware test automation and documentation | Procedo</title>
+<meta name="description" content="Write tests for lab instruments, run them with manual or remote control, and generate procedures and reports from your tests.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="documentation.html">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><section class="hero wrap split">
+  <div>
+    <h1>Focus on the test.<br><span>Procedo handles the rest.</span></h1>
+    <p>You define the test logic. Procedo generates the code, runs the test on your bench and documents the results.</p>
+    <a class="btn" href="example.html">See an example</a>
+    <a class="under" href="help-instrument_packs.html">Explore instrument packs</a>
+  </div>
+  <a class="player" href="assets/tour.mp4" data-video aria-label="Watch the product tour, 2 minutes 36 seconds, simulated measurements">
+    <img src="assets/workflow.svg" alt="Write the test, generate a procedure for review, then run the test to produce a report.">
+    <span><i></i>Watch the product tour<small>2:36</small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9V2H9 M15 2H22V9 M2 15V22H9 M15 22H22V15"/></svg></span>
+  </a>
+</section>
+<dialog id="tour" aria-label="Product tour">
+  <div><strong>Procedo product tour</strong><form method="dialog"><button autofocus>Close</button></form></div>
+  <video controls playsinline preload="none" src="assets/tour.mp4" aria-label="The Procedo workflow from writing a test to reviewing its report, using a simulated bench">
+    <track kind="captions" srclang="en" label="English" src="assets/tour.en.vtt">
+  </video>
+  <a href="example.html">Read the illustrated walkthrough</a>
+</dialog>
+<section class="tint"><div class="wrap split development">
+ <div><div class="eyebrow">Test development</div>
+ <h2>Write a test in a few readable steps</h2>
+ <p>Describe what to set, where to measure and which limits to check. Procedo helps you complete each step as you type and generates the code that controls your instruments.</p>
+ <p>You can try each step on your bench while you write the test.</p>
+ <a href="lesson-02.html">Write your first test</a></div>
+ <figure><img src="assets/studio.png" width="956" height="534" loading="lazy" alt="Four steps in the editor set the supply to 28 V, switch it on, measure VIN and switch it off."><figcaption>Input voltage check in Procedo Studio</figcaption></figure>
+</div></section>
+<section class="wrap split hardware">
+ <img src="assets/instruments.png" alt="Lab instruments and a board under test" loading="lazy">
+ <div><div class="eyebrow">Lab equipment</div>
+ <h2>Run the same test on different benches</h2>
+ <p>Choose manual or remote control for each instrument. If your power supply has no remote interface, Procedo prompts you to set it to 28 V by hand, then takes the reading from the multimeter automatically.</p>
+ <p>Procedo supports custom operator instructions and Python functions alongside instrument commands.</p>
+ <hr><h3>Effortless hardware integration with AI</h3>
+ <p>Give your AI assistant the Python driver for your instrument or custom controller and describe the actions you need. Procedo’s Add Instrument skill builds and checks the instrument pack for you.</p>
+ <a href="lesson-21.html">Explore the Procedo AI Kit</a></div>
+</section>
+<section class="tint"><div class="wrap split docs">
+ <div><div class="eyebrow">Test documentation</div>
+ <h2>Your test is the source of your documentation</h2>
+ <p>When a test changes, regenerate the procedure for review. Procedo updates the steps and limits while keeping your scope, references and revision history.</p>
+ <p>Each report records the measurements and limits from the test run. Use your own templates for both procedures and reports.</p>
+ <a href="lesson-24.html">Explore documentation templates</a></div>
+ <img src="assets/documents.svg" loading="lazy" alt="A procedure for review and a test report">
+</div></section>
+<section class="finish"><div class="wrap"><h2>Try the input voltage example</h2>
+<p>Follow the same board from the first measurement to the final report.</p>
+<div class="actions"><a class="btn" href="example.html#write">Write the test</a><a class="btn white" href="example.html#run">Run the test</a></div></div></section>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

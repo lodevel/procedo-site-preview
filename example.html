@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input voltage check | Procedo</title>
+<meta name="description" content="Try a simulated input voltage measurement and inspect the resulting procedure and report.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap inner">
+<div class="eyebrow">Worked example</div><h1>Input voltage check</h1>
+<p class="lead">Can a board supplied with 28 V keep its input voltage between 27.5 V and 28.5 V? Follow one simulated run on board SN0042.</p>
+<nav class="jump" aria-label="In this example"><a href="#write">Write the test</a><a href="#review">Review the procedure</a><a href="#run">Run the test</a><a href="#report">Inspect the report</a></nav>
+<section id="write" class="pair"><div><h2>Write the test</h2><p>The power supply is PSU1. The multimeter is DMM1. Store the voltage at VIN as <code>{Vin}</code> and give it an acceptable range under <strong>Expected</strong>.</p><p>In the visual editor, the same steps appear as boxes. Switch to text to see the sequence shown here.</p><a href="lesson-02.html">Learn to write a test</a></div><img src="assets/studio.png" alt="The four-step voltage test in Studio"></section>
+<section id="review" class="pair"><div><h2>Review the procedure</h2><p>Before running anything, choose <strong>Project › Export Procedures</strong>. The reviewer can check the equipment, the order of the steps and the acceptance limits.</p><p>When the test changes, generate a fresh copy with the same template and saved document details.</p><a href="examples/procedure.md" download>Download the sample procedure</a></div><div class="paper"><h2>Test Procedures Summary</h2>
+<h3>1. Input voltage check</h3>
+<p><strong>Requirement:</strong> PWR-01</p>
+<p>Check the input voltage on the AX-2210 board.</p>
+<h4>Equipment</h4>
+<ul>
+<li>PSU1 (psu) — CH1: max 28.0 V</li>
+<li>DMM1 (dmm)</li>
+</ul>
+<h4>Steps</h4>
+<ol>
+<li>Set PSU1, channel 1, to 28 V.</li>
+<li>Switch on the output of PSU1, channel 1.</li>
+<li>Measure the DC voltage at VIN with DMM1.</li>
+<li>Switch off the output of PSU1, channel 1.</li>
+</ol>
+<h4>Success Conditions</h4>
+<ul>
+<li>The input voltage must be between 27.5 V and 28.5 V.</li>
+</ul>
+</div></section>
+<section id="run" class="pair"><div><h2>Run the test</h2><p>Move the simulated reading to see how the limits determine the verdict. Both endpoints are included.</p><p>On a bench, configure each instrument for manual or remote control and select the board and operator.</p><a href="lesson-04.html">Learn to run tests</a></div>
+<div class="meter"><label for="reading">Simulated meter reading</label><div><output id="volts" for="reading">28.02 V</output><strong id="verdict" aria-live="polite">PASS</strong></div><input type="range" min="27" max="29" value="28.02" step=".01" id="reading"><div class="scale"><span>27 V</span><span>27.5 V</span><span>28 V</span><span>28.5 V</span><span>29 V</span></div><button id="reset">Reset to 28.02 V</button></div></section>
+<section id="report" class="pair"><div><h2>Inspect the report</h2><p>The sample report records the original 28.02 V reading. Changing the slider leaves that record intact. Open the report and expand <strong>Input voltage check</strong> to see the measured value alongside the limits.</p><a href="examples/report.html" class="btn">Open the sample report</a></div>
+<div><h3>What if the limits change?</h3><p>Suppose the new range is 27.8 V to 28.2 V. Update the test once and regenerate the procedure. The earlier report still shows the original limits of 27.5 V and 28.5 V.</p><a href="help-reports.html">Read about reports and evidence</a></div></section>
+</div>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

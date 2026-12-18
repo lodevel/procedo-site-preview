@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports and evidence | Procedo</title>
+<meta name="description" content="Find a board’s results, generate reports and manage evidence.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-results-and-reports-are-kept">Where results and reports are kept</a><a href="#generate-report">Generate Report</a><a href="#view-reports">View Reports</a><a href="#search-results">Search Results</a><a href="#waiting-uploads">Waiting Uploads</a><a href="#evidence-trash">Evidence Trash</a><a href="#choosing-the-report-template">Choosing the report template</a><a href="#what-the-report-shows">What the report shows</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Reports and evidence</h1><p>This page covers generating HTML test reports, browsing them, searching results
+across projects, and the uploads that wait on this PC before they reach the
+evidence folder.</p>
+<h2 id="where-results-and-reports-are-kept">Where results and reports are kept</h2>
+<p>Every result, report and export of a project goes into the project's <strong>evidence
+folder</strong> (set on the <em>Evidence</em> page of <strong>Project › Project Configuration…</strong>; see
+the <a href="help-project_structure.html">Project structure</a> topic). Inside it, each board (the <strong>Part number</strong>,
+<strong>Revision</strong> and <strong>Serial</strong> chosen in the header) has its own folder, <code>&lt;board&gt;</code>:
+<code>&lt;serial&gt;</code> for a board with no part number, <code>parts/&lt;part number&gt;/&lt;revision&gt;/&lt;serial&gt;</code>
+for any other (<code>_none</code> for no revision). A character a folder name cannot hold, and <code>%</code>,
+is written <code>%</code> and its code there (<code>21:0042/7</code> is <code>21%3A0042%2F7</code>); Bench shows every
+name as typed.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where in the evidence folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A test's runs</td>
+<td><code>&lt;board&gt;/results/&lt;test id&gt;/runs/&lt;run&gt;/</code> (the run's results file, its pictures and other files); <code>&lt;test id&gt;</code> is the test's hidden id from its <code>test.json</code>, so a renamed test keeps its runs</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td><code>&lt;board&gt;/reports/&lt;name&gt;.json</code>, the report's data, with <code>&lt;name&gt;.html</code>, its page</td>
+</tr>
+<tr>
+<td>The board's report draft</td>
+<td><code>&lt;board&gt;/reports/&lt;serial&gt;.draft.json</code></td>
+</tr>
+<tr>
+<td>Procedure exports (Word, Markdown)</td>
+<td><code>exports/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Bench names a board as <code>AX-2210 rev B · SN0042</code>, or by its serial alone when it has
+no part number and no revision.</p>
+<p>A run's PNG pictures are saved compressed, without losing any detail: some instruments
+write their screenshots uncompressed (about 1.8 MB for a 1024×600 scope capture), and the
+run keeps each one, under its own name, as a file many times smaller. This is done for every
+storage (a folder or a server) when the run is saved.</p>
+<p>Running a test again adds a new run folder; earlier runs are kept, nothing is
+moved or archived. The test's current result is its newest run, unless an earlier
+run is set as current (see the <em>Test execution and results</em> topic).</p>
+<p>A run, report or comment is written on this PC first and then uploaded to the
+evidence folder (see <a href="#waiting-uploads">Waiting Uploads</a>).</p>
+<p><strong>File › Export Project to Zip…</strong> with <strong>Include results</strong> carries every report's record, and its
+page when there is one, with the runs still waiting on this PC (see the <a href="help-project_structure.html">Project structure</a>
+topic, <em>Export Project to Zip</em>).</p>
+<h2 id="generate-report">Generate Report</h2>
+<p><strong>Reports › Generate Report…</strong> (or the <strong>Generate report</strong> button in the header)
+opens the <em>Generate Report</em> window for the <strong>checked</strong> tests; when no test is
+checked, for the highlighted test (the one <strong>Run interactively</strong> runs), so a test
+just run from the selection can be reported. It is available when one of those
+tests has a result. Before it opens, Bench checks that
+an operator is chosen and that a <strong>Serial</strong> is entered (or <em>No serial</em> picked) in the
+header. On a web server that lists its users, the report shows the operator's name, not the
+login name the runs record.
+Checked tests without a result appear in the report as SKIP.</p>
+<p>The window shows &quot;Generate report · N tests run on &lt;board&gt;&quot; (the whole board, such
+as <code>AX-2210 rev B · SN0042</code>; &quot;1 test run&quot; for one): the <strong>Report</strong> form on the left, an
+editable preview of the report on the right. Its top says the board's lot, the work order and
+the project's own fields as the report will; what you type in the form shows there when the
+preview is drawn again. The preview is drawn before the window
+opens (and again when a save or <strong>Use mine</strong> changes what it shows); with many tests this
+takes a few seconds, and a small window says <em>Drawing the preview…</em> meanwhile. The window
+behind it (Bench at the first opening, the report window after a save) keeps painting, and
+takes no click until the preview is drawn.</p>
+<p>Bench reads each test's latest run ahead, in the background, once the board's results
+are in the tests list: its results, what it ran and its comments and verdicts (kept in
+memory, up to 50 MB) and its pictures (kept on this PC with the copies of runs on a shared
+folder or a server, up to 200 MB in all, those used longest ago going first).
+<strong>Generate report</strong> then reads and prepares only what was not done ahead yet, so it opens
+and writes sooner. The comments, verdicts and report draft are always read again as they
+are at that moment: the comments read ahead only let a run's report in Test details show
+them at once (see the <a href="help-test_execution.html">Test Execution &amp; Results</a> topic). What was read ahead is dropped when
+you pick another board, press F5, open another project, or a new run of the board arrives;
+it is read ahead again.</p>
+<h3 id="the-report-form">The Report form</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Board</strong></td>
+<td>Board name printed in the report; defaults to the project's name, editable</td>
+</tr>
+<tr>
+<td><strong>Serial</strong></td>
+<td>The header's Serial, read-only</td>
+</tr>
+<tr>
+<td><strong>Lot</strong></td>
+<td>The board's lot, read-only; shown when it has one</td>
+</tr>
+<tr>
+<td><strong>Work order</strong> and the project's own fields</td>
+<td>Those the project asks <em>In the report</em> (<strong>Project Configuration… › Run fields</strong>); each one filled is printed at the top of the built-in report</td>
+</tr>
+<tr>
+<td><strong>Scenario</strong></td>
+<td>Shown when a scenario is selected</td>
+</tr>
+<tr>
+<td><strong>File name</strong></td>
+<td>Built from board, serial, scenario and the time (<code>&lt;board&gt;_&lt;serial&gt;_&lt;scenario&gt;_test_report_&lt;YYYYMMDD_HHMMSS&gt;</code>, e.g. <code>AX-2210_revA_SN-0001_test_report_20261209_101500</code>); never a space: the revision is joined as <code>revA</code>, and any other space, or a character a file name cannot hold, becomes <code>_</code>; rebuilt when you change Board; editable</td>
+</tr>
+<tr>
+<td><strong>Folder</strong></td>
+<td>The board's <code>reports</code> folder in the evidence folder; fixed (its <strong>Browse…</strong> is greyed)</td>
+</tr>
+<tr>
+<td><strong>Template</strong></td>
+<td><strong>Browse…</strong> picks another <code>.html</code> template for this report only; <strong>Clear</strong> goes back to the project's template</td>
+</tr>
+</tbody>
+</table></div>
+<p>The template picked with <strong>Browse…</strong> is used for the generated report; the
+preview always uses the project's report template.</p>
+<h3 id="comments-and-verdict-overrides">Comments and verdict overrides</h3>
+<p>The preview is editable: &quot;Click a value or a comment in the preview to correct
+it; the draft is kept with the run.&quot;</p>
+<ul>
+<li><strong>Comments</strong>: click a comment field (placeholder &quot;Add comment...&quot;) and type.
+There is one for the whole report, one per test and one per Expected row.</li>
+<li><strong>Verdict overrides</strong>: use the drop-down beside a verdict to change it (the
+overall verdict, a test's, or an Expected row's). An overridden verdict is shown
+with an asterisk, e.g. <strong>PASS*</strong>, so reviewers can tell it from the automatic
+one. The overall verdict follows the tests' verdicts as you change them, unless you
+picked it yourself.</li>
+</ul>
+<p>How a template provides these fields is described in the <em>HTML report keywords</em>
+topic.</p>
+<h3 id="buttons">Buttons</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reset draft</strong></td>
+<td>Puts every verdict back to its original value and clears all comments</td>
+</tr>
+<tr>
+<td><strong>Save draft</strong></td>
+<td>Saves comments, overrides and the form, then closes without generating</td>
+</tr>
+<tr>
+<td><strong>Cancel</strong></td>
+<td>Closes without generating or saving</td>
+</tr>
+<tr>
+<td><strong>Generate report</strong></td>
+<td>Writes the report's data (<code>.json</code>) and its page (<code>.html</code>), then opens the page in your browser</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reset draft</strong> and <strong>Save draft</strong> are under the preview; <strong>Cancel</strong> and
+<strong>Generate report</strong> are at the bottom of the window.</p>
+<p>After <strong>Generate report</strong>, a <em>Report saved</em> message gives the file names and
+says the report is saved as evidence of the board and listed in the Report
+Browser. If the evidence folder cannot be reached, the report is kept on this PC
+and uploaded when the folder answers.</p>
+<h3 id="when-what-a-run-ran-cannot-be-read">When what a run ran cannot be read</h3>
+<p>A run on a draft keeps the documents it ran with. When Bench cannot read them (the
+folder holding the run does not answer, or one of those files is missing or damaged),
+it asks before the Generate Report window opens: <em>Some runs could not be read</em> names
+each such test with its run's date and why (at most eight, then &quot;…and N more&quot;).</p>
+<ul>
+<li><strong>Make the report anyway</strong> opens the window. Those tests show their procedure as
+the test is now, and the amber line under the test says so: &quot;This run used a draft,
+not a released version. Its procedure could not be read (<em>why</em>): the steps are
+shown as the test is now.&quot; The line is in the report's page and its data, so a page
+drawn again shows it too.</li>
+<li><strong>Cancel</strong> is the default button (Enter and Escape choose it): nothing is written
+and no draft is changed.</li>
+</ul>
+<p><strong>Generate report</strong> reads again the runs whose procedure could not be read. A test that
+reads fine by then shows the procedure it ran, with no such line. A run already read
+(when the window opened, or read ahead) is reported as it was read: it is not read
+again. A test that cannot be read only now is asked about the same way before the report
+is written (<strong>Cancel</strong> there writes no report; the draft is saved as with any <strong>Generate
+report</strong>). Tests you already accepted are not asked about again.</p>
+<h3 id="drafts">Drafts</h3>
+<ul>
+<li><strong>Save draft</strong> stores each test's and each Expected row's comments and verdict
+overrides with that test's run (the same notes the <em>Test Details</em> window edits,
+with the operator's name), and the report-level part (report comment, overall
+override, board name, template) as the board's draft in its <code>reports</code> folder.</li>
+<li>When the Generate Report window opens again, the draft and the runs' notes are
+loaded: comments and overrides reappear, and the board name and template are
+restored.</li>
+<li>Generating a report saves the same draft, so the next report keeps it.</li>
+<li><strong>Reset draft</strong> clears all changes in the preview (save or generate to keep that).</li>
+</ul>
+<h2 id="view-reports">View Reports</h2>
+<p><strong>Reports › View Reports…</strong> (or the <strong>View reports</strong> button in the header) opens
+the <em>Report Browser</em> for the open project, on the board chosen in the header.</p>
+<ul>
+<li><strong>BOARDS</strong> (left): one card per board, grouped under a heading per part number
+(&quot;AX-2210 · 3 boards&quot;), the part numbers in order, then <strong>No part number</strong> last.
+Inside a group a card reads <code>rev B · SN0042</code> (the part number is in the heading),
+with the board's latest report's verdict, date (in this PC's local time), scenario and
+operator (on a web server that lists its users, by the user's name).
+The reports made with <em>No serial</em> have their own card, <em>No serial</em>, in italics. Click a
+board to list its reports.</li>
+<li><strong>REPORTS OF &lt;board&gt;</strong> (middle): the board's reports, newest first, with
+<strong>Filename</strong>, <strong>Date / Time</strong> (in this PC's local time) and <strong>Verdict</strong>. A report still
+waiting to be uploaded is listed as &quot;(pending upload)&quot; and opens from this PC's copy.</li>
+<li><strong>Preview</strong> (right): the selected report; the newest one is shown at once.</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open in browser</strong></td>
+<td>Opens the selected report in your default browser (double-click does the same)</td>
+</tr>
+<tr>
+<td><strong>Open folder</strong></td>
+<td>Opens the board's reports folder</td>
+</tr>
+<tr>
+<td><strong>Save a copy…</strong></td>
+<td>Saves the selected report's page where you choose, its pictures inside: one file to keep or to send. The report itself stays where it is</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Moves the selected report (its data and its page) to the evidence trash, with the reason you type (greyed for a report not uploaded yet; greyed on a web server without a trash to put it in, its tooltip saying &quot;This server does not offer deleting results.&quot;)</td>
+</tr>
+<tr>
+<td><strong>Close</strong></td>
+<td>Closes the browser</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the evidence folder is offline, a banner says &quot;Evidence store offline —
+showing only what is already known.&quot; A row that could not be checked against the
+evidence folder is greyed, with the reason in its tooltip. A failed load offers
+<strong>Retry</strong> or <strong>Open settings…</strong>.</p>
+<h3 id="a-report-is-its-data-its-page-is-drawn-from-it">A report is its data; its page is drawn from it</h3>
+<p>A report's <code>.json</code> is the report itself: its details (generation time, scenario,
+operator as recorded and as the page names them, board, serial, part number, revision,
+lot, work order and fields, overall verdict), the test data with the run each test's
+results come from, how the tests are grouped, the comments and verdict overrides with
+who set each, the terminal output, and the template the page was drawn with (its name
+and exact version). It names no folder of the PC that made it. The <code>.html</code> page is
+drawn from that data alone: an export of it. The generation time is recorded in UTC,
+as a run's time is (<code>&quot;generated&quot;: &quot;2026-09-20T23:30:00Z&quot;</code>), so every evidence storage
+holds and searches the same moment; the Report Browser and Search Results show it in
+this PC's local time (<code>2026-09-21 01:30:00</code> in Paris), and the page itself in the time
+of the PC that made it, on every PC. A reading that is no number is written
+<code>{&quot;$numberDouble&quot;: &quot;NaN&quot;}</code> (or <code>&quot;Infinity&quot;</code>, <code>&quot;-Infinity&quot;</code>) in a report's <code>.json</code>, so
+every storage and server takes it, and Bench reads it back as that value.</p>
+<p>A web server may keep a report's data without its page, and a report moved off such a
+server onto a folder is its data alone there: every storage lists a report by its data.
+When you open a report whose page is not there (the preview, <strong>Open in browser</strong>,
+<em>Search Results</em>), Bench draws the page again from its data, once per session; the
+results are the report's own:</p>
+<ul>
+<li><strong>With its own template</strong> (the same name and version, found on this PC or in the
+library on your server; taken from the server for this session only, so the templates
+your projects use never change): a grey line over the preview says &quot;Drawn again from
+the report's data, with its own template (Standard report 1.2).&quot;</li>
+<li><strong>When its template is no longer here</strong> (another version of it does not count), the
+project's current template draws it (in <em>Search Results</em>, for a project that is not
+open: this app's template). An amber line over the preview says &quot;⚠ Its template,
+Standard report 1.2, is no longer here. Drawn with the project's template, Standard
+report 2.0: the results are the report's own, the layout may differ.&quot;, and a banner
+at the top of the page itself, which stays with the page wherever it goes, says
+&quot;Drawn again on 2026-07-02 with Standard report 2.0; issued on 2026-03-14 with
+Standard report 1.2.&quot;</li>
+<li><strong>Pictures</strong> are never copied into a report: they are read from the runs. A picture
+whose run was deleted since shows &quot;Picture not available: its run was deleted.&quot; and
+its file name; one that is not in its run shows &quot;File missing: … (not found)&quot;.</li>
+<li><strong>A report whose data is incomplete</strong> is not drawn: the preview says so in a sentence.</li>
+</ul>
+<p><em>Search Results</em> says the same, in the same line, on its status line when it opens such
+a report.</p>
+<h2 id="search-results">Search Results</h2>
+<p><strong>Reports › Search Results…</strong> opens <em>Search results</em>, a search over the results
+and reports of <strong>every project this PC has opened, wherever its evidence is
+kept</strong>: a folder on this PC or a share, a database, a web server, or a folder on
+an FTPS or SFTP server. No project needs to be open, and the window stays open
+beside the main window. Every storage answers the same search with the same rows
+in the same order.</p>
+<p>Filters, along the top:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Projects</strong></td>
+<td>Which projects to search; the open project is ticked. A folder project shows its folder; a project on a server shows its server, as <em>Settings ▸ Server</em> names it (<code>Database (PostgreSQL) — db.lab.local:5432/procedo</code>, a web server's address, an FTPS or SFTP server and its folder). A project that cannot be searched is greyed with the reason: &quot;folder not found&quot; (a moment after the window opens, once the folder was checked), or &quot;no sign-in on this PC for …&quot; for a server this PC has no sign-in for (add it in <em>Settings ▸ Server</em>, or <em>Settings ▸ Database</em> for a database), or &quot;Test server does not offer search&quot; for a web server that offers no search (once Bench has asked the server what it offers: at once when it knows, else a moment after the window opens)</td>
+</tr>
+<tr>
+<td><strong>Part number</strong></td>
+<td>One part number, upper or lower case alike. Blank (&quot;any&quot;) for all</td>
+</tr>
+<tr>
+<td><strong>Board</strong></td>
+<td>A serial alone (<code>SN0042</code>) finds every board with that serial, whatever its part number; the whole board, as the <strong>Board</strong> column shows it (<code>AX-2210 rev B · SN0042</code>), finds just that board. Upper or lower case alike. Blank (&quot;any&quot;) for all</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>One test, by its name, upper or lower case alike; blank for all. A measurement is searched inside this test (below)</td>
+</tr>
+<tr>
+<td><strong>Verdict</strong></td>
+<td>Any, PASS or FAIL</td>
+</tr>
+<tr>
+<td><strong>From</strong> / <strong>To</strong></td>
+<td>Tick to limit the date range. The dates are days of your PC's calendar: <em>From</em> 21 Nov starts at midnight on the 21st, your local time, and <em>To</em> takes in the whole of its day</td>
+</tr>
+</tbody>
+</table></div>
+<p>A second line holds what a run records beyond its row:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operator</strong></td>
+<td>One operator's name, upper or lower case alike. Every storage answers it. On a web server that lists its users, its user's name or login both find that user's runs (it proposes the names too); elsewhere the name as the runs recorded it</td>
+</tr>
+<tr>
+<td><strong>Bench</strong></td>
+<td>A list: <em>Any</em>, then each bench known, as <code>BENCH-07 · 3fa9c2d1</code> (the ID is what the <strong>Machine</strong> column shows; a bench known only from a folder shows its ID alone). Every storage answers it. A web server that does not list its benches is said in the line (&quot;Bench: Test server does not list its benches.&quot;), and the list is greyed while every ticked project is on such a server</td>
+</tr>
+<tr>
+<td><strong>Measurement … between … and …</strong></td>
+<td>A reading's name, upper or lower case alike, then a number for each bound. Either bound may stay empty, and both ends are included: a run is found when one of its readings of that name is in the range. The name alone finds every run of the test that recorded it. A true / false reading, a list or a table (a curve) has no number: its name finds it, a range never does. Once the name is one of the test's readings, its unit shows after the range</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A measurement is searched inside one test.</strong> A test names its readings by their
+number (<code>{1}</code>, <code>{2}</code>…), so <code>{1}</code> exists in almost every test and means something
+different in each. The Measurement box and its bounds stay greyed until the
+<strong>Test</strong> filter holds a test (&quot;Pick a test first: a reading's name ({1}, {2}…) only
+means something inside one test&quot;); clearing the test clears them. They are greyed
+too while no ticked project is in a database or on a web server (&quot;Only a project
+in a database or on a web server records measurements: tick one in Projects&quot;), and
+what you typed stays.</p>
+<p><strong>These three find runs only, never reports</strong>: a report records none of them.
+<strong>Filling in Measurement also leaves out the other projects</strong> (a folder, FTPS,
+SFTP): their search index records no reading.</p>
+<p><strong>Suggestions.</strong> Each box proposes what the projects' storages hold, read from
+each storage when the window opens: the part numbers, the boards, the tests, the
+operators and the benches, complete, not only what earlier searches found. Once a
+test is picked, the Measurement box proposes that test's readings, each with its
+unit (a database and a web server record them; a folder, FTPS and SFTP offer none).
+Type to narrow a list: the boxes keep the entries that contain what you typed,
+upper or lower case alike. While the suggestions come in, the filter line shows
+<em>Loading suggestions…</em>. On FTPS and SFTP the search index is fetched from where
+this PC's copy ends (see below). A web server proposes its project's tests (the
+tests it holds) rather than the names runs recorded. A web server may not offer some of
+these lists (its tests, its operators, its benches, a test's readings): that box then
+proposes nothing from it, and you can still type in it. A storage that cannot be
+reached within 30 s is one red sentence under the table, for example <em>Cannot
+reach https://evidence.lab.local/: no answer in 30 s — suggestions from
+PSU-Board-AX2210 are missing.</em></p>
+<p>Click <strong>Search</strong>. While it runs, the line under the table shows <em>Searching…</em>, and,
+when a server is asked, the seconds so far and that each server gives up at 30 s.
+The list appears once every project has answered. Each row is a report or a run:
+<strong>Project</strong>, <strong>Board</strong>, <strong>Test</strong>, <strong>Kind</strong> (report or run), <strong>Name / Run</strong>,
+<strong>Ended</strong> (in this PC's local time), <strong>Verdict</strong>, <strong>Machine</strong> (the PC that
+made it). Pointing at a <strong>Project</strong> cell shows where it is kept: its folder or its
+server. Rows are the newest first.</p>
+<p>The line under the table counts the results and the projects searched (and how
+many could not be reached), and how many projects a measurement left out. <strong>At most the newest 500 rows are shown</strong>, whichever storages they come from:
+when there are more, the line says &quot;Showing the newest 500 — narrow the search to
+see the rest&quot;.</p>
+<p><strong>A server that does not answer</strong> (within 30 s) or refuses: the other projects'
+results are still listed, and one red sentence per server under the line says
+what happened and which projects are missing, for example <em>Cannot reach
+db.lab.local:5432: no answer in 30 s — PSU-Board-AX2210 is not in this list.</em>
+<strong>Test sign-in</strong> in <em>Settings ▸ Server</em> (or <em>Settings ▸ Database</em>) says what to do
+about it.</p>
+<p>On an FTPS or SFTP server the search reads the project's search index there. This
+PC keeps a copy of it, so the next search fetches only what was added since; a
+copy that no longer matches the server is fetched again whole.</p>
+<p><strong>Double-click</strong> a row: a report opens in your browser, a run opens its folder. A
+row from a server is first fetched to this PC (<em>Opening…</em>): that run or report
+only. A row deleted or moved meanwhile says &quot;Not found: …&quot;.
+The search reads what has reached the evidence storage; results still waiting on
+this PC to be uploaded are not found. The Part number, Board and Test you last
+searched for are remembered; Operator, Bench and Measurement are forgotten when
+the window closes.</p>
+<h2 id="waiting-uploads">Waiting Uploads</h2>
+<p>Runs, reports, exports and comments are written on this PC first, then uploaded
+to the project's evidence folder. <strong>Reports › Waiting Uploads…</strong> opens <em>Waiting
+uploads</em> (&quot;Kept on this PC until their evidence folder takes them.&quot;): everything,
+for every project, that has not reached its evidence folder yet. No project needs
+to be open. The footer line of the main window (&quot;1 run pending upload&quot;, in amber;
+in red when an upload was set aside, &quot;…, 1 set aside&quot;) opens the same window; its tooltip
+says why the last upload did not go.</p>
+<p><strong>When uploads happen</strong>: right after each write. When an upload fails (the folder
+does not answer), it is tried again after 1, 2, 4, 8, 15 and 30 minutes, then
+every hour. An evidence folder that does not answer (a shared folder or a server that
+is down, or too slow) or is not there (a share not connected) is a wait, not an error:
+the log notes it as a warning, and the footer's red <strong>1 error: see the log</strong> does not
+show for it. A refusal is an error. A new result, opening the project, or <strong>Retry now</strong> starts that over.
+Nothing is uploaded while no project is open (the window then says &quot;sent when a
+project is opened&quot;). An upload the evidence folder refused is <strong>set aside</strong>: it is
+not tried again until you click <strong>Retry now</strong>. So is a run or a comment that names no
+test id: it is never uploaded, since its test could not be told, and it stays on this
+PC, listed here with that reason.</p>
+<p>At the top: <strong>This project</strong> / <strong>All projects</strong>, <strong>Show set-aside items</strong>, and a
+search field (project, test, board, error).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project</td>
+<td>The project it belongs to</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>The test, as the run recorded its name, or a report's or export's file name (a set-aside upload is marked &quot;set aside&quot;)</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>The board (<code>AX-2210 rev B · SN0042</code>, or the serial alone)</td>
+</tr>
+<tr>
+<td>Kind</td>
+<td>run, artifact (a report or an export) or comment</td>
+</tr>
+<tr>
+<td>Waiting for</td>
+<td>Where it goes: a folder, a server by its address and the folder on it, or a database by its address (<code>Database (PostgreSQL) — db.lab.local:5432/procedo</code>)</td>
+</tr>
+<tr>
+<td>Attempts</td>
+<td>Failed attempts since the last upload that worked</td>
+</tr>
+<tr>
+<td>Last error</td>
+<td>Why the last attempt failed (for a set-aside item: why it was refused)</td>
+</tr>
+<tr>
+<td>Next attempt</td>
+<td>When it is tried again</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>Details</strong> card shows the selected upload's project folder, destination,
+queue time, attempts, last error and files.
+A value cut short in the list (&quot;…&quot;) shows in full when you hover over it; the
+<strong>Details</strong> card also shows the whole last error.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Retry now</strong></td>
+<td>Tries the selected uploads at once; a set-aside one goes back in the queue</td>
+</tr>
+<tr>
+<td><strong>Send elsewhere…</strong></td>
+<td>Sends the selected uploads to another folder, to a folder on one of this PC's servers (picked by name), or to the database set in <strong>File › Settings… › Database</strong>. Another project's folder is refused; an empty folder is asked about first (&quot;Use it and send&quot;), for one project's uploads at a time. A database files each upload under its own project, so it takes them without asking</td>
+</tr>
+<tr>
+<td><strong>Export to a folder…</strong></td>
+<td>Copies the selected uploads to a folder you pick; they stay in the queue</td>
+</tr>
+<tr>
+<td><strong>Show in Explorer</strong></td>
+<td>Opens the selected upload's files</td>
+</tr>
+<tr>
+<td><strong>Copy details</strong></td>
+<td>Copies the selected uploads' details to the clipboard (the board as &quot;Board:&quot;)</td>
+</tr>
+<tr>
+<td><strong>Delete…</strong></td>
+<td>Deletes the selected uploads. They exist only on this PC, so this asks first and offers <strong>Export first…</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The waiting uploads are kept in <code>%LOCALAPPDATA%\Procedo\outbox</code>. Closing a project
+or quitting with uploads still waiting asks first (<em>Evidence not uploaded</em>):
+<strong>Wait for upload</strong>, close or quit anyway (the uploads stay on this PC and go
+later), or <strong>Cancel</strong>. When what waits could not be counted, the same question is
+asked, saying <em>Could not check what waits to be uploaded</em>. A board's lot or fields
+saved at <strong>▶ Run</strong> are put in that queue first; quitting while they are still being
+written there, the footer says <em>Saving the board's fields… Bench closes when it is
+written</em>, and Bench closes on its own once they are.</p>
+<h2 id="evidence-trash">Evidence Trash</h2>
+<p><strong>Reports ▸ Evidence Trash…</strong> lists the runs and reports of the open project that
+were deleted. On a web server that has no trash (it does not offer deleting, restoring and
+purging, or no search of deleted runs), the menu item is greyed, its tooltip saying &quot;This
+server has no trash.&quot; A delete never destroys anything: it moves the run or the report into
+the evidence folder's <code>.trash</code>, with a record of the reason (asked at the delete),
+who deleted it and on which PC. After 90 days it is removed for good.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deleted</td>
+<td>When, in local time</td>
+</tr>
+<tr>
+<td>By</td>
+<td>The operator, and the PC</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>What was typed at the delete</td>
+</tr>
+<tr>
+<td>What</td>
+<td>The run (its time) or the report (its name)</td>
+</tr>
+<tr>
+<td>Board · test</td>
+<td>The board (<code>AX-2210 rev B · SN0042</code>, or the serial alone), and the test of a run</td>
+</tr>
+<tr>
+<td>Gone for good</td>
+<td>The day it is removed for good</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Restore</strong></td>
+<td>Puts it back in History. Refused when something is at its place again. A run that was Current becomes Current again only when no newer run took its place. Greyed on a web server without a trash (&quot;This server does not offer deleting results.&quot;)</td>
+</tr>
+<tr>
+<td><strong>Show in Explorer</strong></td>
+<td>Opens the deleted files (an evidence folder on a disk or a share only)</td>
+</tr>
+<tr>
+<td><strong>Copy details</strong></td>
+<td>Copies the deletion's details to the clipboard (&quot;Board · test:&quot;, or &quot;Board:&quot; for a report)</td>
+</tr>
+<tr>
+<td><strong>Delete for good…</strong></td>
+<td>Removes it now, after confirmation; it cannot be restored afterwards. Greyed on a web server without a trash (&quot;This server has no trash.&quot;)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The trash travels with the evidence when it is moved (<strong>Project › Project Configuration… ›
+Evidence › Move evidence…</strong>; see <em>Where it is set</em> in the <a href="help-project_structure.html">Project Structure</a> topic): a
+deletion is a deletion at the new place, with its reason, who and when. Moved onto a web
+server, the evidence lands as it was, written as this PC's account for that server (it needs
+the right to move data in, which the server's administrator gives). A web server that does not
+offer moving data in at all greys <strong>Move evidence…</strong> and <strong>Copy evidence…</strong> when it is picked,
+their tooltip saying &quot;This server does not offer moving data in.&quot;; a server whose offer Bench
+has not read yet says the same words when the move checks it, and nothing is written. A run a
+manager purged, or a
+deletion undone, has no place there and stays where it was, named in the move's answer. A web
+server that does not keep something the evidence holds (a board's lot or fields, deleted runs
+or reports) is said before the move asks you to confirm, in the same words as the greyed
+buttons, and nothing is written. A web server that does not let Bench choose the current run
+picks it itself: on each board, the newest complete run of each test becomes current there. When
+you had chosen another run as current on some boards (an older one, or <strong>Mark as not run</strong>), a
+warning says so before the move (<em>The server &quot;…&quot; picks the current run itself (the newest).</em>
+On how many boards the choice will be lost; every run is still copied): <strong>Cancel</strong>, the
+default, stops; <strong>Move anyway</strong> (<strong>Copy anyway</strong> for a copy) goes on. With no such choice
+nothing more is asked.</p>
+<p>Opening the window removes what is older than 90 days. Evidence kept in a database
+cannot be deleted from the app yet, so it has no Evidence Trash.</p>
+<h2 id="choosing-the-report-template">Choosing the report template</h2>
+<p>Report templates ship inside <strong>HTML report packages</strong>. The template used is, in
+order:</p>
+<ol>
+<li><strong>For one report</strong>: the one picked with <em>Template › Browse…</em> in the Generate
+Report window.</li>
+<li><strong>The project's report template</strong>: chosen on the <em>Reports and exports</em> page of
+<strong>Project › Project Configuration…</strong>: select a package in the <strong>Report</strong> card
+and click <strong>Set as default</strong>, then <strong>Apply</strong>. <strong>Add…</strong> copies a package folder into the
+project.</li>
+<li>Otherwise the built-in <em>HTML report</em> package.</li>
+</ol>
+<p>How to write a template is described in the <em>HTML report keywords</em> topic.</p>
+<h2 id="what-the-report-shows">What the report shows</h2>
+<p>For each test: its verdict, its <strong>Expected</strong> table, its readings, its evidence,
+the procedure's steps and the instrument log. With the built-in template, also
+the run's problems, the function calls and Python packages it used, and the
+bundle and procedure it ran with. The bundle reads <em>(modified)</em>, in amber, when
+its files did not match its signature when the test ran (changed by hand, on
+this PC or on the server); the run records it.</p>
+<ul>
+<li><strong>Expected table</strong>: one row per check. The expression is the procedure's
+Expected line, or the reading's name and limits (<code>rise_time: x &lt;= 5e-06</code>). The
+Measured column shows each reading the check judges (<code>{Vout} = 4.96 V</code>; one a step's line
+names, <code>{1} scale = 0.2 V/div</code>; in hexadecimal when the first limit on the reading is written
+so, <code>{1} = 0x1A00</code>, whichever check the row is: hover it to read it in decimal), and the
+row's verdict (PASS, FAIL or SKIP).</li>
+<li><strong>Readings</strong>: every value the run measured, with the name its step's line gives it
+(<code>1 scale</code>) and its unit as recorded (<code>V/div</code>, <code>V/A</code>), in natural order (<code>Vrail[2]</code>
+before <code>Vrail[10]</code>). One whose first limit is written in hexadecimal reads so here too (see
+<a href="help-test_execution.html">Test Execution &amp; Results</a>).</li>
+<li><strong>Evidence</strong>: pictures and files the run kept (screenshots, photos, plots). A
+picture attached to a reading is shown with that reading; the others are shown
+in a separate section. One for a reading the run never took says so (&quot;for
+Vout, not measured&quot;). Pictures (PNG, JPG, GIF, WebP, BMP, SVG) are embedded in
+the HTML file, so the report can be opened anywhere; other files are listed by
+name. A file the run kept that is not there to show is replaced by one sentence,
+in a dashed box: &quot;File missing: scope_1.png (not found)&quot;. The reason is one of
+<strong>not found</strong> (the storage holds no such file), <strong>damaged, not shown</strong> (the file
+there is not the one the run recorded; it is never shown) or <strong>storage not
+reachable, will retry</strong> (the storage did not answer; Bench asks again the next
+time it reads the run). Only the file is missing: the rest of the run is
+reported as usual. <strong>Export as a single file…</strong> still saves the run and names
+the files it could not put inside. A file put back on the storage shows again
+(on a server, at the latest the next time Bench starts). The run's card in
+<strong>Test › Details… › Results</strong> says how many files are missing; see the <em>Test
+Execution &amp; Results</em> topic.</li>
+<li><strong>Problems during the run</strong>: one line per problem the run recorded, with its
+step. Besides what failed or stopped the run, it lists what the run went past
+without changing its verdict: a step skipped (its reference named no reading),
+an @IF or @WHILE that no reading decided, a Call that failed, a file a Call was
+told to keep and that was not attached, an instrument's reset at the start, a
+channel's switch-off, a manual instrument's safe state or an instrument's close at
+the end that failed, a file the run kept that was not in its folder when the run
+was saved, and for an
+interactive run the steps never done and its loop limit reached. In a text test
+with no check, they are its verdict: ERROR (SKIP for steps never done); see the
+<a href="help-test_execution.html">Test Execution &amp; Results</a> topic.</li>
+</ul>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

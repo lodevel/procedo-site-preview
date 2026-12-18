@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Execution &amp; Results | Procedo</title>
+<meta name="description" content="Run tests, inspect readings and understand verdicts.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#the-main-window">The main window</a><a href="#running-tests">Running tests</a><a href="#stopping-tests">Stopping tests</a><a href="#serial-numbers">Serial numbers</a><a href="#operator-and-board-from-the-server">Operator and board from the server</a><a href="#where-results-go">Where results go</a><a href="#a-tests-results-history">A test&#x27;s results history</a><a href="#test-groups">Test groups</a><a href="#scenarios">Scenarios</a><a href="#code-tests-openhtf">Code tests (OpenHTF)</a><a href="#run-interactively">Run interactively</a><a href="#while-a-test-runs">While a test runs</a><a href="#test-menu">Test menu</a><a href="#verdict-system">Verdict System</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Test Execution &amp; Results</h1><p>This page covers the main window's tests list, running and stopping tests, serial
+numbers, a test's results history, test groups, scenarios, code tests (OpenHTF),
+interactive runs and the verdicts.</p>
+<h2 id="the-main-window">The main window</h2>
+<ul>
+<li><strong>Header</strong> (top): the board (<strong>Part number</strong>, <strong>Revision</strong> and <strong>Serial</strong>, see
+<a href="#serial-numbers">Serial numbers</a>) and <strong>Operator</strong>, the bench session badge (see the
+<a href="help-bench_sessions.html">Bench sessions</a> topic), <strong>Generate report</strong>, <strong>View reports</strong> and <strong>▶ Run</strong>. The line
+under the project name says how many tests are selected.</li>
+<li><strong>Tests</strong> card (left): the filter chips <strong>All</strong>, <strong>Failed</strong> (FAIL, ERROR or
+ABORTED), <strong>Never run</strong> and <strong>Selected</strong>, each with its count; the scenario list and
+its <strong>⋯</strong> button; <strong>☑</strong> (select all) and <strong>☐</strong> (clear the selection); the
+<strong>Search tests…</strong> field; then the tests, in their groups.</li>
+<li><strong>The selected test</strong> (right, once you click a test): its name and verdict pill,
+<strong>ⓘ Details…</strong>, <strong>✎ Edit</strong> and <strong>🧭 Run interactively</strong>, then its description with its
+count of checks and steps (the first time a test is selected they are read from its
+files: its folder name shows meanwhile, with <em>Loading…</em> under it); the <strong>Equipment</strong>
+card (each instrument with its <strong>✋ Manual | 📶 Remote</strong> switch, and <strong>Addresses &amp;
+settings…</strong>: see the <a href="help-equipment.html">Equipment and devices</a> topic); the <strong>Last runs</strong> card; the
+test's <strong>Media</strong>; and <strong>Needed by the tests</strong>, what the checked tests (all tests when
+none is checked) need from each instrument.</li>
+</ul>
+<p>A test's row shows, before its name, whether its instruments are all remote (📶),
+all manual (✋) or mixed, and at its right edge its format, <strong>TXT</strong> (a text test) or
+<strong>HTF</strong> (a code test, see <a href="#code-tests-openhtf">Code tests</a>), then its verdict.
+A greyed row is a test Bench cannot run (its script is missing): it is never run,
+even when checked. Hover a row to read what its verdict means and why.</p>
+<h2 id="running-tests">Running tests</h2>
+<ol>
+<li>
+<p>Check the tests to run (a group's box checks all its tests).</p>
+</li>
+<li>
+<p>Choose an <strong>Operator</strong> (required). The list ends with <strong>Manage operators…</strong>.</p>
+</li>
+<li>
+<p>Type, scan or pick the <strong>Serial</strong> number of the board under test (required), or
+pick <em>No serial</em> at the top of the Serial list.</p>
+<p>On a web server that keeps its own users or boards, the Operator, and the Part number,
+Revision and Serial, come from the server's lists instead: see
+<a href="#operator-and-board-from-the-server">Operator and board from the server</a>.</p>
+</li>
+<li>
+<p>Click <strong>▶ Run</strong> (it reads <strong>▶ Run 3 tests</strong>, for example).</p>
+</li>
+</ol>
+<p>The tests run one after another, in the order the list shows them: drag a test or a group
+in the list to change it (see <a href="#test-groups">Test groups</a>). A test placed in no group yet
+sits at the end of the list, in alphabetical order. If a checked test
+already has a result for this serial, Bench asks first (<strong>Existing Results</strong>).
+Nothing is overwritten: every run is kept, the new one becomes the test's current
+result, and the earlier ones stay in its
+<a href="#a-tests-results-history">results history</a>.</p>
+<p>A text test procedure generated by an older engine is not started, before any instrument is
+touched: its row reads ERROR and the terminal says, after its name, <em>&quot;not started: Generated by an
+older engine: regenerate this test procedure (Studio › Project › Regenerate Test
+Procedures)&quot;</em>; a bench session claims none of its instruments. Run <strong>Project › Regenerate
+Test Procedures…</strong> in Studio once per project. A release made before keeps the file it was made from:
+when Run runs each test's latest release (the <em>Runs</em> page), release each regenerated test
+procedure again in Studio (<strong>Release…</strong>), or pick its files in <em>Run version…</em>.</p>
+<p>Until the first test has started, the window takes no click; when starting it lasts, a
+small window says <em>Starting the run…</em>, and its <strong>Stop</strong> stops the run. A test not launched
+yet never starts: nothing of it runs, and it reads <strong>NOT RUN</strong>. One whose process had just
+started is stopped as any running test. Before a code test, the bench session first
+releases its instruments: the run view says so, and its terminal and Stop buttons are there
+to answer its prompts or stop the run. They stay there while the code test then starts,
+with no <em>Starting the run…</em> window on this path. A code test that finds a bench session
+open when its turn comes (its files were missing when <strong>▶ Run</strong> was pressed) does not
+start, and says so: run it again, and the session ends first.
+<strong>▶ Run</strong> pressed again before the previous run has ended, or while the bench session is
+ending or restarting, does nothing: the status line says so.</p>
+<p>A project whose bundle was built for an older version of the app is refused: opening it,
+and then <strong>▶ Run</strong>, <strong>Run interactively</strong> or a bench session, say in the status line
+<em>This project's bundle is older than this app needs: rebuild it with Packages › Library › Build bundle…</em>, and nothing starts. Build the bundle again and import it into
+the project (see <em>A bundle older than the app</em> in the <a href="help-packages.html">Packages and bundles</a> topic).</p>
+<h3 id="when-a-test-fails">When a test fails</h3>
+<p>What a run does when a test fails is set for the project, on the <strong>Runs</strong> page of
+<strong>Project › Project Configuration…</strong>, in two cards: <strong>When a limit fails</strong> (<em>Stop a test
+at its first failed limit</em>, <em>Switch outputs off when a test stops</em>) and <strong>When a test
+fails</strong> (its three choices). At first a test
+does not stop at its first failed limit and a run goes on with the next test; Bench takes
+the options when the project opens, after <strong>Apply</strong> and after <strong>Project › Refresh</strong>.</p>
+<ul>
+<li>
+<p><strong>Stop a test at its first failed limit</strong>: the test ends at its first failed limit and
+then cleans up; it reads FAIL. While it is on, the run view's card reads <strong>This run ·
+stops at first fail</strong>.</p>
+</li>
+<li>
+<p><strong>When a test fails</strong>: what a run of several tests does once a test reads FAIL or ERROR
+(its verdict, a run that saved no result, a result that could not be saved, a test that
+could not start). The run goes through the tests in the <strong>Tests</strong> list's order.</p>
+<ul>
+<li><strong>Go on with the next test</strong> (the default): nothing is skipped.</li>
+<li><strong>Skip the rest of its group</strong>: the tests after it in its group of the <strong>Tests</strong> list,
+those of the group's sub-groups included, are not run and read <strong>NOT RUN</strong>; the run
+goes on with the tests of the other groups. A test in no group (the list's top level)
+belongs to the whole run: when it fails, every test left is skipped. The run view's
+card reads <strong>This run · skips the rest of the group on fail</strong>.</li>
+<li><strong>Skip all the remaining tests</strong>: every test left is not run and reads <strong>NOT RUN</strong>, as
+after <strong>Stop all</strong>. The run view's card reads <strong>This run · skips the rest on fail</strong>.</li>
+</ul>
+<p>The terminal names the skipped tests after the failed test's last lines. A test you stop
+with <strong>■ Stop test</strong> never skips anything: the run goes on with the next test.</p>
+</li>
+</ul>
+<p>After a test that reads FAIL:</p>
+<ul>
+<li>With <strong>Go on with the next test</strong> (with or without <strong>Stop a test at its first failed
+limit</strong>), the run goes on with the next test. In a bench session the queue first pauses
+and asks whether to go on (<strong>Test FAILED — queue paused</strong>, see the <a href="help-bench_sessions.html">Bench sessions</a>
+topic).</li>
+<li>With either skip, the run skips what the choice says and goes on with the rest, in a
+bench session too: no pause, nothing is asked.</li>
+</ul>
+<p>The same page decides whether a stopped test switches its outputs off in a bench session.
+The interactive window does not follow these options: it has its own <strong>Break on fail</strong> box
+(see <em>Run interactively</em>).</p>
+<h3 id="the-run-view">The run view</h3>
+<p>While tests run, the window shows the run view:</p>
+<ul>
+<li><strong>This run</strong>: each queued test and how it went: waiting, running, then its verdict.
+<strong>NOT RUN</strong> means the test did not start: the run ended, a Stop came, or a failed test
+skipped it (see <em>When a test fails</em>);
+<strong>Reading…</strong> that its
+result is still being read from the evidence folder. Hover a row for why a test did
+not pass.</li>
+<li><strong>Terminal · &lt;test&gt;</strong>: the running test's output. When a test asks a question, type
+the answer in the banner under the run header and press Enter. A measurement prompt
+shows the unit when supplied. For a confirmation, perform the action first and
+choose <strong>Confirm</strong>. A script that reads the keyboard directly uses the same answer field.
+In an OpenHTF phase, use the standard UserInput plug to ask for text or confirmation. A reading you
+type for an instrument set to manual, or for a phase's question, is a number with a
+dot or a comma (<code>2.5</code>, <code>2,5</code>), alone or with a unit of what is asked (<code>5 V</code> or
+<code>5000 mV</code> for a voltage). A unit of something else (<code>5 mA</code> for a voltage) is refused:
+the test says <em>&quot;Invalid input: 5 mA is no voltage&quot;</em> and asks again. Component names
+in the output are links: click one to see its picture.</li>
+<li><strong>Media</strong>: the pictures of the step that is running, each under its title: the place on
+the board, then the name the step gives it in parentheses (<code>Connect SCOPE1 CH1 to P15 pin 29 (AVDD_16V)</code> shows &quot;P15 pin 29 · AVDD_16V&quot;), else its net. Write a note for the operator
+without parentheses: <code>Connect SCOPE1 CH1 to TP1 with 10:1 probe</code>. Click a picture for its
+<strong>Wide</strong> and <strong>Zoomed</strong> views.</li>
+<li>The header shows the progress (<strong>Test 2 of 5</strong>), the serial and the operator, and
+the <strong>■ Stop test</strong> and <strong>■ Stop all</strong> buttons.</li>
+</ul>
+<p>When the run ends, the banner above the terminal sums it up (<strong>3 tests · 2 passed · 1 failed</strong>,
+with the first reason a test did not pass) and offers <strong>Generate report</strong> (see the
+<a href="help-reports.html">Reports and evidence</a> topic) and <strong>← Back to tests</strong>.</p>
+<h3 id="a-phase-step">A phase step</h3>
+<p>A text test's <code>Call</code> of a phase (see <em>Functions and phases</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic) is
+one step. The terminal shows it as it runs:</p>
+<pre><code>STEP 3 - Call power.power_up(supply=PSU1, voltage=28 V) as Vin={2}, Iin={3}
+  Power up — Power the board and check its input
+  3.1  10:02:01.120  Set the supply to 28.0 V, 0.5 A limit
+  Vin = 28.02 V   (27.5 … 28.5 V)   OK
+  Iin = 0.12 A   (0.05 … 0.4 A)   OK
+Step 3  PASS
+</code></pre>
+<ul>
+<li>In a loop, the first line says the turn, its values written as the step's name writes
+them: <code>STEP 3 [i=1] - …</code>, a text in quotes, <code>[ch=&quot;A&quot;]</code>; a turn whose values came before
+adds its count, <code>STEP 3 [i=1, #2] - …</code>. The record's log lines start the same way:
+<code>[Step 3, i=1, #2]</code>.</li>
+<li>The phase's title and description, then each sub-step it starts (3.1, 3.2…), its time
+first: the times make one column, the text follows. A sub-step has no verdict. A long
+text goes on under itself, after the time column. Its text is kept exactly as the phase
+wrote it — tabs and no-break spaces are never changed for how they show —, and a copy
+from the run view takes what it shows, exactly as written.</li>
+<li>The report keeps every line of the run view as the run wrote it, a sub-step too (its
+time first, as shown), with one line end written the same on every machine: a Windows
+line end, and a carriage return written before it, becomes a plain line end, so reports
+read alike whatever PC ran the test (a lone carriage return, tabs and no-break spaces
+stay). The run view draws such a line end once too: never a blank line the report has
+not.</li>
+<li>Each reading with its value, the phase's limits and <strong>OK</strong> or <strong>FAIL</strong>. The step passes
+only when every reading does; a failure names the reading: <em>&quot;Step 3 FAIL: Iin 0.47 A
+above 0.4 A&quot;</em>; a reading checked against a value says it: <em>&quot;clean FALSE, expected =
+TRUE&quot;</em>. A reading the phase checks but never took fails it too: <em>&quot;Step 3 FAIL: Vin
+not set&quot;</em> (its check reads SKIP). A value reads the same in its row, in the run log
+and in the step's failure, against its limit (its goal), in the limit's unit (a reading
+taken in mV and checked in V reads in V): plain digits from 3 orders of size below the
+limit up to 4 above it — for a limit of 2 s, from <code>0.001 s</code> to <code>9999 s</code>; for a range,
+from 3 orders below its smaller end up to 4 above its larger one; a limit of 0 counts
+as 1 —, outside them engineering notation, the power of ten a multiple of 3 and
+the number before it from 1 to 999 (<code>900e-6 s</code>, <code>10e3 s</code>, <code>123.4567e3 s</code>, <code>100e-18 s</code>).
+A limit written in an <strong>Expected</strong> line shows exactly as written. A phase's limit, set in
+its code (OpenHTF, in base units), shows as written when it is from 0.001 to 9999 of its
+unit, or a whole number (<code>0 … 0.4 A</code>, <code>11.5 … 12.5 V</code>, a counter's <code>≤ 10000052 ns</code>), its
+readings then as beside a written limit (<code>0.47 A</code>, <code>10000053 ns</code>); else in engineering
+notation (<code>≤ 15.7e-6 s</code>, <code>≤ 12.2886144e6 Hz</code>), its readings on the same scale
+(<code>14.2e-6 s</code>), in engineering notation of their own when far from it. A value shows up to 7 significant
+digits (<code>12.7 V</code>, also for a reading a 32-bit float gave as 12.6999998…); a whole number
+keeps every digit and no <code>.0</code> (<code>13 V</code>, a counter's <code>10000053 Hz</code>, a time of <code>10000053 ns</code>, whether a phase, a function or the operator gave it), in engineering notation too
+(<code>3.735928559e9</code>). When the text also checks a phase's reading, the value reads in the
+unit of the text's line. A reading no limit checks reads plain digits, never an exponent (<code>0.0000001 s</code>),
+in the unit it is taken in (an instrument's <code>Measure … current</code> in <code>A</code>), in <strong>Values</strong> too.
+The way a limit is written decides between decimal and hexadecimal. When every number of
+the <strong>Expected</strong> line is written <code>0x…</code>, without unit (<code>{1} = 0x1A00</code>, <code>{1} &lt;= 0xFF</code>,
+<code>{1} in [0x0000, 0x00FF]</code>, <code>{1} one of [0x48, 0x4B]</code>), the reading shows in hexadecimal
+too, with as many digits as the longest of them or more: 26 checked by <code>&lt;= 0x1A00</code> reads
+<code>0x001A</code>. It is so for any reading, a calculation too, in the terminal, in <strong>Values</strong> and
+in the report; in these last two, hover it to read it in decimal. A limit written in decimal, or no limit,
+shows decimal: write <code>{1} &gt;= 0x0000</code> in place of <code>{1} &gt;= 0</code> to read a register in
+hexadecimal. A value below 0 or not whole (<code>-1280</code>, <code>26.5</code>) and a reading with a unit stay
+decimal. A check on several things at once (a mask such as <code>{1} &amp; 0xFF00 = 0x1A00</code>, lines
+joined by <code>and</code> / <code>or</code>) does not decide; of several lines on one reading, the first that
+compares it with a number does, as they stand when the reading is taken: under an <code>@IF</code>,
+each turn of a loop keeps its own form. The record keeps the number: only its display changes.
+A <code>Timestamp</code> reading reads as the local time it was taken, to the millisecond
+(<code>MEAS t1 (timestamp) = 11:02:15.412</code>), in the terminal, in <strong>Values</strong> and in the report;
+the record keeps the clock's seconds, and a calculation over it (<code>{t2} - {t1}</code>) reads in
+seconds.
+In Run Interactively, hovering a value on the step card's phase table or in <strong>Values</strong>
+shows it with every digit when it is shown otherwise (<code>0.00001234567891 s</code> for
+<code>12.34568e-6 s</code>).
+<code>NaN</code> or <code>inf</code> reads for a value that is no number, <code>TRUE</code> / <code>FALSE</code> for a
+truth, a text in quotes (<code>&quot;OK&quot;</code>), a list by its first five values and how many more
+(<code>[0.1, 0.2, 0.3, 0.4, 0.5, … 1995 more]</code>). A failure gives a value just past its
+limit, or beside the value it should equal, the digits that put it on its own side:
+<em>&quot;Vin 12.5000001 V above 12.5 V&quot;</em>, <em>&quot;Vin 12.5000001 V, expected = 12.5 V&quot;</em>, <em>&quot;f
+12.288615e6 Hz above 12.2886144e6 Hz&quot;</em> (never a value that reads on the other side of its
+limit). The record keeps the full value; the report writes 7 significant digits with
+the unit prefix that fits the number, never against a limit
+(<code>0.47 A</code> reads <code>470 mA</code>), except a whole number whose digits a prefix would cut,
+which keeps them all (a counter's <code>10000053 Hz</code>), a list by its first five values,
+and a text without quotes; its Calls table writes values the same way, except an
+argument that is a text, in quotes as a Call writes it (<code>edge=&quot;&quot;</code>, <code>trigger=&quot;CH1, rising&quot;</code>). Two values read otherwise. The record keeps a reading in its base unit, so
+in the report a whole number in a unit below it reads 7 digits with its prefix: a time
+of <code>10000053 ns</code> reads <code>10.00005 ms</code> there. A 32-bit float of 16 777 216 or more holds
+a whole number, so it reads its float's digits everywhere (a counter of 123456789 read
+as a 32-bit float reads <code>123456792</code>). In the
+record and the
+report, a phase's limit
+reads as
+an <strong>Expected</strong> line writes it: <code>Power up: Vin in [27.5, 28.5] V</code>, <code>Status: status = &quot;OK&quot;</code>,
+<code>Clock edges: clean = TRUE</code>, <code>Checks: w within 5% of 10 V</code>, <code>Checks: code matches /^A/</code>.
+Every check the phase makes is written, joined by <em>and</em> (<code>x in [0, 10] V and &lt;= 5 V</code>),
+each number with every digit (<code>f in [9999950, 10000050] Hz</code>). Every OpenHTF validator
+reads the same however it is written (<code>within_percent(expected=10, percent=5)</code>,
+<code>with_validator(validators.InRange(0, 10))</code>, <code>in_range(&quot;0&quot;, &quot;10&quot;, type=float)</code>,
+<code>all_in_range(0, 10)</code>: <code>each in [0, 10]</code>). A skipped phase's limits read and are named the
+same way, except in these cases, which read as OpenHTF writes them when the phase ran and
+as written in the code when it was skipped: a validator of the project's own (its own
+class, even one named like OpenHTF's, a name it registered with <code>validators.register</code>, a
+validator held in a variable); a standard validator not called through OpenHTF's
+<code>validators</code> module or a measurement's own method (<code>InRange(0, 10)</code> imported by name, an
+alias); one whose values are not written in the call (<code>in_range(V_MIN, V_MAX)</code>,
+<code>in_range(0, 2 * K)</code>: its numbers when it ran); a <code>type=</code> other than <code>int</code>, <code>float</code>, <code>str</code>
+or <code>bool</code> (<code>equals(5, type=np.float64)</code>: <code>= 5.0</code> when it ran); a <code>RegexMatcher</code> given its
+own compiled pattern (<code>re.compile(&quot;^OK$&quot;, re.IGNORECASE)</code>); a range of texts
+(<code>all_in_range(&quot;a&quot;, &quot;z&quot;)</code>). No <code>## Expected</code> line is offered for these.</li>
+<li>A reading the <code>Call</code> does not bind with <code>as</code> is recorded too, as a reading of the step,
+named after the phase, the reading and the step: <code>power_up.Iin @ step 3</code> (in a loop, its
+turn too: <code>power_up.Iin @ step 3 (i=1)</code>, a text value in quotes, <code>(ch=&quot;A&quot;)</code>; when a loop
+gives the same values again, its count, in the step's name too: <code>power_up.Iin @ step 3 (i=1, #2)</code> at <code>Step 3 (i=1, #2)</code>). The same phase called twice keeps each one apart. A
+phase whose names take its values (<code>Read {ch}</code>, <code>V_{ch}</code>) is named with the <code>Call</code>'s
+values: <code>read.V_2 @ step 3</code>; the <code>Call</code> binds such a reading by either name, <code>as V_2={5}</code> or <code>as &quot;V_{ch}&quot;={5}</code>; two names that make one reading (<code>as V_2={5}, &quot;V_{ch}&quot;={6}</code> given <code>ch=2</code>) are refused by Studio's check, and a run that meets them stops
+the step in ERROR. A name the values cannot fill (<code>Ripple at 50% load</code>) stays as it is, and so does one with a <code>%</code> but no <code>%(ch)s</code> (<code>Ripple at 50% swing</code>).</li>
+<li>A crash in the phase's code is not a FAIL: <em>&quot;Step 3 ERROR in power.py line 18: …&quot;</em> says
+where. The test stops, its cleanup runs, what was measured is kept and the run reads
+ERROR.</li>
+<li>A question the phase asks is answered in <strong>Answer the test (Enter)…</strong>, like any other.
+Type <code>skip</code> to skip a manual measurement's question: its reading stays empty and its
+checks are SKIPPED.</li>
+<li><strong>■ Stop test</strong> stops the phase at its next instrument call: the one in progress answers
+first, the next never goes out; the run reads ABORTED and the cleanup runs (see
+<a href="#stopping-tests">Stopping tests</a>).</li>
+<li>Bench refuses to start a test whose phase drives an instrument set to manual for this
+run, before anything is switched on: <em>&quot;Step 4 (phase Power up) needs PSU1 in remote
+mode&quot;</em>. An instrument a person reads for the phase (a manual measurement) never blocks.</li>
+<li>A phase runs on the OpenHTF every bundle ships. A function that takes an instrument uses
+the open driver in the test process, without worker isolation or a Call timeout. A run
+refuses an instrument in Manual unless its pack's driver handles that mode itself.</li>
+<li>In <strong>Run Interactively</strong>, a function with a driver runs on the bench's instruments.
+Running it out of order asks first, including during auto-run. Driver questions appear
+in the step card. Stop prevents the next driver method from starting; a method already
+running can finish. A second Stop can end an unresponsive interactive run.</li>
+</ul>
+<p>A code test's phases show their sub-steps, readings and <em>&quot;Step N PASS&quot;</em> lines the same way.</p>
+<h2 id="stopping-tests">Stopping tests</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>■ Stop test</strong></td>
+<td>Stops the running test; the queue goes on with the next test</td>
+</tr>
+<tr>
+<td><strong>■ Stop all</strong></td>
+<td>Stops the running test and cancels the remaining tests</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Stop pressed while a test is still starting: a test not launched yet never starts (the
+terminal says <em>Test … stopped before it started</em>) and reads <strong>NOT RUN</strong>; one whose process
+had just started is stopped as below.</p>
+<p>A text test is stopped gently, so it can save what it measured:</p>
+<ol>
+<li>Its input is closed, and the terminal says <em>&quot;[STOPPING] Sending interrupt to process …&quot;</em>.</li>
+<li>Half a second later it gets an interrupt: <em>&quot;[STOPPING] Interrupt sent, waiting for
+graceful exit...&quot;</em></li>
+<li>If it is still running 10 seconds later, it is killed: <em>&quot;[STOPPING] Grace period
+expired, force killing...&quot;</em></li>
+</ol>
+<p>At its end, and when it is stopped gently, a text test switches off every instrument whose
+pack declares a switch-off, whether a step used it or not, the one that failed to open
+included — loads before supplies, on every channel its <strong>Equipment</strong> declares and every
+channel one of its steps names, declared or not — then closes them all (in a bench
+session, <em>Keep equipment state between tests</em> leaves the held instruments as they are: see
+the <a href="help-bench_sessions.html">Bench sessions</a> topic).</p>
+<p>Quitting Bench while tests run asks <em>&quot;Tests are still running. Stop all tests and
+exit?&quot;</em>; <strong>Yes</strong> stops them as <strong>■ Stop all</strong> does and saves the stopped run, and after a
+moment a small window says <em>Stopping tests...</em> until they have stopped (the window keeps
+redrawing meanwhile). If they could not be confirmed stopped, Bench says <em>&quot;The window stays
+open: the tests did not stop. Quit again to try once more.&quot;</em> and does not quit.</p>
+<p>In a bench session the Stop cancels the run inside the session instead
+(<em>&quot;[STOPPING] Cancelling bench-session run...&quot;</em>); a run that does not answer is killed
+and the bench is made safe (see the <a href="help-bench_sessions.html">Bench sessions</a> topic). A code test stops in two
+stages: see <a href="#code-tests-openhtf">Code tests</a>.</p>
+<p>A stopped test that left no result reads <strong>ABORTED</strong>; a test that ended without a
+result otherwise reads <strong>ERROR</strong> (<em>&quot;it wrote no result (exit code …); see the
+terminal&quot;</em>). A text test that ended without a result reads <strong>ERROR</strong> in <strong>This run</strong> and
+in the tests list even when the board already had a result for it: the tooltip then names
+that result (<em>&quot;The earlier result (PASS, 23 Nov 14:09) is kept.&quot;</em>), which stays the current
+result in the test's history (a code test writes an ERROR record of its own instead, which
+becomes current). <strong>This run</strong> keeps the ERROR until the next run; the tests list shows the
+earlier result again once another board was shown, or after a restart (a refresh keeps the
+ERROR).</p>
+<h2 id="serial-numbers">Serial numbers</h2>
+<p>A board is its <strong>Part number</strong>, its <strong>Revision</strong> and its <strong>Serial</strong>: two boards of
+different part numbers or revisions may share a serial. Pick the part number and the
+revision first: the <strong>Serial</strong> field then lists the boards of that part number and
+revision that the project's evidence folder already holds; typing narrows the list.
+Type or scan a new serial to test a new board: its folder is made with its first run.
+Changing the serial, the part number or the revision shows that board's results in the
+list; a serial typed or scanned is read once the typing pauses. While the results load,
+<em>Updating results…</em> shows above the list (the list never moves for it). A report, <strong>▶ Run</strong>'s
+question about existing results and <strong>Test details</strong> wait for the board's results: when that
+lasts, a small window says <em>Reading the results of SN-0042…</em>, with <strong>Stop waiting</strong>. Stopping
+the wait for <strong>▶ Run</strong>, or results that could not be read, runs the tests without the question.
+If the header names another board while <strong>▶ Run</strong> waits, nothing runs and the status line
+says so: press <strong>▶ Run</strong> again.</p>
+<p>A serial may hold any character, as scanned or typed (<code>21:0042/7</code>, <code>A/B-7.1</code>); blanks
+before and after it are dropped. Bench always shows it as you typed it. Any serial is
+accepted, even one named like a folder the evidence folder keeps for itself (<code>parts</code>,
+<code>exports</code>, <code>_unsorted</code>…). <strong>▶ Run</strong> stays greyed until a serial is entered or <em>No serial</em>
+is picked. While the <a href="help-sandbox.html">Sandbox</a> is connected, <strong>▶ Run</strong>, <strong>🧭 Run interactively</strong>
+and <strong>Run version…</strong> are greyed too (<em>Sandbox connected: disconnect it first.</em>).</p>
+<p>The Serial list starts with <em>No serial</em> (in italics), above the board's serials. Pick
+it to run without a serial: the results are saved under <em>No serial</em>, which the Report
+Browser lists as a card of its own. With the Serial box empty, <strong>▶ Run</strong> and <strong>Run
+interactively</strong> refuse and point to <em>No serial</em>.</p>
+<p>A revision needs its part number: while a revision is entered without a part number,
+the red line under the header says &quot;Enter the part number first.&quot; and <strong>▶ Run</strong> waits,
+as it does for a required field still empty.</p>
+<h2 id="operator-and-board-from-the-server">Operator and board from the server</h2>
+<p>A project whose evidence is on a web server picks its <strong>Operator</strong>, and its board's <strong>Part
+number</strong>, <strong>Revision</strong> and <strong>Serial</strong>, from the server's own lists when the server keeps them:</p>
+<ul>
+<li><strong>Operator</strong>, when the server lists its users: only the server's users, by name; in the open
+list each one's login name shows small and grey on the right, so two people with the same
+name can be told apart. A run records the login name; reports and the results history show
+the name. There is no <em>(Select Operator)</em>, no <em>Manage operators…</em> and no typing. The person
+picked last on this PC for this server comes back next time. While nobody is picked the box
+reads <em>Pick…</em>, outlined in red, the line under the header says &quot;Pick the operator to run.&quot;
+and <strong>▶ Run</strong> waits.</li>
+<li><strong>Part number, Revision and Serial</strong>, when the server registers its boards: three plain
+lists filled from the server's boards, so only a board the server holds can be picked
+(see <a href="#the-board-from-the-server">The board from the server</a>).</li>
+<li>A server whose list of users is empty: the box reads <em>No users</em>, <strong>▶ Run</strong> waits, and the
+line says &quot;The server lists no users: ask its administrator.&quot;</li>
+</ul>
+<p>Bench keeps the last lists it read on this PC, per server (names only), so they show at once
+when the project opens; the server's are read again in the background, and the line and the
+footer say so (&quot;Updating the server's users…&quot;). The first time a project of that server opens
+on this PC, Bench does not know yet which lists the server keeps: the boxes are the usual ones
+and <strong>▶ Run</strong> waits while the line says &quot;Reading the server…&quot;.</p>
+<p>When the server cannot be reached, the lists kept stay and an amber line dates them (&quot;Server
+not reachable: users and boards as of 9 Nov 14:02. Runs wait on this PC and are sent when it
+is back.&quot;): runs wait in <strong>Reports › Waiting Uploads…</strong> as on any store. With no list kept the
+box is greyed (<em>No list</em>), the line says the list could not be read, and <strong>▶ Run</strong> waits until
+the server answers; a server never read on this PC says &quot;The server could not be read: Run
+waits until the server answers.&quot;. When the server refuses this PC's sign-in, the line says so:
+check it in <strong>File › Settings… › Server</strong>; with the lists kept, the line is amber and runs wait
+on this PC until it is fixed. A server whose certificate this PC does not trust is said the same
+way, in the footer's words (&quot;Company web server refused: its certificate is not trusted
+(self-signed). See File › Settings… › Server.&quot;). Every such line ends with <strong>Look again</strong>, which reads the server
+again (not while a read is on its way); Bench also tries again on its own every 30 seconds. A
+list read while tests run is shown once they end.</p>
+<p>A project in a folder, on a share, on FTPS or SFTP, in the database, or on a web server that
+keeps neither list has the Operator, Part number, Revision and Serial described above.</p>
+<h3 id="the-board-from-the-server">The board from the server</h3>
+<p>On a server that registers its boards, the <strong>Part number</strong>, <strong>Revision</strong> and <strong>Serial</strong> boxes
+are plain lists, in their usual places; there is no <em>No serial</em> and no typing. <strong>Part number</strong>
+lists the server's part numbers, in the server's order; <strong>Revision</strong> the revisions of the part
+number picked; <strong>Serial</strong> the serials of that part number and revision. In the open Part number
+and Revision lists, each one shows how many boards the server has with it, small and grey on the
+right (&quot;5 boards&quot;, &quot;1 board&quot;). A value too long for its box is cut with &quot;…&quot;: hover the box to
+read it whole.</p>
+<p>Picking another part number refills the revisions and empties the serial; picking another
+revision empties the serial. A part number with one revision has it filled in by itself. With
+two or more, the Revision box reads <em>Pick…</em>, outlined in red, the line under the header says
+&quot;Pick the revision to run.&quot; and <strong>▶ Run</strong> waits; the Part number and the Serial do the same
+while none is picked. When the server gives no revision for a part number's boards, the Revision
+box is greyed and reads <em>none</em>: pick the serial directly. The part number and revision picked
+last on this PC for this project come back next time. A list read again never swaps the board
+shown for another: when the server no longer lists the part number or the revision picked, that
+box empties and the line says so (&quot;AX-2210 rev B is no longer one of the server's boards. Pick
+the revision to run.&quot;).</p>
+<p>The Revision list shows whenever the boards have revisions, even when the project does not
+require one: two boards with the same serial under rev A and rev B are different boards. When
+the project requires the revision (<strong>Project Configuration › Run fields</strong>, <em>Required</em>) and the
+server gives none for the part number picked, the project and the server disagree: <strong>▶ Run</strong>
+waits and the line says &quot;The server gives no revision for BX-0420, but this project requires
+one: untick Revision required in Project Configuration › Run fields.&quot; When some of the part
+number's boards have a revision and <em>none</em> is picked, the line asks to pick one of its
+revisions, or to untick Revision required. A board the server gives a revision but no part
+number cannot be run: the line says so, to ask the server's administrator.</p>
+<p>A barcode scan with the Serial box focused, its list open or not, picks the board it reads: the
+serial of the board shown when it is one of its serials; with only a part number picked, the one
+board under it with that serial; else the one board the server has with that serial. The board
+shown counts only when you picked its part number (and its revision, when it has several) since
+the project opened: one that came back from the last pick on this PC does not, so a serial on
+several boards then picks nothing; pick the part number or the revision again (the one shown
+too), then scan again. The header
+then switches to that board and the line says so (&quot;Scanned SN0102: AX-3100 rev A&quot;). A serial on
+several boards picks nothing, and the line names them (&quot;SN0007 is on 2 boards: AX-2210 rev A and
+BX-0420. Pick the part number, then scan again.&quot;; when they are all under the part number shown,
+it asks for the revision instead). Pick it, then scan again: the scan then looks under what is
+picked. A scan that matches no board picks nothing either (&quot;SN0099 is not one of the server's
+boards.&quot;). The Serial box takes a scan before a part number is picked too. When the header is
+too narrow for a whole line, a shorter one shows (&quot;SN0007 is on 3 boards: AX-2210 rev A and 2
+more.&quot;); hover the line to read it whole.</p>
+<p>When the server lists no boards for the project, the boxes read <em>No boards</em>, <strong>▶ Run</strong> waits,
+and the line says to ask the server's administrator: boards are added on the server.</p>
+<h3 id="board-fields-on-a-server-that-does-not-keep-them">Board fields on a server that does not keep them</h3>
+<p>Lot and the project's fields entered once per board (the header's second row) are kept with the
+board. A web server may not keep board fields: on such a server they are still typed in the
+header, but each run records them itself, as it records the fields entered at each run, and
+nothing is saved with the board. Their tooltip says so: &quot;This server does not keep board fields:
+recorded with this run.&quot; A required one is asked like any required field, so it never stops a
+run. Picking another board empties them, and this PC does not keep them for next time: each
+board's are typed for it. The way they go is decided when <strong>▶ Run</strong> is pressed. Until Bench has asked the server what it offers (the first time a project opens on this PC),
+they behave as on any other storage.</p>
+<h2 id="where-results-go">Where results go</h2>
+<p>A capture such as <code>Capture SCOPE1 CH1 waveform as {Wave[*]}.</code> saves every sample
+as a <code>Wave.csv</code> attachment in the result. Repeated captures keep separate files;
+additional names include the step and loop index. The latest capture supplies
+the points used by checks that read the list.</p>
+<p>For a manual list reading, choose <strong>Attach CSV…</strong> on the guided step card or the
+generated run’s list prompt. Choose a <code>.csv</code> file; if Bench shows an error,
+correct the listed line and column or choose another file. <strong>Skip</strong> or closing
+the chooser without a file skips the reading and its checks. The result keeps
+the unchanged source (for example <code>Wave.original.csv</code>) as well as <code>Wave.csv</code>,
+which contains just the samples used by the test.</p>
+<p>Each run is saved in the project's evidence folder, under its board and test: a board
+with no part number in <code>&lt;serial&gt;/results/&lt;test id&gt;/runs/&lt;run&gt;</code>, any other in
+<code>parts/&lt;part number&gt;/&lt;revision&gt;/&lt;serial&gt;/results/&lt;test id&gt;/runs/&lt;run&gt;</code> (<code>_none</code> for a
+board with no revision). <code>&lt;test id&gt;</code> is the test's hidden id, from its <code>test.json</code>, not
+its name: a renamed test keeps its runs and its current result, and a new test made
+under a deleted test's name starts with none. Each run records the name its test had
+when it ran. In those folder names, a character a folder cannot hold, and
+<code>%</code>, is written <code>%</code> and its code (<code>21:0042/7</code> is the folder <code>21%3A0042%2F7</code>); so is
+the first character of a serial named like one of the evidence folder's own folders
+(<code>parts</code> is the folder <code>%70arts</code>). Runs with <em>No serial</em> go in <code>_unsorted</code>. Bench reads
+the names back as typed. A later run never moves or overwrites it. A
+run is first saved on this PC, then uploaded: until then its card says <strong>pending
+upload</strong> (<strong>Reports › Waiting Uploads…</strong> lists them). If the evidence folder refuses a
+run, Bench says so (<strong>Evidence not saved</strong>) and the test reads ERROR.
+The <a href="help-project_structure.html">Project structure</a> topic describes the evidence folder; the <em>Reports and
+evidence</em> topic covers reports and searching results.</p>
+<h2 id="a-tests-results-history">A test's results history</h2>
+<p>The <strong>Last runs</strong> card lists the selected test's runs for the serial shown, newest
+first: verdict, date and serial. Its <strong>View reports…</strong> link and each run's <strong>report</strong>
+link open <strong>Test › Details…</strong> on its <strong>Results</strong> tab.</p>
+<p>The <strong>Results</strong> tab shows one card per run (verdict, date, <strong>current</strong> on the current
+one, serial, operator and bundle, <em>(modified)</em> after it when the bundle's files did not
+match its signature when the run ran) and, beside them, the selected run's report. Click a
+value or comment in the report to edit the run's draft, then <strong>Save draft</strong> (or
+<strong>Reset draft</strong>); see the <a href="help-reports.html">Reports and evidence</a> topic. <strong>Export as a single file…</strong>
+saves the run as one OpenHTF results file with every picture inside.</p>
+<p><strong>Save draft</strong> and <strong>Reset draft</strong> stay greyed while the run's report is read; when that
+takes longer than a moment (a slow share), the Report card says <strong>Reading run</strong> with the
+run's date and the old report is cleared. If the read fails (the share holding the run's
+files does not answer, or a document the run ran with is missing from its files: <em>File
+missing:</em> with its name and why, as in <em>Files missing from a run</em> below), the report area
+says why instead of a report. When reading again may help (the share or the storage did
+not answer), it adds <em>Click the run again to retry</em>; not for a document proven not found
+or damaged. It never shows the procedure as the test is now in place of the one the run
+ran.</p>
+<p>Bench reads a test's runs ahead, in the background, once the test is selected (its <strong>Last
+runs</strong>): its results, what it ran and its comments and verdicts, and, for runs on a shared
+folder, their pictures, kept on this PC. A run read ahead opens at once. The report shows as
+soon as its text is read: a picture not on this PC yet is a light grey box saying <strong>Loading
+picture…</strong>, replaced by the picture as soon as it is read; one that cannot be read becomes
+<em>File missing:</em> with its name and why. You can edit the draft meanwhile: the boxes are never
+part of it. Its comments and verdicts show at once as Bench last read them, then are read
+again in the background: if someone changed them meanwhile (on another PC), the report shows
+the new ones in their place — or, once you have started editing, when you save or press
+<strong>Reset draft</strong>. If they cannot be read again, the report stays as it is and the line under
+it says <em>Comments and verdicts could not be refreshed (storage not reachable, will retry):
+shown as read before.</em>; they are read again the next time you open the run. That line never
+replaces what <strong>Save draft</strong> just said (after a save the report shows what the save read
+back), and goes when you open another run — so does what <strong>Save draft</strong> said, with its
+<strong>Use mine</strong>: it is about the run you saved. What was read ahead is dropped when you pick
+another board, press F5, open another project, or a new run of the board arrives.</p>
+<p>A run's <strong>⋯</strong> button (or a right-click on it) offers:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Set as current</strong></td>
+<td>(an earlier run) This run becomes the test's current result; the previous current run stays in the history.</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Moves the run to the evidence trash, with the reason you type; it can be restored for 90 days (<strong>Reports ▸ Evidence Trash…</strong>). Deleting the current run makes the most recent earlier run current, or leaves the test with no result.</td>
+</tr>
+<tr>
+<td><strong>Mark as not run</strong></td>
+<td>(the current run) The test shows as never run; the run stays in the history and can be set as current again later.</td>
+</tr>
+</tbody>
+</table></div>
+<p>On a web server that does not offer an action, the menu still opens and the action is greyed,
+its tooltip saying why: <strong>Set as current</strong> and <strong>Mark as not run</strong> &quot;This server does not let
+Bench choose the current run.&quot;, <strong>Delete</strong> &quot;This server does not offer deleting results.&quot;
+(Delete is offered only where the server also offers the trash it puts the run in.)</p>
+<p>A run still waiting for its upload has no <strong>⋯</strong>. Once it is uploaded, while the tab is
+open, the list is read again and the run gets its <strong>⋯</strong>; the run you selected stays
+selected. If you have unsaved draft changes, the list waits until you save or reset them.</p>
+<h3 id="files-missing-from-a-run">Files missing from a run</h3>
+<p>A run whose pictures or files are not all there says so: &quot;2 files missing&quot; on its
+card in the <strong>Results</strong> tab and on its row in <strong>Last runs</strong>. Nothing else of the run
+is lost: its verdict, readings, comments and report show as usual, and in the report
+each missing file is replaced by one sentence (see the <a href="help-reports.html">Reports and evidence</a> topic).
+Hover over &quot;2 files missing&quot; to read each file and why it is missing:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Why</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>not found</strong></td>
+<td>The storage holds no such file (it was never uploaded, or it was deleted there).</td>
+</tr>
+<tr>
+<td><strong>damaged, not shown</strong></td>
+<td>The file there is not the one the run recorded (another size or content). A wrong file is never shown.</td>
+</tr>
+<tr>
+<td><strong>storage not reachable, will retry</strong></td>
+<td>The storage did not answer for it. Bench asks again the next time it reads the run.</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is nothing to do in Bench. A file put back on the storage (from a backup) shows
+again by itself: on a folder project the next time the run is read, on a server at
+the latest the next time Bench starts.</p>
+<h2 id="test-groups">Test groups</h2>
+<p>Groups organise the tests list into named folders, nested as deep as you like. A test
+is in at most one group; tests in no group sit below the groups. Groups only arrange
+the list: the tests' folders do not move. The groups are saved in the project, so
+Procedo Studio and every bench working on the project show the same groups.</p>
+<ul>
+<li><strong>Make a group</strong>: the scenario list's <strong>⋯ → New group…</strong>; right-click a group →
+<strong>New sub-group…</strong>; or select tests, right-click one → <strong>New group from selected…</strong>.
+Type the name in place and press Enter (Escape cancels). Two groups side by side
+cannot share a name: the message under the list says so.</li>
+<li><strong>Move tests</strong>: drag them onto a group or between rows, or right-click → <strong>Move to
+group</strong> (<strong>No group</strong> takes them out). The list's order is the run order: a run of
+several tests follows it.</li>
+<li><strong>Rename</strong> a group: right-click → <strong>Rename group…</strong>, or select it and press F2.</li>
+<li><strong>Delete</strong> a group: right-click → <strong>Delete group…</strong>. What it holds moves up to where
+the group was; no test is deleted.</li>
+<li><strong>Expand all</strong> / <strong>Collapse all</strong> are in a group's right-click menu.</li>
+<li><strong>Run a group</strong>: right-click it → <strong>Run group</strong>. Its tests become the selection,
+alone, and run as with <strong>▶ Run</strong>. It is greyed during a run and for a group with no
+test Bench can run.</li>
+</ul>
+<p>A group's box checks or clears its tests; <strong>n of m</strong> at its right says how many are
+checked. A change shows at once and is saved in the background, into the groups as
+they are on disk at that moment, so a test another app made or renamed meanwhile
+keeps its place. If a save fails, the message under the list says so and the list
+shows what is on disk.</p>
+<h2 id="scenarios">Scenarios</h2>
+<p>A scenario is a named selection of tests saved for reuse, in the project's
+<code>scenarios</code> folder. Its actions are in the <strong>⋯</strong> button beside the scenario list.</p>
+<ul>
+<li><strong>Save Selection as Scenario…</strong>: name the checked tests' selection, or pick an
+existing scenario to update it. Characters other than letters, digits, <code>_</code> and <code>-</code>
+become <code>_</code> in the name.</li>
+<li><strong>Load</strong>: choose a scenario in the list (<strong>(No scenario)</strong> is none) and its tests
+are checked, alone. <strong>Load Scenario from File…</strong> loads a scenario file from
+elsewhere. A test the scenario names that the project does not have is listed in a
+warning.</li>
+<li><strong>Delete Scenario…</strong> deletes the scenario the checked tests match, after
+confirmation.</li>
+</ul>
+<p>The list shows the scenario that matches the checked tests, if any.</p>
+<h2 id="code-tests-openhtf">Code tests (OpenHTF)</h2>
+<p>A code test is written in Python with OpenHTF instead of as a text procedure. It is
+made in Procedo Studio (<strong>+ New test…</strong>, then <strong>Python (OpenHTF)</strong>; see the <em>Procedo
+Studio</em> topic) and runs in Bench like any other test: check it and click <strong>▶ Run</strong>.
+Its row shows the <strong>HTF</strong> pill (a text test shows <strong>TXT</strong>), and its tooltip says
+<em>&quot;Code test: runs openhtf/test.py.&quot;</em></p>
+<p>What differs from a text test:</p>
+<ul>
+<li>It runs on the OpenHTF every bundle ships.</li>
+<li>Its instruments are the ones its phases are given as arguments
+(<code>@htf.plug(psu=Psu)</code>): each instrument plug the test declares is one instrument,
+named after it (<code>Psu</code> is <strong>PSU1</strong>, a second one <code>class Psu2(Psu): pass</code> is <strong>PSU2</strong>).
+They are listed on the <strong>Equipment</strong> card and in <strong>Needed by the tests</strong> like a text
+test's, and their address is set in the same place (<strong>Addresses &amp; settings…</strong>); at
+the run, Bench gives each plug the instrument set there. The code names no address.
+The list is read by loading the test, as <strong>Check</strong> does, in the background: meanwhile
+the <strong>Equipment</strong> card reads <em>Instruments being read…</em>. A test that does not load lists
+none — its <strong>Equipment</strong> card reads <em>Instruments not known:</em> and why, and <strong>Needed by
+the tests</strong> names it after <em>Not counted, instruments not known:</em> — and is not started:
+its row reads ERROR and the terminal says why, after
+<em>&quot;not started: its instruments could not be read:&quot;</em>. Only a pack's plugs are
+instruments, and a class built on one (<code>Psu2</code> above): neither a plug class of your own
+that is not built on a pack's plug nor the person measuring (<code>Manual</code>) is one.</li>
+<li>A code test may still open a connection of its own by creating the driver itself, but
+Bench does not list that instrument, ask its address, or switch its outputs off after
+an error or a Stop: only the instruments given as plugs get that. At the end, after an
+error or a Stop too, every output of an instrument is switched off when its pack says
+how (a LabSCPI power supply or signal generator: each output of its model; a model
+the driver does not list: a supply's outputs 1 to 4, up to the first one the instrument
+refuses to select, which it does not have and is never reported, and a generator's
+channel 1); else
+each channel of its <strong>Channels</strong> setting is. As for a text test,
+an output that could not be switched off at the end, or an instrument that could not
+be closed, is in the record's problems (<em>PSU1 at … could not be switched off: …</em>); a test with no
+check then reads ERROR.</li>
+<li>Procedo does not read from the code the voltage or current the test needs: the
+<strong>Equipment</strong> card and <strong>Needed by the tests</strong> name the instruments only.</li>
+<li>A code test drives its instruments remotely: its <strong>Equipment</strong> rows read
+<strong>remote · no manual mode</strong>. When an address is missing, the run stops before its
+first phase, with no instrument opened: it is recorded ERROR and names every missing
+address at once. Only an instrument whose pack declares that the driver handles manual mode
+itself has the <strong>✋ Manual | 📶 Remote</strong> switch; in Manual, its driver asks the
+operator. When a bench session holds the instruments, the session
+is ended before the queue starts (<em>&quot;Releasing the bench session's instruments…&quot;</em>);
+if the bench is not confirmed safe, the queue is refused. See the <a href="help-bench_sessions.html">Bench sessions</a>
+topic.</li>
+<li>It has no interactive run: <strong>🧭 Run interactively</strong> is greyed for it.</li>
+<li><strong>Stop works in two stages.</strong> The first <strong>■ Stop test</strong> (or <strong>■ Stop all</strong>) asks the
+test to stop: <em>&quot;Stopping… waiting for the instrument to answer&quot;</em> shows above the run
+while the instrument call in progress finishes and the test's cleanup runs, however
+long that takes; the test then reads ABORTED. A second press kills it at once: its
+cleanup cannot run, and Bench says <strong>Test stopped at once</strong>: <em>&quot;Cleanup could not
+run: check that the instruments are switched off.&quot;</em>
+Quitting Bench gives no second press: the test's cleanup has 10 seconds, then it is
+killed the same way.</li>
+<li>A code test that ends without a result, without being stopped, reads ERROR, and
+Bench says <strong>Test ended without a result</strong>, with the same advice.</li>
+<li>Its verdict is OpenHTF's, except when checks were not done and none failed: a
+question the operator skipped (typed <code>skip</code>) or a reading never set. Then it reads
+as a text test would: <strong>PARTIAL</strong> when another check passed, <strong>SKIP</strong> when none did.</li>
+</ul>
+<h2 id="run-interactively">Run interactively</h2>
+<p>An interactive run walks one text test step by step, by hand: you read each step,
+enter readings or judge a step <strong>Yes (PASS)</strong> / <strong>No (FAIL)</strong> / <strong>Skip</strong>, and see the
+verdicts live. Remote steps can run by themselves with the <strong>AUTO-RUN</strong> buttons (<strong>Run
+to next stop</strong>, <strong>Run continuously</strong>, <strong>Run this loop</strong>, <strong>Pause</strong> / <strong>Resume</strong>,
+<strong>Stop</strong>, <strong>Break on fail</strong>); double-click a step to set a ● breakpoint or ⏩ auto-pass.
+In an auto-run a <code>Wait</code> step waits its full time, as in the test's own run. Each reading
+shows its value and verdict at once, computed values too. A reading taken again at each
+turn of a loop is checked on its last turn: an earlier turn shows its value and no
+verdict. In a <code>@DO</code> or <code>@WHILE</code> loop the turn you are on is the last one until the next
+turn opens, so it can show a verdict until then. An auto-run decides an <code>@IF</code>, a loop's
+turns, a <code>@WHILE</code> or a function call when it reaches it, with the readings taken until
+then: a reading that changes the way shows in the steps list when the run gets there.
+An auto-run is a little slower than <strong>▶ Run</strong>: the window follows every step live.
+<strong>Finish &amp; Save</strong> saves the run as the test's result for the serial, like an automated
+run; while it saves, the window waits for it, and after a moment a small window says
+<em>Saving the result…</em>. With <em>No serial</em> picked, <strong>Result Saved</strong> says &quot;No serial was
+selected — saved under No serial.&quot; With no test ticked, <strong>Generate report</strong> then reports
+the test just run (the highlighted one; see the <a href="help-reports.html">Reports and evidence</a> topic).</p>
+<p>Start it from <strong>Test › Run Interactively…</strong>, the selected test's <strong>🧭 Run
+interactively</strong> button, or the same button in <strong>Test › Details…</strong>. It is available
+when a text test is selected (clicked, not only checked), a serial is entered (or
+<em>No serial</em> picked) and no run is in progress. While the test is read, the window waits for it;
+after a moment a small window says <em>Opening the interactive run…</em>, with <strong>Stop waiting</strong>:
+stopping opens nothing.</p>
+<h3 id="the-interactive-window">The interactive window</h3>
+<ul>
+<li><strong>Steps</strong> (left): click a step to go to it. Double-click a step to set a ●
+breakpoint, again for ⏩ auto-pass, again to clear it. A 🔒 step waits for the step
+that decides its branch. Below the steps, dimmed and marked <em>(skipped)</em>, the readings of
+a branch not taken (they read SKIP), each with its loop turn (⟳2) inside a loop; the other
+steps of that branch are not listed.</li>
+<li><strong>The current step</strong>: what it asks, its expected value, its verdict and its controls;
+below it the step's <strong>Media</strong> and the <strong>Run log</strong>. A step with no picture folds
+<strong>Media</strong> to its title line, which says why (<em>&quot;No media for this step.&quot;</em>; a reason
+longer than the card is shortened with &quot;…&quot;, whole in its tooltip): the step card gets
+the room. When the window is short, <strong>Media</strong> and the <strong>Run log</strong> shrink first, the
+Run log down to two lines; when even then the step does not fit, <strong>Media</strong> is left out
+until there is room again (a taller window, a shorter step).</li>
+<li><strong>Values</strong>, <strong>Terminals</strong> and <strong>Explorer</strong> tabs (right): every <code>{N}</code> with its value
+and check (hover a value shown cut, in hexadecimal or in engineering notation to read it
+whole, in decimal), a
+list attached as a CSV with how many values it holds (<em>3 values</em>; one too short for a
+check on its values is said in the red banner); a terminal per
+instrument; the board's components and nets.</li>
+<li>The header says where the run is (<em>Step 2 of 5</em>, with its bar) and counts the checks
+passed and failed and what is still to enter (<em>3 pass · 1 fail · 2 to enter</em>): the
+readings not taken, the function calls and the phases not made yet, or to make again
+because a reading they use changed. A function call or
+phase judged by limits (an <strong>Expected</strong> line on its outputs, or the phase's own limits)
+counts as one check. In an auto-run both follow each step as the run reaches it.</li>
+<li>A red banner says why the run cannot go on as planned: the procedure's <code>@ABORT</code> fired
+(the steps after it are not run), or a step's value was refused (<em>Stopped: …</em>). <em>A limit
+cannot be judged: …</em> stops nothing: a check needs a value its list does not hold. Go back
+to correct the reading or attach another file, and do the remaining steps; saved as it is,
+the run ends in an error.</li>
+</ul>
+<p>Move with <strong>Previous</strong> / <strong>Next</strong>, or Backspace / Enter when the cursor is not in a
+text field.</p>
+<p><strong>Answering a step.</strong> Type the reading and press Enter or <strong>Submit</strong> (a number, unless
+the expected value is quoted text). For an instrument's <code>Measure</code> step the number may
+carry a unit of what the step measures (<code>500 mV</code> for a voltage); a number alone is in the
+unit the step reads in (<code>200</code> for a reading in <code>mV/div</code> is 200 mV/div); a unit of something
+else (<code>5 mA</code>) is refused like any entry that is no number, and the line under the field
+says why. <strong>Clear</strong> leaves the step unanswered: it records
+SKIP. A step you judge: an optional <strong>Observation</strong>, then <strong>Yes (PASS)</strong>, <strong>No (FAIL)</strong>
+or <strong>Skip</strong>; in a loop, the last turn's answer counts, and going back to an earlier turn
+changes that turn's answer only. A loop: <strong>↻ Continue loop</strong> or <strong>■ Stop loop</strong>.</p>
+<p>A step giving several readings (<code>Autoscale SCOPE1 CH1 as scale={1}, offset={2}.</code>) shows one
+box per reading, each labelled with its reading and unit (<code>{1} scale (V/div)</code>); Tab moves to
+the next box. Type each one as a single reading, then <strong>Submit</strong> records them all. <strong>Clear</strong>
+empties every box and leaves the step unanswered.</p>
+<p><strong>⚡ Execute remotely</strong> runs the current step on its instrument, when the instrument
+has an address and is in remote mode. It connects without a reset. A reading comes back
+as if you typed it. It runs on the click, without a confirmation.</p>
+<p><strong>A phase step.</strong> A phase is one step, under a <strong>PHASE</strong> pill. Its card shows the phase's
+title, its description and the <code>Call</code> line, a table of its readings (<strong>Reading</strong>,
+<strong>Expected</strong>, <strong>Value</strong>) and, as it runs, its sub-steps, time first as in the run view
+(<code>3.1  10:02:01.120  Output on</code>), a long text going on under itself. The table gives
+each reading's expected value, so the card has no separate <strong>Expected</strong> line: the test's
+<strong>Expected</strong> line for it (as the run view words it, <code>≤ 2 ns</code>; a line on several readings,
+<code>{3} - {4} &lt;= 1 ns</code>, as written), and the phase's own limit after it unless the two say the
+same, as Studio's check of the <code>Call</code> judges it (a range, <code>&lt;=</code>, <code>&gt;=</code>, a tolerance, a value
+or a pattern: <code>{5} in [0, 5] V</code> is the same as <code>in_range(0, 10).in_range(maximum=5)</code>,
+<code>{5} = 28 V +/- 0.2 V</code> as <code>in_range(27.8, 28.2)</code>, <code>{5} matches /^A/</code> as
+<code>matches_regex(&quot;^A&quot;)</code>; a phase limit that
+also checks something no range says — a percent, a pattern, a check of its own — is never
+the same as a range line) — both decide the verdict (<em>&quot;≤ 2 ns · phase ≤ 2.5 ns&quot;</em>); written
+<code>2ns</code>, <code>2 ns</code> or <code>2.0 ns</code>, a limit is the same and shows once. A long reading name,
+<strong>Expected</strong> or value wraps inside its column:
+between the two limits first, then between a range's two ends, then at a space, and
+inside a word only when the word is too long for the column. A number that fits its
+column is never cut, and while the card has room the columns widen for their numbers with
+the <strong>·</strong> or <strong>…</strong> after them, the one needing the least room first; a wider window never
+narrows a column. A <strong>·</strong> or a <strong>…</strong> never starts a line, unless it follows a number and
+does not fit beside it. A value keeps its unit and a sign
+its value while there is room, and <strong>phase</strong> ends a line only when its limit is too long
+to sit beside it. A criterion written on several lines keeps its lines. A cell shows at
+most 300 characters: a longer text ends in <strong>…</strong>, and hovering the cell shows up to 2,000
+characters of it on at most 30 lines (the run's record and its report keep it all). The table
+always fits the card, whatever it holds, and the verdict stays in sight. When the window
+is short, that part of the card scrolls, and its title and the readings table stay in
+sight; a table taller than the card holds scrolls like any other view (scroll bar, mouse
+wheel, Page Down), a row at the card's edge showing in part. The
+question the phase asks, the field and the buttons always stay whole under it; a very
+long question shows its first whole lines and scrolls, and a new question starts at its
+first line. <strong>⚡ Run phase</strong>
+(the <strong>⚡ Execute remotely</strong> button) runs the whole phase on the connected instruments; it
+asks first when the phase drives an instrument (you can tick <strong>Don't ask again for phases
+this session</strong>). Its readings come back as if you typed them, their verdicts in <strong>Values</strong>;
+a reading the <code>Call</code> does not bind is kept as a reading of the step too, named as in a
+normal run (<code>power_up.Iin @ step 3</code>).
+Auto-run runs it like any remote step, and a breakpoint stops before the whole step.
+<strong>Stop</strong> in the toolbar stops it at its next instrument call or question: what it read is
+kept, the step reads <em>stopped</em> and the run is saved ABORTED. A second <strong>Stop</strong> ends a phase
+that does not stop: the instruments are switched off, as when the instrument session is lost.
+A crash in the phase (<em>&quot;failed: power.py line 18: …&quot;</em>) ends the run there, as in a normal
+run: auto-run stops on it and no step after it is shown. <strong>⚡ Run phase</strong> runs it again, or
+<strong>Finish &amp; Save</strong> records the step's ERROR. <strong>Skip</strong> is greyed on that step and says why
+(<em>&quot;The phase ended in ERROR: run it again, or Finish &amp; Save.&quot;</em>): the crash always stays in
+the record. Once the phase has run again, <strong>Skip</strong> works as before (a phase you stopped may
+be skipped). A <code>Call</code> whose two reading names make one reading once its values are known
+(<code>as &quot;V_{a}&quot;={5}, &quot;V_{b}&quot;={6}</code> when a loop gives <code>a</code> and <code>b</code> the same value) ends the run
+there too, in ERROR, as in a normal run: it can neither run nor be skipped.</p>
+<p>When the phase asks something, the question shows under <strong>THE PHASE ASKS</strong>, just above
+the field, and you answer there: a reading with <strong>Submit</strong> (a number: <em>&quot;Type a number, for
+example 1.9&quot;</em> when it is not) or <strong>Skip</strong>; a judgement with <strong>Yes (PASS)</strong>, <strong>No (FAIL)</strong>
+or <strong>Skip</strong>, the field holding an optional observation; a text with <strong>Submit</strong> or
+<strong>Skip</strong>; a question that only needs you to act shows <strong>OK</strong> alone. The Run log keeps
+each question (<code>? …</code>) and each answer (<code>&gt; …</code>); you never answer there.</p>
+<p>A phase is never done by hand. When one of its instruments is not in remote mode, <strong>⚡ Run
+phase</strong> is greyed and says so (<em>&quot;Step 4 (phase Power up) needs PSU1 in remote mode&quot;</em>):
+only <strong>Skip</strong> is offered. <strong>Skip</strong> leaves its readings empty and
+their checks SKIPPED, the phase's own limits too.
+<strong>Next</strong> moves past a phase without running it.</p>
+<p><strong>Auto-run</strong> needs an open project. Before it touches the instruments it lists what it
+will do and asks. When the instruments are held elsewhere (another Procedo Bench window,
+another session of this project) it starts nothing, switches nothing off and says why;
+if an earlier lost connection left an output unconfirmed, the status line goes on saying
+<em>&quot;bench NOT confirmed safe&quot;</em> with the instrument's name.
+On an instrument error it stops and tries to switch the outputs off; the message says
+whether they are confirmed off.
+<strong>Stop</strong> lets the step in progress finish: no later step goes to the instruments, then
+every instrument of the run that powers something is switched off, on each channel its
+Equipment line declares. The status line says <em>&quot;Outputs off.&quot;</em> only when each one is confirmed off;
+otherwise <strong>Bench may be ENERGIZED</strong> names the output and the line says <em>&quot;Stopped —
+bench left energized.&quot;</em>, and after an error the message says <em>&quot;the bench may still be
+ENERGIZED&quot;</em>. A <strong>Stop</strong> pressed while no step runs leaves the bench as it is and, if an
+output may still be on, offers to switch it off. <strong>Pause</strong> waits for the step in progress
+only and switches nothing off; <strong>Resume</strong> goes on at the next step. If the engine no longer
+takes a <strong>Stop</strong> while a function or a phase runs, it is ended after 45 s: the message
+says the Stop could not be delivered, the outputs are switched off
+through a fresh engine, and you are told whether they are confirmed off. A step that does not
+answer within 45 s ends the engine the same way, as a lost connection. While outputs are
+being switched off the window takes no input (<em>&quot;Switching outputs off…&quot;</em> shows when it
+lasts). <strong>Sound alert</strong> beeps when auto-run waits for you.</p>
+<p><strong>Break on fail</strong>, after <strong>Stop</strong>, stops the auto-run on a failed check, the last step's
+too, as at a ● breakpoint: the instruments stay as they are (nothing is switched off) and
+the status line says which check failed (<em>&quot;● Stopped at a failed check: {1} in [3, 5] V
+(step 1) — press a Run button to go on.&quot;</em>). The cursor is on the failed step (its card
+shows the reading taken and its FAIL, without <em>Waiting for you</em>: that step already ran); on the next
+step to run when the check is a computed one further down (no step is skipped); and just
+past it when the FAIL is your own answer (a reading you typed, or <strong>No (FAIL)</strong>), so a Run
+does not ask you again. When your own FAIL was on the last step, nothing is left to run:
+the status line says <em>&quot;— Finish &amp; Save to record, or go back to it.&quot;</em>. Look around as in
+any stop: <strong>Previous</strong> / <strong>Next</strong>, click a step, <strong>⚡ Execute remotely</strong>; a Run button goes on
+from the cursor (on the failed step, it runs it again: press <strong>Next</strong> first to go past it).
+Once you go on, by hand or with a Run, the status line no longer shows the stop (a warning
+shown since, such as a lost instrument session, stays). Unchecked, the auto-run goes on past
+a failed check. It is checked at first and remembered on this PC. While an auto-run runs the
+box is greyed: to change it, press <strong>Pause</strong>, tick or untick it, then <strong>Resume</strong> (it is free
+again while the run waits for your answer, too). A check that failed before it was ticked
+never stops the run. It is separate from the project's <strong>Stop a test at its first failed
+limit</strong> (the <em>Runs</em> page), which acts only on normal runs.</p>
+<p><strong>Terminals.</strong> Every instrument with an address has a terminal, in remote or manual
+mode. A line with <code>?</code> is a query and shows the reply; any other line is a write. It
+always sends for real. While a step runs it answers <em>&quot;[bench busy — a step is running;
+try again when it finishes]&quot;</em>. Every command and reply also goes to the Console.</p>
+<p><strong>The Console</strong> is the bench log: each step's output, reconnects, switch-offs and
+terminal commands. It is saved with the result; <strong>Clear</strong> clears only the screen.</p>
+<p><strong>Safety.</strong> The instruments stay connected from step to step, so an output set in one
+step stays on in the next. If the connection is lost, the outputs are switched off and
+you must redo the setup steps; the message says <em>&quot;bench safed&quot;</em> only when every output
+is confirmed off, else <em>&quot;NOT confirmed safe&quot;</em>. <strong>Close</strong> switches every output off and saves nothing;
+if an output could not be switched off, <strong>Bench may be ENERGIZED</strong> names the
+instrument: switch it off by hand before touching the bench.</p>
+<p><strong>Finish &amp; Save</strong> saves the run. With a reading or a decision still owed, you are asked
+first, and the run saved so is never PASS: the checks you did not answer record SKIP,
+the verdict is PARTIAL (FAIL when a check failed, SKIP when none of its checks was
+done), and the record says <em>saved unfinished</em>. Steps you never did are named in the
+record (<em>steps not run: 2, 5-7</em>), without changing the verdict (a test with no check
+reads SKIP then, or ERROR when an operation failed; never PASS). On the window's own
+engine, the outputs go off and the instruments are closed (unlocked) before the record
+is made: an output that could not be switched off is the <strong>Bench may be ENERGIZED</strong>
+warning, and the record says it (<em>switch-off of PSU1 CH1 failed</em>); an instrument that
+could not be closed is in the record too (<em>close of PSU1 failed: …</em>). An instrument
+closed after its switch-off at a <strong>Stop</strong> or an auto-run error, or after the engine was
+lost, is in the record too when its close fails, in a bench session as well. In a bench
+session the outputs go off at close, except held
+outputs with <em>Keep equipment state between tests</em> ON, which stay on.
+The record keeps every reading, decision and Console line, with its time.</p>
+<h2 id="while-a-test-runs">While a test runs</h2>
+<p>Nothing may touch the equipment while a test runs: <strong>Bench › Configure Equipment…</strong>,
+<strong>Bench › Equipment Self-Test…</strong>, <strong>Test › Details…</strong> and <strong>Test › Rename…</strong> are
+greyed, and an Equipment or Self-Test window left open is greyed whole. Opening,
+creating or closing a project is greyed too. All come back when the run ends.</p>
+<h2 id="test-menu">Test menu</h2>
+<ul>
+<li><strong>Test › Details…</strong> (or <strong>ⓘ Details…</strong>, or a double-click on a test): the test's
+<strong>Procedure</strong>, <strong>Equipment</strong> and <strong>Results</strong> tabs, with <strong>Run version…</strong> to run
+the test's draft or a release.</li>
+<li><strong>Test › Edit…</strong> (or <strong>✎ Edit</strong>): opens the test in Procedo Studio, once Studio is set
+up (<strong>Test › Studio launch settings…</strong>; see the <a href="help-procedo_studio.html">Procedo Studio</a> topic). A Studio
+already open on the project comes to the front with the test; while a Studio starts,
+the button is greyed.</li>
+<li><strong>Test › Rename…</strong> (or right-click → <strong>Rename Test…</strong>): renames the test. It keeps
+its results and its releases: they are kept under the test's hidden id, which a
+rename does not change, so nothing of them moves. The new name is written in the
+test's text and <code>procedure.json</code> too. Its place in the groups and
+scenarios, its instrument values and its connection settings follow it. If Procedo
+Studio is open, it may show the old name until it reloads. A name Windows keeps for
+itself (<code>CON</code>, <code>NUL</code>, <code>COM1</code>…) or one that ends with a dot is refused, with the reason.</li>
+</ul>
+<h2 id="verdict-system">Verdict System</h2>
+<h3 id="a-tests-verdict">A test's verdict</h3>
+<p>A test's verdict comes from its checks: its <code>## Expected</code> lines and its phases' limits
+(for a code test, the limits of its measurements).</p>
+<ul>
+<li>A check that failed -&gt; <strong>FAIL</strong>; every check passed -&gt; <strong>PASS</strong>.</li>
+<li>Checks not done (a reading skipped or never taken) and none failed -&gt; <strong>PARTIAL</strong> when
+another check passed, <strong>SKIP</strong> when none did.</li>
+<li>A range of readings (<code>{10..13}</code>) means the readings in it the run reached, wherever it is
+written — a check over several readings (<code>max({10..13}) &gt;= 0.1 A</code>, <code>mean(…)</code>, <code>count(…)</code>,
+<code>monotonic …</code>), a line checking each one (<code>{10..13} &lt; 5 A</code>), a calculation or an @IF: one a
+loop never reached because it ended early (<code>@BREAK</code>), or a branch not taken, is left out
+(no row of its own either), never waited for. A reading the run still owed — it was
+stopped or failed in the middle, or Run Interactively was finished before it — is never
+left out: the check is not done (an @IF in <code>## Expected</code> over it is not decided). Each
+reading counts on its own: one a loop left by <code>@BREAK</code> stays left out even when the run
+stops later (at an @ABORT after the loop, say). The run has gone past a reading once it
+has finished the @FOR, @DO or @IF holding the step that takes it — for one inside a loop,
+once it has finished the outermost loop. A run that stops before that still owes it: one
+that stops in a later turn of an outer loop, or inside the @IF itself (a reading of a
+branch not taken). Two cases stay on the safe side (the check not done where it could
+have been): a reading two steps take is gone past only after the later one; and in a
+test with a step whose reading number the run works out (<code>{20 + k}</code> in a @DO, or in a
+@FOR over values the run gives), a run that stops before it has finished the last loop
+holding such a step still owes every reading it has not taken, even one an earlier @DO
+left by @BREAK never took — only the run says which readings that step takes. A loop
+whose steps take only fixed readings (<code>{30}</code>) adds no such case. With none taken
+(<code>count</code> too), the check is not done.</li>
+<li>A text test with no check at all (no <code>## Expected</code> line, no step to judge, no phase
+with a limit) reads how its run went: <strong>PASS</strong> when it reached its end with nothing
+wrong (tooltip <em>&quot;No check to judge: the test ran to its end without a problem.&quot;</em>);
+<strong>ERROR</strong> when an operation on the way failed — an instrument's reset, a channel's
+switch-off, a manual instrument's safe state or an instrument's close at the end, a
+Call, a file a Call was told to keep, an @IF or @WHILE no reading decided, a step
+skipped, a kept file missing, an interactive run's loop limit (tooltip <em>&quot;No check to
+judge, and an operation failed: …&quot;</em>) — or when a value could not be computed (<em>&quot;…, and
+a value was not computed: …&quot;</em>); <strong>SKIP</strong> when an interactive run was saved before its
+end (<em>&quot;Nothing judged: saved unfinished.&quot;</em>). A text test's PASS without checks needs
+its test procedure regenerated once (<strong>Project › Regenerate Test Procedures…</strong> in
+Studio); until then it reads SKIP, as does an interactive run in a bench session that
+leaves an output on, switched off only after the save. A code test without limits
+reads PASS, OpenHTF's own verdict.</li>
+<li>An instrument held by a bench session is closed when that session ends, after the
+records of its runs were saved: after a normal Bench run of a text test (the queue's
+own session ends with the queue), or at <strong>Bench › End Session</strong> (also for an
+interactive run in your bench session). If it cannot be closed then, this shows
+<strong>only</strong> as one line in the Bench console, <em>[SESSION] [ERROR] close of … failed: …</em>
+(the instrument named by its bench address): no record says it and no verdict
+changes. A run that ends on an error closes its instruments before its record is
+saved, so its record says it.</li>
+<li>A reading that is not a number (NaN) or is infinite fails its check: <strong>FAIL</strong>, in a
+text test and in a code test alike.</li>
+<li>An interactive run saved with a reading or a decision still owed is never PASS (see
+<a href="#run-interactively">Run interactively</a>).</li>
+</ul>
+<p>ABORTED (stopped from outside), ERROR (the test could not finish) and a test the
+procedure stopped (FAIL) come before the checks.</p>
+<h3 id="overall-verdict">Overall verdict</h3>
+<p>A report's <strong>overall</strong> verdict comes from its tests' verdicts:</p>
+<ul>
+<li>any ABORTED (a run stopped from outside: the operator's Stop) -&gt; <strong>ABORTED</strong>;</li>
+<li>else any ERROR (an instrument or command that failed and was never redone) -&gt; <strong>ERROR</strong>;</li>
+<li>else any FAIL (a failed limit, or the procedure's @ABORT) -&gt; <strong>FAIL</strong>;</li>
+<li>all PASS -&gt; <strong>PASS</strong>; all SKIP -&gt; <strong>SKIP</strong>;</li>
+<li>else any PASS or PARTIAL (mixed with SKIP or PARTIAL, or all PARTIAL) -&gt; <strong>PARTIAL</strong>.</li>
+</ul>
+<p>A test's operator override counts as its verdict, a checked test that never ran
+counts as SKIP, and an override of the overall verdict wins over all of this.
+For example, if nine tests pass and one fails, the overall verdict is <strong>FAIL</strong>.</p>
+<h3 id="verdicts-in-the-tests-list">Verdicts in the tests list</h3>
+<p><strong>File › Settings…</strong>, <strong>Appearance</strong> page, <strong>Indicators</strong> decides how the list shows a
+test's last verdict: <strong>Badges</strong> (a coloured pill: green PASS; red FAIL, ERROR and
+ABORTED; grey otherwise) or <strong>Classic pictos</strong> (a symbol after the name):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PASS</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>FAIL</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>PARTIAL</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td>SKIP</td>
+<td>⏭</td>
+</tr>
+<tr>
+<td>ERROR</td>
+<td>💥</td>
+</tr>
+<tr>
+<td>ABORTED</td>
+<td>⛔</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <code>*</code> after the verdict means an operator override set it.</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

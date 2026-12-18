@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Sessions | Procedo</title>
+<meta name="description" content="Keep instruments connected between tests.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#session-lifecycle">Session lifecycle</a><a href="#the-start-bench-session-screen">The Start Bench Session screen</a><a href="#instruments-you-dont-hold">Instruments you don&#x27;t hold</a><a href="#the-bench-badge">The bench badge</a><a href="#keep-equipment-state-between-tests">Keep equipment state between tests</a><a href="#connection-health-check-and-reconnect">Connection health check and reconnect</a><a href="#terminals-and-test-connection-during-a-session">Terminals and Test connection during a session</a><a href="#manual-equipment">Manual equipment</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Bench Sessions</h1><p>A <strong>bench session</strong> is the set of instruments you choose to hold open — your
+bench. Tests come and go; the bench stays. One long-lived process owns the
+held instrument connections while you run any number of automated tests and
+guided operations against the same powered bench. Without a session, every
+test process reconnects and resets its equipment — with one, the DUT can
+stay powered between tests.</p>
+<p>Running tests, queues and results are described in the <em>Test execution and
+results</em> topic.</p>
+<p>Only one Procedo Bench window on a PC holds the instruments at a time. While one
+window holds them (a bench session, an interactive run, or a running queue), a second
+window that wants them starts nothing and says <em>&quot;Another Procedo Bench window holds
+the instruments.&quot;</em> — end the session, close the interactive run or let the queue
+finish in the first window, then try again.</p>
+<h2 id="session-lifecycle">Session lifecycle</h2>
+<ul>
+<li><strong>Bench › Start Bench Session…</strong> opens the <strong>Start Bench Session</strong> screen
+(below). <strong>Start session</strong> connects, initializes (without reset), and
+verifies the identities of the <strong>checked</strong> instruments — the bench you
+chose to hold. The session then stays alive across tests. The session runs
+in the project's Python environment, which must be ready (see the <em>Virtual
+environments</em> topic).</li>
+<li><strong>Bench › End Session</strong> switches off every instrument of the session whose
+pack declares a switch-off — held or per-step, used or not, on every
+channel, in the order the packs declare (electronic loads before power
+supplies) — then closes every connection. <strong>End Session always
+de-energizes the bench</strong>, whatever the keep-state option.</li>
+<li><strong>Bench › Restart Bench Session</strong> ends the live session safely and starts
+it again at once with the same checked instruments (re-reading the tests,
+so a regenerated test is picked up). It is available only while a session
+is live.</li>
+</ul>
+<p>Every way a session ends — End Session, Restart, closing the project,
+quitting, a failed start, a failure during a run — shows one <strong>Manual SAFE
+STATE</strong> dialog listing the manual equipment Bench cannot switch off: put it
+in a safe state yourself. Only manual equipment whose pack declares a
+switch-off is listed (a supply driven by hand, never a meter).</p>
+<p>Closing the project or quitting with a session live waits for its end: after a
+moment a small window says <em>Ending the bench session: switching its outputs off…</em>.
+Quitting does the same for the session a test run opened for itself, even when
+that run's next test is still starting. An end that cannot confirm the outputs off
+says so, as End Session does.</p>
+<p><strong>After a failure that ended the session</strong> (a driver error, a crash, a lost
+connection that could not be re-established), Restart Bench Session is
+greyed: start a new session with <strong>Bench › Start Bench Session…</strong>. If the
+badge shows <strong>UNSAFE</strong>, first clear it (see
+<a href="#recovering-from-unsafe">Recovering from UNSAFE</a>).</p>
+<p>Start, End and Restart are greyed while a test runs. Start is also greyed
+while a session is live, while the UNSAFE latch is set, while Bench has
+not read it yet and while the <a href="help-sandbox.html">Sandbox</a> is connected (the badge
+then reads <strong>● Sandbox connected</strong>: disconnect the Sandbox first).</p>
+<p>If you run tests <em>without</em> starting a session first, the same engine is
+used <strong>ephemerally</strong>: it auto-starts for that queue, runs, safe-offs, and
+auto-ends afterwards (including the manual SAFE-STATE prompts, answered in
+the terminal input field).</p>
+<p>The held instruments are closed when the session ends (End Session, or the
+end of an ephemeral session after its queue), after the records of its runs
+were saved. An instrument that could not be closed then shows <strong>only</strong> as one
+line in the Bench console, <em>[SESSION] [ERROR] close of … failed: …</em> (the
+instrument named by its bench address): no run's record says it and no
+verdict changes.</p>
+<p>A session also ends automatically when you close or switch the project,
+change the installed bundle, or exit the application.</p>
+<h2 id="the-start-bench-session-screen">The Start Bench Session screen</h2>
+<p>When the screen opens, Bench first reads the bench (the tests' instruments,
+this PC's choices) and the bench plan from the project's engine — a short
+wait, <em>Reading the bench plan…</em> — then draws the table once, from that plan.</p>
+<p>The table lists <strong>every instrument any test in this project uses</strong>, one row
+per <strong>physical endpoint</strong> (transport + address, with VISA/serial spellings
+folded — <code>COM3</code> and <code>ASRL3::INSTR</code> are the same endpoint). The <strong>HOLD</strong>
+checkbox <em>is</em> the session: the checked list defines the bench the session
+keeps open, independent of which tests are selected. Selecting tests before
+opening the screen only <strong>highlights</strong> the rows they use (bold address,
+<code>· selected</code>) — decision support, nothing more. An empty selection and an
+empty checked list are both valid: a session that holds nothing still shows
+the manual SAFE STATE list when it ends and keeps queue semantics.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HOLD</strong></td>
+<td>Checked = held open for the whole session; unchecked = each test manages that instrument itself</td>
+</tr>
+<tr>
+<td><strong>INSTRUMENT</strong></td>
+<td>The address (hover for the full address and its canonical form); <em>Pack declaration not read yet.</em> while the device's pack declaration is not read; rows used by the selected tests are highlighted</td>
+</tr>
+<tr>
+<td><strong>TYPE</strong></td>
+<td>The equipment type in words (<em>Power supply</em>, <em>Electronic load</em>, <em>Oscilloscope</em>, <em>Multimeter</em>; another pack's type capitalized), with its subtype</td>
+</tr>
+<tr>
+<td><strong>IDENTITY</strong></td>
+<td>Held rows: <code>cached: …</code> (the last identity seen, verified when the session connects) or <code>not fingerprinted yet</code>; after Start, <code>verified: …</code> or <code>⚠ CHANGED — now: … (was …)</code>. Unchecked rows show <code>—</code>: they are never probed</td>
+</tr>
+<tr>
+<td><strong>USED BY</strong></td>
+<td>How many tests use the endpoint (hover for every <code>test/instrument</code>)</td>
+</tr>
+<tr>
+<td><strong>CONNECTION</strong></td>
+<td><em>Held all session</em> on checked rows; <em>Per step (self-managed)</em> on unchecked rows</td>
+</tr>
+<tr>
+<td><strong>STATUS</strong></td>
+<td><code>ready</code>, <code>not held</code>, <code>manual</code>, <code>✗ conflict</code> or <code>⚠ warning</code>; after Start, <code>connected</code></td>
+</tr>
+<tr>
+<td>✎</td>
+<td><strong>Change address…</strong> for that endpoint (below)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Start session · N held</strong> is disabled while a <strong>checked</strong> row has a
+conflict (listed under the table under <em>Conflicts must be resolved before
+starting</em>); a conflict on an unchecked row is a warning that never blocks
+Start. It is also disabled when the bench plan could not be read (the
+engine could not start, or answered an error): the line beside the buttons
+says why, and a session is never started without the plan. Tick or untick
+a Hold box to read it again, or close the screen and open it again.</p>
+<p>Ticking or unticking a <strong>Hold</strong> box turns <strong>Start session</strong> off at once and
+reads the plan again (usually too quickly for the wait to show), then the
+table is drawn again from it and Start comes back.</p>
+<p>Some rows are <strong>locked checked</strong>: a usage whose <strong>Connection</strong> policy is set
+to <strong>Per session — held open all run</strong> in <em>Bench › Configure Equipment…</em>
+requires holding — the tooltip names the requiring usage. Set that policy
+back to Auto to release the lock (see the <a href="help-equipment.html">Equipment and devices</a> topic).</p>
+<p><strong>Keep equipment state between tests</strong> sits beside the buttons (see
+<a href="#keep-equipment-state-between-tests">Keep equipment state between tests</a>).</p>
+<p>Pressing <strong>Start session</strong> connects, initializes (without reset), and
+identity-verifies <strong>the checked instruments only</strong>, then the session stays
+alive across tests. A short wait, <em>Connecting / verifying…</em>, covers the
+screen while the session starts: the screen takes no click and cannot be
+closed until it is over. Your checked list is remembered for the project on this PC; an
+endpoint the project gains later (a new address, a regenerated test)
+defaults to <strong>checked</strong> when its usages resolve per-session — the same rule
+as the very first open — while an endpoint you saw and left unchecked stays
+unchecked.</p>
+<h3 id="change-address">Change address…</h3>
+<p>The ✎ button opens <strong>Change Address</strong>: type the new address and choose
+<strong>Apply to all usages of this endpoint (N)</strong> or one <code>test/instrument only</code>.
+The address is saved as this PC's address for those tests, the same way as in
+Configure Equipment (never into the project's <code>test.py</code>: the copy that runs on
+this PC carries it). Addresses of endpoints <strong>held by a live session cannot
+be edited</strong> — end or restart the session first. While the device's pack
+declaration is not read yet (the project's engine has not answered), the
+window has no field, only <em>Pack declaration not read yet.</em>, and OK writes
+nothing.</p>
+<h3 id="the-manual-equipment-line">The manual equipment line</h3>
+<p>Manual (non-remote) devices collapse into one muted line —
+<code>+ N manual instruments — needed on the bench; …</code> (hover for their names).
+They are physically required and listed in the Manual SAFE STATE dialog when
+the session ends; a manual row is shown on its own only if it has a conflict
+(a warning, never a Start blocker).</p>
+<h3 id="changed-identity">Changed identity</h3>
+<p>A <strong>changed identity</strong> (a different instrument answering at a cached
+address) opens an <strong>Equipment identity changed</strong> decision after the session
+connects: <strong>Continue</strong> accepts the new identity for this project, <strong>Abort</strong>
+ends the session safely (behind the same short wait, while the bench is
+safed) and keeps the cached one. Nothing is accepted
+automatically. Outside this screen — an ephemeral queue or a mid-session
+admission — a changed identity refuses the run and directs you back to
+<strong>Start Bench Session</strong>.</p>
+<h3 id="the-bench-plan">The bench plan</h3>
+<p>The held rows are grouped as the project bundle's own engine groups them
+(a dry run over the checked instruments — nothing is opened). Unchecked and
+manual rows are listed as Bench groups them: the engine is not asked about
+instruments the session does not hold.</p>
+<h2 id="instruments-you-dont-hold">Instruments you don't hold</h2>
+<p>Everything you leave unchecked stays <strong>per-step for the whole session</strong>:
+each test constructs, connects, resets, uses, safe-offs and closes that
+instrument itself — exactly like the pre-session world, even when some
+stored policy says per-session. Consequences worth knowing:</p>
+<ul>
+<li><strong>Power outputs drop between tests.</strong> A self-managed power instrument is
+powered off at the end of every test, even with <em>Keep equipment state</em>
+ON — the keep-state promise only covers held instruments.</li>
+<li><strong>Conflicts on unchecked rows are warnings</strong>, not Start blockers: nothing
+is held there, so nothing can be damaged by starting the session.</li>
+<li>A test that runs <strong>outside</strong> the session (its queue started before it) is
+refused if it claims an endpoint the session holds — run it in a session
+queue or after End Session.</li>
+<li>A <strong>brand-new endpoint</strong> appearing mid-session (a test regenerated after
+Start onto an address the screen never saw) is admitted, held and
+identity-checked, and the status bar says so (<em>Bench session: new endpoint
+… admitted and held</em>) — nothing is admitted silently. An endpoint you
+explicitly left unchecked is never admitted: automated queue runs and
+guided-manual operations alike force it per-step for the whole session.</li>
+</ul>
+<h2 id="the-bench-badge">The bench badge</h2>
+<p>The badge in the window's header always shows the session state; click it to
+open the Bench menu:</p>
+<ul>
+<li><strong>● Bench: Disconnected</strong> — no session; nothing is held.</li>
+<li><strong>● Bench: Connected</strong> — session live, connections open and initialized.
+The output state is <strong>not verified</strong>: it stays unknown until the
+session has performed a safe-off or you have confirmed it — treat
+outputs as possibly energized.</li>
+<li><strong>● Bench: OUTPUTS MAY BE LIVE</strong> — keep-state is ON and power equipment
+(an instrument whose pack declares a switch-off) is held: outputs may be
+energized between tests. This is derived from
+the session's plan, not measured. Treat the bench as hot.</li>
+<li><strong>● Bench: UNSAFE</strong> — a safe-off could not be confirmed (hover for the
+reason). Execution is blocked until the bench is confirmed safe.</li>
+<li><strong>● Bench: Switching off…</strong> — the session is ending (after a run, End
+Session) and Bench is switching the outputs off: treat them as possibly
+energized. Then the badge reads Disconnected, or UNSAFE if the switch-off
+could not be confirmed. If Bench stops in the middle of it, the next start
+shows UNSAFE.</li>
+<li><strong>● Bench: Checking…</strong> — Bench is reading this PC's UNSAFE latch (a
+moment after the window opens). Start Bench Session waits until it has.</li>
+<li><strong>● Bench: Unknown</strong> — Bench could not read this PC's UNSAFE latch. Start
+Bench Session waits until it can: a latch it cannot read is never taken as
+cleared.</li>
+</ul>
+<h3 id="recovering-from-unsafe">Recovering from UNSAFE</h3>
+<p>The UNSAFE latch belongs to <strong>this PC</strong>, not to a project: it applies
+whatever project is open and <strong>survives an application restart</strong>. To clear
+it:</p>
+<ul>
+<li>with a live session: <strong>End Session</strong> or <strong>Restart Bench Session</strong> — a
+confirmed-safe teardown clears the latch;</li>
+<li>without one: <strong>Bench › End Session</strong> offers <em>Clear UNSAFE bench latch</em> —
+confirm <strong>only after physically checking</strong> that every output is off and
+the bench is de-energized.
+The badge says the latch is cleared only once Bench has read it back
+cleared; if the file could not be removed it stays <strong>UNSAFE</strong> and the
+status line says so.</li>
+</ul>
+<h2 id="keep-equipment-state-between-tests">Keep equipment state between tests</h2>
+<p>The <strong>Keep equipment state between tests</strong> checkbox on the Start Bench
+Session screen controls what happens to <strong>held</strong> instruments after each
+normally completed test, and after you close the interactive execution
+window, <strong>while the session continues</strong>. It is ON the first time and
+remembered for the project on this PC.</p>
+<ul>
+<li><strong>ON</strong>: outputs and settings are left untouched, so the DUT stays
+powered for the next test. The badge shows <strong>OUTPUTS MAY BE LIVE</strong>.</li>
+<li><strong>OFF</strong>: held power outputs are turned off between tests in the safe
+order; connections stay open and initialized.</li>
+</ul>
+<p>A test verdict of <strong>FAIL</strong> is not an equipment failure: the queue pauses
+(<strong>Test FAILED — queue paused</strong>), the selected between-test behavior
+applies, and you decide whether to continue or stop. When the project's <em>Runs</em> page says
+<strong>Skip the rest of its group</strong> or <strong>Skip all the remaining tests</strong> under <strong>When a test
+fails</strong> (see <em>When a test fails</em> in the <a href="help-test_execution.html">Test Execution &amp; Results</a> topic), the queue does
+not pause: the tests that choice skips read <strong>NOT RUN</strong> and the queue goes on with the
+others, if any are left. A test the procedure stopped with <code>@ABORT</code> reads <strong>FAIL</strong> the same
+way: the session also switches off its held outputs, as a <strong>■ Stop test</strong> does, the terminal
+says <em>[STOPPED] … stopped by @ABORT after step N — FAIL; held outputs switched off.</em> and the
+queue goes on as after any FAIL. When an output's switch-off could not be confirmed, after an
+<code>@ABORT</code> or a <strong>■ Stop test</strong>, the terminal says <em>UNSAFE: safe-off could not be confirmed
+for: …</em> instead, and the bench refuses to run until a safe End or Restart. A driver error or crash
+instead ends the whole session with a safe-off and cancels the rest of the
+queue (<em>Remaining queue cancelled.</em>, when tests were left) — start a new session with
+<strong>Bench › Start Bench Session…</strong>.</p>
+<p>Keep-state only covers <strong>held</strong> instruments: an instrument you did not
+check is owned by each test and is powered off at the end of every test,
+even with <em>Keep equipment state</em> ON (the screen shows this caveat on
+unchecked power rows).</p>
+<h2 id="connection-health-check-and-reconnect">Connection health check and reconnect</h2>
+<p>At the start of every execution the session probes each <strong>held</strong>
+connection the incoming test claims (a live <code>*IDN?</code>). Per-step and
+manual equipment are never probed — a not-yet-powered device is normal
+before its test runs. If a manual step broke a held connection (an
+instrument was power-cycled, a front-panel LOCAL press, a replugged
+cable), the session makes <strong>one</strong> reconnect attempt and verifies the
+instrument's identity against the held fingerprint:</p>
+<ul>
+<li><strong>Reconnected, same instrument</strong> — the run proceeds; the terminal
+shows <code>&lt;endpoint&gt; connection lost — re-established, identity verified</code>.</li>
+<li><strong>A different instrument answers</strong> — the run is refused (identity
+change) and you are directed back to <strong>Start Bench Session</strong>. The
+refusal is sticky: that endpoint keeps refusing every run, guided
+step and terminal command until you End/Restart the session and
+confirm the change on the Start Bench Session screen. A safe-off still
+proceeds and turns off whatever instrument answers there.</li>
+<li><strong>Reconnect fails</strong> — held equipment is safed-off and the session ends;
+once the bench is fixed, start a new session with <strong>Bench › Start Bench
+Session…</strong>.</li>
+</ul>
+<p>With <strong>keep-state ON</strong>, a reconnected <em>power</em> endpoint means the DUT
+may have power-cycled, so the promised between-test state is gone. The
+run is refused once with a <strong>state lost</strong> notice instead of running
+blind — the session stays alive, and re-running the test is the
+acknowledgment that continues from there. (Instrument settings are not
+the concern: every test configures its own equipment.)</p>
+<p>The same probe-and-reconnect also guards guided operations that reuse
+a held connection.</p>
+<h2 id="terminals-and-test-connection-during-a-session">Terminals and Test connection during a session</h2>
+<p>Nothing is refused because a session runs. While one is live, the
+terminals of the <strong>Equipment Self-Test</strong> window (<strong>Quick test</strong>, <strong>Send</strong>,
+the Serial and BLE consoles) and both <strong>Test connection</strong> buttons (Configure
+Equipment, Test details) reach an instrument of the session <strong>through the
+session's own connection</strong>, whether it holds the instrument or opens it step
+by step, a device with a connection of its pack's own included: one line and
+its reply, one command at a time, never a second connection beside the
+session's. An instrument known to the session but left unchecked at Start is
+opened for the line and closed again, as a test procedure opens it. An
+address typed by hand that no instrument of the session uses is reached
+directly, as without a session; one the project's engine cannot read yet is
+not sent (try again in a moment).</p>
+<p>While a test procedure is using the session's connection, the line waits in
+a small window (<em>waiting for the test procedure to end…</em>) with <strong>Cancel</strong>;
+Cancel sends nothing. Bench never freezes meanwhile. A Cancel once the line
+has gone does not take it back: the terminal says it went and its answer is
+not shown.</p>
+<p>If the session is lost while a line is on its way (its process died or
+stopped answering), every power instrument of the session is switched off
+(one the line opened included), the session ends, and the terminal says so,
+with whether the bench was confirmed safe; when it was not, it names each
+instrument that could not be confirmed off, and only those (one that is not
+connected is named too: the bench stays UNSAFE until you End). The instruments a session
+protects are every one it opened, held or step by step, and every one a
+line or Test connection reached through it: while the session is lost and
+no recovery has confirmed the bench safe, or while <strong>End</strong> is still ending
+it (any recovery included, and every line already on its way — at most 90 seconds:
+past that, the session is ended as lost and its outputs are switched off), they stay
+refused — no line, Test connection, self-test or <strong>Scan</strong> reaches them,
+whatever address or name is used — and <strong>End Session</strong> stays offered. A Cancel never takes an instrument off that list: it stays protected
+until the session is over. Once End is over, or a recovery has confirmed the
+bench safe, lines go directly again.</p>
+<p>The full self-test (<strong>Test capabilities…</strong>, <strong>Run full self-test</strong>) is
+unavailable while a bench session runs, or while a lost one still protects
+its instruments. The other way round, while a full self-test runs, <strong>Start
+Bench Session</strong> (and a test's admission) is refused, naming the self-test:
+wait for it to end. It is refused the same way, naming it, while a <strong>Quick
+test</strong>, a <strong>Send</strong> or a <strong>Scan</strong> runs with no session in force. And while a
+session is being started, the <strong>Scan</strong> asks no VISA instrument: each is
+listed as in use by the bench session.</p>
+<p>A pack may name its instrument's reply timeout. A line or Test connection
+through the session then waits at most one second for the reply when the
+instrument is opened for that line (step by step), or when it is held and
+its pack can set the timeout (it declares <code>set_timeout</code>; its own timeout is
+set back after the line). A held instrument whose pack cannot set it keeps
+its own timeout for the line; so does one whose pack names none.</p>
+<h2 id="manual-equipment">Manual equipment</h2>
+<p>Manual (non-remote) equipment is never connected: it appears as the
+screen's one-line manual summary — physically required. When its pack
+declares a switch-off, it is prompted into SAFE STATE at end of test (gated
+by keep-state) and when the session ends; a manual meter is never asked.</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

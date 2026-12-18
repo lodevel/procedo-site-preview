@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:01.650 --> 00:00:05.150
+Every bench test starts with one definition.
+
+00:00:05.800 --> 00:00:14.150
+Procedo generates the code and a procedure for review, runs the
+test on your bench, and turns the results into a report.
+
+00:00:14.750 --> 00:00:20.250
+Here’s a supply current test. Your team can see
+what to measure and what counts as a pass.
+
+00:00:20.650 --> 00:00:27.100
+The same test works in the visual editor, with instrument
+actions and settings right alongside the steps.
+
+00:00:27.600 --> 00:00:34.400
+Reference a component or pin in the test, and Procedo automatically
+makes board images that show the operator where to connect.
+
+00:00:35.050 --> 00:00:48.500
+Even rough bench notes are enough to get started. Send them to Studio’s AI assistant
+and it proposes structured test steps. You review the changes before applying them.
+
+00:00:49.250 --> 00:00:57.400
+Add your own project rule files to guide how the assistant
+writes tests. Wizards can guide it through larger tasks.
+
+00:00:58.100 --> 00:01:06.650
+That supply current test becomes a Word procedure with steps, board
+images and limits. If the test changes, you can regenerate it.
+
+00:01:07.300 --> 00:01:14.200
+Built-in support includes power supplies, oscilloscopes,
+electronic loads and multimeters.
+
+00:01:14.900 --> 00:01:25.150
+Scan the bench to find your devices. Then assign the
+power supply and verify the connection right there.
+
+00:01:25.750 --> 00:01:31.850
+Use the same test across benches. Control instruments
+remotely or let Procedo guide the operator.
+
+00:01:32.200 --> 00:01:43.400
+Custom equipment fits the same workflow, including your own microcontroller. Build a
+pack yourself with its Python driver, or use the optional Add Instrument AI skill.
+
+00:01:44.100 --> 00:01:51.050
+Here’s that connection during the run. The board view
+takes the operator straight to the right pin.
+
+00:01:51.250 --> 00:02:02.700
+Once the operator confirms the connection, each step checks off as it runs.
+The measurement gets a verdict, and the result is saved for this board.
+
+00:02:03.600 --> 00:02:08.500
+The report keeps the measurements, limits and verdicts
+together with the identity of the board.
+
+00:02:09.200 --> 00:02:16.000
+If a test asks for an oscilloscope screenshot, Procedo automatically
+includes the captured image in the report.
+
+00:02:16.750 --> 00:02:25.850
+Add a review comment and override the verdict when needed. Here, a damaged connector
+changes the overall verdict, and the original measurements stay visible.
+
+00:02:26.600 --> 00:02:30.700
+Word procedures and reports can both use your own templates.

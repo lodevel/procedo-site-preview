@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual environments | Procedo</title>
+<meta name="description" content="See how Procedo prepares Python and manages disk space.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#when-an-environment-gets-built">When an environment gets built</a><a href="#if-a-test-refuses-to-start">If a test refuses to start</a><a href="#whats-in-an-environment">What&#x27;s in an environment</a><a href="#app-venv">App venv</a><a href="#troubleshooting">Troubleshooting</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Virtual environments</h1><p>Every test runs in a Python environment built from the project's bundle: the
+bundle's wheels, plus the Python packages they need. That is the whole content
+of an environment — nothing in it comes from the project itself.</p>
+<p><strong>Python is prepared automatically.</strong> Each bundle declares the Python version it
+needs. When that is the version running the app, the app's Python is used. Any other
+version is downloaded once into Procedo's private runtime folder, and the bundle's
+environment is created with it. You do not need to install or select Python. Bundles
+needing the same downloaded runtime share that installation.</p>
+<p><strong>One environment per bundle, shared.</strong> Because an environment is only ever its
+bundle's content, two projects using the same bundle need exactly the same
+environment, and they share one. Creating a project on a bundle this computer has
+already set up therefore takes seconds and no download at all. It also means the
+first project you open after changing a bundle pays the install once, for every
+project that goes on to use it.</p>
+<p><strong>It is NOT inside the project.</strong> A project folder may live on a share that several
+benches open in place, and an environment there would be slow, lock-unreliable,
+shared between benches, and would bake the share path into its own scripts. They
+live under your own application data instead:</p>
+<pre><code>%LOCALAPPDATA%\Procedo\venvs\&lt;bundle&gt;-&lt;version&gt;__&lt;fingerprint&gt;\
+</code></pre>
+<p>The fingerprint is a hash of the Python version, the bundle's id and version, its
+wheels and its list of required packages, so a bundle rebuilt with new wheels —
+even under the same version number — gets its own environment and can never be
+confused with the old one.</p>
+<p><strong>There is a limit.</strong> <em>File › Settings… › Storage</em>, under <em>Python environments</em>:
+<strong>Keep on this PC</strong> (five by default). Each environment is typically a few hundred
+megabytes, so the pool is bounded: once you go past the limit, the environments
+you have not used for the longest are deleted. Nothing is lost by that — open a
+project whose environment was removed and it is simply built again.</p>
+<p>Nothing in use is ever deleted: not the environment of a project you have open,
+not one a test is running in (even if you have moved on and opened another
+project), not one a bench session is holding instruments through, and not one
+another window of the app is using. <strong>Reinstall…</strong> (below) has its own rules.</p>
+<p>On the same page, <strong>Disk used</strong> shows how many environments there are and their
+size once you press <strong>Measure</strong>; <strong>Clean up now</strong> applies the limit straight away
+and then shows what remains. Closing Settings meanwhile does not wait for it: the
+clean-up finishes on its own.</p>
+<p><strong>Regular bundles need internet for a fresh environment.</strong> They include OpenHTF
+and its dependencies and download other Python packages at the pinned versions.
+A bundle built with <strong>Self-sufficient</strong> installs its Python packages from its own
+wheels on the platform it was built for. If the <strong>offline</strong> label is amber, choose
+another version or build it again on this PC. Automatic setup of a Python runtime
+this PC does not already have still requires a download.</p>
+<p>The shared Python runtimes are retained separately from the environment pool.
+Cleaning up a bundle environment does not remove the runtime other environments
+depend on.</p>
+<h2 id="when-an-environment-gets-built">When an environment gets built</h2>
+<ol>
+<li>
+<p><strong>Opening a project.</strong> If this computer has no environment for the project's
+bundle, it is built right there, behind a progress window. If it already has
+one, nothing runs. If a test is running, it is skipped and the footer says
+<em>Bundle install skipped — test is running.</em>: reopen the project when the run
+has finished.</p>
+</li>
+<li>
+<p><strong>Creating a project</strong> (<em>File › New Project…</em>) and <strong>importing a bundle</strong>
+(<em>Packages › Library… › Import into this project</em>, <em>Change…</em> on the
+<em>Bundle</em> page of <em>Project › Project Configuration…</em>, or <em>Apply a configuration
+template…</em> with a template that names a bundle) do the same thing as part of the action: the bundle is copied into
+the project and its environment is made sure of.</p>
+</li>
+<li>
+<p><strong>Reinstall…</strong> (<em>Project › Project Configuration…</em>, <em>Bundle</em> page) applies the
+dialog's changes, then deletes the environment and builds it again. It is the
+recovery path for an environment that has been corrupted; a changed bundle does
+not need it. Because the environment is shared, other projects on the same
+bundle simply use the rebuilt one.</p>
+<p>Another window of the app on this computer may be using the environment: most
+often Procedo Studio opened from Bench on the same project, or Bench while you
+reinstall from Studio. When that window only has the project open, or runs the
+project's engine (what reads and checks your tests), Reinstall asks it to let go
+and goes ahead; that window starts its engine again by itself the next time it
+needs it. Reinstall refuses, and says why, while:</p>
+<ul>
+<li>a test is running from the environment (<em>Bench is running a test from this
+environment.</em>): stop the run, then try again;</li>
+<li>a bench session holds the instruments through it (<em>Bench holds the instruments
+in a bench session from this environment.</em>): end the session, then try again;</li>
+<li>the other window does not answer (<em>Another Procedo window (Studio or Bench) is
+using this project's engine.</em>): close the project there, then try again.</li>
+</ul>
+</li>
+</ol>
+<p>A build is either finished or invisible: the folder is ignored until the install
+has completed, so an interrupted install is never run in, and is cleared away
+the next time the app starts.</p>
+<p>The progress window shows after a moment and says which step runs. You can close it
+to stop setup, including a runtime download: it then says <em>Stopping…</em> until setup has
+stopped.
+An unfinished environment is never used. Open the project or retry the action to
+start setup again.</p>
+<h2 id="if-a-test-refuses-to-start">If a test refuses to start</h2>
+<p><em>&quot;this machine has no venv for the project's bundle&quot;</em> means exactly that: the
+bundle's wheels are not installed here. The app will not fall back to its own
+Python, because the bundle's wheels <strong>are</strong> the grammar and the instrument drivers
+the test was written against — the run would look perfectly normal and be wrong.
+Reopen the project; that builds what it needs.</p>
+<p><em>&quot;This project's bundle/ folder is missing: restore it, or apply the project's
+template again.&quot;</em> means the project has no bundle at all, so there are no wheels
+to build an environment from. <strong>Run</strong> and <strong>Run interactively</strong> are greyed and the
+footer reads <code>Bundle: (missing)</code> (the sentence is on its tooltip). Put the
+<code>bundle/</code> folder back, or apply the project's template again (<em>Project › Project
+Configuration… › Apply a configuration template…</em>), which imports the bundle it
+names.</p>
+<h2 id="whats-in-an-environment">What's in an environment</h2>
+<p>The bundle's wheels (for example <code>rules_packager_base</code> and <code>labscpi</code>) plus the
+packages they depend on and the <em>Python packages</em> the bundle was built with (see
+the <a href="help-packages.html">Packages and bundles</a> topic). Packages are installed at the versions the
+bundle names. Regular bundles fetch any third-party wheels they still need from
+the package index. Self-sufficient bundles include every required wheel.</p>
+<p>A <code>.bundle_installed.json</code> file beside each environment records the bundle id,
+version, wheel count and timestamp of the install that built it.</p>
+<h2 id="app-venv">App venv</h2>
+<p>The application itself runs from a separate environment (the one that launched
+Procedo Bench). It is <strong>not</strong> populated by any project's bundle, and is never
+touched by the limit above.</p>
+<p>The one exception is <em>Bench › Equipment Self-Test…</em> with no project open: it needs
+labscpi in the app's own environment. <em>Packages › Library… › ⋯ › Set as
+self-test default</em> installs the selected bundle's labscpi wheel there, replacing
+any labscpi installed before. The Self-Test window then shows labscpi as
+<em>available in application environment from bundle id@version</em>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>Runtime download failed</strong> — the message gives the cause, such as a certificate,
+connection, permissions or unavailable-runtime error. Correct that cause and open
+the project again. Existing environments remain available; no bundle rebuild is
+required for an app/bundle Python-version difference.</li>
+<li><strong>Footer reads <code>Bundle: (missing)</code></strong> — the project has no bundle in its
+<code>bundle/</code> folder, and its tests are refused (see <em>If a test refuses to start</em>).
+Restore the folder, or apply the project's template again.</li>
+<li><strong>&quot;Another window on this computer is building this Python environment&quot;</strong> — two
+windows opened projects on the same bundle at once. Wait for the first to finish
+and open the project again; only one environment is ever built.</li>
+<li><strong>Install skipped on open</strong> — a test was running. Reopen the project with the
+runner idle.</li>
+<li><strong>&quot;… timed out&quot;</strong> — the wheels may be locked by another process (antivirus
+scanning) or the network may be slow fetching packages. Retry. Environment builds
+time out after 600 s; the smaller <em>Set as self-test default</em> install after 120 s.</li>
+<li><strong>labscpi <em>not available in application environment</em></strong> — the no-project
+Self-Test needs the labscpi default. Open <em>Packages › Library…</em>, select a
+bundle, then <em>⋯ › Set as self-test default</em>.</li>
+</ul>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

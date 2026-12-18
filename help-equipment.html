@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment and devices | Procedo</title>
+<meta name="description" content="Set addresses, control modes and equipment profiles.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-you-set-up-equipment">Where you set up equipment</a><a href="#each-pc-keeps-its-own-addresses">Each PC keeps its own addresses</a><a href="#while-a-test-runs">While a test runs</a><a href="#configure-equipment-window">Configure Equipment window</a><a href="#test-details-equipment-tab">Test details: Equipment tab</a><a href="#equipment-self-test-window">Equipment Self-Test window</a><a href="#equipment-profiles">Equipment profiles</a><a href="#equipment-detection-patterns">Equipment detection patterns</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Equipment and devices</h1><p>This page covers the instruments your tests use — VISA instruments (power
+supplies, loads, scopes, multimeters), serial-connected devices and
+Bluetooth LE boards: where you set their addresses and Manual / Remote
+control, how to find them on the bench, and how to check them.</p>
+<h2 id="where-you-set-up-equipment">Where you set up equipment</h2>
+<ul>
+<li><strong>The main window's Equipment card</strong> — for the selected test, one row per
+instrument: a dot (green: an address is set, amber: not set, grey: not set,
+but the instrument is on Manual and needs none), its name, what
+this test needs from it, and a <strong>✋ Manual | 📶 Remote</strong> switch. A click on
+the other side switches that instrument for this test only. A code test's
+instrument shows <code>remote · no manual mode</code>, unless its pack declares that the
+driver handles manual mode itself (it has the switch then); an instrument its pack drives one way only
+shows <code>remote only</code> or <code>manual only</code> (a grey dot: nothing to set); an
+instrument without a remote setting shows <code>no remote control</code>. While an
+instrument's pack declaration is not read yet, its dot is grey and says
+<em>Pack declaration not read yet.</em> (nothing is said of its address until it
+is); one the test's procedure.json does not declare says <em>This device is not
+declared in procedure.json.</em>
+<strong>Addresses &amp; settings…</strong> opens Configure Equipment.</li>
+<li><strong>Bench › Configure Equipment…</strong> — every instrument of the project, with
+its address for all its tests or test by test (below).</li>
+<li><strong>Test › Details…</strong>, <strong>Equipment</strong> tab — the instruments of one test (below).</li>
+<li><strong>✎ Change address…</strong> on a row of the Start Bench Session screen — see the
+<a href="help-bench_sessions.html">Bench sessions</a> topic.</li>
+<li><strong>Bench › Equipment Self-Test…</strong> — check an instrument on its own (below).</li>
+</ul>
+<h2 id="each-pc-keeps-its-own-addresses">Each PC keeps its own addresses</h2>
+<p>An instrument's <strong>address</strong> (VISA address, serial port, baud rate) and its
+<strong>Manual / Remote</strong> setting belong to the bench PC, test by test. Two benches
+working on the same project each keep their own, so one bench's change never
+moves the other's instruments.</p>
+<ul>
+<li>Every place above sets these values for this PC only. <strong>Apply to N tests</strong>
+in Configure Equipment sets them for each of those tests, on this PC.</li>
+<li>A value this PC never set takes the project's value — the one the test
+provides through its bundle and shared settings. Until you change
+something, every PC uses those defaults.</li>
+<li>Bench applies this PC's settings when it runs the test. The run's record
+keeps the addresses it used.</li>
+<li>Renaming a test keeps its values (and its connection policies); deleting a
+test drops its values.</li>
+</ul>
+<p>What stays in the project, the same for every bench: timeouts, channels,
+equipment profiles and the profile chosen for an instrument, connection
+policies, detection patterns and the procedure itself. A <strong>Timeout</strong> you
+change in Configure Equipment is the project's, so it changes for every bench.
+For a text test, its shared per-test overrides are saved in
+<code>tests/&lt;test&gt;/equipment.json</code> and captured when you release the test.</p>
+<p>This PC's values are kept in <code>bench_values.json</code>, in the project's folder on
+this PC (<code>%LOCALAPPDATA%\Procedo\projects\&lt;project name&gt;__&lt;id&gt;</code>, described in
+the <a href="help-project_structure.html">Project structure</a> topic). The project's sync never carries that file.</p>
+<ul>
+<li><strong>A damaged <code>bench_values.json</code></strong> (it cannot be read): the tests run with
+the project's values meanwhile, and a change of address or Manual / Remote
+is refused, never saved over the file — the message names the file and
+says <em>Fix or delete that file</em>. Deleting it puts every test back on the
+project's values.</li>
+<li><strong>A project without an id</strong> (its <code>config/config.json</code> could not be written,
+for example a read-only folder or share) has no folder on this PC: it runs
+with the project's values, and a change of address or Manual / Remote is
+refused with a message asking you to make the project folder writable and
+open it again.</li>
+</ul>
+<h2 id="while-a-test-runs">While a test runs</h2>
+<p>Nothing touches the equipment during a run: <strong>Bench › Configure Equipment…</strong>,
+<strong>Bench › Equipment Self-Test…</strong>, <strong>Test › Details…</strong> and <strong>Test › Rename…</strong>
+are greyed, and an Equipment Configuration or Equipment Self-Test window left
+open is greyed as a whole. Everything comes back when the run ends; between
+tests nothing is blocked. Running tests is described in the <em>Test execution
+and results</em> topic.</p>
+<h2 id="configure-equipment-window">Configure Equipment window</h2>
+<p><em>Bench › Configure Equipment…</em> (also <strong>Addresses &amp; settings…</strong> on the main
+window's Equipment card) opens the <strong>Equipment Configuration</strong> window: every
+instrument used by the project's tests. The header has <strong>🔄 Scan devices</strong>,
+and a banner when a procedure has findings (<strong>Details…</strong> lists them). Choosing it
+again while the window is open brings that window to the front instead of opening a
+second one.</p>
+<h3 id="instrument-list">Instrument list</h3>
+<p>The left list groups the instruments under a heading per category (from the
+instrument's profile, for example <em>Power Supplies</em>, <em>Loads</em>, <em>Scopes</em>). Each
+row shows a dot (green: an address is set, amber: none), the instrument's
+<strong>name</strong>, its <strong>address</strong> (<code>address not set</code> in amber when there is none, and
+<code>· N tests differ</code> when some tests have their own address, and <code>· N no address yet</code> when some tests have none yet; a test with no address yet does not differ)
+and how many tests use it. An instrument without an address that every test has
+on <strong>Manual</strong> needs none: its dot is grey and its row says
+<code>manual · nothing to set</code>. While an instrument's pack declaration is not read
+yet, its dot is grey and its row says <em>Pack declaration not read yet.</em> instead
+of an address (<em>This device is not declared in procedure.json.</em> for one no
+procedure.json declares).</p>
+<p>Click an instrument to show it on the right: its name, its <strong>Profile</strong> (for a
+declared instrument), what the tests need from it (<code>needs: …</code>), then the
+<strong>For every test</strong> and <strong>Per test</strong> cards.</p>
+<h3 id="for-every-test">For every test</h3>
+<p>The card shows what the instrument's pack declares for it, so the form changes
+with the instrument:</p>
+<ul>
+<li><strong>Connection type</strong> — <em>VISA</em>, <em>Serial</em>, the name of a connection of the
+pack's own (followed by <code>custom</code>), or <em>none</em>. A VISA, serial or Bluetooth
+LE instrument has <strong>Open terminal…</strong>: it opens the Equipment Self-Test
+window on that transport with the instrument's address filled in; an
+address written <code>ble:&lt;name&gt;</code> opens the BLE tab, even on a serial
+instrument (see <em>Equipment Self-Test window</em>). A custom connection and a
+device with none say <code>no terminal for this connection</code>.</li>
+<li><strong>Drive</strong> — for an instrument that can be driven both ways, the
+<strong>✋ Manual | 📶 Remote</strong> switch (<code>on this PC, for every test</code>; Per test
+changes one test). An instrument driven one way only says <em>Remote only</em> or
+<em>Manual only</em>; one only code tests use says <em>Remote only</em> too, unless its pack
+declares that its driver handles manual mode itself.</li>
+<li>One field per setting of the instrument, with its label (for example
+<em>VISA address</em>, <em>Timeout (ms)</em>, <em>Channels</em>; <em>Serial port</em>, <em>Baud rate</em>;
+<em>IP address</em>, <em>Device number</em>). The mark beside each field says where its
+value is kept: <strong>this PC</strong> (an address, the switch: each bench keeps its
+own) or <strong>project</strong> (shared by everyone who opens the project). Channels are
+shown but cannot be edited here (they come from the procedure).</li>
+<li>A <strong>manual-only</strong> instrument (a meter the operator reads) has nothing to
+set: <em>No settings to keep</em>, no connection policy, no <strong>Apply</strong>, no <strong>Test
+connection</strong>. When its pack later gains a driver, a test gets the address
+and the switch after its next regenerate.</li>
+<li>While what the instrument's pack declares is not read yet (the project's
+engine has not answered: it could not start, or the pack is missing), the
+card shows no field, only <em>Pack declaration not read yet.</em>: no connection
+policy, no <strong>Apply</strong>, no <strong>Test connection</strong>, and Per test has no address
+column. The fields appear with the window's next read once the engine
+answers (after a save, or when you open the window again); a value typed
+meanwhile in the form is dropped. An instrument no procedure.json declares
+(its constants are in a test.py only) shows the same, with <em>This device is
+not declared in procedure.json.</em>: declare it in the test to set it.</li>
+</ul>
+<p>How the fields work:</p>
+<ul>
+<li><strong>Address</strong> — choose an address found by the scan from the dropdown, or
+type one (e.g. <code>TCPIP0::192.168.1.10::INSTR</code>). On <strong>Remote</strong> it is required; on
+<strong>Manual</strong> it can stay empty. Check <strong>None</strong> to remove an address saved before.
+After a scan, a line under the field says what answered at the address shown.</li>
+<li>Choice fields (such as <em>Baud rate</em>) use a dropdown of the allowed values.</li>
+<li>When the tests do not all have the same value, the field is blank with
+<code>(varies - enter new value)</code>; it is left as each test has it unless you
+type a value.</li>
+</ul>
+<p><strong>Apply to N tests</strong> saves the values shown for every test that uses the
+instrument. When some tests have a value of their own that this overwrites
+(another address, or another value of a setting you typed over
+<code>(varies - enter new value)</code>), it first asks, naming those tests and the value
+each loses. A test with no address yet loses nothing: an empty address is never
+listed, and
+when no test loses anything Apply saves without asking. Tests that use the
+instrument manually only (no setting in their code) are skipped, and you are
+told which.</p>
+<p>The card's hint says how many tests use the instrument, how many have
+their own address and, when the instrument has one, how many have no address
+yet (<code>· 1 has no address yet</code>; a custom connection's <code>no settings yet</code>): those
+have none of their own.</p>
+<h3 id="connection-policy">Connection policy</h3>
+<p><strong>Connection</strong> says how a live session holds this instrument:</p>
+<ul>
+<li><strong>Auto — per session (default)</strong> or <strong>Auto — per step (default)</strong> — the
+default of the instrument's type;</li>
+<li><strong>Per session — held open all run</strong> — kept connected for the whole run, so
+an output (a PSU voltage) survives between steps;</li>
+<li><strong>Per step — reconnect each op</strong> — connect, run and disconnect for each
+operation.</li>
+</ul>
+<p>It is saved as soon as you choose it, for this instrument in every test of
+the project (it is the project's, not this PC's). <em>Per session</em> also locks
+the instrument's row checked on the Start Bench Session screen — see the
+<a href="help-bench_sessions.html">Bench sessions</a> topic.</p>
+<h3 id="per-test">Per test</h3>
+<p>One row per test that uses the instrument: the test, its address, <code>● own</code>
+when it has an address and it is not the one most tests with one use (a test
+with no address yet is never marked), its <strong>Control</strong> (<em>Remote</em> or
+<em>Manual</em>), what it needs, and <strong>Details…</strong> (opens the test's Details). Picking
+an address in a row saves it for that test at once; a typed address is saved
+when you press Enter or leave the field, and Esc puts the saved one back.
+Closing the window waits for the saves still running: the window takes no click
+meanwhile, and after a moment a small window says <em>Saving 2 changes…</em>. After
+any save (here, <strong>Apply to N tests</strong> or <strong>Use for</strong>) the window reads the
+project again; the instrument list waits for that read (after several saves in a
+row, for the read after the last one), so the next instrument you click shows
+what was saved.</p>
+<p>An instrument with a connection of its pack's own shows, as text, each test's
+values of every setting its pack keeps on this PC (for example <code>10.0.0.40 · 3</code>,
+its IP address and device number): tests with all of them equal use one
+instrument, as tests with one address do; edit a test's values in its
+<strong>Details…</strong>. A manual-only instrument has no address column.</p>
+<h3 id="needs">Needs</h3>
+<p>What the tests need from the instrument shows next to its name and in the
+<strong>Needs</strong> column of Per test:</p>
+<ul>
+<li><strong>Power supplies</strong>: <code>CH1: 28.0V@10.0A | CH2: 5.0V@1.0A</code></li>
+<li><strong>Electronic loads</strong>: <code>CH1: 50.0A | CH2: 25.0A</code></li>
+<li><strong>Oscilloscopes</strong>: <code>CH: 1, 2, 3, 4</code></li>
+<li><strong>Serial devices</strong>: <code>115200 baud</code></li>
+</ul>
+<h3 id="found-during-scan">Found during scan</h3>
+<p>The <strong>Found during scan</strong> list under the instruments shows what
+<strong>🔄 Scan devices</strong> found on this PC, by section:</p>
+<ol>
+<li><strong>VISA</strong> — each resource is asked <code>*IDN?</code>; the row shows what answered
+(maker, model, serial), <code>no answer to *IDN?</code> or the error. An address held
+by a live bench session is not asked (<code>in use by the bench session</code>).</li>
+<li><strong>Serial ports</strong> — with their description, manufacturer and VID:PID.</li>
+<li><strong>Bluetooth LE</strong> — nearby devices, with their name and signal strength.</li>
+</ol>
+<p>The list says when the scan ran (<strong>Rescan</strong> repeats it) and, on each device,
+which instruments already use its address. Select a device, then:</p>
+<ul>
+<li><strong>Use for PSU1</strong> (the button names the selected instrument) puts its
+address in that instrument's address field and applies it to all its tests;</li>
+<li><strong>Copy address</strong> puts it on the clipboard.</li>
+</ul>
+<p>The scan's addresses are also offered in every address dropdown. An instrument
+with a connection of its pack's own, or a manual-only one, takes no scanned
+address: it has no <strong>Use for</strong> button.</p>
+<h3 id="checking-the-connection">Checking the connection</h3>
+<p>Under the fields, <strong>Test connection</strong> opens the instrument the way its pack
+opens it, with the values shown, asks its identity when the pack says how,
+then closes it. It changes nothing on the instrument (no reset, nothing
+switched on or off) and runs behind a short wait. It says what answered
+(<code>✅ SIGGEN1 answered: …</code>), or that the instrument opened and closed when its
+pack declares no identity, or the instrument, its address and the step that
+failed (<code>❌ PSU1 at … could not be opened: step 2 of 2, initialize(): …</code>).
+An instrument whose pack declaration is not read yet has no Test connection.</p>
+<p><strong>During a bench session</strong> Test connection is never refused: for any
+instrument of the session, held or opened step by step (a connection of its
+pack's own included), it asks the identity through the session's own
+connection, opening nothing beside it, and says so (<code>✅ PSU1 answered through the bench session (held): …</code>; one whose pack asks no identity was <code>reached through the bench session</code> at its settings). While a test procedure uses
+that connection, it waits with <strong>Cancel</strong>. While a lost session's recovery
+has not confirmed the bench safe, its instruments are refused (see the
+<a href="help-bench_sessions.html">Bench sessions</a> topic).</p>
+<p>A labscpi power supply, electronic load or oscilloscope with a VISA
+connection also has the labscpi capability test: its type (<em>Power Supply</em>,
+<em>Oscilloscope</em>, <em>Electronic Load</em>, the one the tests declare), a
+<strong>Channel</strong>, then <strong>Test capabilities…</strong> (it needs labscpi in the
+application environment; it stays off, showing <code>Checking labscpi…</code> on
+hover, while that is checked). It is unavailable while a bench session runs.
+Other instruments do not show these controls.</p>
+<p><strong>Bench started from an OpenCode terminal</strong> (for example by the AI) has the AI's
+instrument guard, in the application's own Python and in the project's environment: what
+Bench opens there is refused, as for the AI before its checkpoint. That is the scan's identity
+question to each VISA address, <strong>Test capabilities…</strong>, in the Equipment Self-Test window the
+VISA lines (<strong>Quick test</strong>, <strong>Send</strong>), the <strong>Serial</strong> console and <strong>Run full self-test</strong> (both
+environments), <strong>Test connection</strong>, and a test run (it stops with the refusal, which names
+the address and the checkpoint to ask for). A <strong>BLE</strong> connection is not guarded. Let the
+AI ask its checkpoint for that address (<code>procedo-kit instrument checkpoint</code>), or start Bench
+from its shortcut instead.
+When OpenCode asks you to allow a checkpoint, read what the AI says is wired (nothing,
+wired with your limits, or read-only): answer <strong>Allow once</strong> when it is right; <strong>Reject</strong>
+and say why when it is not. In OpenCode 1, never answer <strong>Allow always</strong> nor use auto mode:
+every later checkpoint would then go through without asking.
+This lock was tested with Procedo and OpenCode both on Windows and both inside WSL. With
+Procedo installed on Windows and OpenCode started in WSL, there is no such lock: the AI's skill
+still asks before touching an instrument, and you stay responsible. For the lock, start OpenCode
+on Windows, or use Procedo inside WSL.</p>
+<p><strong>Turning the lock off (authors).</strong> If you write instrument packs yourself and the lock is in your
+way, set the environment variable <code>PROCEDO_INSTRUMENT_LOCK</code> to <code>off</code> (in any letter case): the AI
+and anything started from OpenCode then open instruments with no checkpoint, and <strong>you take
+responsibility</strong> for what the AI does with them. In Linux or WSL add
+<code>export PROCEDO_INSTRUMENT_LOCK=off</code> to <code>~/.bashrc</code>; on Windows run
+<code>setx PROCEDO_INSTRUMENT_LOCK off</code>, or add it under <em>Edit environment variables for your account</em>.
+Then open a new terminal and start OpenCode and Bench from it: one already open keeps the old
+setting. Any other value, or none, keeps the lock on.</p>
+<h2 id="test-details-equipment-tab">Test details: Equipment tab</h2>
+<p><em>Test › Details…</em>, <strong>Equipment</strong> tab: the instruments of this one test. Each
+row has the <strong>Instrument</strong>, what is <strong>Needed by this test</strong>, the <strong>Address</strong>
+(a dropdown of the scan's addresses, or type one), <strong>None</strong>, and the
+<strong>Control</strong> — <strong>Manual</strong> or <strong>Remote</strong>. An empty address, or an empty setting
+its pack requires, is highlighted and counted on the tab (<code>N missing</code>), except
+on <strong>Manual</strong>, where it can stay empty.</p>
+<p>An instrument with a connection of its pack's own has, instead of the
+address, one field per setting its pack keeps on this PC (for example <em>IP
+address</em> and <em>Device number</em>): all of them together say which instrument it
+is. Beside them, <code>this PC</code> says where they are kept, and <code>● own · this PC</code>
+that this test has its own values, not those of most tests that have them; a
+test with none yet has none of its own. One driven one way only shows <code>remote only</code> or
+<code>manual only</code> instead of the switch; a manual-only one has no address, no
+switch and no Test connection. While an instrument's pack declaration is not
+read yet (the project's engine has not answered), its row has no field, no
+<strong>None</strong> and no switch, only <em>Pack declaration not read yet.</em> (Test connection
+says so too); the fields appear when the tab reads the test again once the
+engine answers (<strong>Revert</strong>, or open Details… again). One no procedure.json
+declares says <em>This device is not declared in procedure.json.</em> instead.</p>
+<p><strong>🔄 Scan devices</strong> fills the address dropdowns; <strong>Test connection</strong> tests the
+row you last clicked as Configure Equipment does (see <em>Checking the
+connection</em>), with this test's values; during a bench session it goes
+through the session's connection.
+<strong>Revert</strong> puts every row back to its saved value; <strong>Apply</strong> saves the edited
+rows for this test only (an emptied address must be set to <strong>None</strong> instead).</p>
+<h2 id="equipment-self-test-window">Equipment Self-Test window</h2>
+<p><em>Bench › Equipment Self-Test…</em></p>
+<p>A diagnostic window to check an instrument outside any test. <strong>Devices on
+this PC</strong> (with <strong>🔄 Scan</strong>) is on the left — click a device to fill its
+address; the transport, the console and the command line are in the middle;
+the <strong>History</strong> is on the right (VISA only). Choose <strong>VISA</strong>, <strong>Serial</strong> or
+<strong>BLE</strong> above the console: VISA runs the tests below; Serial and BLE are a
+raw console (open the port or connect, then send commands). The port or link
+stays open when you minimize the window and closes when you close it or
+switch to another transport. While <strong>Refresh</strong> lists the ports, a port opens or
+closes, a BLE device connects or disconnects, or a command is sent, the window
+takes no click; after a moment a small window says what it waits for. A BLE
+connect gives up after about 13 s; <strong>Cancel</strong> in its small window stops
+waiting (a device that connects later is disconnected at once).</p>
+<p><strong>Open terminal…</strong> in Configure Equipment opens this window on that
+instrument's transport, its address filled in. An address written
+<code>ble:&lt;name&gt;</code> (a serial board reached over Bluetooth, for example) opens the
+<strong>BLE</strong> tab with that device selected; the line under the console says
+<code>Click Connect to reach &lt;name&gt; over Bluetooth.</code></p>
+<p>During a bench session nothing is refused here. A line to an instrument of
+the session (the one Open terminal… named, or one whose address you type)
+goes through the session's connection, held or opened step by step: one
+line and its reply. A banner over the transport says so (<code>Through the bench session: one line and its reply.</code>); on Serial and BLE nothing is opened,
+there is no live byte stream and the baud rate is the driver's. <strong>Run full
+self-test</strong> is unavailable while a bench session runs. While a test
+procedure uses the session's connection, a line waits with <strong>Cancel</strong>; if
+the session is lost on a line, it is made safe and ended, and the console
+says so (see the <a href="help-bench_sessions.html">Bench sessions</a> topic). Any other address is reached
+directly, as without a session.</p>
+<h3 id="runs-in">Runs in</h3>
+<p><strong>Runs in</strong> (in the header) chooses the Python environment the tests run in:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application environment</td>
+<td>The application's own Python</td>
+</tr>
+<tr>
+<td>Project environment (name)</td>
+<td>The open project's environment (listed, and chosen first, when a project is open)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The label beside it shows <code>✓ labscpi &lt;version&gt;</code>, the version installed in that
+environment (a bundle's local LabSCPI copy shows its own, such as
+<code>0.1.0+local.1</code>; the run's log and results say the same), or <code>⚠ no labscpi</code>
+when it is not available in that environment, or when the project has no
+environment yet (hover for the details); <code>Checking labscpi…</code> while it is
+looked up. <strong>Run full self-test</strong> needs labscpi.</p>
+<h3 id="instrument-channel-timeout">Instrument, Channel, Timeout</h3>
+<p>Pick the <strong>Instrument</strong> type (<em>Power Supply</em>, <em>Oscilloscope</em>, <em>Electronic
+Load</em>, <em>Signal Generator</em>) and the <strong>Channel</strong> (1–4). <strong>Timeout</strong> (1–60 s, 2 s by default) is the
+time allowed for each command, for the self-test, the Quick test and Send.</p>
+<h3 id="quick-test">Quick test</h3>
+<p>Click <strong>Quick test (*IDN?)</strong> to send one identification query. The result shows the
+address, the identity, the timeout and the time.</p>
+<h3 id="full-self-test">Full self-test</h3>
+<p><strong>Run full self-test</strong> runs the labscpi capability scan (it can take several
+minutes). Disconnect the DUT before running a signal generator self-test.
+The test configures the selected channel and briefly enables its output.</p>
+<p>The report includes:</p>
+<ul>
+<li><strong>Working commands</strong> — count and list of the commands that worked</li>
+<li><strong>Failed commands</strong> — with their errors</li>
+<li><strong>Unsupported commands</strong> — checks the adapter reports as unavailable</li>
+<li><strong>Features</strong> — supported capabilities (✓ / ✗)</li>
+<li><strong>Math operators</strong> and <strong>Measurements</strong> — (oscilloscopes only) supported
+vs. total counts</li>
+<li>⚠️ a warning if a generic adapter is detected</li>
+</ul>
+<p>When it starts, the console shows which adapter the driver picked, e.g.
+<code>oscilloscope: adapter RigolDS1000Z (RIGOL TECHNOLOGIES, DS1054Z)</code>, or
+<code>oscilloscope: generic adapter (maker 'X' not known)</code> for a maker it does
+not know.</p>
+<p><strong>■ Stop</strong> stops listening to the running self-test: the self-test itself is
+never killed midway (it switches outputs on and off), so it runs to its end,
+and <strong>Run full self-test</strong>, <strong>Quick test</strong> and <strong>Send</strong> stay off until it has
+ended. Only one self-test runs at a time; quitting the application while one
+runs asks you to <strong>Wait</strong> or <strong>Quit anyway</strong>.</p>
+<h3 id="custom-scpi-commands">Custom SCPI commands</h3>
+<p>Type any SCPI command in the line under the console and click <strong>Send</strong> (or
+press Enter). A query (ending with <code>?</code>) shows the response; any other command
+says it was sent.</p>
+<h3 id="history">History</h3>
+<p>Each passed Quick test, each completed self-test and each command that got
+through is added to the <strong>History</strong> with its time (hover for the date and the
+address). Click an entry to show its result again. <strong>Export…</strong> saves the
+result shown as a <code>.txt</code> file; <strong>Clear history</strong> discards every entry. The
+history lasts until you close the window.</p>
+<h2 id="equipment-profiles">Equipment profiles</h2>
+<p>Profiles describe how a type of instrument is shown — its name, its heading in
+the list — and how its IDs are recognised in the steps, keyed by equipment
+type and subtype. The bundle's packs ship them. How a device lives (its
+connection, drive modes, settings, connection policy and switch-off) is its
+pack's device declaration.</p>
+<h3 id="profile-fields">Profile fields</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>equipment_type</code></td>
+<td>Declared type (<code>psu</code>, <code>eload</code>, <code>scope</code>, <code>dmm</code>, or a type a pack adds)</td>
+</tr>
+<tr>
+<td><code>subtype</code></td>
+<td>Variant selector (e.g. <code>uart-board</code>; <code>&quot;&quot;</code> for single-variant types)</td>
+</tr>
+<tr>
+<td><code>display_name</code></td>
+<td>Name of the type or variant (a group of Boxes in Procedo Studio)</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>Heading in the Configure Equipment list (e.g. <code>Power Supplies</code>)</td>
+</tr>
+<tr>
+<td><code>id_pattern</code></td>
+<td>Regex on an instrument's ID, from its start, case ignored: how Procedo Studio and the Sandbox tell the type of an instrument the steps name, for its line of <strong>Equipment</strong></td>
+</tr>
+<tr>
+<td><code>aliases</code></td>
+<td>Other names of the type (information only)</td>
+</tr>
+<tr>
+<td><code>defaults</code></td>
+<td>Information only: a test's settings come from the pack's device declaration</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resolution">Resolution</h3>
+<p>An instrument takes the profile of its exact type and subtype, as its line of
+<strong>Equipment</strong> declares them — never by its name.</p>
+<p>The packs say which types and variants exist; the test's procedure says which one
+an instrument is, on its line of <strong>Equipment</strong>: <code>CTRL1 : iobox</code> for a type with one
+variant, <code>CTRL1 : iobox subtype=uart-board</code> to name the variant.</p>
+<h3 id="profile-scope">Profile scope</h3>
+<p>Profiles layer in order of increasing precedence — <strong>project</strong> overrides
+<strong>bundle</strong>, which overrides <strong>app</strong>:</p>
+<ul>
+<li><strong>App</strong> — <code>app_config/config.json</code>, under <code>profiles.equipment</code>. Affects all
+projects.</li>
+<li><strong>Bundle</strong> — shipped with the active bundle by its packs; read-only.</li>
+<li><strong>Project</strong> — the project's <code>config/config.json</code>, under
+<code>profiles.equipment</code>; it overrides a bundle or app profile with the same type
+and subtype. Edit one from <em>Project › Project Configuration… › Bundle</em>,
+<strong>Equipment profiles</strong>, <strong>Edit</strong> on its row.</li>
+</ul>
+<h2 id="equipment-detection-patterns">Equipment detection patterns</h2>
+<p>A declared instrument's settings are read by the names its pack declares
+(<code>&lt;ID&gt;_&lt;SETTING&gt;</code>, and <code>&lt;ID&gt;_REMOTE</code> for its Manual / Remote switch). Patterns are
+regex rules that find the other settings (baud rates, channels, timeouts) in a
+test's code, so constants no declared instrument owns show as undeclared.</p>
+<h3 id="pattern-categories">Pattern categories</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Detects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baud</code></td>
+<td>Serial baud rate (e.g. <code>UART1_BAUD = 115200</code>)</td>
+</tr>
+<tr>
+<td><code>channels</code></td>
+<td>Channel list (e.g. <code>PSU1_CHANNELS = [1, 2]</code>)</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>Timeout in ms or s (e.g. <code>DMM1_TIMEOUT_MS = 5000</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="editing-patterns">Editing patterns</h3>
+<p>The bundle ships the patterns. To override one for a project, open
+<em>Project › Project Configuration… › Bundle</em>, unfold <strong>Equipment patterns</strong> and
+click <strong>Edit</strong> on its row. The entry (<code>regex</code>, <code>description</code>, <code>flags</code>) opens as
+JSON:</p>
+<ul>
+<li><strong>Save</strong> — stage it as the project's override (the row shows ✓); it takes
+effect when you click <strong>Apply</strong> in Project Configuration</li>
+<li><strong>Reset to default</strong> — remove the override so the bundle's pattern applies</li>
+<li><strong>Cancel</strong> — close without changing anything</li>
+</ul>
+<p><strong>View full content…</strong> shows every bundle pattern, read-only.</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

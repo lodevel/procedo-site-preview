@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | Procedo</title>
+<meta name="description" content="Create a project and run a test on your first board.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#personal-or-professional-use">Personal or professional use</a><a href="#first-steps">First steps</a><a href="#concepts">Concepts</a><a href="#configuration-templates-and-the-project">Configuration: templates and the project</a><a href="#menus">Menus</a><a href="#the-log">The log</a><a href="#settings">Settings</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Getting started</h1><p><strong>Procedo Bench</strong> runs test procedures on a bench of instruments and keeps their
+results. <strong>Procedo Studio</strong>, a separate application opened from Bench, is where
+tests are written. This page takes you from an empty window to a report, then
+lists Bench's menus and settings. A topic named in <em>italics</em> is in this Help
+window's list on the left.</p>
+<h2 id="personal-or-professional-use">Personal or professional use</h2>
+<p>The first time Bench or Studio starts, a window asks <strong>How will you use Procedo?</strong> It asks once
+for your Windows account, for both applications. The window behind it stays usable. A start that
+opens a project or a test at once (from the command line, or Studio opened from Bench) does not
+ask: the next ordinary start does.</p>
+<ul>
+<li><strong>Personal use: free</strong>: for yourself, outside any paid work. There is no time limit and nothing
+to register. <strong>Buy me a coffee</strong> opens a web page; it is entirely optional.</li>
+<li><strong>Professional use: free trial</strong>: for a company or for paid work. Try Procedo for free;
+professional use then needs a licence. <strong>See prices on the website</strong> opens the website. <strong>Add a
+licence file…</strong> takes the file you received by e-mail after buying one.</li>
+</ul>
+<p><strong>Continue</strong> keeps your answer. <strong>Decide later</strong>, or closing the window, assumes nothing: the
+window comes back at a later start, at most once a week. Change your answer at any time in
+<em>File › Settings… ›</em> <strong>Licence</strong> (see <a href="#settings">Settings</a>).</p>
+<p>Procedo works the same in every case: nothing is ever blocked. Procedo never sends your choice or
+your licence, and no report, export or result says anything of them. After some time on the free
+trial, a bar under the header thanks you for trying Procedo and says that professional use needs a
+licence. It shows at such an ordinary start only, at most once a week; <strong>Close</strong>, or starting a
+test, hides it. Notices come one at a time: news of a newer Procedo waits until you close this
+window or this bar. None of them shows over a test that is already running.</p>
+<h2 id="first-steps">First steps</h2>
+<ol>
+<li><strong>Open or create a project.</strong> <em>File › Open Project…</em> opens a project folder.
+<em>File › Open Project from Server…</em> makes this PC's working copy of a project
+kept on a server or in the database. <em>File › New Project…</em> creates one, in a
+folder, on a server or in the database, its results kept in the same place unless you
+choose another. <em>File › Open Recent</em>
+lists the last 10 projects. See <a href="help-project_structure.html">Project structure</a>.</li>
+<li><strong>Check the project's bundle and configuration.</strong> <em>Project › Project
+Configuration…</em> shows the bundle the tests use (the instrument drivers and
+rules), the evidence folder where results go, and the rest of the project's
+settings. See <a href="help-packages.html">Packages and bundles</a> and <a href="help-config_structure.html">Configuration system</a>.</li>
+<li><strong>Configure the equipment.</strong> <em>Bench › Configure Equipment…</em> opens
+<strong>Equipment Configuration</strong>: each instrument's address (VISA resource, serial
+port, baud rate…) and its settings. The fields shown come from the bundle, per
+equipment type. The values you enter are kept on this computer; they are not
+written into the tests. <em>Bench › Equipment Self-Test…</em> checks that each
+instrument answers. See <a href="help-equipment.html">Equipment and devices</a>.</li>
+<li><strong>Start a bench session (optional).</strong> <em>Bench › Start Bench Session…</em> keeps the
+instruments connected from one test to the next, so the board can stay powered.
+The badge in the header shows the session's state; click it to open the Bench
+menu. See <a href="help-bench_sessions.html">Bench sessions</a>.</li>
+<li><strong>Name the board and the operator.</strong> In the header, type or scan the board's
+serial number in <strong>Serial</strong> and choose yourself in <strong>Operator</strong>. Both are needed
+to run tests and to make a report. On a web server that keeps its own users or
+boards, pick the operator and the board from its lists (<em>Test Execution</em>, Operator
+and board from the server).</li>
+<li><strong>Select the tests and run them.</strong> Tick tests in the <strong>Tests</strong> list, or choose a
+saved scenario above it, then click <strong>▶ Run</strong>. While tests run, the header shows
+the progress with <strong>■ Stop test</strong> and <strong>■ Stop all</strong>. To go through one test step
+by step by hand, select it and choose <em>Test › Run Interactively…</em>. See <em>Test
+execution and results</em>.</li>
+<li><strong>See the results.</strong> Each row shows its test's last verdict. <em>Test › Details…</em>
+(or a double-click on the test) shows the procedure, its equipment and its runs.
+Results are stored in the project's evidence folder, under the board: its part
+number, revision and serial number. <em>Reports › Search Results…</em> finds runs across projects.</li>
+<li><strong>Make a report.</strong> With the tests ticked (none ticked: the highlighted test),
+<em>Reports › Generate Report…</em> (or
+<strong>Generate report</strong> in the header) opens the <strong>Generate Report</strong> window: a
+preview of the report where you add comments and override verdicts. <strong>Save
+draft</strong> keeps your work for later, <strong>Reset draft</strong> puts back the original
+verdicts and comments, <strong>Generate report</strong> writes the report. <em>Reports › View
+Reports…</em> lists the reports already made. See <a href="help-reports.html">Reports and evidence</a>.</li>
+</ol>
+<p>To write a new test or change one, see <a href="help-procedo_studio.html">Procedo Studio</a>.</p>
+<h2 id="concepts">Concepts</h2>
+<ul>
+<li><strong>Project</strong>: a folder holding the tests (one folder each under <code>tests/</code>), the
+scenarios, the test groups and the project's configuration. Results and reports
+are not kept inside it but in its evidence folder.</li>
+<li><strong>Evidence folder</strong>: where a project's results and reports go, one folder per
+board serial number. It can be a local folder, a shared folder, a server or the
+evidence database set in <em>File › Settings… › Database</em> (beside which a place for files,
+the database's or the project's own, keeps the runs' pictures and files); it is set in
+<em>Project › Project Configuration…</em> on the <strong>Evidence</strong> page. Results still waiting to be
+sent there are listed by <em>Reports › Waiting Uploads…</em>.</li>
+<li><strong>Test</strong>: one folder under <code>tests/</code>. A test is written either as a text
+procedure or as Python code (OpenHTF); the list marks it <strong>TXT</strong> or <strong>HTF</strong>.</li>
+<li><strong>Test group</strong>: a folder in the Tests list to keep tests in order. The ⋯ button
+beside the scenario list has <strong>New group…</strong>; right-click a group or a test for the
+rest, or drag rows between groups.</li>
+<li><strong>Scenario</strong>: a named selection of tests, saved, loaded and deleted from the ⋯
+button beside the scenario list.</li>
+<li><strong>Bundle</strong>: the fixed set of instrument drivers, rules and workflow defaults a
+project uses, named <code>id@version</code>. Open <em>Packages › Library…</em> and select
+<strong>On this PC</strong> to see the bundles available locally. Select one and click
+<strong>Import into this project</strong> to change the project's bundle.</li>
+<li><strong>Package</strong>: a folder that supplies what the app offers: capabilities (an
+equipment family's rules and drivers), configuration templates, report and
+export templates, skills, wizards and tools. Builtin packages come with the app,
+<em>Local</em> holds the loose items of this PC, and others are imported in <em>Packages ›
+Library… › Package Sources…</em>. A bundle carries the capabilities of the packages switched on
+when it was built. See <a href="help-packages.html">Packages and bundles</a>.</li>
+<li><strong>Configuration template</strong>: a reusable starting point for a project's
+configuration, chosen when a project is created or applied later.</li>
+<li><strong>Equipment</strong>: the bench's instruments: VISA instruments (power supplies,
+oscilloscopes, electronic loads…) and serial devices. The equipment types
+available, and the fields each one shows, come from the project's bundle.</li>
+</ul>
+<h2 id="configuration-templates-and-the-project">Configuration: templates and the project</h2>
+<ul>
+<li><strong>Configuration Templates</strong> (<em>Project › Configuration Templates…</em>, a window
+titled <strong>Template Manager</strong>): <strong>New…</strong>, <strong>Import zip…</strong>, and for the selected
+template <strong>Set as default</strong>, <strong>Copy…</strong>, <strong>Rename…</strong>, <strong>Export zip…</strong> and
+<strong>Delete</strong>; <strong>Save the open project as a template…</strong> makes a template from the
+project. A template needs the bundle it names. If it is missing, import it
+first from <em>Packages › Library…</em> on <strong>On this PC</strong>.</li>
+<li><strong>Project Configuration</strong> (<em>Project › Project Configuration…</em>): the open
+project's settings, in pages: <strong>Info</strong>, <strong>Runs</strong>, <strong>Run fields</strong>, <strong>Bundle</strong>,
+<strong>AI assistant</strong>, <strong>Reports and exports</strong>, <strong>Imaging</strong> and <strong>Evidence</strong>. Changes
+are kept aside and written only when you click <strong>Apply</strong>. <strong>Apply a configuration
+template…</strong> at the top fills the pages from a template. The <strong>Bundle</strong> page
+shows the project's bundle; its <strong>Change…</strong> imports another one from this PC's
+library, as <em>Packages › Library…</em> › <strong>Import into this project</strong> does.</li>
+</ul>
+<h2 id="menus">Menus</h2>
+<h3 id="file">File</h3>
+<ul>
+<li><strong>New Project…</strong> creates a project: in a folder, on one of this PC's servers or in its
+database. Its results go to the same place (<strong>Same place as the project</strong>, ticked to
+start with) or to a place you choose. <strong>Create an empty starter test</strong> adds <code>empty_test</code>,
+a test with no step, generated as Studio's <strong>Parse + Generate</strong> does: it runs and passes. When
+it cannot be generated, New Project says so and the test has no script until it is generated
+in Studio.</li>
+<li><strong>Open Project…</strong> opens a project folder.</li>
+<li><strong>Open Project from Server…</strong> lists the projects on every server and in the database,
+makes this PC's working copy of the one picked and opens it.</li>
+<li><strong>Open Recent</strong> lists the last 10 projects opened, the newest first. A moved project is
+listed at its new place only.</li>
+<li><strong>Import Project from Zip…</strong> puts a project zip at a place, as New Project makes a project, or
+adds to the project already there the results it does not have, and lists them (see the
+<a href="help-project_structure.html">Project structure</a> topic, <em>Import Project from Zip</em>). Always enabled.</li>
+<li><strong>Export Project to Zip…</strong> writes the open project, with its results or without, to one zip
+file, to take it where this PC has no link (see the <a href="help-project_structure.html">Project structure</a> topic, <em>Export Project
+to Zip</em>). Greyed while no project is open.</li>
+<li><strong>Close Project</strong>.</li>
+<li><strong>Settings…</strong> opens the application settings (see <a href="#settings">Settings</a>).</li>
+</ul>
+<h3 id="project">Project</h3>
+<ul>
+<li><strong>Project Configuration…</strong>: the open project's settings. On <strong>Bundle</strong>,
+<strong>Check Bundle Conformance…</strong> opens a read-only report for the active bundle.</li>
+<li><strong>Configuration Templates…</strong>: the Template Manager.</li>
+<li><strong>Export Procedures…</strong>: the tests you tick in its window as a Word or Markdown
+document (see <a href="help-ui_tips.html">Tips and shortcuts</a> and <a href="help-word_export.html">Word export workflow</a>).</li>
+<li><strong>Refresh</strong> (F5): reads the project again from its folder. Useful on a shared
+folder that does not report changes.</li>
+<li><strong>Move or Copy Project…</strong>: moves or copies the project to another folder; the
+project is closed first and opened again at its new place.</li>
+<li><strong>Re-point Project…</strong>: for a working copy whose project moved on the server.</li>
+</ul>
+<h3 id="bench">Bench</h3>
+<ul>
+<li><strong>Start Bench Session…</strong>, <strong>End Session</strong>, <strong>Restart Bench Session</strong>: hold the
+instruments open across tests (see <a href="help-bench_sessions.html">Bench sessions</a>).</li>
+<li><strong>Configure Equipment…</strong>: the instruments' addresses and settings.</li>
+<li><strong>Equipment Self-Test…</strong>: checks that each instrument answers.</li>
+<li><strong>Sandbox…</strong>: a scratch page of steps, written with the completion Procedo
+Studio has and checked while you type; kept on this PC, never recorded (see
+<a href="help-sandbox.html">Sandbox</a>).</li>
+</ul>
+<p>While a test runs, <strong>Configure Equipment…</strong> and <strong>Equipment Self-Test…</strong> are
+greyed.</p>
+<h3 id="packages">Packages</h3>
+<ul>
+<li><strong>Library…</strong>: opens on <strong>On this PC</strong>. Use <strong>On the server</strong> to browse the
+server library. <strong>Package Sources…</strong> on this PC opens the Packages window
+to enable, import, clone or remove packages. The <strong>Bundles</strong> tab has
+<strong>Install from file…</strong> and <strong>Build bundle…</strong>.</li>
+<li><strong>Create Package…</strong>: puts a configuration and the content it uses into one
+archive to hand to another PC, where <strong>Import archive…</strong> takes it in.</li>
+</ul>
+<h3 id="test">Test</h3>
+<p>These act on the test selected in the Tests list.</p>
+<ul>
+<li><strong>Details…</strong>: the Test Details window (procedure, equipment, runs).</li>
+<li><strong>Edit…</strong>: opens the test in Procedo Studio (the Studio already open on the
+project, brought to the front, when there is one).</li>
+<li><strong>Run Interactively…</strong>: goes through the test step by step by hand, entering
+readings. Not available for a code test.</li>
+<li><strong>Rename…</strong>: renames the test (see <a href="help-ui_tips.html">Tips and shortcuts</a>).</li>
+<li><strong>Open Procedo Studio…</strong>: opens Studio on the open project.</li>
+<li><strong>Studio launch settings…</strong>: where Studio is and how it starts (see <em>Procedo
+Studio</em>).</li>
+</ul>
+<p>While a test runs, <strong>Details…</strong> and <strong>Rename…</strong> are greyed. <strong>Edit…</strong> and <strong>Open
+Procedo Studio…</strong> stay greyed until Studio is set up, and while a Studio starts.</p>
+<p>Right-click a test for <strong>Edit in Procedo Studio</strong>, <strong>Show Details…</strong>, <strong>Run
+version…</strong>, <strong>Open in Sandbox</strong> (a test written as text: its steps in the
+Sandbox, see <a href="help-sandbox.html">Sandbox</a>), <strong>Rename Test…</strong>, <strong>Move to group</strong> and <strong>New group from
+selected…</strong>. Right-click a group for
+<strong>Run group</strong>, <strong>New sub-group…</strong>, <strong>Rename group…</strong>, <strong>Delete group…</strong>, <strong>Expand
+all</strong> and <strong>Collapse all</strong>.</p>
+<h3 id="reports">Reports</h3>
+<ul>
+<li><strong>Generate Report…</strong>: the Generate Report window for the ticked tests (none
+ticked: the highlighted test).</li>
+<li><strong>View Reports…</strong>: the <strong>Report Browser</strong>: the project's reports for every
+board, to open in the browser, open their folder or delete.</li>
+<li><strong>Search Results…</strong>: finds runs and reports of every project this PC has opened,
+wherever its evidence is kept (a folder or a share, a database, a web server, an
+FTPS or SFTP folder), by board, test, verdict and date, and in a database or on a
+web server also by operator, bench and a measurement. No project needs to be open.</li>
+<li><strong>Waiting Uploads…</strong>: results and reports kept on this PC until their evidence
+folder takes them, for every project.</li>
+</ul>
+<h3 id="help">Help</h3>
+<ul>
+<li><strong>Documentation…</strong> (F1): this window.</li>
+<li><strong>Log</strong>: what Bench did, as it happens (see <em>The log</em> below).</li>
+<li><strong>Buy me a coffee…</strong> opens a web page in your browser; entirely optional. Not shown once a
+licence is added.</li>
+<li><strong>About…</strong>: Bench's version and your use of Procedo (personal, professional, and whom it is
+licensed to). <strong>Licence…</strong> opens <em>File › Settings… ›</em> <strong>Licence</strong>.</li>
+</ul>
+<p>Scenarios have no menu: <strong>Save Selection as Scenario…</strong>, <strong>Load Scenario from
+File…</strong>, <strong>Delete Scenario…</strong> and <strong>New group…</strong> are on the ⋯ button beside the
+scenario list.</p>
+<h2 id="the-log">The log</h2>
+<p>Bench writes what it does to a log file, <code>bench.log</code>, in its own folder on this PC
+(<code>%LOCALAPPDATA%\Procedo\bench\</code>; never in the roaming profile, which may be on a share).
+It keeps the last 3 files of 1 MB: when the file is full, it is set aside as <code>bench.log.1</code>
+and the oldest one is deleted. Studio writes its own, <code>studio.log</code>, the same way in
+<code>%LOCALAPPDATA%\Procedo\studio\</code>. When the file cannot be written, Bench still starts and
+says so once on its console.</p>
+<p>One line per event: the date and the time to the millisecond, the process in brackets (two
+Benches may write one file), the level, the part of Bench it is about, then what happened.
+The levels: <strong>DEBUG</strong> (details, not written unless asked), <strong>INFO</strong>, <strong>WARN</strong> (a warning),
+<strong>ERROR</strong>, <strong>CRIT</strong> (the app cannot go on).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it logs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app</code></td>
+<td>Bench starting and stopping; an error nothing else caught, with its trace</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>A project opened, closed, or not opened (and why)</td>
+</tr>
+<tr>
+<td><code>server</code></td>
+<td>Every call to a web server: its method, its path (ids shown as <code>…</code>), the answer, the time it took and the server's request id, to find the same call in the server's own log; and each connection to an FTPS or SFTP server or a database. An answer Bench asks for (found, not found, a conflict) is INFO; another refusal (4xx), a server failure (5xx) or no answer is a warning: the operation that failed says it as an error, once</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>Each sync of a project, named by its own name, whatever its server (a folder, a share, FTPS, SFTP, a web server, a database): what a pass sent and received (a pass with no news, nothing moved and no new refusal, is a DEBUG line), each file it did not sync (a warning, once per file and reason), and its failure; the other server operations too (release, test rename, conflict answer, repoint, forget, new folder)</td>
+</tr>
+<tr>
+<td><code>outbox</code></td>
+<td>Uploads sent, set aside (an error: they wait for you in <em>Waiting uploads</em>), a failure and when the next try is</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>A test starting (the test, the board: part number, revision, serial, and the operator) and ending: the verdict its saved result holds and how long it took; a result the store refused (an error, with why); a test that never started (an error, with why: no bundle, no environment, the store refused, no script). Guided runs too</td>
+</tr>
+<tr>
+<td><code>qt</code></td>
+<td>The windowing library's own warnings; the same one again and again is one line, then <em>(repeated N times)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>A failure that goes on is said once: an error the first time each different failure
+comes (its trace only when the failure is unexpected; two failures that alternate are two
+errors, not one per try), then <em>still failing, N tries since 14:02</em> at most every 10
+minutes, then <em>works again after N failures</em>. In Studio's log, what Studio prints on its
+error output is logged too (<code>stderr: …</code>), a printed trace (with the traces chained to it)
+as one entry. Two apps may write one log: each follows the other's rotation, so no line
+lands in a file already set aside.</p>
+<p>Never in the log: passwords, tokens, sign-in headers and cookies, what is sent to a
+server, the content of files. A server's refusal keeps its sentence, at most 300
+characters, any secret in it hidden.</p>
+<p><em>Help › Log</em> opens the <strong>Log</strong> window beside Bench's window. It shows the log as it is
+written, the newest line at the bottom:</p>
+<ul>
+<li>The list follows the new lines while <strong>Follow</strong> is on. Scrolling up turns it off, so
+the line you read stays put; a <strong>N new lines ↓</strong> button then counts the lines that
+came, and brings you back to the bottom. Scrolling back to the bottom turns Follow on
+again. Minimized, the window goes on reading.</li>
+<li>The chips <strong>All</strong> and <strong>Problems</strong> (warnings and errors) show their counts; <strong>Server</strong>,
+<strong>Sync</strong> and <strong>Runs</strong> show only those lines. <strong>Search the log</strong> keeps the lines that
+hold what you type.</li>
+<li>Warnings are amber, errors red; an error's trace shows under its line. A row with the
+date marks each day the lines change to (and the first one, when it is not today).</li>
+<li><strong>Copy</strong> copies the selected lines (Ctrl+C too), or every line shown when none is
+selected, exactly as the file has them, to paste into a message. <strong>Open folder</strong> opens
+the log's folder: the whole log, its older files too.</li>
+<li>The bottom line names the file, how many lines it holds for today and the newest
+line's time. The window holds the last 20 000 lines of a long log and says so there.</li>
+</ul>
+<p>When an error is logged while the Log window is closed (from Bench's start on), Bench's
+bottom line says <strong>1 error: see the log</strong> in red; the count goes up with each one, up to
+<strong>99+</strong>, a failure that goes on counting once. Clicking it opens
+the Log window; opening the window clears it. A wait is not an error: it is logged as a
+warning. An upload waits while its evidence folder does not answer or is not there; it shows
+as the amber &quot;… pending upload&quot; line, red once an upload was refused and set aside (see
+<em>Waiting Uploads</em> in the <a href="help-reports.html">Reports and evidence</a> topic). A project on a server waits, offline,
+while the server does not answer; a refused sign-in or a project not found there is an error
+(see <em>Projects on a server</em> in the <a href="help-project_structure.html">Project structure</a> topic).</p>
+<h2 id="settings">Settings</h2>
+<p><em>File › Settings…</em> opens <strong>Settings</strong>, with its pages listed on the left. <strong>Save</strong>
+keeps the changes of every page; <strong>Cancel</strong> drops them. This PC's settings are written one after
+the other: when <strong>Save</strong>, <strong>Save sign-in</strong>, <strong>Remove</strong>, <strong>Forget host key…</strong> or a server's key
+confirmed has to wait for one still being written, a small window says <em>Saving settings…</em> after a
+moment. A settings file that cannot be read at that moment (another program holds it, or left it
+half written) is never written over: <strong>Save sign-in</strong>, <strong>Remove</strong> and a server's key confirmed say
+so with the reason under their button (<em>Not saved</em>, <em>Not removed</em>, <em>The key was not saved</em>), <strong>Save</strong>
+says it in its <strong>Database</strong> warning box, and a change made elsewhere (the operator, the theme, the
+recent projects) is refused with an error line in the log. Bench and Studio write this file one
+at a time: a sign-in removed in one is not brought back by the other.</p>
+<ul>
+<li>
+<p><strong>Appearance</strong>:</p>
+<ul>
+<li><strong>Theme</strong>: <strong>Light</strong>, <strong>Dark</strong>, <strong>🏳️‍🌈 Pride (light)</strong> or <strong>🏳️‍🌈 Pride
+(dark)</strong>, for every window and dialog.</li>
+<li><strong>Indicators</strong>: how a test's verdict shows in the Tests list. <strong>Classic
+pictos</strong> puts a symbol after the test's name (✅ pass, ❌ fail…); <strong>Badges</strong>
+puts a coloured pill at the row's right edge. Each choice shows a preview.</li>
+</ul>
+<p>Both apply when you click <strong>Save</strong>. Procedo Studio takes them the next time Bench
+opens it.</p>
+</li>
+<li>
+<p><strong>Server</strong>: the servers this PC uses, each with a name; every place that needs a
+server (opening a project from a server, a new project's location and evidence
+folder, moving a project or its evidence) offers a folder plus these servers by
+name. <strong>Add server…</strong> and <strong>Remove</strong> edit the list; below it, the server picked:
+its <strong>Name</strong>, <strong>Server type</strong>, the fields that type needs, <strong>Advanced connection
+settings</strong>, and <strong>Check access</strong>, which signs in and lists the folder without
+writing anything. While it runs, Settings takes no click; after a moment a small window
+says <em>Checking access to</em> and the server's name, then <em>Gives up at 30 s.</em>, with <strong>Cancel</strong>;
+the answer then shows under the button; a check still running at 30 s is given up and says it
+did not answer. Each server keeps its own sign-in, edited below
+(<strong>Manage saved sign-ins…</strong> when no server is set). The libraries are on the first server
+of the list.
+<strong>Credentials…</strong> beside a project's <strong>Files</strong> rows, while they say the sign-in of their
+FTPS or SFTP server is missing on this PC, opens this page on that server, its saved
+sign-ins shown.</p>
+<ul>
+<li>The <strong>Server type</strong> is an FTPS server, a Web server or an <strong>SFTP server</strong>. An SFTP
+server's fields are Host, Port (22), Base path on the server and User; it has no TLS
+or CA bundle settings, because the server's own key is checked instead.</li>
+<li>A <strong>Web server</strong>'s <strong>Advanced connection settings</strong> hold <strong>TLS</strong>, <strong>Plain HTTP</strong>, the
+<strong>CA bundle</strong>, <strong>Accept any certificate</strong>, the timeout and the proxy. The server's
+certificate is checked against the certificates Windows trusts, or against the CA bundle.</li>
+<li><strong>Accept any certificate</strong> (<em>off</em> unless you turn it on; greyed while TLS is off) keeps
+the connection encrypted, but this PC no longer checks that it talks to your server:
+someone on the network could pose as it and read the token and the results. Use it to
+try a server with a self-signed certificate; for daily use give the server's CA bundle
+instead. It is this PC's setting for this server: it never travels with a project, and
+the server keeps its sign-in. <strong>Save</strong> applies it at once, both ways, to the projects
+already open in Bench and in Studio. While it is on, <strong>Check access</strong> and <strong>Test
+sign-in</strong> succeed in amber, not green: <em>Server reachable · its certificate is not
+checked (Accept any certificate is on)</em>. Before <strong>Save</strong>, they try the value shown.</li>
+<li>One address is one web server: <strong>Save</strong> refuses a second web server on an address
+another one already has (<em>… are the same server … Keep one of them.</em>).</li>
+<li>A certificate this PC refuses is said in plain words: <em>not trusted by this PC
+(self-signed)</em> (give the CA bundle, or turn on Accept any certificate to try the server),
+made out to <em>another name</em> (it names the ones it carries when the server is reached
+without a proxy: type one of them in Server address), or <em>expired</em> (ask the server's
+administrator to renew it). Opening a project on that server, the footer's project item
+says <em>certificate refused</em> and the footer names the server, for example <em>Test server
+refused: its certificate is not trusted (self-signed). See File › Settings… › Server.</em>
+<strong>Save</strong> in Settings tries the open project again at once; once the server itself is
+fixed, click the project item, then <strong>Refresh from server</strong>.</li>
+<li><strong>Server address</strong> and <strong>Proxy</strong> hold an address alone: one with a user, a password or a
+token in it (an <code>@</code>, a <code>?</code> or a <code>#</code>) is refused and never shown back. A server that sends
+this PC on to another address is not followed, and your token stays here: the message
+names that address; if it is your server's, enter it in <strong>Server address</strong>.</li>
+<li><strong>The saved sign-in decides how its password or token travels.</strong> <strong>Save sign-in</strong> keeps the
+connection settings shown: encrypted or not (TLS, Plain FTP, Plain HTTP, Plain TCP), the
+CA bundle and the proxy. This PC then uses those for the server, whatever a project, or a
+database naming where its files go, says of them. After changing one here (or on the
+<strong>Database</strong> page), click <strong>Save sign-in</strong> again; the password need not be typed again.
+Until then the line under the fields says that the sign-in uses other settings than
+those shown. Saving another password or other settings closes the connections open with the
+former ones, in Bench and in Studio; a transfer under way finishes first.</li>
+<li>A web server's token belongs to its address: http or https, port and path. A project that
+still names the http address of a server you now have as https finds no sign-in there:
+choose <strong>Project ▸ Re-point Project…</strong>. Its uploads wait meanwhile, and those of the other
+projects on that server go on.</li>
+<li>The saved password or token serves the user it was saved for: saving another <strong>User</strong>
+without typing a password forgets it, and <strong>Test sign-in</strong> does not use it. What you type
+in the password field is emptied when you then change the server's address, the user or
+the key file; filling in a field that was still empty keeps it.</li>
+<li>In the sign-in box, an SFTP server adds <strong>Sign in with</strong>: <em>Password</em>, or <em>Key file</em>
+(a private key file on this PC, with <strong>Browse…</strong>, and its <strong>Passphrase</strong>, empty if the
+key has none). The choice, the key file and the passphrase stay on this PC, encrypted
+like a password; they never travel with a project. A private key file that lies inside
+a project folder stays behind too, whether a sign-in uses it or not: it is never copied,
+exported or synced with the project, and <strong>Save sign-in</strong> says so. Better keep it in your
+own <code>.ssh</code> folder. <strong>Remove</strong> forgets the sign-in and closes what is connected with it, in
+Bench and in Studio. Saving another way of signing in, or another key file, forgets the
+password or passphrase saved before. A PuTTY key (.ppk) cannot be used: open it in PuTTYgen, use <em>Conversions ▸ Export OpenSSH key</em>, then pick that file.</li>
+<li><strong>Host key</strong>: the SFTP server's key once confirmed on this PC, and the day. The first
+<strong>Test sign-in</strong> stops at a key this PC has never seen and shows it (its type and its
+<code>SHA256:…</code> fingerprint, with <strong>Copy</strong>): compare it with the fingerprint the server's
+administrator gives you, then <strong>Trust this key</strong>; the test then runs again by itself.
+Only Test sign-in asks: anything else that meets an unconfirmed key (Check access, a
+project on that server, Open Project from Server…) refuses and points here. One key
+serves every folder on a server (its host and port).</li>
+<li>If the server shows <strong>another key</strong> than the confirmed one, nothing is sent and the
+sign-in box shows both fingerprints: another machine may be answering in the
+server's place. If the administrator really replaced the key, check the new
+fingerprint with them, then <strong>Forget host key…</strong> and Test sign-in again.</li>
+<li>While a sign-in test runs (every server type), Settings takes no click; after a moment a
+small window says <em>Signing in to</em> and the server's address, then <em>Gives up at 30 s.</em>,
+with <strong>Cancel</strong>, which drops the connection. The answer then shows under the button.
+A sign-in the server refuses (a wrong password, key or token) is one red sentence there.
+An SFTP or web server says why when it can: an address that is not a test-bench server,
+a closed port, maintenance, an expired token, a token this PC cannot read.</li>
+<li>A move of evidence, or of a project with releases, onto a web server signs in with the
+account saved here for that server; it needs the right to move data in (the <strong>importer</strong>
+role), which the server's administrator gives to that account. A web server that does not
+offer moving data in greys <strong>Move evidence…</strong> and <strong>Copy evidence…</strong> onto it (&quot;This
+server does not offer moving data in.&quot;), once Bench knows what it offers. One that does
+not offer creating projects greys <strong>Create project</strong> (New Project) and <strong>Move project</strong>
+(Move or Copy Project) onto it (&quot;This server does not offer creating projects.&quot;).</li>
+<li><strong>The SFTP module.</strong> Procedo's setup leaves out the part that talks to SFTP servers,
+because some antivirus programs block one of its files. Until it is installed, an
+orange band under <strong>Server type</strong> says <em>The SFTP module is missing</em>, and the server's
+address, <strong>Check access</strong> and the sign-in box are greyed. A server saved with its address
+stays in the list as it is and does not stop <strong>Save</strong>; a new one has no address yet, so
+<strong>Save</strong> asks you to install the module, choose another type or remove the server.
+<ul>
+<li><strong>Install the module…</strong> opens a window that installs it for your Windows account,
+without administrator rights: <strong>Download and install</strong> gets it from Procedo's download
+page (about 5 MB), checks that the file is the right one and tries it on this PC. It
+works at once, in Bench and in Studio. Another person using the PC installs it once
+for their own account.</li>
+<li><strong>On a PC with no internet access</strong>, get <code>Procedo-Modules-&lt;version&gt;.zip</code> on another PC,
+from the download page the window shows (<strong>Copy address</strong>), bring it here, then
+<strong>Install from a file…</strong>. The file must be the one of your Procedo's version.</li>
+<li>While it works, the window takes no click; <strong>Cancel</strong> stops it. Cancelled or failed,
+nothing is installed and what was there before stays.</li>
+<li>When Windows or the antivirus does not let the module run, the window names the folder
+to allow in the antivirus (<strong>Copy folder</strong>). If the antivirus removes a file later, the
+band says <em>The SFTP module no longer works</em>, with <strong>Install again…</strong>.</li>
+<li>Once installed, <strong>SFTP module</strong> at the bottom of the page offers <strong>Install again…</strong> and
+<strong>Remove…</strong>, whatever server is picked and with none in the list. A PostgreSQL module
+installed from Procedo is named there too, and <strong>Remove…</strong> removes both. The module is
+kept when Procedo is updated, unless the new version comes with another module file: the
+band then asks you to install it again. If Bench or Studio has already used the module when you
+install it again or remove it, it may keep using that copy until you restart it.
+Studio has no such page: install and remove the module in Bench.</li>
+<li>Results waiting to be sent to an SFTP server go as soon as the module is installed.
+Removing the module deletes no
+server, project or result: the projects on SFTP servers no longer sync, and results
+waiting to be sent stay on this PC, until you install it again.</li>
+<li>The same band shows wherever an SFTP server is picked for a project, its results, its
+files or the libraries, and under <strong>Backend</strong> in <strong>Manage saved sign-ins…</strong>.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Database</strong>: the one evidence database (PostgreSQL) this PC offers to new projects, as
+the place of their results and of the project itself (New Project's Location, Open Project
+from Server…, Move or Copy Project…). A project keeps its own copy of the address, so
+changing it here moves no project. Leave every field empty for no database; <strong>Save</strong>
+refuses an address with a Host but no Database name, or the reverse.</p>
+<ul>
+<li><strong>Host</strong>, <strong>Port</strong> (5432 when empty) and <strong>Database</strong>; <strong>Advanced connection
+settings</strong> holds the <strong>CA bundle</strong> and <strong>Plain TCP</strong>. The connection is always
+encrypted (TLS), the server's certificate checked against the certificates Windows
+trusts or against the CA bundle, unless Plain TCP is chosen.</li>
+<li>If a file of the PostgreSQL module that the setup installs has gone since (an antivirus
+may have removed it), an orange band says <em>The PostgreSQL module is missing</em> and the
+page is greyed: <strong>Install the module…</strong> puts it back as for the SFTP module above. The
+address and the sign-in saved on this PC are kept. When the message is instead <em>The
+PostgreSQL module is damaged</em>, run the Procedo setup again.</li>
+<li><strong>Database sign-in</strong>: this bench's own login to the database. <strong>User</strong> is typed here
+and kept on this PC with the password (encrypted with Windows DPAPI), never in a
+project and never among the Server page's sign-ins. <strong>Save sign-in</strong> keeps it at
+once, for the connection settings shown above (see <em>The saved sign-in decides how its
+password or token travels</em>, on the Server page); <strong>Remove</strong> forgets it and closes what is
+connected with it, in Bench and in Studio. It goes to the database alone: the server of the
+attachments has its own sign-in, on the Server page.</li>
+<li><strong>Test sign-in</strong> signs in and reads, writing nothing. While it runs, Settings takes no
+click; after a moment a small window says <em>Signing in to</em> and the database's address,
+then <em>Gives up at 30 s.</em>, and its <strong>Cancel</strong> drops the connection. One sentence says how
+it went: green when this PC can record runs, orange when it works but limits what this
+PC can do (a reader login), red with what to do when it fails (no answer, an unknown
+name, nothing on the port, the server's rules refusing this PC, a certificate not
+trusted or made out to another name, a server without TLS, a refused user or password, a
+login with no Procedo role, a database older or newer than this Procedo, a database that
+is not Procedo's, an empty one this login may not set up).</li>
+<li><strong>What the database says</strong>: the server (version, TLS, the name its certificate was
+checked for), the schema (its version beside this Procedo's), this login (bench,
+reader or administrator), where the database keeps the runs' files (its place; each
+project may choose its own), and when it was read.</li>
+<li><strong>Set up this database…</strong> appears only when the database is completely empty and the
+login may create Procedo's schema. Its window says what is created (the <code>procedo</code> schema
+and its tables, the Procedo roles the server lacks) and asks where the attachments go,
+with its own <strong>Check access</strong> (empty, already this database's, another database's,
+holding other files, not found), which waits as the Server page's does. <strong>Cancel</strong> is
+its default button and always closes the window. While it sets up, a wait over the
+window names each of its three steps with the seconds counted, and the window takes no
+click; <strong>Stop the set-up</strong> on the wait stops it (the wait then says <em>Stopping the
+set-up…</em> until it has) and leaves the window open. It is done in one go, so a failure or
+a stop keeps nothing; a stop that comes once the database is created is too late, and the
+set-up ends as a success. If the database is set up but reading it back fails, or the
+connection is lost just as it finishes and the database cannot be read to know whether it
+was, the window says so: <strong>Test sign-in</strong> checks it. There is never an upgrade button:
+upgrades belong to the database server's administrator.</li>
+<li><strong>This bench</strong>: the <strong>Bench ID</strong> every run this PC sends carries, and its <strong>Label</strong>
+(the station name of the Storage page, else the computer's name).</li>
+<li><strong>Attachments of a new database</strong>: the place (a folder, or a folder on one of this PC's
+servers) offered when an empty database is set up here, with <strong>Check access</strong> (it waits
+as the Server page's does). A database already set up keeps its own place, shown under
+<em>What the database says</em>, and each project may choose another in New Project or <em>Project
+Configuration › Evidence</em> (the <strong>Files</strong> row, see the <a href="help-project_structure.html">Project structure</a> topic).</li>
+</ul>
+</li>
+<li>
+<p><strong>Storage</strong>:</p>
+<ul>
+<li><em>Evidence</em>: <strong>Station name</strong> (written in every result made on this PC; empty
+means the computer's name), <strong>Default evidence folder</strong> (the parent folder a new
+project's evidence folder is offered under: when it is set, New Project starts a project
+in a folder with <strong>Same place as the project</strong> unticked, showing
+<code>&lt;that folder&gt;\&lt;project name&gt;</code>, and that site default wins until the box is ticked; a
+project on a server or in the database starts with the box ticked) and <strong>This computer</strong> (the
+identity this PC writes results with; read-only).</li>
+<li><em>Python environments</em>: <strong>Keep on this PC</strong> (how many of the shared Python
+environments to keep, one per bundle; the least recently used beyond that are
+deleted), and <strong>Disk used</strong> with <strong>Measure</strong> and <strong>Clean up now</strong>. See <em>Virtual
+environments</em>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Studio launcher</strong>: where Studio is and how it starts. The same page opens from
+<em>Test › Studio launch settings…</em>; see <a href="help-procedo_studio.html">Procedo Studio</a>.</p>
+</li>
+<li>
+<p><strong>Licence</strong>: your use of Procedo, kept for your Windows account and the same in Bench and Studio.
+Its buttons act at once; <strong>Save</strong> and <strong>Cancel</strong> change nothing of it.</p>
+<ul>
+<li><strong>Change…</strong> opens the window of the first start again (see
+<a href="#personal-or-professional-use">Personal or professional use</a>). A licence added before is kept
+when you choose personal use, and used again when you come back to professional use.</li>
+<li><strong>Add a licence file…</strong> takes the file attached to the e-mail you received after buying; its
+name ends in <code>.procedo-licence</code>. The check needs no internet access. The page then shows whom
+Procedo is licensed to, the licence number and the purchase date. A licence never ends, and the
+same file serves again on another PC or Windows account.</li>
+<li><em>This licence file cannot be used: its content is not what the seller sent</em>: the file was
+changed or damaged on the way. Save the attachment again from the e-mail, without opening or
+editing it. <em>This file is not a Procedo licence</em>: another file was chosen. Either way nothing
+changes, and a licence added before stays.</li>
+<li><strong>Buy a licence…</strong> opens the website. On a PC with no internet access, <strong>Copy address</strong>, buy on
+another PC and bring the file here.</li>
+<li><strong>Read the licence text…</strong> shows the licence's terms.</li>
+</ul>
+</li>
+</ul>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

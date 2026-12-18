@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration system | Procedo</title>
+<meta name="description" content="Understand what belongs to a project and what stays on the PC.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#a-templates-folder">A template&#x27;s folder</a><a href="#configjson">config.json</a><a href="#project-configuration">Project Configuration</a><a href="#templates">templates/</a><a href="#configuration-priority">Configuration priority</a><a href="#what-each-pc-keeps-for-itself">What each PC keeps for itself</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Configuration system</h1><p>A project's configuration is its <code>config/</code> folder: <code>config.json</code>, the rule
+documents in <code>project_rules/</code> that Procedo Studio's assistant reads, and the
+project's own report and export templates in <code>templates/</code>. You edit it in
+<em>Project › Project Configuration…</em>.</p>
+<p>A <strong>configuration template</strong> is a reusable starting point for that folder, for a
+customer or a kind of bench. New Project and <em>Apply a configuration template…</em>
+copy one into a project. Templates come from packages (see the <em>Packages and
+bundles</em> topic); your own are in Local, <code>packages/local/configs/</code>, and are
+managed in <em>Project › Configuration Templates…</em> (see the <em>Advanced
+configuration</em> topic).</p>
+<h2 id="a-templates-folder">A template's folder</h2>
+<pre><code>packages/local/configs/
+└── my_config/
+    ├── config.json
+    ├── project_rules/
+    └── templates/
+        ├── reports/
+        │   └── my_html_report/
+        │       ├── schema.json
+        │       └── report_template.html
+        └── exports/
+            └── my_word_export/
+                ├── schema.json
+                └── word_export_template.docx
+</code></pre>
+<blockquote>
+<p><strong>The bundle is the baseline; config.json overrides it.</strong> The project's
+bundle ships the working defaults: equipment profiles, equipment patterns,
+equipment configuration fields and Procedo Studio's workflows. The <code>profiles</code>,
+<code>patterns</code> and <code>workflows</code> sections of <code>config.json</code> only hold what you change
+on top of the bundle. See the <a href="help-packages.html">Packages and bundles</a> topic for what a bundle is.</p>
+</blockquote>
+<p><strong>Where the bundle choice lives.</strong> A <em>project's</em> bundle is the copy in its
+<code>bundle/</code> folder, not a line in its <code>config.json</code>. A <em>template's</em> <code>config.json</code>
+can name a bundle (<code>bundle: {id, version}</code>): applying the template imports that
+bundle into the project, and <em>Create Package…</em> and <em>Export zip…</em> can carry it
+along. New Project uses the bundle you pick in its <em>Bundle</em> list.</p>
+<h2 id="configjson">config.json</h2>
+<p>All settings live in one <code>config.json</code> with nested sections. A template's looks
+like this:</p>
+<pre><code class="language-json">{
+    &quot;manifest&quot;: {
+        &quot;name&quot;: &quot;My Config&quot;,
+        &quot;description&quot;: &quot;Configuration for XYZ customer&quot;,
+        &quot;author&quot;: &quot;Your Name&quot;,
+        &quot;version&quot;: &quot;1.0.0&quot;
+    },
+    &quot;profiles&quot;: {
+        &quot;equipment&quot;: [
+            {
+                &quot;equipment_type&quot;: &quot;iobox&quot;,
+                &quot;subtype&quot;: &quot;my-iobox&quot;,
+                &quot;display_name&quot;: &quot;My I/O box&quot;,
+                &quot;category&quot;: &quot;I/O boxes&quot;,
+                &quot;id_pattern&quot;: &quot;^my_iobox(-.*)?$&quot;,
+                &quot;aliases&quot;: [&quot;my-iobox&quot;, &quot;myiobox&quot;],
+                &quot;defaults&quot;: {
+                    &quot;command_timeout_s&quot;: 5.0,
+                    &quot;command_retry_count&quot;: 2
+                }
+            }
+        ]
+    },
+    &quot;patterns&quot;: {
+        &quot;baud&quot;: {
+            &quot;regex&quot;: &quot;...&quot;,
+            &quot;description&quot;: &quot;Detects serial baud rate assignment variables.&quot;,
+            &quot;flags&quot;: [&quot;MULTILINE&quot;]
+        }
+    },
+    &quot;bundle&quot;: {
+        &quot;id&quot;: &quot;baseline&quot;,
+        &quot;version&quot;: &quot;1.0.0&quot;
+    },
+    &quot;workflows&quot;: {
+        &quot;text_json&quot;: {
+            &quot;tasks&quot;: [
+                {
+                    &quot;id&quot;: &quot;review_text_procedure&quot;,
+                    &quot;name&quot;: &quot;Review Text Procedure&quot;,
+                    &quot;button_label&quot;: &quot;Review Text&quot;,
+                    &quot;enabled&quot;: true,
+                    &quot;max_validator_attempts&quot;: null,
+                    &quot;selected_rules&quot;: &quot;all&quot;
+                }
+            ],
+            &quot;chat_config&quot;: {&quot;enabled&quot;: true, &quot;system_prompt&quot;: null}
+        }
+    }
+}
+</code></pre>
+<h3 id="section-reference">Section reference</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest</code></td>
+<td>A template's name, description, author and version (<em>Info</em> page).</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>In a project: its part numbers, version, author and description, set on the <em>Info</em> page: <code>{&quot;part_numbers&quot;: [&quot;AX-2210&quot;], &quot;version&quot;: &quot;1.0&quot;, &quot;author&quot;: &quot;&quot;, &quot;description&quot;: &quot;&quot;}</code>. Bench's header proposes the part numbers before a run, the first one selected.</td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td>Equipment-profile <strong>overrides</strong> (<code>equipment</code> list). The bundle ships the working profiles; an entry here replaces the bundle's profile with the same <code>(equipment_type, subtype)</code>.</td>
+</tr>
+<tr>
+<td><code>patterns</code></td>
+<td>Regex-pattern <strong>overrides</strong> for finding equipment variables in a test. An entry here replaces the bundle's pattern of the same name.</td>
+</tr>
+<tr>
+<td><code>bundle</code></td>
+<td>In a template only: the bundle <code>{id, version}</code> the template goes with (see above). Set with <em>Change…</em> on the template's <em>Bundle</em> page.</td>
+</tr>
+<tr>
+<td><code>workflows</code></td>
+<td>Procedo Studio's assistant tasks and chat, per editor tab, over the bundle's defaults. Edited on the <em>AI assistant</em> page.</td>
+</tr>
+<tr>
+<td><code>runs</code></td>
+<td>What Run runs, and what a run does when a limit fails and when a test fails, set on the <em>Runs</em> page: <code>{&quot;what_runs&quot;: &quot;files&quot;, &quot;stop_at_first_fail&quot;: false, &quot;switch_off_on_stop&quot;: true, &quot;skip_on_fail&quot;: &quot;none&quot;}</code>. <code>skip_on_fail</code> says what a test that fails skips: <code>none</code> (the run goes on with the next test), <code>group</code> (the rest of its group, sub-groups included; a test in no group: the rest of the run) or <code>all</code> (every test left). <code>what_runs</code> is <code>files</code> (the test's files: a draft, or the release they equal) or <code>latest_release</code> (each test's latest release; a test never released runs its draft; a draft runs otherwise only when picked in <em>Run version…</em>). A missing key reads the value shown.</td>
+</tr>
+<tr>
+<td><code>image_generator</code>, <code>net_explorer</code></td>
+<td>Board image and net-name settings of the <em>Imaging</em> page. Absent: the app-wide settings apply.</td>
+</tr>
+<tr>
+<td><code>evidence_store</code></td>
+<td>Where the project's results are kept (<em>Evidence</em> page; see the <a href="help-reports.html">Reports and evidence</a> topic): <code>{&quot;backend&quot;: ..., &quot;params&quot;: {...}}</code>. <code>backend</code> is <code>filesystem</code> (<code>root</code>), <code>ftps</code> or <code>sftp</code> (the server's address and <code>base_path</code>), <code>http</code> (<code>base_url</code>), or <code>postgres</code>, the evidence database: <code>host</code>, <code>port</code> (5432), <code>dbname</code>, <code>ca_bundle</code> (empty: Windows' own authorities) and <code>insecure</code> (<code>off</code>, or <code>on</code> for plain TCP). In a template only, a <code>postgres</code> entry may also name where the runs' files go: <code>&quot;files&quot;: {&quot;backend&quot;: &quot;sftp&quot;, &quot;params&quot;: {&quot;host&quot;: &quot;sftp.example.com&quot;, &quot;base_path&quot;: &quot;/power-supply/files&quot;}}</code> (<code>filesystem</code>, <code>ftps</code> or <code>sftp</code>); New Project then starts with its <strong>Files</strong> box unticked on that place. A project's own entry never holds it: the database keeps a project's place. No password, token or key is ever in it: a sign-in stays on the PC.</td>
+</tr>
+<tr>
+<td><code>origin</code></td>
+<td>The default report and export templates and the default wording set (see <em>Default templates</em> below). In a project, also the template it came from.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="manifest-fields">Manifest fields</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>yes</td>
+<td>Display name shown in the UI</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>Free-text description</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>no</td>
+<td>Author / maintainer</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>no</td>
+<td>Version string</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="workflows-section">Workflows section</h3>
+<p>The <code>workflows</code> block is keyed by Procedo Studio's editor tab (<code>text_only</code>,
+<code>text_json</code>, <code>json_code</code>). Each tab carries up to three keys:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tasks</code></td>
+<td>The assistant tasks of that tab. Each has <code>id</code>, <code>name</code>, <code>button_label</code>, <code>enabled</code>, <code>prompt_template</code> (edited with <em>Edit…</em> in the <em>Prompt</em> column), <code>max_validator_attempts</code> (how many times the validators may send the answer back) and <code>selected_rules</code>. <code>selected_rules</code> is either <code>&quot;all&quot;</code> (every rule document of the bundle plus every document in the project's <code>config/project_rules/</code>) or a list: a bundle rule's exact file name, or <code>project/&lt;name&gt;</code> for a project document. An empty list sends no rules; a name that matches nothing is skipped, so <code>&quot;all&quot;</code> is the safer choice.</td>
+</tr>
+<tr>
+<td><code>chat_config</code></td>
+<td><code>{enabled, system_prompt}</code> — the tab's chat panel.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Layered defaults.</strong> The bundle's defaults apply first, then the project's
+<code>workflows</code> section, key by key. A project that leaves a tab out gets the
+bundle's whole default; one that sets a single field (for example a task's
+<code>button_label</code>) keeps everything else from the bundle.</p>
+<p><strong>Where to edit.</strong> <em>Project › Project Configuration… › AI assistant</em> page:
+pick the <em>Editor tab</em>, then edit tasks and chat. Rows in grey italic
+come from the bundle; editing one makes it a project override. <em>Reset this tab</em>
+removes the tab's overrides. Edits go into the dialog's staged copy; <em>Apply</em>
+writes them to the project.</p>
+<h2 id="project-configuration">Project Configuration</h2>
+<p><em>Project › Project Configuration…</em> edits a staged copy of the project's
+<code>config/</code> folder. Its pages: <em>Info</em>, <em>Runs</em> and <em>Run fields</em> (Project); <em>Bundle</em>
+and <em>AI assistant</em> (Bundle and tools); <em>Reports and exports</em>, <em>Imaging</em> and
+<em>Evidence</em> (Outputs). A page you changed gets a dot, and the footer counts them.
+<strong>Apply</strong> writes everything to the project; <strong>Cancel</strong> discards it. Cancel, Esc and the
+window's X ask <em>Discard Changes?</em> only when a page changed; with nothing changed the
+window closes at once. <strong>Move evidence…</strong> writes the project's new place itself: once it is
+done, nothing of it waits for <strong>Apply</strong>. Whatever reads or writes the project's files runs in the background:
+opening the window (it copies <code>config/</code>), each page's edits, <em>Change…</em> and the resets, adding
+or removing a report or export package, Check access and Move, Apply and <em>Apply a
+configuration template…</em>. The window waits, never frozen, and after a moment (a project on a
+share) a small window says what it is doing (<em>Opening the project's configuration…</em>,
+<em>Saving…</em>, <em>Reading the bundle…</em>, <em>Opening the evidence stores…</em>, <em>Saving the project
+configuration…</em>, <em>Applying the template…</em>…).</p>
+<ul>
+<li>Apply refuses when the project's <code>config/</code> changed on disk while the dialog was
+open (for example a document added or a workflow saved in Procedo Studio): the
+message lists the changed files; close and reopen the dialog.</li>
+<li>Apply fails with <em>A file in the project's config folder is open in another
+program</em> when one is; close it and press Apply again.</li>
+<li><strong>Apply a configuration template…</strong> (top right) replaces the staged
+configuration with a template's: equipment profiles and patterns, workflows,
+imaging settings, templates and default report and export templates; its rule documents too, but only when the
+template has some (the confirmation then warns that the project's own documents
+in <code>config/project_rules/</code> are deleted). When the template names a bundle,
+that bundle must already be in your bundle library; if it is not, nothing is
+applied (<em>Bundle Not Available</em>: install it in <em>Packages › Library…</em>
+first). On <em>Apply</em>, that bundle is imported into the project and its Python
+environment made sure of, before the configuration is written. If that import
+fails (<em>Bundle Import Failed</em> says why) or you stop it, the configuration is not
+written and the dialog stays open: <em>Apply</em> again retries it. A bundle you then pick with
+the <em>Bundle</em> page's <em>Change…</em> replaces the template's: Apply imports no other.</li>
+<li>The <strong>Info</strong> page shows the project's <strong>Name</strong> and <strong>Folder</strong> (read-only) and edits
+its <strong>Part number(s)</strong> (separated by commas), <strong>Version</strong>, <strong>Author</strong> and
+<strong>Description</strong>: the <code>info</code> section above.</li>
+<li>The <strong>Runs</strong> page has three cards: <strong>What Run runs</strong>, <strong>When a limit fails</strong> (<em>Stop a
+test at its first failed limit</em>, <em>Switch outputs off when a test stops</em>) and <strong>When a
+test fails</strong> (<em>Go on with the next test</em>, <em>Skip the rest of its group</em>, <em>Skip all the
+remaining tests</em>); they are the <code>runs</code> section above.</li>
+<li>The <strong>Bundle</strong> page shows the project's bundle and its capabilities, then the
+bundle's <strong>Equipment profiles</strong> and <strong>Equipment patterns</strong>. <em>View full
+content…</em> shows all of them, read-only. Each row's <strong>Edit</strong> opens it as JSON:
+<em>Save</em> writes a project override, <em>Reset to default</em> removes it so the
+bundle's applies again; a ✓ marks the rows the project overrides. <em>Change…</em>
+imports another bundle of this PC's library into the project, as <em>Import into this
+project</em> does in <em>Packages › Library…</em>: it asks before replacing the bundle,
+then sets up its Python environment; the project's configuration and its overrides
+are kept. <strong>Reinstall…</strong> rebuilds the project's Python environment
+(see the <a href="help-virtual_environments.html">Virtual environments</a> topic). <strong>Check Bundle Conformance…</strong> opens a
+read-only report on the bundle (see the <a href="help-packages.html">Packages and bundles</a> topic).</li>
+<li>The Bundle page's <strong>What Studio's AI may change</strong> card says, for each section of a
+test's procedure (<em>Test ID</em>, <em>Title</em>, <em>Description</em>, <em>Meta</em>, <em>Equipment</em>, <em>Steps</em>,
+<em>Expected</em>), what Procedo Studio's AI may do with it when it works on a test: in the
+<strong>With the AI</strong> column, <strong>Kept as you wrote it</strong> (the AI never touches the section)
+or <strong>The AI may rewrite it</strong>. The bundle's rules set them and they cannot be
+changed here: with the standard procedure rules the AI keeps <em>Test ID</em>, <em>Title</em>,
+<em>Description</em> and <em>Meta</em> as you wrote them and may rewrite <em>Equipment</em>, <em>Steps</em> and
+<em>Expected</em>. A choice the project's <code>config/section_ownership.json</code> sets (<code>parser</code>
+for <em>Kept as you wrote it</em>, <code>llm</code> for <em>The AI may rewrite it</em>) is marked
+<em>overridden in this project</em>; <strong>Reset to the bundle default</strong> drops it.</li>
+<li>When the project's bundle no longer matches its signature (its files were
+changed by hand, on this PC or on the server), an amber block under the
+bundle's name says <em>Modified: does not match its signature.</em> and lists the
+files that differ from the same bundle on the Library's <strong>On this PC</strong> side
+(changed, added or removed; up to five). <code>bundle.json</code> counts too: it is listed as
+changed when one of its values differs (its packs, <code>python</code>,
+<code>python_packages</code>, <code>packages</code>…); its indentation and key order do not count,
+nor do <code>bundle_sha256</code> (the signature itself), <code>content_bytes</code> (the size a
+published copy declares) and <code>created_at</code> (when it was built: two builds of
+the same content are the same bundle). When only the signature
+differs, the block says every file matches. When a changed file is a wheel, it adds that
+the project's Python environment is built from these changed wheels.
+<strong>Restore original…</strong> replaces the project's bundle with the library's, as
+built, after you confirm: the files that differ are replaced or removed here
+and, at the next sync, on the server (to its <em>.trash</em>); a box says when it is
+done (<em>Restore Complete</em>). When the library does
+not have that bundle and version, the block says so and <strong>Restore original…</strong>
+is greyed: import it in <em>Packages › Library…</em> first. A run records
+whether its bundle was modified (see the <a href="help-reports.html">Reports and evidence</a> topic).</li>
+<li>The <strong>Reports and exports</strong> page lists the report and export templates the
+project can use, each with its version and package: <em>Add…</em> copies a template
+folder into the project, <em>Remove</em> deletes a project copy, <em>Set as default</em>
+makes the selected one the project's default. The template in effect is shown
+bold with ★: the project's default, else the one used without it (see <em>Default
+templates</em> below). In the Template Manager the page lists the template's own
+report and export folders: <em>Add…</em> copies one in, <em>Remove</em> deletes it.</li>
+</ul>
+<h3 id="equipment-profile-fields">Equipment profile fields</h3>
+<p>Equipment profiles come with the capability that supports the equipment, so you
+normally do not write them by hand. They are keyed by <code>(equipment_type, subtype)</code>. The fields below describe a profile whether it comes from the bundle
+or from a <code>profiles.equipment</code> override.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>equipment_type</code></td>
+<td>Declared type (<code>psu</code>, <code>eload</code>, <code>scope</code>, <code>dmm</code>, or a type a pack adds)</td>
+</tr>
+<tr>
+<td><code>subtype</code></td>
+<td>Variant within the type (<code>&quot;&quot;</code> for single-variant types). In the Equipment block it appears as <code>&lt;ID&gt; : &lt;type&gt; subtype=&lt;subtype&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>display_name</code></td>
+<td>Human-readable name shown in the UI</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>Group label in the equipment editor</td>
+</tr>
+<tr>
+<td><code>id_pattern</code></td>
+<td>Regex on an instrument's ID, from its start, case ignored: how Procedo Studio and the Sandbox tell the type of an instrument the steps name, for its line of <strong>Equipment</strong></td>
+</tr>
+<tr>
+<td><code>aliases</code></td>
+<td>Other names of the type (information only)</td>
+</tr>
+<tr>
+<td><code>defaults</code></td>
+<td>Information only: a test's settings come from the pack's device declaration</td>
+</tr>
+</tbody>
+</table></div>
+<p>How a device of the type lives — its connection, drive modes, settings, connection policy
+and switch-off — is its pack's device declaration, not a profile field.</p>
+<h3 id="pattern-fields">Pattern fields</h3>
+<p>Each key under <code>patterns</code> is a <strong>pattern name</strong>. Its value is:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regex</code></td>
+<td>Python regex. Backslashes are doubled in JSON (<code>\\s</code> → <code>\s</code>)</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Human-readable description (shown in <em>View full content…</em>)</td>
+</tr>
+<tr>
+<td><code>flags</code></td>
+<td>Python <code>re</code> flag names, such as <code>MULTILINE</code>, <code>IGNORECASE</code>, <code>DOTALL</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The bundle's patterns named <code>baud</code>, <code>channel</code>, <code>channels</code> and <code>timeout</code> are the ones the
+equipment scanner looks for (a declared device's constants are read by the names of the
+settings its pack declares). A <code>patterns</code> entry with one of these names replaces the
+bundle's regex.</p>
+<h2 id="templates">templates/</h2>
+<p>A configuration's <code>templates/</code> folder has three sub-folders. The first two hold template
+folders: a <code>schema.json</code> beside the template file it names.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sub-folder</th>
+<th>Holds</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reports/</code></td>
+<td>HTML report templates (<code>kind: &quot;html&quot;</code>)</td>
+<td>The HTML report of a run (<em>Reports › Generate Report…</em>)</td>
+</tr>
+<tr>
+<td><code>exports/</code></td>
+<td>Word and Markdown export templates</td>
+<td><em>Project › Export Procedures…</em></td>
+</tr>
+<tr>
+<td><code>wording/</code></td>
+<td>Wording sets, no template file (their files: <a href="help-wording.html">Sentences in exports</a>, <em>The folder of a set</em>)</td>
+<td>The sentences an export writes instead of the test's own lines</td>
+</tr>
+</tbody>
+</table></div>
+<p>The project's own templates come first, then those of the switched-on packages;
+the app's builtin ones are always there, so a project with no template of its
+own still renders reports and exports.</p>
+<h3 id="default-templates">Default templates</h3>
+<p>The project's defaults are stored in the <code>origin</code> section of
+<code>config/config.json</code>, set with <em>Set as default</em> on the <em>Reports and exports</em>
+page:</p>
+<pre><code class="language-json">{
+    &quot;origin&quot;: {
+        &quot;config_name&quot;: &quot;my_config&quot;,
+        &quot;default_report_package&quot;: &quot;builtin_html_report&quot;,
+        &quot;default_export_package&quot;: &quot;builtin_word_export&quot;
+    }
+}
+</code></pre>
+<p>A configuration template carries these defaults too, without <code>config_name</code>. <em>Save the
+open project as a template…</em> keeps the project's, and <em>Copy…</em>, <em>Copy to Local</em>, <em>Export
+zip…</em> and <em>Import zip…</em> carry them. New Project and <em>Apply a configuration template…</em>
+give them to the project. The template decides: a default it does not name is cleared
+from the project, which then uses the next choice below. A default naming a template that
+neither the project nor this PC's packages have is kept, and that next choice is
+used.</p>
+<ul>
+<li><strong>HTML report</strong>: a template picked with <em>Browse…</em> on the <em>Template</em> line of
+<em>Reports › Generate Report…</em> wins; else the project's default; else the
+builtin HTML report; else the first HTML report template found.</li>
+<li><strong>Procedure exports</strong>: <em>Project › Export Procedures…</em> uses the template you
+pick there, preselecting the project's default, else the builtin Word report,
+else the first format of its list. Procedo Studio's <em>Procedure to Word…</em> uses
+the same one when it is a Word template, else the builtin Word report.</li>
+<li><strong>Wording set</strong>: the set named by <code>default_wording_package</code> in <code>origin</code>, the
+project's own first (<code>project_wording</code> is its copy made by <em>For this project
+only</em>); with no name, this PC's own set, <code>my_wording</code> in Local, which
+serves all your projects; else none.</li>
+<li>When two templates share an id (a project's copy of a packaged one), the
+project's own is used; between two packages, the first package listed in
+<em>Packages</em>.</li>
+</ul>
+<h2 id="configuration-priority">Configuration priority</h2>
+<p>All of a project's sections are layered over its bundle (lowest → highest: app
+defaults → bundle → project <code>config.json</code>):</p>
+<ul>
+<li>Equipment profiles in <code>profiles.equipment</code> replace the bundle's profile with
+the same <code>(equipment_type, subtype)</code>; the bundle's other profiles still apply.</li>
+<li>Equipment patterns replace the bundle's pattern of the same name; the others
+still apply.</li>
+<li>Studio's AI tasks are layered key by key.</li>
+<li>The project's templates come before the packages' templates.</li>
+</ul>
+<h2 id="what-each-pc-keeps-for-itself">What each PC keeps for itself</h2>
+<p>A bench's own values are never in the project: each test's instrument
+<strong>addresses</strong> (VISA address, serial port, baud rate, and every other setting
+an instrument's pack keeps on this PC, such as an IP address and a device
+number) and <strong>remote / manual</strong> are kept per PC, per test, in
+<code>bench_values.json</code> in the project's folder under
+<code>%LOCALAPPDATA%\Procedo\projects\&lt;project&gt;__&lt;id&gt;</code> (beside the preflight's memory
+and the instrument identities this bench last saw). A value a PC never set is
+the one the test's <code>test.py</code> holds. The project keeps what is the same for
+everyone: equipment profiles and patterns, connection policies, timeouts and
+channels. Each instrument's pack says which of its settings is which;
+Configure Equipment marks each field <strong>this PC</strong> or <strong>project</strong>.</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

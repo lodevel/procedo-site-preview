@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packages and bundles | Procedo</title>
+<meta name="description" content="Manage capabilities, templates and bundles.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#packages">Packages</a><a href="#the-packages-window">The Packages window</a><a href="#create-package">Create Package…</a><a href="#bundles">Bundles</a><a href="#building-a-bundle">Building a bundle</a><a href="#the-library-window">The Library window</a><a href="#a-projects-bundle">A project&#x27;s bundle</a><a href="#bundle-conformance">Bundle Conformance…</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Packages and bundles</h1><p>Two things decide what the app offers and what a project runs on:</p>
+<ul>
+<li><strong>Packages</strong> hold everything the app offers for authoring: instrument
+support (capabilities), configuration templates, report and export templates,
+and the skills, wizards and tools of Procedo Studio.</li>
+<li>A <strong>bundle</strong> is a frozen set built from the packages. A project runs on its
+bundle only, so switching a package on or off, or changing it, never changes
+a project until you build a new bundle and import it into the project.</li>
+</ul>
+<h2 id="packages">Packages</h2>
+<p>A package is a folder with one sub-folder per kind of item:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capabilities/</code></td>
+<td>Instrument support: the grammar, rule documents, parser, code generation and drivers for some equipment (see the <a href="help-instrument_packs.html">Instrument packs</a> topic)</td>
+</tr>
+<tr>
+<td><code>configs/</code></td>
+<td>Configuration templates (see the <a href="help-config_structure.html">Configuration system</a> topic)</td>
+</tr>
+<tr>
+<td><code>exports/</code></td>
+<td>Procedure export templates (Word, Markdown)</td>
+</tr>
+<tr>
+<td><code>reports/</code></td>
+<td>HTML report templates</td>
+</tr>
+<tr>
+<td><code>wording/</code></td>
+<td>Wording sets: the sentences an export writes instead of the test's own lines; see <a href="help-wording.html">Sentences in exports</a></td>
+</tr>
+<tr>
+<td><code>skills/</code>, <code>wizards/</code>, <code>tools/</code></td>
+<td>Procedo Studio's chat skills, wizards and author tools</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leave out any folder you do not need. An optional <code>package.json</code> gives the
+package its <code>id</code>, <code>name</code> and <code>version</code>; without it, the folder name is used.
+With an <code>id</code> and no <code>name</code>, the package is named by its <code>id</code>. A copy of a built-in
+package may add <code>&quot;replaces&quot;: {&quot;package&quot;: &quot;labscpi&quot;, &quot;capability&quot;: &quot;labscpi_pack&quot;}</code>;
+only <code>procedo-kit pack check</code> reads it (see Instrument packs).</p>
+<p>An item folder that holds its file directly (<code>schema.json</code>, <code>config.json</code>,
+<code>SKILL.md</code>, …) is one version. An item folder whose sub-folders each hold one
+is several versions, and the newest is used.</p>
+<p>The author tools of a package (its <code>tools/</code> folder, or a tool inside a skill) are
+Python code that Procedo Studio starts for its assistant: those of every switched-on
+package and of the project's bundle. Switching a package on trusts its tools to run.
+Switch a package off to stop its tools; a bundle built while it was on keeps its own
+copy, and those still run in that bundle's projects. A <code>tools.py</code> in a project's own
+folders never runs.</p>
+<p>The full reference for authors, file by file and key by key (packages, capabilities,
+templates, skills, wizards and tools), is in the AI kit: <code>ai_kit/reference/</code> in the app's
+folder, starting with <code>packaging_authoring_guide.md</code>, or
+<code>procedo-kit help packaging_authoring_guide</code> (<em>Starting procedo-kit</em> in the <em>Instrument
+packs</em> topic says where this command is).</p>
+<p>Packages live in three places: Builtin in the app's installation folder, Local and
+Installed in the <code>packages/</code> folder of the app's package library (in an installed app
+<code>%LOCALAPPDATA%\Procedo\packages</code>):</p>
+<ul>
+<li><strong>Builtin</strong> (<code>packages/builtin/</code>) ships with the app: <code>procedo</code> (the app's
+own templates, skills, wizards and tools) and <code>labscpi</code>. A builtin package can
+be switched off, but not removed.</li>
+<li><strong>Local</strong> (<code>packages/local/</code>) holds your own loose items, one folder per kind.
+It is always listed; it can be switched off, not removed. A new installation
+has no such folders yet: opening the Packages window makes them. To add a
+single item by hand, drop its folder into the right kind folder (for example
+<code>packages/local/skills/</code>).</li>
+<li><strong>Installed</strong> (<code>packages/installed/</code>) holds the packages you import or clone.</li>
+</ul>
+<p>The report and export templates the packages offer are read once and kept in
+memory. A change made in an app is seen at once in that app and within a few
+seconds in the other one (Bench or Studio) if it runs: a package imported,
+removed, cloned or switched to another version in the Packages window, a
+template downloaded, added or copied to Local in the Library, a template sent
+to the library with <em>To library…</em> in <em>Project Configuration › Reports and
+exports</em>, a package switched on or off. A template folder added, changed or
+removed by hand in <code>packages/</code> is not seen by itself: open the Packages window
+(it reads the packages again, for both apps), or start the app again.</p>
+<h2 id="the-packages-window">The Packages window</h2>
+<p>In either app, open <em>Packages › Library… › Package Sources…</em> on <em>On this PC</em>.
+The Packages window lists
+every package with its switch (<strong>On</strong>), its name (<strong>Package</strong>), where it comes
+from (<strong>Source</strong>: <em>Ships with the app</em>, <em>Your loose items</em>, <em>Copied folder</em>, or
+a git address with a <em>git</em> badge) and its <strong>Version</strong>. The panel beside the list
+shows what the selected package contains, kind by kind, and <em>Open folder</em>.
+Problems (see below) show under the list.</p>
+<ul>
+<li><strong>On</strong> — switch a package off and its items leave the menus and the Build
+Bundle window. It stays listed, greyed.</li>
+<li><strong>Import folder…</strong> — what you pick is a <em>package</em> when it holds a
+<code>package.json</code>, or one of the kind folders above, and is not itself a single
+item. A package is copied whole (git information included) into
+<code>packages/installed/</code>. When a package with the same id is installed, the app
+asks before replacing it, naming both versions (and says <em>older</em> for a
+downgrade). A folder that is a <em>single item</em> — a skill or wizard (<code>SKILL.md</code>),
+a tool (<code>tools.json</code>), a capability, a configuration template (<code>config.json</code>
+with a manifest), a report/export template or a wording set (<code>schema.json</code>) — goes into
+Local, in its kind's folder; a built bundle goes into the bundle library. If
+Local already has it, the app asks before replacing it.</li>
+<li><strong>Import archive…</strong> — takes a <code>.zip</code> or <code>.tpkg</code> and imports what it unpacks
+to, exactly as <em>Import folder…</em> does. An archive made by <em>Create Package…</em> is
+the exception: its items are spread into Local one by one (and its bundle
+into the bundle library).</li>
+<li><strong>Clone from git…</strong> — give a repository address; the package is cloned into
+<code>packages/installed/</code> at its latest release tag (the default branch when it
+has no tags), submodules included. Access is your git's own: a repository git
+cannot reach gives git's reason. Greyed when git is not installed on this PC.</li>
+<li><strong>Version</strong> of a git package — click it to pick another version: a filter
+box, then <em>TAGS</em>, <em>BRANCHES · LATEST COMMIT</em> and <em>RECENT COMMITS</em>, the current
+one ticked. The list is fetched from the repository first (if that fails, the
+last fetch is shown and said so); <em>Fetch again</em> refreshes it. Picking another
+version checks it out, submodules included. It is refused while files in the
+package's folder are changed.</li>
+<li><strong>Remove</strong> — deletes an installed package's folder after asking. Builtin
+packages and Local cannot be removed.</li>
+</ul>
+<p>While the list is read, or a package is copied in, unpacked, cloned, switched or removed, the
+window takes no click; when that lasts, a small window says what it does after a moment
+(<em>Importing the package…</em>, <em>Removing Acme…</em>).</p>
+<p>An import refused for what it holds (an archive that does not unpack, a folder that
+is neither a package nor an item) says why and writes nothing. Imports also refuse
+what would break the list, with a one-line reason and nothing written: a package
+whose id is <code>local</code> or a builtin package's id, a folder already inside the app's
+<code>packages/</code> folder, a package holding folder links.</p>
+<h3 id="same-id-in-two-packages">Same id in two packages</h3>
+<ul>
+<li>Two packages with the same id: only the first is read, and the window says
+so (<em>Package id &quot;…&quot; is used by … and …: only … is read.</em>).</li>
+<li>Configuration, report and export templates are listed with their package's
+name, so two with the same name are both offered and you can tell them apart.</li>
+<li>Capabilities, skills, wizards and tools are referred to by id. When two
+switched-on packages offer the same id, the window lists it as a problem
+(<em>… is in … and …: switch one off.</em>) and neither copy is offered until you
+switch one off. In <strong>Build Bundle</strong> you can pick one package's capability,
+skill or wizard for that bundle only. This window keeps showing the problem
+until you switch one package off.</li>
+</ul>
+<h3 id="where-you-see-the-package">Where you see the package</h3>
+<ul>
+<li>Configuration templates show as <em>name · package</em> (New Project's Template list
+groups them by package; <em>Apply a configuration template…</em> and <em>Project ›
+Configuration Templates…</em> label them the same way).</li>
+<li>Report and export templates and wording sets on Project Configuration's <em>Reports and
+exports</em> page show their version and package.</li>
+<li>In Procedo Studio, skills and wizards are labelled <em>Project</em>, <em>Bundle</em> or the
+package's name.</li>
+</ul>
+<h3 id="configurations-outside-local-are-read-only">Configurations outside Local are read-only</h3>
+<p>Only Local's configuration templates are edited in place. In <em>Project ›
+Configuration Templates…</em>, a template from any other package shows
+<em>&quot;&lt;package&gt; package, read-only&quot;</em>, and <strong>Copy to Local</strong> makes an editable copy
+in Local (asking for another name when Local already has one by that name).</p>
+<h2 id="create-package">Create Package…</h2>
+<p><em>Packages › Create Package…</em> writes a <code>.tpkg</code> file that carries your own items
+to another PC, where <em>Package Sources… › Import archive…</em> puts them
+into its Local.</p>
+<ul>
+<li><strong>Seed from config:</strong> — pick a configuration template. It is included, with
+the bundle it names when that bundle is in your bundle library (ticked;
+untick it to leave it out — a note then says the other PC must already have
+that bundle).</li>
+<li><strong>Local packages (à la carte)</strong> — tick any of Local's skills, wizards,
+capabilities and tools, and any version of a report or export template or of a
+wording set on this PC (not your own sentences: they need a name first). Builtin items are not offered: every PC has them.</li>
+<li><strong>Output:</strong> — the file to write (<em>Browse…</em>); <strong>Create</strong> writes it.</li>
+</ul>
+<h2 id="bundles">Bundles</h2>
+<p>A bundle is identified by <code>id@version</code> and is sealed once built: changing
+anything means building a new version. It holds:</p>
+<ul>
+<li>the <strong>wheels</strong> of the chosen capabilities (the grammar and instrument drivers
+tests run with), plus the Python packages they need, each at an exact version
+(OpenHTF's shipped as wheels; the others downloaded when a project installs it,
+unless the bundle is built Self-sufficient);</li>
+<li>the <strong>rule documents</strong> Procedo Studio's assistant reads (without the parts meant
+for authors only: see <em>A capability's rule documents</em> in the AI kit's
+<code>packaging_authoring_guide.md</code>);</li>
+<li>the <strong>defaults</strong> of the capabilities: equipment profiles and patterns,
+equipment configuration fields, and Procedo Studio's workflows;</li>
+<li>the chosen <strong>skills and wizards</strong>, and every tool of the switched-on packages;</li>
+<li>a manifest with a SHA-256 of every file, which <em>Verify</em> checks.</li>
+</ul>
+<p>The bundle library is the <code>bundle/</code> folder of the app's installation, one
+<code>&lt;id&gt;/&lt;version&gt;/</code> folder per bundle. A project keeps its own copy in
+<code>&lt;project&gt;/bundle/</code>: that copy <em>is</em> the project's bundle choice, and it stays
+usable whatever happens to the library.</p>
+<h3 id="a-bundle-older-than-the-app">A bundle older than the app</h3>
+<p>A bundle carries the test engine it was built with. When this version of the app
+needs more of the engine than a project's bundle has, opening the project says in
+the status line: <em>This project's bundle is older than this app needs: rebuild it
+with Packages › Library › Build bundle…</em>. The project opens, but its test
+procedures are not run: <strong>▶ Run</strong>, <strong>Run Interactively</strong>, a bench session and the
+equipment self-test say the same sentence and start nothing. Procedo Studio says
+it in its footer when it opens the project, and its checks answer the same sentence
+instead of running. <em>Bundle Conformance</em> says it above its rows. Build the bundle
+again (see below), then <strong>Import into this project</strong>. This version of the app needs
+more of the engine than every bundle built before it has: build each project's bundle
+again with <strong>Build bundle…</strong> and import it. A bundle that is still too old
+says so at the end of the message its change ends with: <em>Bundle Imported</em> (an import,
+or Apply of a template that names it), <em>Restore Complete</em>, <em>Reinstall Complete</em>.</p>
+<p>A change of bundle also says how many of your sentences for exports need a look,
+with <strong>Review now</strong> and <strong>Later</strong> (see <a href="help-wording.html">Sentences in exports</a>).</p>
+<h2 id="building-a-bundle">Building a bundle</h2>
+<p><em>Packages › Library… ›</em> <strong>Build bundle…</strong> (in the window's header, on
+<em>On this PC</em>, <em>Bundles</em> tab) opens <strong>Build Bundle</strong>:</p>
+<ul>
+<li><strong>Bundle ID</strong> and <strong>Bundle Version</strong>; <strong>Target</strong> shows the library folder.
+<em>Overwrite if a bundle with the same id+version already exists</em> must be ticked
+to rebuild a version you already have.</li>
+<li><strong>Self-sufficient: installs with no internet</strong> starts unticked. A regular bundle
+ships OpenHTF and its dependencies, and downloads the other pinned Python
+packages when a project installs it. Tick this option for a bench without
+internet. The build downloads and includes all pinned wheels and their licences,
+and checks that they install without internet. The larger bundle works on the
+build PC's platform only.</li>
+<li><strong>Capabilities</strong> — those of the switched-on packages, each with its package's
+name; all ticked unless you narrowed them for an earlier build (<em>Select all</em>,
+<em>Select none</em>).</li>
+<li><strong>Skills</strong> and <strong>Wizards</strong> — those of the switched-on packages, to tick.</li>
+<li>When two switched-on packages offer the same capability, skill or wizard,
+each package has its own row. Both rows start unticked. Tick one to include
+that package's item, or leave both unticked to leave it out. If you tick both,
+the blue bars and the line under the rows turn red and <strong>Build Bundle</strong> is
+greyed out. A red note next to the buttons says <code>Keep one &lt;id&gt; to build.</code>
+<em>Select all</em> leaves these rows as they are, and <em>Select none</em> unticks them.
+Your choice applies only to this bundle. Both packages stay switched on in
+<em>Package Sources…</em>. The rest of the app uses neither package's item until you
+switch one package off there.</li>
+<li><strong>Python packages</strong> — extra packages the project's own code imports, one pip
+requirement per line (for example <code>scipy&gt;=1.13</code>). Filled in from the newest
+bundle with the same id. You never write OpenHTF there: every bundle ships
+OpenHTF 1.6.3 and everything it needs, for phases and code tests.</li>
+</ul>
+<p><strong>Build Bundle</strong> runs the build and shows its log; <strong>Cancel</strong> stops it, pip and every
+process the build started with it, then says <em>Build stopped</em> (a failed build says <em>Build
+Failed</em>). Closing the window during a build asks first, then
+stops it the same way: a small window says <em>Stopping the build…</em> until it has. A bundle
+appears in the library only once it is complete: a cancelled or failed build
+leaves nothing behind. Self-sufficient versions are marked <strong>offline · Windows</strong>
+or <strong>offline · Linux</strong>. The label is amber if the bundle cannot install on this
+PC. Select a version in the Library to see how it installs.</p>
+<h2 id="the-library-window">The Library window</h2>
+<p><em>Packages › Library…</em> opens on <em>On this PC</em>. The switch in its header
+also opens <em>On the server</em>. <em>Package Sources…</em> on this PC opens the Packages window.
+The Library has one tab per kind: <em>Bundles</em>,
+<em>Configuration templates</em>, <em>Report templates</em>, <em>Export templates</em>, <em>Wording sets</em>.</p>
+<h3 id="comparing-with-the-server">Comparing with the server</h3>
+<p>Every tab on the server side, and the template tabs on this PC, list one row per
+<code>id@version</code> with <strong>WHERE</strong>, <strong>ID</strong>, <strong>VERSION</strong>, <strong>SIZE</strong> and <strong>HASH</strong>. Only the
+newest version of each id is listed until you tick <em>Show every version</em>.
+<em>WHERE</em> is:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Meaning</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This PC</td>
+<td>here only</td>
+<td><strong>Publish</strong> sends it to the server</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>on the server only</td>
+<td><strong>Download</strong> copies it here</td>
+</tr>
+<tr>
+<td>Both</td>
+<td>same id, version and content</td>
+<td>nothing to do</td>
+</tr>
+<tr>
+<td>Conflict</td>
+<td>same id and version, different content</td>
+<td>nothing: neither copy is replaced</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>Server</strong> list in the header picks which of the servers set in <em>File ›
+Settings… › Server</em> every tab compares with, downloads from and publishes to
+(the bundle pane's <em>Publish to server</em> too); changing it reads the tabs again.
+The window opens on the one picked last, the first time on the first listed;
+with none it reads <em>No server</em>. A download goes
+into this PC's library (templates into Local), so it keeps working with the
+server unplugged. Publishing never replaces a version already on the server: a
+corrected one needs a new version. <em>Refresh</em> reads both sides again.</p>
+<p><strong>HASH</strong> is the digest of the item's files. That is how the same <code>id@version</code> with
+other content shows as <em>Conflict</em> instead of <em>Both</em>. Downloading what this PC already
+has (same id, version and hash) writes nothing. A refused download names the id, the
+version and the first eight characters of both hashes; a refused publish names this
+PC's. Download and Publish never replace a library item on either side: rename or
+delete the copy you do not want, or publish a new version. An upload that stops half
+way leaves nothing in the server's library, and the same version can be published
+again.</p>
+<p>On a web server, publishing an item that holds code (a bundle's wheels, a
+template's <code>extract.py</code>, any Python file) needs a login with the <em>publisher</em>
+role. For a login without it, <strong>Publish</strong> is greyed on such an item, its
+tooltip saying &quot;Publishing code needs a login with the publisher role.&quot;;
+items without code stay publishable. The login's roles are read with the tab.
+An FTPS or SFTP server has no roles: nothing is greyed. While this PC lacks the SFTP module,
+the window shows a band under its header with <strong>Install the module…</strong>, and only this PC's
+items are listed.</p>
+<p>A web server may not offer a library at all. Once Bench or Studio knows it (the first time the
+server side is read), every way to that server's library is greyed, never hidden, its tooltip
+saying &quot;This server does not offer a library.&quot;: the Library's <em>On the server</em> switch, <strong>Download</strong>, <strong>Publish</strong> and the bundle pane's <em>Publish to server</em>, the
+<strong>Server Library…</strong> buttons of <em>Project Configuration › Reports and exports</em>, the Template Manager and the
+bundle chooser, and <em>More formats: Server Library…</em> in <em>Export Procedures</em>. <em>To library…</em> still
+takes a template into this PC's library, without offering to publish it. It is the library's
+server that counts (the one the window's <strong>Server</strong> list picks), which may not be the project's.
+On this PC's side everything else works as before: the rows, <em>Add…</em>, <em>Copy to Local…</em>,
+<em>Import into this project</em> and the rest of the bundle pane; only <strong>Publish</strong> is greyed there.</p>
+<h3 id="templates-on-a-server">Templates on a server</h3>
+<p>A report or export template, or a wording set (see <a href="help-wording.html">Sentences in exports</a>), reaches a server
+in one of two ways.</p>
+<p><strong>With a project.</strong> A project's own templates are files of the project, one
+folder each holding a <code>schema.json</code> and its template:
+<code>config/templates/exports/&lt;folder&gt;/</code> (Word, Markdown),
+<code>config/templates/reports/&lt;folder&gt;/</code> (HTML) and
+<code>config/templates/wording/&lt;folder&gt;/</code> (wording sets, with languages instead of the
+template: <a href="help-wording.html">Sentences in exports</a>, <em>The folder of a set</em>). <em>Project › Project Configuration… ›
+Reports and exports ›</em> <strong>Add…</strong> copies one in. The project's sync takes it to
+the server with the rest of the project, and every PC that opens the project
+gets it.</p>
+<p><strong>In the library</strong>, to share it between projects. On an FTPS or SFTP server the
+library is these folders under the server's folder; a web server keeps the same
+items, reached by kind, id and version, with the same files:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>On the server</th>
+<th>On this PC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Export template (Word, Markdown)</td>
+<td><code>packages/exports/&lt;id&gt;/&lt;version&gt;/</code></td>
+<td><code>packages/local/exports/&lt;id&gt;/&lt;version&gt;/</code></td>
+</tr>
+<tr>
+<td>Report template (HTML)</td>
+<td><code>packages/reports/&lt;id&gt;/&lt;version&gt;/</code></td>
+<td><code>packages/local/reports/&lt;id&gt;/&lt;version&gt;/</code></td>
+</tr>
+<tr>
+<td>Wording set</td>
+<td><code>packages/wording/&lt;id&gt;/&lt;version&gt;/</code></td>
+<td><code>packages/local/wording/&lt;id&gt;/&lt;version&gt;/</code></td>
+</tr>
+<tr>
+<td>Bundle</td>
+<td><code>packages/bundles/&lt;id&gt;/&lt;version&gt;/</code></td>
+<td>the bundle library (see <em>Bundles</em>)</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td><code>configs/&lt;name&gt;/&lt;version&gt;/</code></td>
+<td><code>packages/local/configs/&lt;name&gt;/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>This PC keeps one version of a configuration per name: its folder is the name, and
+its <code>manifest.version</code> says which version you have, so downloading another version of
+a configuration this PC has is refused until you rename or delete the copy here.
+Templates and bundles keep every version side by side.</p>
+<p>A template enters this PC's library in four ways:</p>
+<ul>
+<li><strong>Download</strong> from the server.</li>
+<li><em>Copy to Local…</em> of a template a package brings.</li>
+<li><strong>Add…</strong> on the <em>Export templates</em>, <em>Report templates</em> or <em>Wording sets</em> tab, on
+this PC: pick a folder of your own, holding its <code>schema.json</code> and its
+template (<code>.docx</code>, <code>.md</code> or <code>.html</code>) or languages. The row appears as <em>This PC</em>, selected.</li>
+<li><strong>To library…</strong> on a card of <em>Project › Project Configuration… › Reports and
+exports</em>: the selected template of the project (a <code>[project]</code> row; the ones
+Procedo or a package brings are already shared). It then asks once whether
+to publish it to the server picked in the Library window too: <strong>Publish</strong>
+sends it, <strong>Not now</strong> leaves it on this PC, to publish later from the
+Library. With no server set, it is not asked. A wording set is first asked a name,
+and gets its next version by itself.</li>
+</ul>
+<p><strong>Add…</strong> and <strong>To library…</strong> file the template under the id and version its
+<code>schema.json</code> gives (<code>package_id</code>, <code>package_version</code>). The same id and version
+already here with the same content: nothing to do. With other content: refused,
+&quot;<em>id version</em> is already in this PC's library with other content: raise
+package_version in schema.json&quot;. A folder that is not a template (no
+<code>schema.json</code>, or its template file missing) is refused, saying which.</p>
+<p>Your own sentences, <code>my_wording</code>, have the same id on every PC, and a project's copy,
+<code>project_wording</code>, the same in every project. So they cannot be published, added, imported
+or put in a package file as they are: <strong>To library…</strong> in the Wording window makes a copy
+with a name, and that copy travels.
+<strong>Publish</strong> then sends it to the server.</p>
+<h3 id="on-this-pc--bundles">On this PC › Bundles</h3>
+<p>The list shows each bundle id with its three newest versions under it (<em>Show
+every version</em> for the rest); the version the open project uses is marked
+<strong>this project</strong>. <em>Search…</em> keeps the bundles whose id contains what you type.
+The header adds bundles: <strong>Install from file…</strong> and <strong>Build bundle…</strong>.</p>
+<p>The pane on the right shows the selected version — its capabilities, <em>Built
+from</em>, <em>Wheels</em>, <em>SHA</em> (right-click to copy it whole), <em>Self-test</em> and <em>Folder</em> —
+and acts on it:</p>
+<ul>
+<li><strong>Import into this project</strong> — copies the version into the open project's
+<code>bundle/</code> folder (asking before it replaces the one there) and makes sure
+this PC has its Python environment. Needs an open project.</li>
+<li><strong>Publish to server</strong> — the same publish as on the server side. Greyed until
+<em>File › Settings… › Server</em> lists a server, and for a web server's login
+without the <em>publisher</em> role (a bundle's wheels are code).</li>
+<li><strong>Verify</strong> — recomputes the SHA and compares it with the manifest.</li>
+<li><strong>Edit…</strong> — opens a bundle editor; saving creates a new id/version, the one
+you opened stays untouched.</li>
+<li><strong>⋯ › Set as self-test default</strong> — after asking, installs the bundle's labscpi
+into the app's own Python (a wait shows while it installs), so <em>Bench ›
+Equipment Self-Test…</em> works with no project open (see the <em>Virtual
+environments</em> topic).</li>
+<li><strong>⋯ › Export zip…</strong> — writes the version as a zip that <em>Install from file…</em>
+takes back, here or on another PC.</li>
+<li><strong>⋯ › Delete…</strong> — removes this version from the library, after asking.
+Projects that imported it keep their own copy.</li>
+<li><strong>Install from file…</strong> — adds a bundle zip to the library. The zip may hold
+the bundle at its root or inside a folder. A bundle without its signature
+(the <code>bundle_sha256</code> the Bundle Generator writes) is refused. Its integrity is
+checked before it is moved into place. The same id and version with the same content is a no-op;
+with different content, the app asks before overwriting.</li>
+</ul>
+<h2 id="a-projects-bundle">A project's bundle</h2>
+<ul>
+<li><strong>New project</strong> (<em>File › New Project…</em>) needs a bundle: its <em>Bundle</em> list
+offers the library's bundles, the newest selected. If the library is empty,
+build or install one in <em>Packages › Library…</em> first.</li>
+<li><strong>Changing it later</strong> — <em>Packages › Library… › Import into this
+project</em>, <em>Change…</em> on the <em>Bundle</em> page of <em>Project › Project
+Configuration…</em> (the same import), or <em>Apply a configuration template…</em> with
+a template that names a bundle. That bundle must already be in your library;
+if it is not, the template is not applied (<em>Bundle Not Available</em>). In
+<em>Project › Configuration Templates…</em>, the <em>Bundle</em> page's <em>Change…</em> sets the
+bundle the template names.</li>
+<li><strong>The footer</strong> at the bottom of the main window shows <code>Bundle: id@version</code>,
+<code>Bundle: (missing)</code> when the project's <code>bundle/</code> folder is missing (Run is
+greyed), or <code>Bundle: (none)</code> with no project open. It adds <em>· 1 missing package</em> (or
+more) when the project's own Python code imports a package the bundle does not
+ship; the tooltip names each one. Rebuild the bundle with it under <em>Python
+packages</em>. It adds <em>· modified</em>, in amber, when the bundle's files no longer
+match its signature: someone changed them by hand, on this PC or on the
+server. A value changed in <code>bundle.json</code> counts (its packs, <code>python</code>,
+<code>python_packages</code>, <code>packages</code>…); its layout (indentation, key order) does not,
+nor do <code>bundle_sha256</code>, <code>content_bytes</code> and <code>created_at</code>. The sync carries such changes like any other; the app only says so.
+The tooltip lists the files that differ from the same bundle in this PC's
+library (up to five). Click the bundle in the footer to open <em>Project
+Configuration</em> on its <em>Bundle</em> page, where the original can be restored.</li>
+</ul>
+<p>Opening a project makes sure this PC has the Python environment its bundle
+asks for, building it when needed. See the <a href="help-virtual_environments.html">Virtual environments</a> topic.</p>
+<h2 id="bundle-conformance">Bundle Conformance…</h2>
+<p><em>Project › Project Configuration… › Bundle › Check Bundle Conformance…</em>
+checks, read-only, that each capability in the
+open project's bundle provides what the app expects of one. Use it after
+building a bundle with a new or changed capability.</p>
+<p>For each capability, a summary (<em>N of M required satisfied</em>) and a table:
+<strong>Requirement</strong>, <strong>Status</strong> (✓ or ✗) and <strong>Detail</strong>. Required items are bold;
+optional ones are greyed. A capability that cannot be checked at all shows in
+red with the reason. The check runs in the project's Python environment, so the
+window says so when this PC has not built it yet. With no project open, or a
+project without a bundle, it says that instead.</p>
+<p>While the check runs (the project's environment may have to start first), the
+main window takes no click; after a moment a small window says <em>Checking the bundle's
+packs…</em>, with <strong>Cancel</strong>, which opens nothing.</p>
+<p>The capabilities are checked together. For each equipment type, three rows check
+its equipment profile: it is declared (for a type with an address, with the remote
+transport that reaches it), its ID pattern is a valid pattern, and the pattern
+recognises the type's sample ID (<code>PSU1</code> for a <code>psu</code>) and no other type's, in this
+capability, another one or the built-in <code>dmm</code>. They are required for a type with
+an address (a VISA address or a serial port) and for a type Studio finds for <code>## Equipment</code>
+only by its ID pattern. A red row's detail says what to add or change.</p>
+<p>For each instrument type, the capability declares how its device lives: its drive modes,
+its settings, its connection, how its driver is created, opened, reset and closed, and
+what switches it off. One row per part checks the declaration (<em>drive modes are
+declared</em>, <em>settings are declared</em>, <em>a remote device declares its connection</em>, <em>create,
+open, reset and close are declared</em>, <em>safe_off is declared explicitly</em>, <em>every $value is a
+setting or the platform's, in its place</em>); then the row <em>the declared calls run against a
+stand-in of the driver</em> makes each declared call (create, open, reset, the switch-off on
+every channel, close…) on a stand-in of the instrument's driver that takes the driver's
+real parameters: nothing connects. It is red when a call names something the driver does
+not have, or gives it values it does not take. When the driver's parameters cannot be
+read, it stays green and says the calls were not checked.</p>
+<p>The last row of each capability, <em>Each step's sample line calls only what its driver
+has</em>, writes a sample line of each step from the way the capability declares its steps
+are written, makes the test's Python code from it and runs that code against a stand-in
+of the instrument's driver: nothing connects, no instrument is needed. It is red when a
+step calls something the driver does not have, or with values the driver does not take
+(its detail names the step and the closest thing the driver has), and when the check
+cannot run at all, for example when the driver's library is not installed in the
+project's Python environment (its detail starts <em>The check could not run</em>). Each value a
+step offers (<code>ON</code> / <code>OFF</code>, one word per value), each kind of channel (<code>CH1</code>, <code>MATH1</code>) and
+each way of writing a setting (<code>source=EXT</code>, <code>source=CH1</code>) gets its own sample line; a
+quantity is tried in one unit. A capability that does not declare how its steps are written yet has nothing run
+(the row says so).</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>
