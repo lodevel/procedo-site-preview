@@ -1,0 +1,94 @@
+WEBVTT
+
+00:04.000 --> 00:10.827
+Hi! In this video, we turn our tests into a Word document, to have them read or approved.
+
+00:10.867 --> 00:15.827
+We click Project, then Export Procedures.
+
+00:15.867 --> 00:22.360
+Here are the formats. Word report comes with Procedo. Our Word report is our own template.
+
+00:22.400 --> 00:24.671
+We choose ours.
+
+00:24.711 --> 00:31.093
+On the right is its template, a plain Word file. Procedo fills in the words between braces.
+
+00:31.133 --> 00:34.338
+Here, we choose the tests to export.
+
+00:34.378 --> 00:40.160
+The fan speed test is not ready yet: we leave it out for now.
+
+00:40.200 --> 00:45.249
+Below, the details our template asks about the document.
+
+00:45.289 --> 00:56.182
+We fill them in. The check stays empty: it is for the colleague who will read it.
+
+01:10.200 --> 01:15.871
+Step text: in the document, each step of a test is written as a sentence.
+
+01:15.911 --> 01:20.116
+Wording shows these sentences, and lets us change them.
+
+01:20.156 --> 01:25.493
+On the left, the line of the test. Beside it, the sentence in the document.
+
+01:25.533 --> 01:31.138
+We correct one: this voltage is the output voltage. Then Save.
+
+01:32.444 --> 01:40.893
+One more thing, in Settings: Include board images. The document will show where to connect, on our board.
+
+01:40.933 --> 01:43.249
+We click Export.
+
+01:43.289 --> 01:45.960
+The document is saved.
+
+01:46.000 --> 01:48.227
+Here it is in Word.
+
+01:53.333 --> 01:56.938
+The steps are sentences, ours among them.
+
+01:58.444 --> 02:05.493
+We sent it to a colleague. They read it, changed a few things and approved it, directly in Word.
+
+02:09.933 --> 02:17.049
+No need to type all that again: we go back to Export Procedures.
+
+02:17.089 --> 02:20.449
+Fill from, then Import from document.
+
+02:20.489 --> 02:23.093
+We choose their document.
+
+02:23.133 --> 02:27.849
+Procedo has read the document back.
+
+02:27.889 --> 02:33.160
+In green, what comes from the document, with our colleague's changes.
+
+02:33.200 --> 02:37.582
+Meanwhile, the fan speed test is ready. We tick it.
+
+02:37.622 --> 02:44.716
+A new test: a new revision, C, to be read again. So: Draft, and a line in the history.
+
+02:44.756 --> 02:49.871
+This one is for a French team. Step language: French.
+
+02:49.911 --> 02:54.738
+We give the new document its own name, and we export again.
+
+02:54.778 --> 02:58.716
+Revision C, in Draft, with the fan speed test.
+
+03:02.356 --> 03:05.693
+And its steps, in French.
+
+03:05.733 --> 03:10.960
+We send it to be read again, and we take their changes back the same way.

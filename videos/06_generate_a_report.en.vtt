@@ -1,0 +1,64 @@
+WEBVTT
+
+00:04.000 --> 00:09.782
+Hi! Our tests have passed. In this video, we make the report of the board.
+
+00:09.822 --> 00:16.427
+The report is about the tests that are ticked. With none ticked, it is about the highlighted test.
+
+00:16.467 --> 00:19.293
+We click Generate report.
+
+00:19.333 --> 00:25.827
+Here is the report, before it is saved: the board, the operator, and the result of each test.
+
+00:25.867 --> 00:29.804
+We click a test to see what it contains.
+
+00:29.844 --> 00:35.271
+Each measurement has its line: the limit, the measured value, and the result.
+
+00:35.311 --> 00:37.871
+We open the measurements.
+
+00:37.911 --> 00:43.671
+The test saved the oscilloscope's screen: it is in the report too.
+
+00:43.711 --> 00:48.871
+Overall is the result of the board. It follows the results of the tests.
+
+00:48.911 --> 00:56.538
+But a connector of this board is bent, and no test can see it. So we change Overall to FAIL.
+
+00:56.578 --> 01:00.116
+And we write why.
+
+01:00.156 --> 01:08.116
+This page is made from a template: an HTML file with Jinja fields, that Procedo fills with the results.
+
+01:08.156 --> 01:16.427
+So we can use our own, with our logo for example: for this report here, or for the whole project in its configuration.
+
+01:16.467 --> 01:19.560
+Then we click Generate report.
+
+01:19.600 --> 01:23.538
+It is saved, with the results of the board.
+
+01:23.578 --> 01:26.804
+And it opens in the web browser.
+
+01:26.844 --> 01:31.782
+The star shows that the result of the board was changed by hand.
+
+01:31.822 --> 01:35.982
+To find the report again, we click View reports.
+
+01:36.022 --> 01:40.182
+To send it to someone, we click Save a copy.
+
+01:40.222 --> 01:44.004
+We choose where to put it, and we click Save.
+
+01:44.044 --> 01:50.493
+The report is a single file, with its pictures inside: a web browser is enough to read it.

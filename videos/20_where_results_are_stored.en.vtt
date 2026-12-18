@@ -1,0 +1,58 @@
+WEBVTT
+
+00:04.000 --> 00:11.782
+Hi! Where do our results go? In this video: where they can be kept, apart from the tests, and when the network is down.
+
+00:11.822 --> 00:18.138
+Project, then Project Configuration, page Evidence.
+
+00:18.178 --> 00:25.604
+Each run's results, pictures and reports go here: for now, the evidence folder inside the project.
+
+00:25.644 --> 00:34.293
+They can also go to a shared folder, an SFTP or FTPS server, or a PostgreSQL database.
+
+00:34.333 --> 00:41.671
+Why apart from the tests? Several benches then file their runs in one place, while each keeps its tests.
+
+00:41.711 --> 00:54.516
+The project holds results already, so we move them: Move or copy the evidence, to the lab's shared folder.
+
+00:54.556 --> 01:00.716
+Now the results live on the share. The tests stay in the project, on this PC.
+
+01:00.756 --> 01:02.538
+Then Apply.
+
+01:02.578 --> 01:08.071
+We run Fan control on our board SN-0001.
+
+01:08.111 --> 01:10.827
+Back to the tests.
+
+01:10.867 --> 01:16.493
+The run was written on this PC first, then sent to the share: here it is.
+
+01:16.533 --> 01:22.049
+And when the share cannot be reached? Reports, then Waiting Uploads.
+
+01:22.089 --> 01:27.138
+A run that cannot be sent waits here, on this PC. Nothing is lost.
+
+01:27.178 --> 01:34.538
+It is tried again on its own, and sent as soon as the share answers. Here, nothing waits.
+
+01:34.578 --> 01:42.516
+Servers and the database are set once on each PC: File, then Settings.
+
+01:42.556 --> 01:51.382
+An SFTP, FTPS or web server is added here once, by its name. Move or copy the evidence then offers it.
+
+01:51.422 --> 01:58.316
+And a PostgreSQL database, on its own page: results in it, their pictures and files beside it.
+
+01:58.356 --> 02:07.004
+A whole project can live on a server too: this PC works on its copy, kept in sync, even while offline.
+
+02:07.044 --> 02:13.982
+Tests in the project, results in one shared place, and nothing lost when the network is down.

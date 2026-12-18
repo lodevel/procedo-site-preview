@@ -1,0 +1,91 @@
+WEBVTT
+
+00:04.000 --> 00:11.160
+Hi! The Sandbox lets you try steps on the bench, one line at a time, before they become a test.
+
+00:11.200 --> 00:20.027
+Bench, then Sandbox. A test's right-click also has Open in Sandbox, to try that test's steps.
+
+00:21.111 --> 00:27.071
+Set, then a space: the list offers the project's instruments. We pick PSU1.
+
+00:27.111 --> 00:34.271
+Then its sentences: vo for voltage, Enter writes the whole line. Tab goes to the value: 12 volts.
+
+00:34.311 --> 00:41.804
+A typo: each line is checked while we type. A red wave, and the reason under the steps.
+
+00:41.844 --> 00:47.071
+Nothing runs until it is fixed. Fixed: the message goes.
+
+00:49.956 --> 00:57.627
+Equipment is filled from the steps, and each instrument gets a chip: its address on this PC, Remote or Manual.
+
+00:57.667 --> 01:01.093
+Connect: the Sandbox now holds the bench.
+
+01:01.133 --> 01:07.960
+In Bench, Run and Run interactively are greyed: one user of the bench at a time.
+
+01:08.000 --> 01:15.916
+Ctrl+Enter runs the line the cursor is on. An operator step asks us: we connect, then Done.
+
+01:15.956 --> 01:21.338
+The cursor moves to the next line: Ctrl+Enter again, and again.
+
+01:21.378 --> 01:25.871
+The header now warns: PSU1 may be live.
+
+01:25.911 --> 01:33.427
+Line 6 needs \{{}1}, not read yet. The Sandbox says where it comes from: line 5.
+
+01:33.467 --> 01:40.782
+Run line 5: it calls a phase of the project, which runs as one step. Its reading shows in Values.
+
+01:40.822 --> 01:43.871
+Now line 6 has its value.
+
+01:43.911 --> 01:51.382
+On a loop's first line, Run line runs the whole loop, every turn.
+
+01:51.422 --> 02:00.138
+A click on a line's number sets a breakpoint. A second click, an auto-pass: this operator step will pass without asking.
+
+02:00.178 --> 02:03.338
+And a breakpoint before the loop.
+
+02:03.378 --> 02:08.716
+Run all starts from the top, with no old value. It stops at the breakpoint.
+
+02:08.756 --> 02:15.404
+Continue goes on to the end. The dots show what ran: green, a reading within its limits.
+
+02:15.444 --> 02:25.693
+Run all again, then Stop: the step in flight finishes, then every output the Sandbox switched on is switched off.
+
+02:25.733 --> 02:32.649
+Run selection runs only the lines selected, in order.
+
+02:32.689 --> 02:37.627
+All outputs off switches them off at any time. The bench stays ours.
+
+02:37.667 --> 02:44.382
+Disconnect switches everything off, closes the instruments and gives the bench back. The steps stay.
+
+02:44.422 --> 02:51.427
+When the steps work, Convert to test makes a test of them. We name it supply_check.
+
+02:51.467 --> 02:57.960
+Convert and open in Studio. Its addresses stay in Configure Equipment, as for every test.
+
+02:58.000 --> 03:06.671
+supply_check is in Bench's list. Nothing we ran in the Sandbox was recorded: no result, no report.
+
+03:06.770 --> 03:14.152
+In Studio, the new test: the Meta the project's packs need, and the Equipment the Sandbox wrote.
+
+03:14.192 --> 03:19.797
+The same steps. From here, Parse + Generate, then release it, like any test.
+
+03:19.837 --> 03:25.952
+That's the Sandbox: try the steps on the bench first, then make a test of them.

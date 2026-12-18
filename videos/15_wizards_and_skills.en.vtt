@@ -1,0 +1,79 @@
+WEBVTT
+
+00:04.000 --> 00:12.227
+Hi! In this video, Studio's wizards and skills: the AI, guided step by step, writes tests from the board.
+
+00:12.267 --> 00:15.271
+Wizards, Choose a wizard.
+
+00:15.311 --> 00:23.849
+Procedo ships the Power Regulator test wizard: a scope test for each power regulator on the board.
+
+00:23.889 --> 00:30.160
+Page 1: the AI reads the board's parts list and finds its power ICs.
+
+00:30.200 --> 00:40.716
+It found all three: U1 and U4, two DC-DC converters, and U3, a linear regulator. Its reasons are in its chat.
+
+00:40.756 --> 00:47.049
+Page 2: for each IC, the rail it makes and where the scope probe goes.
+
+00:47.089 --> 00:57.738
+Its answers: U1 makes the 5 volts, U3 the 3.3 volts, U4 the 12 volts, each with its test point. We can correct any of them here.
+
+00:57.778 --> 01:04.093
+U1 already has its tests in this project: we untick it and build the other two.
+
+01:04.133 --> 01:11.582
+Page 3: what the AI cannot know, we say once for every test: how the board is powered.
+
+01:11.622 --> 01:16.249
+Then Build checked.
+
+01:16.289 --> 01:25.671
+The test it built for U3: supply on, the rail's rise, its level and ripple on the scope, each with its limit.
+
+01:25.711 --> 01:27.693
+We validate it.
+
+01:27.733 --> 01:33.116
+Then U4's test: we validate it too.
+
+01:33.156 --> 01:38.138
+Page 4: the new tests' names, then Finish adds them to the project.
+
+01:38.178 --> 01:42.627
+The two new tests are in the list. We open one.
+
+01:42.667 --> 01:47.871
+Our new test, written by the wizard, ready to generate like any other.
+
+01:47.911 --> 01:53.560
+A skill also works on its own. We make a new, empty test for it: New test.
+
+01:53.600 --> 01:58.182
+We give it a name, then Create.
+
+01:58.222 --> 02:08.560
+The wizard runs skills. A skill is a prompt, its SKILL.md file: what the AI does, step by step, and which tools it may use.
+
+02:08.600 --> 02:16.271
+Skill chat: choose a skill in the list; under it, what it is for. Here, the Power Regulator test builder.
+
+02:16.311 --> 02:27.004
+We ask it to build the test of U3's 3.3 volt rail, and say how the board is powered. Then Run skill.
+
+02:27.044 --> 02:34.938
+It follows the board's nets, then its tool writes the test: the steps in one block, and under it, what it did.
+
+02:34.978 --> 02:42.071
+Insert into procedure puts only that block in our new test, never the explanations.
+
+02:42.111 --> 02:48.160
+The test the skill wrote is in our new test, ready to generate like any other.
+
+02:48.200 --> 02:55.804
+To make your own wizard or skill, the AI kit that comes with Procedo has a guided skill that builds it with you.
+
+02:55.844 --> 03:04.027
+That's it: a wizard leads the AI through a whole job; a skill does one precise task in a chat, such as writing a test.

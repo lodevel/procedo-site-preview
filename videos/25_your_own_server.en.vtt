@@ -1,0 +1,85 @@
+WEBVTT
+
+00:04.000 --> 00:16.827
+Hi! Procedo can keep its projects and results on a web server. In this video: the AI kit's reference server, the tests that check a server, and Bench using one.
+
+00:16.867 --> 00:27.471
+Procedo's AI kit holds a server kit: the contract a server follows, a reference server, and the tests that check a server. We are in its folder.
+
+00:27.511 --> 00:32.560
+In the first terminal, we start the reference server, on this PC.
+
+00:32.600 --> 00:39.493
+It prints its address, and the tokens of its test logins: the tests need them, and so will Bench.
+
+00:39.533 --> 00:45.538
+In the second terminal, we read those in, then run the kit's tests against that server.
+
+00:45.578 --> 00:54.738
+About four hundred cases. Most store data through Procedo's own client, read it back as a second bench would, and compare.
+
+00:54.778 --> 01:02.049
+No failure. The 15 skipped cases need the kit's own server, or an option, and each says why.
+
+01:02.089 --> 01:09.004
+Now Bench uses that server. File, then Settings, page Server.
+
+01:09.044 --> 01:10.804
+Add server.
+
+01:10.844 --> 01:15.204
+A name, Lab server, and its type: Web server.
+
+01:15.244 --> 01:18.782
+Its address, as the kit printed it.
+
+01:18.822 --> 01:36.960
+This test server speaks plain HTTP, on this PC only. In the advanced settings: TLS off, Plain HTTP on. A real server uses https.
+
+01:37.000 --> 01:42.516
+Then its token: kit-bench, the kit's bench login. Save sign-in.
+
+01:42.556 --> 01:44.671
+And Test sign-in.
+
+01:44.711 --> 01:50.427
+The server answers: signed in as bench, with the bench and publisher roles.
+
+01:50.467 --> 01:52.182
+Then Save.
+
+01:52.222 --> 01:57.449
+Now a project on that server: File, then New Project.
+
+01:57.489 --> 02:06.516
+Its name, Power Board, its location, Lab server, and its board's part number.
+
+02:06.556 --> 02:11.071
+Create an empty starter test stays ticked. Create project.
+
+02:11.111 --> 02:17.227
+Power Board is made on the server. This PC works on a copy of it, kept in sync.
+
+02:17.267 --> 02:28.804
+Our board: revision A, serial SN-0001. Its operators come from the server's own list: Alice Martin.
+
+02:28.844 --> 02:37.316
+The starter test has no step yet: it simply passes. Enough to see where a result goes. We run it.
+
+02:37.356 --> 02:45.671
+Did it reach the server? Reports, then Search Results: Search asks the server.
+
+02:45.711 --> 02:52.071
+Here is our run: Power Board's empty test on SN-0001, PASS, kept on the server.
+
+02:52.111 --> 03:00.671
+Your own server, with your own database behind it? Follow the contract in the kit: no language or database is imposed.
+
+03:00.711 --> 03:08.382
+Then run the same tests against it. When one fails, coverage.md says which rule of the contract it checks.
+
+03:08.422 --> 03:13.471
+Each rule, with the tests that fail when a server breaks it.
+
+03:13.511 --> 03:20.071
+When every case passes, Procedo can use your server: projects, results and reports.

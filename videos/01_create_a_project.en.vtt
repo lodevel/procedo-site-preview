@@ -1,0 +1,40 @@
+WEBVTT
+
+00:04.000 --> 00:08.760
+Hi! In this video, we create a project in Procedo Bench.
+
+00:08.800 --> 00:16.360
+A test always belongs to a project, so this is where everything starts: File, then New Project.
+
+00:16.400 --> 00:23.293
+First we give it a name. We are testing a small demo board, so let's call it Demo Board.
+
+00:23.333 --> 00:32.116
+Then we choose where to keep it: in a folder, on this PC or a network share, on a server, or in a database.
+
+00:32.156 --> 00:35.271
+A folder on this PC is all we need.
+
+00:35.311 --> 00:44.071
+This one matters: the bundle. It holds the drivers of the instruments, so it decides what your tests can do.
+
+00:44.111 --> 00:47.671
+Here we write the part number of our board.
+
+00:47.711 --> 00:56.582
+Then the board's ODB++ file, from the layout software. With it, Procedo draws pictures of the board for us.
+
+00:56.622 --> 01:02.849
+Procedo can add an empty test for us. We untick it, because we are going to make our own.
+
+01:02.889 --> 01:16.271
+One last thing: the test results. They are kept with the project, but they can also go somewhere else. We untick this box, and choose another place.
+
+01:16.311 --> 01:19.693
+For this project, we keep them together.
+
+01:19.733 --> 01:22.227
+And we click Create.
+
+01:22.267 --> 01:29.382
+That's it, our project is open. It has no test yet: we write the first one in the next video.

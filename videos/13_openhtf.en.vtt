@@ -1,0 +1,127 @@
+WEBVTT
+
+00:04.000 --> 00:09.604
+Hi! In this video, the second way to write a test: OpenHTF.
+
+00:09.644 --> 00:14.693
+So far, we wrote our tests as text, like Supply regulation here.
+
+00:14.733 --> 00:18.849
+In the list, a test written as text is marked TXT.
+
+00:18.889 --> 00:25.738
+OpenHTF is a free Python library, widely used to write hardware tests.
+
+00:25.778 --> 00:33.249
+We choose it when we prefer writing Python, or when we already have OpenHTF tests to bring into Procedo.
+
+00:33.289 --> 00:38.716
+Bench runs both kinds of test the same way, with the same report.
+
+00:38.756 --> 00:41.316
+Let's make one: New test.
+
+00:41.356 --> 00:43.849
+We call it power rail.
+
+00:43.889 --> 00:47.027
+And we pick Python (OpenHTF).
+
+00:47.067 --> 00:53.782
+Studio starts it from an example: one phase, one measurement, one instrument.
+
+00:53.822 --> 00:59.027
+Here it is: a Python file, openhtf/test.py.
+
+00:59.067 --> 01:05.782
+At the top, the project's instruments, as OpenHTF plugs: Psu is the power supply.
+
+01:05.822 --> 01:11.560
+Then a phase: a Python function, one part of the test, with its own verdict.
+
+01:11.600 --> 01:17.293
+Its measurement, Vout, with its limits: from 4.9 to 5.1 volts.
+
+01:17.333 --> 01:25.938
+And the instrument it uses: the supply, named psu inside the phase. No address here: Bench gives it, from its settings.
+
+01:25.978 --> 01:31.760
+The example reads nothing yet: this line says so. We replace it with the reading.
+
+01:31.800 --> 01:36.960
+The supply gives 5 volts, then Vout takes the voltage it reads.
+
+01:37.000 --> 01:42.382
+A second phase, pasted: the board's current, at most half an amp.
+
+01:42.422 --> 01:46.249
+Its measurement Iin, its limit, the same supply.
+
+01:46.289 --> 01:53.338
+The test's last line lists its phases, in the order they run: we add the new one.
+
+01:53.378 --> 01:58.760
+On the right, the Phases tab lists them, with their measurements and limits.
+
+01:58.800 --> 02:03.382
+We save, then Check: Studio checks the file.
+
+02:03.422 --> 02:05.804
+No problem found.
+
+02:05.844 --> 02:13.404
+Under the phases, the instrument Check found: the plug Psu, and PSU1, the supply Bench gives it.
+
+02:13.444 --> 02:18.582
+In the list, power rail is marked HTF: an OpenHTF test.
+
+02:18.622 --> 02:27.004
+To bring in an OpenHTF test we already have, we paste its code into an HTF test. Check says what to change.
+
+02:27.100 --> 02:34.060
+In Bench, the list holds both kinds: the text tests, TXT, and power rail, HTF.
+
+02:34.100 --> 02:36.927
+We tick power rail.
+
+02:36.967 --> 02:45.638
+Its instrument is in the Equipment card, like a text test's: PSU1, the supply. Red: it has no address yet.
+
+02:45.678 --> 02:50.571
+And in Needed by the tests, with the other tests' instruments.
+
+02:50.611 --> 02:58.304
+Its address is not in the code: Bench sets it, in Bench, Configure Equipment.
+
+02:58.344 --> 03:14.860
+PSU1, our supply, used by 12 tests. One differs: power rail, with no address yet. We type the address for every test, then Apply.
+
+03:14.900 --> 03:18.727
+PSU1 has its address: power rail can run.
+
+03:18.767 --> 03:22.082
+We run it, like any test.
+
+03:22.122 --> 03:31.127
+Each phase runs in turn, with its reading against its limits: Vout, 5 volts, then the current, 0.213 amp.
+
+03:31.167 --> 03:34.660
+Every limit is met: PASS.
+
+03:34.700 --> 03:41.860
+Now the board's report: we tick Supply current too, a text test run before.
+
+03:41.900 --> 03:45.549
+Then Generate report.
+
+03:45.589 --> 03:53.616
+The OpenHTF test is in the report like the others: its result, its readings, their limits.
+
+03:53.656 --> 04:00.816
+The two formats also work together: a text test can call an OpenHTF phase, with Call.
+
+04:00.856 --> 04:05.016
+That is the subject of the video Functions and phases.
+
+04:05.056 --> 04:14.349
+To learn OpenHTF itself, its official documentation is at github.com/google/openhtf.

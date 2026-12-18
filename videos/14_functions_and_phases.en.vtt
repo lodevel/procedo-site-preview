@@ -1,0 +1,154 @@
+WEBVTT
+
+00:04.000 --> 00:12.716
+Hi! In this video, functions and phases: code written once in the project, that our text tests call.
+
+00:12.756 --> 00:17.138
+In Studio's Workspace, the Functions tab lists them.
+
+00:17.178 --> 00:23.782
+Power up is a phase: it drives instruments and takes readings, each with its limit.
+
+00:23.822 --> 00:26.982
+We click it to see its code.
+
+00:27.022 --> 00:35.027
+A phase is Python, written as an OpenHTF phase: its instruments, its readings and their limits, what it does.
+
+00:35.067 --> 00:41.782
+A function makes a calculation and returns one or more values. We write one with the New button.
+
+00:41.822 --> 00:47.871
+Function, named ripple, in a new file: calc.
+
+00:47.911 --> 00:54.827
+Studio says what a text test will write to call it: Call calc dot ripple.
+
+00:54.867 --> 01:00.582
+Studio writes a starter: the function, its description, what it returns.
+
+01:00.622 --> 01:09.116
+We complete it. It returns three values: the ripple in percent, then the output's lowest and highest voltage.
+
+01:09.156 --> 01:19.716
+Below it, a second function: a list in, and a list out, as its -> list[float] says. Each value's deviation, in percent of the nominal.
+
+01:19.756 --> 01:22.138
+Save writes the file.
+
+01:22.178 --> 01:31.893
+Their cards: FUNCTION, and the line a text test writes to call each one. Ripple's has its three results, deviations' a range.
+
+01:31.933 --> 01:44.716
+Now a phase, written by the Assistant. New again: Phase, named Check output, in a new file: power.
+
+01:44.756 --> 01:51.027
+Studio writes a starter phase: one instrument, one reading with its limit, one sub-step.
+
+01:51.067 --> 01:59.804
+On the right, the Assistant. We tell it what the phase must do.
+
+01:59.844 --> 02:07.560
+It reads the starter and the instruments the project can drive, then answers. The wait is shortened here.
+
+02:07.600 --> 02:10.538
+View diff shows its proposal.
+
+02:10.578 --> 02:18.982
+Its proposal, beside the starter: the supply and the load, 12 volts, the wait, the output read and its limit.
+
+02:19.022 --> 02:22.027
+We accept it, then Save.
+
+02:22.067 --> 02:28.404
+The phase's card: its instruments under Slots, and its reading with its limit under Readings.
+
+02:28.500 --> 02:36.482
+Now a text test uses them: Ripple in percent. The scope already reads the output's ripple, as \{{}1}.
+
+02:36.522 --> 02:44.038
+After step 2, a new line: we type Call and a space. The list shows our function and our phase.
+
+02:44.078 --> 02:50.838
+On the right, the one chosen: what it takes, what it reads with its limit, and its file.
+
+02:50.878 --> 02:59.082
+We choose the phase. Enter writes its step, with its instruments: the supply PSU1, the load ELOAD1.
+
+02:59.122 --> 03:04.393
+One step: the supply on, the wait, the output read as \{{}2}.
+
+03:04.433 --> 03:08.771
+The phase's limit came with it, under Expected.
+
+03:08.811 --> 03:12.527
+Renumber steps puts the numbers in order.
+
+03:12.567 --> 03:17.060
+At the end, Call again: our function ripple this time.
+
+03:17.100 --> 03:22.482
+Tab goes from one value to the next: the ripple \{{}1}, then the output \{{}2}.
+
+03:22.522 --> 03:27.860
+Its three values go to the next free readings: \{{}3}, \{{}4} and \{{}5}.
+
+03:27.900 --> 03:36.038
+Then Call deviations: the list \{{}4..5}, the lowest and highest voltage, and the nominal, 5.
+
+03:36.078 --> 03:43.749
+It returns a list: its reading is a range from \{{}6}. Tab goes to the range's end: 7, for two values.
+
+03:43.789 --> 03:48.282
+A list in, \{{}4..5}; a list out, \{{}6..7}.
+
+03:48.322 --> 03:55.838
+Under Expected, the limits: the ripple at most 1 percent, each deviation within 2 percent.
+
+03:55.878 --> 03:59.260
+Then Parse plus Generate makes the test.
+
+03:59.300 --> 04:03.082
+The test is made, ready to run in Bench.
+
+04:03.170 --> 04:12.708
+In Bench, we run Ripple in percent on board SN-0007, in Run interactively: it shows every value.
+
+04:12.748 --> 04:18.841
+Run continuously. It stops at the probe step: we connect the probe, then Next.
+
+04:18.881 --> 04:25.752
+The phase runs as one step: the output, read as \{{}2}, 4.995 volts.
+
+04:25.792 --> 04:37.641
+Ripple returns three values: about 0.45 percent, then about 4.98 and 5.01 volts. Deviations returns its list of two.
+
+04:37.681 --> 04:46.441
+Values lists every reading. The list's two pass: minus 0.324 and plus 0.124 percent.
+
+04:46.481 --> 04:50.086
+Finish & Save saves the result: PASS.
+
+04:50.126 --> 04:53.774
+Then Generate report.
+
+04:53.814 --> 05:01.974
+The report keeps them: each value with its limit and its verdict, both readings of the list too.
+
+05:02.070 --> 05:07.408
+Back in Studio, the Functions tab: each card has its buttons.
+
+05:07.448 --> 05:11.763
+The card says how many tests use it: here, one.
+
+05:11.803 --> 05:16.230
+Copy line copies its Call line, to paste in a test.
+
+05:16.270 --> 05:21.274
+Rename changes its name, and the Call lines of the tests that use it.
+
+05:21.314 --> 05:30.074
+The new name, and the tests to update, ticked: Ripple in percent, at its step 7. We keep the name: Cancel.
+
+05:30.114 --> 05:36.008
+That's it: written once, in the project, and called by every test that needs it.

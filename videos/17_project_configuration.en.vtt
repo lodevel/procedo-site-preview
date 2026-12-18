@@ -1,0 +1,166 @@
+WEBVTT
+
+00:01.333 --> 00:07.827
+Hi! Each project has its own settings, gathered in one window: Project Configuration.
+
+00:07.867 --> 00:11.827
+Project, then Project Configuration.
+
+00:11.867 --> 00:16.649
+Its pages, in three groups: Project, Bundle and tools, Outputs.
+
+00:16.689 --> 00:22.427
+A dot marks each page you changed. Nothing is written to the project before Apply.
+
+00:22.467 --> 00:27.916
+Apply a configuration template replaces all of it with a template's settings.
+
+00:27.956 --> 00:35.338
+Some pages matter a lot. Others are set once, or only looked at. We go through them all.
+
+00:35.378 --> 00:37.316
+First, Info.
+
+00:37.356 --> 00:41.893
+The project's name and its folder: for information only.
+
+00:41.933 --> 00:47.760
+What matters here: the part numbers of the boards this project tests. Set once.
+
+00:47.800 --> 00:52.182
+Bench proposes them at each run, in its Part number list.
+
+00:52.222 --> 00:58.716
+Its version, who looks after it, and a description: written once, for whoever opens the project.
+
+00:58.756 --> 01:03.649
+Runs: an important page. It decides how the tests run.
+
+01:03.689 --> 01:09.249
+What Run runs: each test's files, or its latest release.
+
+01:09.289 --> 01:14.449
+When a limit fails: stop the test at its first failed limit.
+
+01:14.489 --> 01:19.160
+In a bench session: switch the outputs off when a test stops.
+
+01:19.200 --> 01:26.316
+When a test fails: go on with the next one, skip the rest of its group, or skip all the tests left.
+
+01:26.356 --> 01:32.516
+The run order is the Tests list's: drag a test there to change it.
+
+01:32.556 --> 01:35.382
+Run fields: important too.
+
+01:35.422 --> 01:43.071
+What is asked besides the serial: the revision, a lot, the firmware version, a work order.
+
+01:43.111 --> 01:47.604
+Each one at each run, once per board, or in the report.
+
+01:47.644 --> 01:52.182
+Ask turns a field on. Then it is required, or optional.
+
+01:52.222 --> 01:55.560
+And Add a field adds the project's own.
+
+01:55.600 --> 01:58.649
+Bundle: mostly for information.
+
+01:58.689 --> 02:04.960
+The project's bundle, its version, and the packs it brings: what the project can drive.
+
+02:05.000 --> 02:12.116
+Change moves the project to another bundle version. Reinstall rebuilds its Python environment.
+
+02:12.156 --> 02:21.804
+Below, the equipment profiles and patterns, and, when Studio's AI helps write a test, which sections it may change: all from the packs.
+
+02:21.844 --> 02:26.071
+You can look at them. You almost never edit them.
+
+02:26.111 --> 02:29.427
+AI assistant: almost never changed.
+
+02:29.467 --> 02:34.071
+The AI tasks and the chat of Procedo Studio, for this project.
+
+02:34.111 --> 02:40.582
+Grey italic: inherited from the bundle. Editing a row overrides it, for this project only.
+
+02:40.622 --> 02:44.493
+Reports and exports: important for a team.
+
+02:44.533 --> 02:51.204
+The templates of the project's reports and procedure exports: the whole team uses the same ones.
+
+02:51.244 --> 02:57.471
+Add brings in a template. Set as default picks the one proposed first, marked with a star.
+
+02:57.511 --> 03:02.449
+Server Library finds more templates, on this PC and on the server.
+
+03:02.489 --> 03:08.827
+Last, Wording: your own sentences under a name, so that colleagues' documents read the same.
+
+03:08.867 --> 03:11.804
+Alone, you do not need one.
+
+03:11.844 --> 03:17.849
+To make a set: Export Procedures, then Wording.
+
+03:17.889 --> 03:21.382
+We correct one sentence, and we save it.
+
+03:21.422 --> 03:26.716
+Then To library, and a name. Procedo makes the folder.
+
+03:26.756 --> 03:36.738
+Back here, we pick our set, then Set as default.
+
+03:36.778 --> 03:40.938
+Add brings in an existing set: a colleague's folder.
+
+03:40.978 --> 03:43.582
+Imaging: set once.
+
+03:43.622 --> 03:51.004
+The board's ODB++ file, for the connection pictures. Left blank: the one in the project folder.
+
+03:51.044 --> 03:56.249
+The rest, hidden nets, image sizes, performance, stays as it is.
+
+03:56.289 --> 04:00.516
+Evidence: important. Where the results are kept.
+
+04:00.556 --> 04:06.382
+Here, a folder, on this PC or a share. Check access checks that it can be reached.
+
+04:06.422 --> 04:15.871
+To keep them elsewhere: Move evidence or Copy evidence, to another folder, a server, or a PostgreSQL database set in Settings.
+
+04:15.911 --> 04:22.360
+And a run's pictures and files: beside its results, or inside its results file.
+
+04:22.400 --> 04:27.893
+Now one real change: we want the firmware version of each run.
+
+04:27.933 --> 04:31.360
+We tick Ask, and keep it optional.
+
+04:31.400 --> 04:34.560
+A dot marks each page changed.
+
+04:34.600 --> 04:38.827
+Nothing is written yet: Apply writes it to the project.
+
+04:38.867 --> 04:40.649
+Then Apply.
+
+04:40.689 --> 04:48.071
+Back in Bench: the firmware version is now asked before each run, and recorded with it.
+
+04:48.111 --> 04:53.316
+Set once in Project Configuration, it holds for the whole project.

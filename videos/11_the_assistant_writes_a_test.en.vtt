@@ -1,0 +1,64 @@
+WEBVTT
+
+00:04.000 --> 00:11.160
+Hi! In this video, we jot a test down in our own words, and Studio's assistant puts it in proper form.
+
+00:11.200 --> 00:13.871
+A new test: New test.
+
+00:13.911 --> 00:18.027
+We call it tp1 mean, written as text.
+
+00:18.067 --> 00:20.516
+We go to the Text view.
+
+00:20.556 --> 00:25.271
+We switch Autocomplete off: we type freely, as in a notebook.
+
+00:25.311 --> 00:33.360
+Under Steps, our notes: the supply, the scope, what we measure. No instrument names, no step numbers.
+
+00:33.400 --> 00:39.227
+Studio marks the lines it doesn't understand yet: the Assistant will rewrite them.
+
+00:39.267 --> 00:44.382
+On the right, the Assistant. We ask it to put our notes in proper form.
+
+00:45.911 --> 00:51.804
+The assistant can also read our own documents: here, under Project, Add document.
+
+00:51.844 --> 01:03.404
+For example a microcontroller's pin table, so it knows which pins it can drive. Text or PDF, sent once per conversation, like the rules: keep them short.
+
+01:04.711 --> 01:17.182
+It reads our notes and the rules of the project's instruments, then answers. The wait is shortened here.
+
+01:17.222 --> 01:27.538
+Its proposal, beside our notes: the instruments PSU1 and SCOPE1, each note as a proper step, plus the capture steps a scope measure needs.
+
+01:27.578 --> 01:29.449
+We accept it.
+
+01:29.489 --> 01:36.916
+It says what it did and what it needs: we gave no limit for the mean, and it does not invent one.
+
+01:36.956 --> 01:43.293
+So we tell it.
+
+01:43.333 --> 01:47.604
+It writes our limit under Expected, for the reading \{{}1}.
+
+01:47.644 --> 01:49.516
+We accept it.
+
+01:49.556 --> 01:58.049
+Our test now: its instruments, its steps in Studio's sentences, the mean read as \{{}1} with its screenshot, and its limit.
+
+01:58.089 --> 02:01.471
+Then Parse plus Generate makes the test.
+
+02:01.511 --> 02:05.293
+The test is made, ready to run in Bench.
+
+02:05.333 --> 02:09.382
+That's it: from rough notes to a test ready to run.

@@ -1,0 +1,133 @@
+WEBVTT
+
+00:04.000 --> 00:12.382
+Hi! In this video, we add a new instrument: an AI links its driver to Procedo, then our tests can use it.
+
+00:12.422 --> 00:20.671
+Our new instrument: DemoLoad, an electronic load. Its maker gives its Python driver, demoload.py.
+
+00:20.711 --> 00:29.027
+Its methods: set_current, output_on, output_off, measure_voltage, measure_current. Procedo does not know them yet.
+
+00:29.067 --> 00:36.960
+We start OpenCode, the AI that Procedo uses, in a terminal opened in Procedo's folder. Always from there.
+
+00:37.000 --> 00:45.671
+That is how it finds the AI kit's skills, add-instrument here, and the rule that it asks before touching an instrument.
+
+00:45.711 --> 00:52.471
+We ask it to integrate the driver with add-instrument, a skill of the AI kit that comes with Procedo.
+
+00:52.511 --> 00:56.782
+It reads the skill, then the maker's driver.
+
+00:56.822 --> 01:10.627
+A load is a family LabSCPI knows: it offers both, a pack around the driver or an extension of LabSCPI. It recommends the extension: the driver does nothing beyond the family.
+
+01:10.667 --> 01:18.916
+Then its questions: can it reach the load, is anything wired, within which limits, and which of the two.
+
+01:18.956 --> 01:29.271
+We answer: reachable at its VISA address, nothing wired to its input. And we keep the driver's own pack: a separate pack around it.
+
+01:29.311 --> 01:42.693
+A separate pack, so it lists the operations it read in the driver: four, none dangerous. Input off is always built: it switches the load off at the end of every test. All four, or which to leave out?
+
+01:42.733 --> 01:46.649
+We answer: all.
+
+01:46.689 --> 01:54.871
+With its spec written, the scaffold makes the pack, straight into Procedo's Local library.
+
+01:54.911 --> 02:05.360
+It writes each step's wording, examples and rules for Studio's assistant, until the check is green. Then the pack's own tests.
+
+02:05.400 --> 02:12.982
+Before its first command to the load, it asks once more: is nothing wired, still? The wiring may have changed.
+
+02:13.022 --> 02:16.982
+We confirm: nothing is connected to its input.
+
+02:17.022 --> 02:26.293
+Before its first command to the instrument, OpenCode asks you. Press Allow once: it asks again for every new session.
+
+02:26.333 --> 02:37.049
+Allowed. Now it talks to the load: its identity, then every operation. Zero volts, zero amps came back: nothing is wired, as expected.
+
+02:37.089 --> 02:45.849
+Its report: every operation ran on the load, the input is off at the end, and the set current stays at 0.5 amps.
+
+02:45.889 --> 02:59.093
+Its verdict: SUCCESS. Readings came back; settings were accepted, though this driver reads nothing back to confirm them. All four operations covered. The bundle is ours to build, in Bench.
+
+02:59.133 --> 03:06.693
+Back in Bench. Our project gets the new instrument through its bundle: Packages, then Library.
+
+03:06.733 --> 03:08.627
+Build bundle.
+
+03:08.667 --> 03:16.182
+Our project's bundle is baseline: we build its next version, 0.2.0.
+
+03:16.222 --> 03:24.938
+In Capabilities, the new pack, demoload_pack, is there, from Local, beside the controller and labscpi. All ticked.
+
+03:24.978 --> 03:33.004
+Build Bundle. It takes a moment.
+
+03:33.044 --> 03:39.982
+Our new version is in the list. We select it, then Import into this project.
+
+03:40.022 --> 03:45.649
+It replaces the project's bundle: Yes.
+
+03:45.689 --> 03:53.227
+The footer says it: our project now runs on baseline 0.2.0, with the new load.
+
+03:53.330 --> 04:02.468
+In Studio, a new test: New test, we call it load_check, then the Text view.
+
+04:02.508 --> 04:07.801
+In Equipment, our load: DEMOLOAD1, of the new type, demoload.
+
+04:07.841 --> 04:15.690
+In Steps, we type Set DEMOLOAD1 and a space: the list shows what the load can set, from the new pack.
+
+04:15.730 --> 04:22.001
+Set current, with its unit. Enter writes it; we type the value: 2 amps.
+
+04:22.041 --> 04:29.646
+Switch input on, Measure voltage, Switch input off: each from the list, in a few keys.
+
+04:29.686 --> 04:39.846
+In Expected, the limit for the voltage read: between 11.5 and 12.5 volts. Then Parse + Generate.
+
+04:39.886 --> 04:47.823
+Our test is made: four steps with the new load, its reading checked. In Meta, the new pack and its version.
+
+04:47.863 --> 04:50.357
+Now the Boxes view.
+
+04:50.397 --> 04:58.490
+Each step is a box: the load's name, what it does, its value. The new steps work as the others do.
+
+04:58.530 --> 05:05.246
+And in Add boxes, the new load has its group: its five steps, ready to drag into a test.
+
+05:05.330 --> 05:12.801
+Back in Bench, to tell it where the load is: Bench, then Configure Equipment.
+
+05:12.841 --> 05:23.090
+DEMOLOAD1, our new load, used by load_check. Its settings are the ones the pack declared: Remote or Manual, a VISA address, a timeout.
+
+05:23.130 --> 05:29.223
+Its address is not set yet: we type it, then Apply.
+
+05:29.263 --> 05:37.868
+Saved: the load has its address, under Loads. Once it is on the bench, Test connection checks that it answers.
+
+05:37.908 --> 05:44.957
+A driver, an AI with the kit's skill, a bundle: our new instrument is in Studio and in Bench.
+
+05:44.997 --> 05:55.623
+And for a SCPI model that labscpi does not handle yet, the same skill, add-instrument, adds it to a local copy of labscpi.

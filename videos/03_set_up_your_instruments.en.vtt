@@ -1,0 +1,85 @@
+WEBVTT
+
+00:04.000 --> 00:10.004
+Hi! In this video, we tell Procedo which instruments are on our bench.
+
+00:10.044 --> 00:17.804
+Our project now has five tests. They use power supplies, a load, an oscilloscope and a controller.
+
+00:17.844 --> 00:23.338
+First, which equipment do we need? This card says it, for all our tests.
+
+00:23.378 --> 00:31.827
+For each instrument: the channels to have, and the voltage and current it must handle. Handy to choose the right equipment.
+
+00:31.867 --> 00:36.182
+We want to run only Board temperature: we tick it.
+
+00:36.222 --> 00:41.160
+Only its instruments are left: a power supply and the controller.
+
+00:41.200 --> 00:50.027
+PSU1 must give 5 V. The question mark is the current: this test does not set it, so Bench cannot know it.
+
+00:50.067 --> 00:52.938
+We tick Load regulation too.
+
+00:52.978 --> 01:01.138
+This one sets the current: 3 A. And it adds a load. Bench always keeps the highest value.
+
+01:01.178 --> 01:07.027
+Now we tell Bench where they are: Bench, then Configure Equipment.
+
+01:07.067 --> 01:16.004
+Here is every instrument our tests need, and how many tests use it. In red: Bench does not know where to find it yet.
+
+01:16.044 --> 01:19.093
+Let's look for them: Scan devices.
+
+01:19.133 --> 01:26.782
+Each one answers with its name: two power supplies, a load and an oscilloscope. And a serial port: our controller.
+
+01:26.822 --> 01:35.471
+We choose PSU1, then the power supply that was found, and we click Use for PSU1.
+
+01:35.511 --> 01:40.182
+The five tests that use PSU1 now have this address.
+
+01:40.222 --> 01:43.560
+Test connection checks that it answers.
+
+01:43.600 --> 01:45.316
+It does.
+
+01:45.356 --> 01:54.338
+One test can have its own address. Load regulation needs the second power supply: we choose it on its line.
+
+01:54.378 --> 01:58.827
+Only this test changes. The four others keep the first one.
+
+01:58.867 --> 02:12.693
+We do the same for the load, the oscilloscope and the controller.
+
+02:12.733 --> 02:19.582
+PSU2 is a simple power supply: no cable to the PC, so Bench cannot drive it.
+
+02:19.622 --> 02:28.827
+We set it to Manual, for every test. During the test, Bench tells the operator what to set on it.
+
+02:28.867 --> 02:32.204
+One last setting, for the controller.
+
+02:32.244 --> 02:38.960
+Connection says when Bench connects to it. Per session: at the start of the test, and until the end.
+
+02:39.000 --> 02:50.071
+But our controller is on the board, and PSU1 powers the board during the test. At the start, it is still off: it cannot answer, and the test does not start.
+
+02:50.111 --> 03:01.916
+So we choose Per step: Bench connects only when a step needs it. The board is on by then.
+
+03:01.956 --> 03:06.182
+Back to the tests: we click Board temperature.
+
+03:06.222 --> 03:13.827
+Its instruments are ready. And here, Manual or Remote can be changed for this test only.

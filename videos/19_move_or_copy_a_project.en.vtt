@@ -1,0 +1,55 @@
+WEBVTT
+
+00:04.000 --> 00:10.604
+Hi! A project can be copied or moved. In this video, the difference, and how it is done.
+
+00:10.644 --> 00:17.471
+A copy is a new project that starts from this one: its tests and settings, but no results.
+
+00:17.511 --> 00:23.338
+A move is the same project in a new place: its results go with it.
+
+00:23.378 --> 00:35.916
+Our board gets a revision B: a new project, made from this one. Project, then Move or Copy Project.
+
+00:35.956 --> 00:45.471
+Copy as a new project, beside it: Demo Board Rev B. The original stays as it is.
+
+00:45.511 --> 00:50.893
+The copy is open: the same tests, ready to change for revision B.
+
+00:50.933 --> 00:53.316
+Its board: revision B.
+
+00:53.356 --> 01:02.182
+Now the lab shares its projects in one folder. File, Open Recent: back to Demo Board.
+
+01:02.222 --> 01:11.027
+Project, Move or Copy Project: this time, Move, to the lab's shared folder.
+
+01:11.067 --> 01:20.604
+Every file is copied and checked; only then is the old folder removed.
+
+01:20.644 --> 01:25.982
+Demo Board is open again. Where from? File, Open Recent.
+
+01:26.022 --> 01:30.182
+From the lab's shared folder, its new place.
+
+01:30.222 --> 01:35.604
+Its results came along? Our board SN-0001: we type its serial.
+
+01:35.644 --> 01:40.582
+Its tests show their results for this board: they came along.
+
+01:40.622 --> 01:46.804
+And for a PC with no link to this one: File, Export Project to Zip.
+
+01:46.844 --> 01:49.627
+With its results, or without.
+
+01:49.667 --> 01:57.382
+There, Import Project from Zip places it as New Project does: you choose where everything goes.
+
+01:57.422 --> 02:02.427
+Copy for a new project, move for the same project somewhere else.

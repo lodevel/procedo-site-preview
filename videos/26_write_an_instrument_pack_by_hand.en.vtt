@@ -1,0 +1,736 @@
+WEBVTT
+
+00:04.000 --> 00:11.049
+Hi! We have a Python file that drives an instrument. We want to use that instrument in our tests.
+
+00:11.089 --> 00:16.493
+When we are done, a test can say: Set DEMOLOAD1 current = 1 A.
+
+00:16.533 --> 00:20.804
+Bench will know the instrument, and ask for its address.
+
+00:20.844 --> 00:28.449
+Studio is where we write the test. Bench is where we run it. There, each step calls our Python file.
+
+00:28.489 --> 00:35.649
+Or a person does the step by hand. You can do both with us: no instrument needed.
+
+00:35.689 --> 00:43.960
+What makes the link is called an instrument pack. It is a folder with a few text files. We write them all, one by one.
+
+00:44.000 --> 00:55.249
+You do not have to write it by hand. Procedo can generate the whole pack, code included: with the AI skill add-instrument, or with the command procedo-kit pack scaffold.
+
+00:55.289 --> 01:05.338
+That is the normal way. Writing by hand is only worth it for a special behaviour. Here, we do it by hand to explain what each file is for.
+
+01:05.378 --> 01:12.938
+You need Procedo installed, a text editor, and an Internet connection. Pause whenever you want to copy.
+
+01:15.370 --> 01:24.663
+Here is our driver: one file, demoload.py. Yours will be different. To follow along, use this one: it came with Procedo.
+
+01:24.703 --> 01:32.486
+It is in Procedo's folder, under ai_kit, examples, demoload_driver. Copy it to your Documents folder.
+
+01:32.526 --> 01:40.974
+It drives a made-up instrument, an electronic load: it draws a current from a supply, to test that supply.
+
+01:41.014 --> 01:46.397
+Everything is in one class, DemoLoad. Its methods fall into two groups.
+
+01:46.437 --> 01:52.552
+The first group is the life of the instrument. Create it, with its address and a timeout.
+
+01:52.592 --> 01:55.486
+Open the connection, close it.
+
+01:55.526 --> 01:58.641
+Ask the instrument who it is.
+
+01:58.681 --> 02:04.619
+The second group is what a test asks for. Set the current, from 0 to 30 amps.
+
+02:04.659 --> 02:07.663
+Start drawing it, and stop.
+
+02:07.703 --> 02:13.041
+Measure the voltage, and measure the current. These two return a number.
+
+02:13.081 --> 02:20.463
+Remember the two groups. Life: Procedo does it by itself. Steps: the test writes them, one line each.
+
+02:20.503 --> 02:27.619
+output_off is in both: a test can ask for it, and Procedo also calls it at the end, for safety.
+
+02:37.770 --> 02:43.886
+First, the folder. We open a Command Prompt: Start menu, type cmd, Enter.
+
+02:43.926 --> 02:50.308
+Here, it opens in a folder named demo. Yours shows another folder: that is normal.
+
+02:50.348 --> 02:57.419
+mkdir makes a folder. This is where Procedo looks for your own packs: packages, local, capabilities.
+
+02:57.459 --> 03:05.863
+The last name is our pack's folder, demoload_pack. This name is the pack's identity: we will write it again, exactly the same.
+
+03:05.903 --> 03:11.797
+We go into it, and stay there: every command of this video is typed in this folder.
+
+03:11.837 --> 03:21.174
+In the text editor, we open the same folder. Windows hides it: so in the Open window, paste its path, the one shown in the prompt.
+
+03:21.214 --> 03:24.374
+On the left, we will see it fill up.
+
+03:24.414 --> 03:29.530
+The first folder inside: lib, for the driver.
+
+03:29.570 --> 03:36.063
+We copy our Python file into it. We do not change a single line of it, now or later.
+
+03:36.103 --> 03:45.263
+But a lone Python file is not enough. Each Procedo project has its own Python, separate from yours. The driver must be installed there.
+
+03:45.303 --> 03:54.241
+Python can install a file, if a small text file next to it says what it is: pyproject.toml. So we write one, in lib.
+
+03:56.670 --> 04:07.297
+Does your driver already have its pyproject.toml? Copy what is in its folder into lib, so that you get lib, pyproject.toml. Then skip this file.
+
+04:07.337 --> 04:15.897
+On the right, a note explains each field. Required: write it, or something will not work. Optional: you can leave it out.
+
+04:15.937 --> 04:22.652
+Same in every pack: copy it as it is. Yours: it depends on your instrument, so you change it.
+
+04:22.692 --> 04:28.519
+And when a field shows somewhere in Procedo, a real picture shows you where.
+
+04:28.559 --> 04:35.341
+The first block says how Python builds the driver. requires: the tools it needs for that.
+
+04:35.381 --> 04:42.163
+build-backend: which of these tools does the work. Copy these three lines, they do not change.
+
+04:42.203 --> 04:49.697
+name: the name the driver is installed under. We use demoload again, like the file. We will need it once more.
+
+04:49.737 --> 04:54.274
+version: the driver's version. You choose it.
+
+04:54.314 --> 04:58.319
+description: a sentence for whoever reads the file.
+
+04:58.359 --> 05:02.186
+The Python versions it runs on.
+
+05:02.226 --> 05:13.719
+dependencies: what to install with it. Our file imports pyvisa; and pyvisa needs pyvisa-py to open the connection. For yours, look at your import lines.
+
+05:13.759 --> 05:17.808
+And the file to install: demoload, without dot py.
+
+05:17.848 --> 05:22.297
+We save it. The driver is ready, and we are done with lib.
+
+05:27.970 --> 05:37.219
+The pack gets installed in the project as well, so it has its own pyproject.toml. This one is at the top of the pack, not in lib.
+
+05:37.259 --> 05:40.774
+The same three lines as before.
+
+05:40.814 --> 05:44.130
+name: demoload_pack, like the folder.
+
+05:44.170 --> 05:49.219
+version: the pack's own version. Raise it when you change the pack.
+
+05:49.259 --> 06:00.619
+What the pack needs: rules_packager_base, which is Procedo's engine, from version 0.2.0, and demoload, the name we gave to our driver. Keep both.
+
+06:00.659 --> 06:05.819
+Where its code is: in a folder named src, that we make in a moment.
+
+06:05.859 --> 06:14.930
+By default, Python installs only .py files. This line adds our JSON and text files. Only the pack's name changes.
+
+06:18.281 --> 06:25.397
+Now the folder src, and in it a folder with the pack's name again. The code and the data go there.
+
+06:25.437 --> 06:30.486
+Its first file, __init__.py. It makes the folder a Python package.
+
+06:30.526 --> 06:36.197
+The version again. Procedo does not read this line; it is a Python habit.
+
+06:36.237 --> 06:44.352
+The version of the pack's rules, that is, of the way its steps are written. Each test notes it in its header, under Meta.
+
+06:46.859 --> 06:54.886
+A folder rules, and in it a folder named after that version, 2.0.1. It holds the pack's data files.
+
+06:54.926 --> 07:02.752
+And an empty __init__.py in rules: this command makes an empty file. Python wants it, there is nothing to write in it.
+
+07:05.170 --> 07:12.886
+The first data file: rules_index.json. It is the pack's identity card. Procedo reads it first.
+
+07:12.926 --> 07:16.974
+The rules version: the name of the folder we are in.
+
+07:17.014 --> 07:23.619
+The name of a file we write later: how the instrument is presented in the app.
+
+07:23.659 --> 07:29.108
+The guide written for Studio's assistant, the AI. We write it later too.
+
+07:29.148 --> 07:36.197
+sha256 is a fingerprint of that guide. Type this text as it is: a command will replace it.
+
+07:36.237 --> 07:43.286
+pack_capabilities: here starts the list of what this pack adds to Procedo. Everything below is inside it.
+
+07:43.326 --> 07:53.486
+meta_pin: each test notes in its header which pack it uses. name is the word before the at sign: demoload. The number after it is the rules version.
+
+07:53.526 --> 07:58.952
+order is the place of that line among those of other packs. 50 is fine.
+
+07:58.992 --> 08:06.330
+The type of instrument it brings. We choose the word: demoload. A test writes it after the instrument's name.
+
+08:06.370 --> 08:16.219
+Each step will have an internal name, like demoload.set_current. The star means: every name that starts with demoload and a dot is ours.
+
+08:16.259 --> 08:23.263
+That is how Procedo knows which pack handles a step. Two packs cannot claim the same names.
+
+08:23.303 --> 08:31.797
+The address of our code, as Python writes it: folder, dot, folder. We will write that code later, in a folder called parser.
+
+08:31.837 --> 08:42.330
+The same address again. It says this pack can produce code. Without it, Studio could not make the test's program, and the pack check says so.
+
+08:42.370 --> 08:47.930
+The file that describes the steps. The most important one: it has its own part.
+
+08:47.970 --> 08:53.686
+The word before the dot, on its own. Procedo can guess it from the star above.
+
+08:53.726 --> 09:03.286
+Studio can also hold tests written directly in Python. This is our instrument's name there. If you never write such tests, leave it out.
+
+09:03.326 --> 09:10.819
+For those same tests: the driver's file, so that Studio never touches the instrument while it checks one.
+
+09:13.240 --> 09:22.356
+Now the first group of methods: the instrument's life. devices describes it, for our type, demoload. We write no code for it.
+
+09:22.396 --> 09:30.622
+How do we reach it? By VISA, a common way to talk to instruments. Others: serial, ble for Bluetooth, or custom.
+
+09:30.662 --> 09:37.333
+In Bench, it shows here. And with VISA, Bench gives you a terminal and a search for addresses.
+
+09:37.373 --> 09:46.089
+For another type, open Procedo's help, Instrument packs, Connection types: it explains the four, with examples to copy.
+
+09:46.129 --> 09:53.578
+Its address. Not typed here: each bench has its own. The dollar means: take the setting named visa.
+
+09:53.618 --> 10:00.444
+The same for the timeout: take the setting named timeout_ms. We create these two settings just below.
+
+10:00.484 --> 10:07.356
+Who drives it? remote: our driver does. manual: the operator does it by hand, and types what they read.
+
+10:07.396 --> 10:13.733
+With both, Bench shows this switch. The first one in our list is the one chosen at the start.
+
+10:13.773 --> 10:23.644
+settings: what the user can set for this instrument. This list is yours: one instrument needs an address, another a channel, another nothing.
+
+10:23.684 --> 10:30.578
+Each setting becomes one row of this window, Configure Equipment. We have two, so two rows.
+
+10:30.618 --> 10:38.000
+The first setting. Its name, visa: the one we called with a dollar. Nobody sees it in the app.
+
+10:38.040 --> 10:45.378
+What we type in it: text. It can also be a number, an integer, a yes or no, or a choice in a list.
+
+10:45.418 --> 10:50.133
+label: the words in front of the field. Here they are, in Bench.
+
+10:50.173 --> 10:57.444
+keep: where the value is saved. pc: on this computer only, because another bench has another address.
+
+10:57.484 --> 11:07.378
+This line is also called required, but it is for the user. remote means: in Remote, Bench does not start a test while the address is empty.
+
+11:07.418 --> 11:13.133
+remote is its only value. Without this line, the setting is never required.
+
+11:13.173 --> 11:18.222
+allow_none: adds this None box, to say on purpose: no address.
+
+11:18.262 --> 11:23.533
+default: the value at the start. Two quotes with nothing between: empty.
+
+11:23.573 --> 11:29.733
+The second setting, the timeout. Its name, a whole number, and its label, in milliseconds.
+
+11:29.773 --> 11:35.822
+This time keep is project: the value travels with the project, the same on every bench.
+
+11:35.862 --> 11:40.578
+It starts at 2000: two seconds, as in our driver.
+
+11:40.618 --> 11:48.289
+on_share: if two tests share the instrument in one session with two different timeouts, max keeps the longer one.
+
+11:48.329 --> 11:54.800
+Now our Python. In driver, module is the file to open: demoload, without dot py.
+
+11:54.840 --> 11:59.222
+call is the class inside it: DemoLoad, with its capitals.
+
+11:59.262 --> 12:08.600
+create: what we give the class to create it. args: the values in order. The first one our __init__ wants is resource, the address.
+
+12:08.640 --> 12:15.089
+kwargs: the values given by name. Here timeout_ms, the same name as in our __init__.
+
+12:15.129 --> 12:22.178
+open: what to call to open the connection. Each call names a method of our driver. Here, connect.
+
+12:22.218 --> 12:30.044
+reset: what to call at the start of a test, to begin from a clean state. Our driver has nothing for that: an empty list.
+
+12:30.084 --> 12:33.756
+close: the method that closes the connection.
+
+12:33.796 --> 12:43.556
+safe_off: what makes the instrument safe. calls lists the methods: output_off. Bench calls it at the end of a test, even if the test did not.
+
+12:43.596 --> 12:47.533
+In a run, it is this line, at the very end.
+
+12:47.573 --> 12:56.178
+order: who goes first when there are several instruments. Smaller first. Loads take 10, power supplies 20.
+
+12:56.218 --> 13:03.200
+identify: the method that asks who it is. The Test connection button calls it, and shows the answer.
+
+13:11.484 --> 13:17.044
+Our file became this window. That is the first group of methods, done.
+
+13:19.870 --> 13:29.697
+The second group: the steps. On top, the line a test writes. Below, the call our driver must receive. The file in between links them.
+
+13:29.737 --> 13:39.119
+That file is schema_fragment.json. One block describes one step. The Python that calls the driver comes later, in another file.
+
+13:39.159 --> 13:44.363
+We do one step slowly, field by field. The others are copies.
+
+13:44.403 --> 13:48.674
+$defs means definitions. All our blocks go inside.
+
+13:48.714 --> 13:55.319
+The block's name: Op, for operation, then our type, then the step, with underscores between them.
+
+13:55.359 --> 14:04.074
+From it, Procedo makes the step's name in Studio: Set current. If you want another name, add a title line to the block.
+
+14:04.114 --> 14:12.497
+required: what this step cannot go without. Ours needs two things: amps, the number, and amps_unit, its unit.
+
+14:12.537 --> 14:19.074
+properties: the same two, described one by one. We describe only what is special to this step.
+
+14:19.114 --> 14:27.141
+amps: the number, 1. We choose this name. Simplest: the name of the driver's argument. title is its name in Studio.
+
+14:27.181 --> 14:36.941
+What it can be: a number, or a variable when the test repeats a step. $ref means: Procedo already describes that, so we just point to it.
+
+14:36.981 --> 14:46.786
+x-limits: min and max, from 0 to 30 amps, as in our driver. When Procedo reads a test that asks for 35, it refuses that line.
+
+14:46.826 --> 14:53.697
+amps_unit: the unit, next to the number. Its name is always the number's name, plus _unit.
+
+14:53.737 --> 15:01.297
+enum: the units a test may write, amps or milliamps. Procedo converts them to amps for the driver.
+
+15:01.337 --> 15:07.874
+And the heart of it, x-forms: the sentence itself. Fixed words, and the fields between braces.
+
+15:07.914 --> 15:14.630
+Procedo lays the test's line on it: device is DEMOLOAD1, amps is 1, amps_unit is A.
+
+15:14.670 --> 15:21.786
+device is the instrument's name. We did not describe it: every step has it, so Procedo does it for us.
+
+15:21.826 --> 15:26.763
+From the same sentence, Studio proposes the line while you type.
+
+15:26.803 --> 15:33.741
+x-hint: one sentence on what the step does, for whoever reads the pack. Procedo does not show it today.
+
+15:33.781 --> 15:42.719
+And this is the step once Procedo has read it. We wrote amps and amps_unit. Procedo adds the rest itself, like n, the step's number.
+
+15:45.140 --> 15:54.122
+The next step, output_on. It has no value: so no required, and no properties. Only its name, its sentence and its hint.
+
+15:54.162 --> 16:02.833
+output_off: we copy the block, with its last comma, and paste it below. Three changes: the name, the sentence and the hint.
+
+16:02.873 --> 16:11.033
+measure_voltage has one field, ref. A measurement needs a place to keep its result: ref is the label of that place.
+
+16:11.073 --> 16:23.367
+In a test, the line is: 2, Measure DEMOLOAD1 voltage as 1, between braces. The 2 in front is the step's number. The 1 between braces is the label you choose: ref.
+
+16:23.407 --> 16:29.344
+And under Expected, the same label says which limits this voltage must meet.
+
+16:29.384 --> 16:37.656
+measure_current: copied from measure_voltage, with the same three changes. It is the last block, so no comma after it.
+
+16:37.696 --> 16:47.433
+The two last braces, and the file is complete: five steps, in 37 lines. What all steps have in common, Procedo adds itself.
+
+16:47.473 --> 16:58.011
+The line that declares the instrument in a test needs nothing here: Procedo knows our type. Only an instrument with channels to declare there would add a block.
+
+17:07.270 --> 17:14.319
+A short file now: how the app presents our instrument. One profile, for our type.
+
+17:14.359 --> 17:21.630
+equipment_profiles: the list of profiles, with one entry for each instrument this pack presents. We have one.
+
+17:21.670 --> 17:25.608
+equipment_type: the type it presents, demoload.
+
+17:25.648 --> 17:32.141
+subtype: for a type that exists in several variants. Ours has one, so it stays empty.
+
+17:32.181 --> 17:38.852
+display_name: the instrument's name in the app. Here, above its steps in Studio.
+
+17:38.892 --> 17:43.830
+category: the heading it goes under in Bench. Here, Loads.
+
+17:43.870 --> 17:55.230
+id_pattern: how Procedo recognises our type from a name: demoload, alone or followed by a digit, a dash or an underscore. DEMOLOAD1 is one of ours.
+
+17:55.270 --> 17:59.319
+aliases: other names for the type. We have none.
+
+17:59.359 --> 18:03.141
+defaults has no effect here: leave it empty.
+
+18:03.181 --> 18:08.341
+Saved. The descriptions are done: now, a little Python.
+
+18:14.000 --> 18:25.516
+The code goes in its own folder, v2_0_1: the same version, with underscores, because a Python name cannot hold dots. And in it, parser.
+
+18:25.556 --> 18:31.093
+And its empty __init__.py, as before.
+
+18:31.133 --> 18:39.004
+The first file is the one that matters: demoload_codegen.py. For each step, it writes the call to our driver.
+
+18:39.044 --> 18:48.204
+It does not drive anything itself. Studio turns a test into a Python program, test.py. This file fills in our lines of it.
+
+18:48.244 --> 18:56.204
+This line takes a tool from Procedo's engine, number_expr. All such tools come from this one place, pack_api.
+
+18:56.244 --> 19:04.849
+One function. It gets op, the step, with the fields we have just described, and ctx, Procedo's helper that writes the program.
+
+19:04.889 --> 19:12.782
+The instrument's name, DEMOLOAD1. Its variable in test.py, demoload1. And the step's internal name.
+
+19:12.822 --> 19:19.271
+If the step is set_current, we write the call: set_current, with amps, as in our driver.
+
+19:19.311 --> 19:26.871
+This helper writes two cases. In Remote, the driver call. In Manual, the same sentence, shown to the operator.
+
+19:26.911 --> 19:38.582
+number_expr takes care of the unit. Whatever the test writes, the driver gets the base unit: amps, volts, seconds. So 500 milliamps become 0.5.
+
+19:38.622 --> 19:47.649
+Does your driver want milliamps? Then use driver_number instead, with that unit at the end. Import it from pack_api too.
+
+19:47.689 --> 19:54.960
+output_on and output_off: two copies. elif instead of if, the new name, and nothing between the parentheses.
+
+19:55.000 --> 20:02.538
+A measurement uses the other helper. In Remote it calls the driver, in Manual it asks the operator for the number.
+
+20:02.578 --> 20:09.627
+It stores the result in ref, the number between braces. default_unit: our driver answers in volts.
+
+20:09.667 --> 20:14.382
+measure_current: the same, in amps.
+
+20:14.422 --> 20:18.804
+And if a step has no code here, we say so clearly.
+
+20:23.356 --> 20:32.782
+The second file is parser's __init__.py. It presents our pack to the engine. It is short, and only the names change from one pack to another.
+
+20:32.822 --> 20:40.827
+A few words for the reader, then the imports: pack_parser, from pack_api again, and the function we have just written.
+
+20:40.867 --> 20:50.116
+PACK_PARSER: Procedo already knows how to read and write our sentences. We only add: for demoload, the driver calls come from our function.
+
+20:50.156 --> 20:56.982
+And the steps that measure, with what they give: measure, for a number. query would be a text.
+
+21:00.622 --> 21:14.049
+One more, optional: htf.py, for tests written directly in Python. Never write those? Skip it, and remove htf_plugs and driver_modules from rules_index.json.
+
+21:14.089 --> 21:26.360
+It gives our instrument a class for them: Demoload, with one capital, unlike the driver's DemoLoad. pack and etype say which pack and type it is. Copy the rest.
+
+21:32.470 --> 21:40.674
+Back to the data folder, for examples.json. Studio's assistant, the AI, learns from it how to write our steps.
+
+21:40.714 --> 21:44.497
+First, the instrument the examples use.
+
+21:44.537 --> 21:54.786
+Then examples, in pairs. wrote: what a person asks for: load draws 5 amps. write: the line to write: Set DEMOLOAD1 current = 5 A.
+
+21:54.826 --> 21:59.808
+The other pairs are made the same way. At least one for each step.
+
+21:59.848 --> 22:07.363
+And common mistakes. wrong: 35 amps. right: 30 amps. why: the load goes from 0 to 30.
+
+22:07.403 --> 22:12.741
+Two more. Procedo checks that the wrong lines really are refused.
+
+22:16.648 --> 22:24.697
+A folder examples, for a complete test. It shows the steps together, and Procedo will use it to try our pack.
+
+22:24.737 --> 22:28.563
+Its name, and what it does.
+
+22:28.603 --> 22:33.697
+The header, Meta. In your own tests, Studio writes it. Here we type it.
+
+22:33.737 --> 22:39.119
+format_version: the version of the test format. board: the board under test.
+
+22:39.159 --> 22:44.986
+rules_pack: the version of the engine's rules. demoload_pack: the version of ours.
+
+22:45.026 --> 22:51.519
+Our instrument, then ten steps. They are the sentences we described, with real values.
+
+22:51.559 --> 22:55.563
+And Expected: each measurement, between two limits.
+
+22:59.959 --> 23:07.474
+The last data file: the guide for the assistant, the one named in rules_index.json. Plain text.
+
+23:07.514 --> 23:12.519
+We explain the instrument in a few sentences, and how to declare it.
+
+23:12.559 --> 23:21.097
+Here, a table of our sentences should go. We do not type it: we leave a marker, from generated to end. A command will fill it in.
+
+23:21.137 --> 23:29.186
+After forms, the steps to list. Then the titles of the two columns, and what to put in the first one: the driver's method.
+
+23:29.226 --> 23:34.386
+Then our advice: what a person who knows the instrument would say.
+
+23:34.426 --> 23:39.541
+Three more markers: the examples, the mistakes, and the complete test.
+
+23:49.470 --> 24:00.563
+Bench can export a test as a Word document. There, each step is a sentence. We write these sentences in wording.en.json: en, for English.
+
+24:00.603 --> 24:07.141
+First the step's name, the same as in schema_fragment.json. Then text, its sentence.
+
+24:07.181 --> 24:16.297
+The names in braces are the values of the step. In the document, device becomes DEMOLOAD1, and amps becomes 1 A, with its unit.
+
+24:16.337 --> 24:22.208
+The four other steps, the same way. For a measurement, ref is its number in the test.
+
+24:25.070 --> 24:30.586
+One file for each language. For French, wording.fr.json.
+
+24:30.626 --> 24:35.852
+The same names, the same braces. Only the sentences are in French.
+
+24:38.714 --> 24:46.652
+And here is our load in a Word document, in English, then in French. A step without a sentence shows the line of the test.
+
+24:46.692 --> 24:55.297
+In two chapters, procedo-kit checks these files. It sees a missing value. It does not see a wrong word: read your sentences again.
+
+24:57.740 --> 25:06.011
+A last folder, tests: two small files that check the pack. They are optional, and the same in every pack, except the names.
+
+25:06.051 --> 25:10.856
+conftest.py tells the tests where our code and our driver are.
+
+25:13.651 --> 25:17.722
+The first test goes through Procedo's own checks.
+
+25:17.762 --> 25:24.078
+The second runs our complete test on a pretend driver. No instrument is needed.
+
+25:28.473 --> 25:33.411
+Every file is written. Compare your folder with this one.
+
+25:35.840 --> 25:44.178
+Now we check our work, with procedo-kit. It is a tool for people who write packs, and it comes with Procedo.
+
+25:44.218 --> 25:51.267
+It has no window and no icon: we type its commands in the Command Prompt, the one we already have open.
+
+25:51.307 --> 26:04.889
+First, we tell this window where Procedo is installed. Once per window. If it was installed for all users, write %ProgramFiles%\⁠Procedo instead.
+
+26:04.929 --> 26:09.533
+procedo-kit help: if it answers with a list, it is found.
+
+26:09.573 --> 26:15.689
+First command, rule-docs: it fills in the guide. Give it the data folder.
+
+26:15.729 --> 26:23.000
+We open the guide again: the table is there, made from our sentences. And the examples, and the complete test.
+
+26:23.040 --> 26:32.400
+And in rules_index.json, the fingerprint has replaced our text. Run this command again whenever you change a step or an example.
+
+26:32.440 --> 26:40.511
+Second command, check. The dot means: this folder. It reads everything, and runs our complete test on a pretend driver.
+
+26:40.551 --> 26:46.489
+With show-calls, it shows each line of the test, and the call our driver receives.
+
+26:46.529 --> 26:52.956
+Look at step 7: 500 milliamps arrive as 0.5. The unit works.
+
+26:52.996 --> 26:59.489
+Below, each step with its sentences, in English and in French. This is where we read them again.
+
+26:59.529 --> 27:05.578
+Green: everything fits together. If not, each line names the file and what to fix.
+
+27:05.618 --> 27:18.311
+With a newer Procedo, it may ask for another number than 4.5.0. Then open demoload_demo.md, change the number after rules_packager_base, and save.
+
+27:18.351 --> 27:22.911
+Then run the same two commands again: rule-docs, and check.
+
+27:22.951 --> 27:28.111
+Third command, test: our two tests. Green as well. The pack is ready.
+
+27:30.540 --> 27:45.478
+In Bench, we make a new project for this: Load_Demo, with the bundle baseline.
+
+27:45.518 --> 27:49.522
+Bench asks for the board's revision, at the top: A.
+
+27:49.562 --> 28:00.389
+A project uses packs through its bundle: all its packs, ready to install. So we build one: Packages, Library, Build bundle.
+
+28:00.429 --> 28:06.433
+Our pack is already in the list: Procedo found it in its folder. We tick everything.
+
+28:06.473 --> 28:22.811
+A name for the bundle, load_demo, a version, 0.1.0, and Build Bundle. It takes a moment.
+
+28:22.851 --> 28:36.233
+We select it, then Import into this project. From now on, this project knows our instrument.
+
+28:36.340 --> 28:46.456
+In Studio, a new test, load_check, in the Text view. The title and the header are already there.
+
+28:47.784 --> 28:57.300
+Under Equipment, we declare our load: DEMOLOAD1, of type demoload. Studio adds our pack's line in Meta by itself.
+
+28:57.340 --> 29:05.033
+Under Steps, we type 1, Set DEMOLOAD1: Studio proposes our sentence. Enter, then the value, 1 amp.
+
+29:05.073 --> 29:12.122
+The same for the four others: input on, the two measurements, input off.
+
+29:14.429 --> 29:21.389
+In Expected, the limits: around 1 amp, and around 12 volts. Here is the whole test, to copy.
+
+29:21.429 --> 29:32.922
+Parse + Generate makes the program: test.py, in the test's folder. Here are the lines our code wrote.
+
+29:33.010 --> 29:41.503
+Back in Bench: Bench, Configure Equipment. Our connection, our switch, our two settings.
+
+29:41.543 --> 29:52.881
+We have no load on the table: it is made up. So first, Drive: Manual, and Apply. We do the steps by hand.
+
+29:52.921 --> 30:08.592
+Bench wants to know who runs the test. In the operator list, Manage operators: we add Demo, and choose it.
+
+30:08.632 --> 30:15.526
+Serial number SN-0001. We tick load_check, and click Run.
+
+30:15.566 --> 30:35.392
+Bench shows our sentence, and asks us to do it. For the current, we type 0.998. For the voltage, 12.
+
+30:35.432 --> 30:42.970
+At the end, it asks us to check that the load is off. That is our safe_off.
+
+30:43.010 --> 30:50.548
+At the end, it asks us to check that the load is off. That is our safe_off.
+
+30:50.588 --> 30:55.792
+And the test passes: our pack works from one end to the other, by hand.
+
+30:55.832 --> 31:07.414
+Now on Remote. Procedo comes with a small program that plays the load. Next to the driver, double-click demoload_simulator.cmd, and leave its window open.
+
+31:07.454 --> 31:19.037
+Now on Remote. Procedo comes with a small program that plays the load. Next to the driver, double-click demoload_simulator.cmd, and leave its window open.
+
+31:19.077 --> 31:36.170
+In Configure Equipment, choose Remote, and type the address its window shows. With a real instrument, you type its own.
+
+31:37.477 --> 31:43.237
+Test connection: it answers with its name. That is identify.
+
+31:45.943 --> 31:56.192
+Run. No question this time: each step called our driver, and the simulator shows each command. The last one, INP OFF: Bench switched the load off.
+
+31:58.280 --> 32:04.662
+For your own instrument: your driver in lib, and what it is in its pyproject.toml.
+
+32:04.702 --> 32:11.773
+Its life and its settings in rules_index.json. Its steps in schema_fragment.json.
+
+32:11.813 --> 32:18.196
+One call per step in the codegen file. For the rest, mostly copy and change the names.
+
+32:18.236 --> 32:29.396
+But start with the generated pack: the AI skill add-instrument, or procedo-kit pack scaffold. Now you know each file, so you can change what you need in it.
+
+32:29.436 --> 32:37.484
+And every field, with the full text of every file we wrote, is in this reference: procedo-kit help pack_format.

@@ -1,0 +1,91 @@
+WEBVTT
+
+00:04.000 --> 00:11.493
+Hi! In this video, a test that is ready is released: a version that never changes, and that the results name.
+
+00:11.533 --> 00:17.693
+Fan control is a draft: never released. Its files change with every edit.
+
+00:17.733 --> 00:20.116
+We click Release…
+
+00:20.156 --> 00:25.538
+Studio says the number it takes. A release is never changed afterwards.
+
+00:25.578 --> 00:29.516
+A short note says what changed, then Release.
+
+00:29.556 --> 00:35.138
+The release records who made it, on which PC, and when.
+
+00:35.178 --> 00:41.538
+The test is now v1: its text, its JSON and its code, kept as they are, for good.
+
+00:41.578 --> 00:47.627
+A change: the fan, stopped, must now draw at most 80 milliamps.
+
+00:47.667 --> 00:50.827
+Parse plus Generate writes the test.
+
+00:50.867 --> 00:56.582
+The test is a draft again, made from v1. Version 1 itself has not changed.
+
+00:56.622 --> 00:59.182
+Release… again.
+
+00:59.222 --> 01:03.316
+Version 2, and what changed since version 1.
+
+01:03.356 --> 01:06.827
+Its note, then Release.
+
+01:06.867 --> 01:10.582
+Versions… lists the test's releases.
+
+01:10.622 --> 01:16.427
+Newest first, each with when, who, and its note.
+
+01:16.467 --> 01:21.960
+We go on working: the fan, turning, now 180 milliamps at least.
+
+01:22.000 --> 01:25.160
+Parse plus Generate writes the test.
+
+01:25.200 --> 01:31.427
+Draft from v2: work in progress. Version 2 stays as it was released.
+
+01:31.930 --> 01:39.090
+Now in Bench. Bench shows each test's version: Fan control is our draft, made from v2.
+
+01:39.130 --> 01:46.068
+By default, Run runs the test's files: here, the draft. On the bench, we want the released version.
+
+01:46.108 --> 01:53.068
+This is a project setting: Project, then Project Configuration.
+
+01:53.108 --> 01:58.268
+What Run runs: the test's files, or the latest release.
+
+01:58.308 --> 02:02.134
+We choose The latest release, then Apply.
+
+02:02.174 --> 02:10.423
+Fan control now runs v2. Bench says that a newer draft exists, so it is not forgotten.
+
+02:10.463 --> 02:13.957
+We run Fan control on board SN-0008.
+
+02:13.997 --> 02:16.157
+Back to the tests.
+
+02:16.197 --> 02:20.534
+The run is kept with the version it ran: v2.
+
+02:20.574 --> 02:24.001
+A click on v2 shows what ran.
+
+02:24.041 --> 02:33.001
+Version 2's own text, with its 80 milliamp limit, whatever the draft holds today.
+
+02:33.041 --> 02:38.646
+Released, a test no longer changes: every result says which version made it.

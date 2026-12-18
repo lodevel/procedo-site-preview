@@ -1,0 +1,139 @@
+WEBVTT
+
+00:04.000 --> 00:12.493
+Hi! A new instrument came in. Procedo does not know it yet: we have an AI add it, from what we have.
+
+00:12.533 --> 00:24.849
+Our new supply, a Quellor QPS-3005, is on the network. Bench, Equipment Self-Test.
+
+00:24.889 --> 00:32.382
+Quick test reads its identity: QUELLOR, QPS-3005. The supply answers.
+
+00:32.422 --> 00:44.338
+The full self-test fails: LabSCPI does not know this maker, so it uses its generic driver, whose way of choosing an output this supply refuses.
+
+00:44.378 --> 00:52.271
+We start OpenCode, the AI that Procedo uses, in a terminal opened in Procedo's folder. Always from there.
+
+00:52.311 --> 01:05.404
+That is how it finds the AI kit's skills, add-instrument here, and the rule that it asks before touching an instrument.
+
+01:05.444 --> 01:13.716
+We give it the model and its programming manual, and say the Self-Test falls back to generic.
+
+01:13.756 --> 01:25.316
+First it reads the skill and the manual, and finds why the Self-Test fails: the generic driver selects an output with a command this supply refuses.
+
+01:25.356 --> 01:38.827
+Then its start questions: which path, the other Quellor model too or not, is it reachable and where, is anything wired, within which limits. The operations list is only for a separate pack.
+
+01:38.867 --> 01:57.760
+We answer: reachable at its address, nothing wired to its outputs, a LabSCPI extension. An extension covers every operation of a power supply anyway.
+
+01:57.800 --> 02:16.271
+It makes a local copy of LabSCPI, LabSCPI (local), and adds an adapter for Quellor and one for the QPS-3005. The built-in LabSCPI is not touched.
+
+02:16.311 --> 02:26.538
+Its first test run fails: the fake supply it wrote for its own tests had a bug. It finds it, and fixes the fake, not the adapter.
+
+02:26.578 --> 02:31.116
+Then the whole driver suite passes: 361 tests.
+
+02:31.156 --> 02:38.849
+Before its first command to the supply, it asks once more: still nothing wired? The wiring may have changed.
+
+02:38.889 --> 02:42.849
+We confirm: nothing is connected to its outputs.
+
+02:42.889 --> 02:53.982
+Before its first command to the instrument, OpenCode asks you. Press Allow once: it asks again for every new session.
+
+02:54.022 --> 03:07.582
+On the real supply, every operation does what the manual says, down to the 4.998 volts of the manual's own example. At the end, both outputs off, every setting at zero.
+
+03:07.622 --> 03:16.782
+Its report lists the operations this model does not have, like overvoltage protection: they answer not supported, as expected.
+
+03:16.822 --> 03:26.471
+Its verdict: SUCCESS, every operation checked on the supply itself. Below, what comes next in Bench: a bundle with the local copy.
+
+03:26.570 --> 03:36.819
+Back in Bench. Our project gets the extended LabSCPI through its bundle: Packages, Library, Build bundle.
+
+03:36.859 --> 03:48.641
+labscpi_pack is offered twice: by the built-in LabSCPI and by our local copy. A bundle takes one: we tick the copy.
+
+03:48.681 --> 03:58.663
+labscpi_pack from LabSCPI (local) is ticked, with the board's controller pack; the built-in one stays out of this bundle.
+
+03:58.703 --> 04:13.486
+Our project's bundle is baseline: we build its next version, 0.2.0.
+
+04:13.526 --> 04:23.752
+We select it, then Import into this project, Yes.
+
+04:23.792 --> 04:32.708
+Equipment Self-Test again, on the same supply.
+
+04:32.748 --> 04:42.641
+Now LabSCPI knows it: 8 commands out of 8 work. Max current is unsupported, as its manual says, and no feature is claimed.
+
+04:43.007 --> 04:54.589
+Second case: the other Quellor model, the QPS-6010. A board is wired to it: we allow tests up to 5 volts and half an amp.
+
+04:54.629 --> 05:08.722
+It finds the local copy already there, with the QPS-3005 in it. A LabSCPI extension, so no operations list: it asks only about reaching it, the wiring, the limits and the path.
+
+05:08.762 --> 05:19.300
+We answer: reachable at its address, a board wired to output 1, tests in place up to 5 volts and half an amp, in the same local copy.
+
+05:19.340 --> 05:27.167
+Before the first command, it asks again: is the board still wired, are the limits the same?
+
+05:27.207 --> 05:30.678
+We confirm: same board, same limits.
+
+05:30.718 --> 05:39.522
+Permission again for the checkpoint: Allow once.
+
+05:39.562 --> 05:45.922
+With the supply's real identity in its tests, the whole driver suite passes.
+
+05:45.962 --> 05:54.767
+Its try-out script calls a method that is not part of the power supply's interface. It says so, and fixes its script.
+
+05:54.807 --> 06:08.389
+On the supply, within our limits: 4.8 volts and 0.4 amps on output 1, the board drawing its current. The operations it does not have answer not supported, nothing sent.
+
+06:08.429 --> 06:13.522
+Its verdict: SUCCESS, within our limits throughout.
+
+06:13.562 --> 06:21.367
+Third case: a relay matrix in another lab, not reachable from this PC. We only have its manual.
+
+06:21.407 --> 06:34.433
+No driver this time: it will write one from the manual, in a separate pack. So it lists the operations it read in the manual, none dangerous, and asks: all, or which to leave out?
+
+06:34.473 --> 06:54.411
+We answer: not reachable, it is in another lab; a separate pack; and all the operations.
+
+06:54.451 --> 07:01.878
+Its report: driver and pack pass their checks in simulation, and no operation was left out.
+
+07:01.918 --> 07:10.967
+Its verdict: PARTIAL. Not reachable, so nothing was sent to the matrix. Once it is, it can be tried for real.
+
+07:11.007 --> 07:19.300
+Last cases, quickly. A fan controller with its own protocol, and neither a driver nor its source code.
+
+07:19.340 --> 07:29.300
+Verdict: FAILED, at once. Its own protocol, no driver, no source code: nothing it may build on. It says what would unblock it.
+
+07:29.340 --> 07:34.278
+And a request that makes no sense.
+
+07:34.318 --> 07:41.033
+FAILED: a mood is not an instrument. It refuses, and suggests real devices instead.
+
+07:41.073 --> 07:47.900
+Each case ends with a verdict, SUCCESS, PARTIAL or FAILED, and what was verified, and how.

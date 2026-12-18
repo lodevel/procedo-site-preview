@@ -1,0 +1,91 @@
+WEBVTT
+
+00:04.000 --> 00:11.560
+Hi! In this video, we check that the driver supports an instrument, then we talk to our instruments by hand.
+
+00:11.600 --> 00:15.116
+In Bench, we open Equipment Self-Test.
+
+00:15.156 --> 00:18.871
+Scan finds everything plugged into this PC.
+
+00:18.911 --> 00:24.338
+VISA instruments, serial ports, and Bluetooth: each with its name.
+
+00:24.378 --> 00:28.538
+We click the power supply: its address fills in.
+
+00:28.578 --> 00:31.738
+Quick test asks it who it is.
+
+00:31.778 --> 00:35.160
+A Rigol DP832 answers.
+
+00:35.200 --> 00:43.427
+It answers, but does the driver really support it? Run full self-test tries every command the driver knows.
+
+00:43.467 --> 00:52.693
+First the settings: Instrument must be the right type, here a power supply. Channel is the output tested, Timeout the wait for each answer.
+
+00:52.733 --> 01:02.071
+The full self-test checks labscpi, the driver library that comes with Procedo: it does not test an instrument driven by another pack.
+
+01:02.111 --> 01:06.938
+It switches the output on for a moment: we unplug the board first.
+
+01:06.978 --> 01:12.893
+The driver recognised a Rigol: it uses its Rigol adapter, not a generic one.
+
+01:12.933 --> 01:18.827
+The report: all nine commands work, and the supply's features are there.
+
+01:18.867 --> 01:23.804
+A command that fails, or a feature missing, would be listed here.
+
+01:23.844 --> 01:30.449
+We can also type any command from its manual by hand: the voltage it measures.
+
+01:30.489 --> 01:37.449
+0 V: its output is off. We set 3.3 V, and read it back.
+
+01:37.489 --> 01:41.493
+It now answers 3.3: the command was taken.
+
+01:41.533 --> 01:47.382
+A serial port works the same way. COM7 is the board's microcontroller.
+
+01:47.422 --> 01:50.982
+We open its port, and type gpio.
+
+01:51.022 --> 01:53.404
+Its pins answer.
+
+01:53.444 --> 01:58.204
+Bluetooth too: we click DemoNode-01, then Connect.
+
+01:58.244 --> 02:04.582
+And we talk to it the same way: its battery, its LED.
+
+02:04.622 --> 02:07.671
+Each line typed, and its answer.
+
+02:07.711 --> 02:11.538
+Back to VISA: each try stays in History.
+
+02:11.578 --> 02:15.404
+Quick test, the self-test, and each command.
+
+02:15.444 --> 02:19.271
+A click on the self-test shows its report again.
+
+02:19.311 --> 02:22.849
+Export… saves it to a text file.
+
+02:22.889 --> 02:26.271
+Saved, to keep or to send.
+
+02:26.311 --> 02:34.471
+Quick test to see who answers, the full self-test to know what the driver does with it, and a console to talk to anything.
+
+02:34.511 --> 02:40.738
+Adding a new instrument, or updating a driver: see the video Add an instrument.

@@ -1,0 +1,91 @@
+WEBVTT
+
+00:04.000 --> 00:13.649
+Hi! In this video, we try a new test, and when it fails, we look into the board as the test left it, to find the cause.
+
+00:13.689 --> 00:19.738
+The test sets up the board's microcontroller, then measures the fan's current.
+
+00:19.778 --> 00:22.716
+We click Run interactively.
+
+00:22.756 --> 00:27.427
+Thirteen steps of setup: clocks, pins, pull-ups...
+
+00:27.467 --> 00:36.471
+Break on fail is on: if a check fails, the run stops on it, and the board stays exactly as the test left it.
+
+00:36.511 --> 00:39.938
+Next validates a step without running it.
+
+00:39.978 --> 00:43.627
+Execute remotely runs it. Previous goes back.
+
+00:43.667 --> 00:49.804
+Run continuously runs the steps by itself, no Next needed.
+
+00:49.844 --> 00:58.649
+0.062 A: the fan does not turn. The run stopped on this step, the board still powered.
+
+00:58.689 --> 01:03.849
+Nothing was switched off: we look at the board as the test left it.
+
+01:03.889 --> 01:08.316
+In Terminals, we talk to the microcontroller.
+
+01:08.356 --> 01:15.227
+PB3 drives FAN_EN. It is still an input: it reads 0, so the fan is not enabled.
+
+01:15.267 --> 01:20.871
+Is it the right pin? Explorer finds FAN_EN on the board.
+
+01:20.911 --> 01:30.649
+FAN_EN goes from U2 pin 8, PB3, to Q1, the fan's transistor. The pin is right: it was never made an output.
+
+01:30.689 --> 01:34.427
+We make it an output, by hand.
+
+01:34.467 --> 01:40.227
+We redo only what follows: we click the step that sets PB3 high, and run it.
+
+01:40.267 --> 01:42.938
+Then the measurement again.
+
+01:42.978 --> 01:50.649
+0.213 A: the fan turns. The cause is found, and the fix tried, without redoing the setup.
+
+01:50.689 --> 01:56.960
+We close: nothing is saved. The fix still has to go into the test, for the next runs.
+
+01:59.000 --> 02:06.827
+The test now makes PB3 an output, and waits 30 seconds for the fan before measuring.
+
+02:06.867 --> 02:12.693
+We want to look at the fan before the wait: a double-click puts a breakpoint on it.
+
+02:12.733 --> 02:16.293
+Run continuously stops there.
+
+02:16.333 --> 02:18.827
+Stopped before the wait.
+
+02:18.867 --> 02:25.871
+The fan already turns: no need to wait 30 seconds. We click the measurement, and run it.
+
+02:25.911 --> 02:30.049
+Run continuously goes on to the end.
+
+02:30.089 --> 02:33.649
+Values shows each reading and its verdict.
+
+02:33.689 --> 02:37.916
+Finish & Save saves the result, for this board.
+
+02:37.956 --> 02:43.116
+The run is saved for SN-0003, like any run.
+
+02:43.156 --> 02:49.204
+Run interactively is a bit slower than Run: the window follows every step live.
+
+02:49.244 --> 02:56.738
+Break on fail kept the board as it was: we looked into it right there, found the mistake, and tried the fix.

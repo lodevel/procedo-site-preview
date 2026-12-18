@@ -1,21 +1,17 @@
 'use strict';
 const one = selector => document.querySelector(selector);
-const tour = one('#tour');
-if (tour && tour.showModal) {
+const tour = one('[data-tour-player]');
+if (tour) {
   const film = tour.querySelector('video');
-  one('[data-video]').addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    tour.showModal();
-    film.play().catch(() => {});
-  });
-  tour.addEventListener('close', () => film.pause());
-  tour.addEventListener('click', event => {
-    if (event.target === tour) {
-      const r = tour.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) tour.close();
-    }
-  });
+  const play = tour.querySelector('button');
+  play.hidden = false;
+  function showPlaying() {
+    if (document.activeElement === play) film.focus({preventScroll:true});
+    play.hidden = true;
+  }
+  play.addEventListener('click', () => film.play().catch(() => { play.hidden = false; }));
+  film.addEventListener('playing', showPlaying);
+  film.addEventListener('ended', () => { play.hidden = false; });
 }
 const slider = one('#reading');
 if (slider) {
@@ -67,7 +63,7 @@ if (one('#q')) {
     } else {
       for (const b of buttons) b.setAttribute('aria-pressed',String(group===b.dataset.category));
       for (const a of items) {
-        a.hidden = !(group === 'All' || a.dataset.group===group) || !includes(a.textContent+' '+a.dataset.details);
+        a.hidden = !(group === 'All' || a.dataset.group===group) || !includes(a.querySelector('h2').textContent);
         if (!a.hidden) total++;
       }
     }

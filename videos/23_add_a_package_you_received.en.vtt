@@ -1,0 +1,88 @@
+WEBVTT
+
+00:04.000 --> 00:13.604
+Hi! A colleague sent us three files: a package, an equipment pack on its own, and a bundle. In this video, we add each one to Procedo.
+
+00:13.644 --> 00:19.071
+What we receive goes in through the Library: Packages, then Library.
+
+00:19.111 --> 00:21.449
+Then Package Sources.
+
+00:21.489 --> 00:27.716
+The packages on this PC: what ships with the app, and Local, our own loose items.
+
+00:27.756 --> 00:38.316
+First the package, as a zip: Import archive. Our received files are there: lab_extras 1.0.0, Open.
+
+00:38.356 --> 00:41.360
+Listed, with its version: 1.0.0.
+
+00:41.400 --> 00:49.293
+Beside, what it holds: a report template, lab_summary_report, and a skill for Studio's chat, test_reviewer.
+
+00:49.333 --> 00:57.716
+A week later, version 1.1.0 arrives. Import archive again.
+
+00:57.756 --> 01:04.960
+Same package: Procedo asks before replacing it, and names both versions. Yes.
+
+01:05.000 --> 01:07.093
+Now 1.1.0.
+
+01:07.133 --> 01:14.071
+Then the relay box pack, alone in its zip: relay_pack.
+
+01:14.111 --> 01:21.782
+A single item goes into Local, in its kind's folder: relay_pack is now one of Local's capabilities.
+
+01:21.822 --> 01:27.582
+Import folder does the same, for a folder instead of a zip.
+
+01:27.622 --> 01:31.227
+In the Library, the Report templates tab:
+
+01:31.267 --> 01:37.604
+the package's report is listed, from Lab extras, version 1.1.0.
+
+01:37.644 --> 01:45.316
+Last, the bundle: Install from file, then lab_bench 1.0.0.
+
+01:45.356 --> 01:50.849
+Its integrity checked, it is in our library.
+
+01:50.889 --> 01:53.049
+We select it.
+
+01:53.089 --> 01:58.249
+Its packs: labscpi, the board's controller, and the relay box.
+
+01:58.289 --> 02:06.427
+Import into this project: it replaces the project's bundle, Yes.
+
+02:06.467 --> 02:13.693
+The footer says it: our project now runs on lab_bench 1.0.0, relay box included.
+
+02:13.733 --> 02:22.138
+And the package's report, for our project: Project Configuration, Reports and exports.
+
+02:22.178 --> 02:29.827
+It is offered here, with its version and its package: ready to be set as the project's report.
+
+02:29.930 --> 02:35.534
+In Studio, on the same project: what we received is here too. The Boxes view.
+
+02:35.574 --> 02:44.201
+In Add boxes, the bundle's relay box has its group: Close relay, Open relay, Open all, ready to drag into a test.
+
+02:44.241 --> 02:50.468
+And Lab extras' skill: Skill chat, in the Text view.
+
+02:50.508 --> 02:55.890
+In the Skill list: Test reviewer, labelled with its package, Lab extras.
+
+02:55.930 --> 03:02.468
+Chosen: it reads the open test and lists what a reviewer would ask about.
+
+03:02.508 --> 03:10.823
+A package, a single item, a bundle: each goes in through the Library, and Procedo asks before replacing anything.

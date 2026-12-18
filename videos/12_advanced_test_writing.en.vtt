@@ -1,0 +1,172 @@
+WEBVTT
+
+00:04.000 --> 00:16.049
+Hi! In this video, a few keywords make our tests shorter and smarter: values written once, loops, decisions, and waits that end by themselves.
+
+00:16.089 --> 00:24.160
+Supply regulation is a new test: its instruments are listed, its steps are still empty. We write them in the Text view.
+
+00:24.200 --> 00:26.138
+First, @LET.
+
+00:26.178 --> 00:37.738
+@LET gives a value a name, once, at the top: here imax, the highest current allowed, half an amp. The test uses it twice; to change it, we change this line only.
+
+00:37.778 --> 00:46.338
+Then the supply's current limit, and the electronic load: it draws 0.2 amp from the board's 5 volts.
+
+00:46.378 --> 00:49.093
+Now @FOR, a loop.
+
+00:49.133 --> 01:01.093
+@FOR runs these four steps once for each value of the list: 5, then 12, then 24 volts. $\{{}v} takes the value of the turn, and i counts the turns: 0, 1, 2.
+
+01:01.133 --> 01:09.427
+Each turn keeps its own readings: Vout 0, Vout 1, Vout 2. Three voltages read, and no step copied.
+
+01:09.467 --> 01:13.071
+Still in the loop, @IF: a decision.
+
+01:13.111 --> 01:22.871
+If the input current goes over imax, the supply is switched off, then @ABORT stops the test right there, cleanly. Otherwise these lines are skipped.
+
+01:22.911 --> 01:26.849
+@ENDFOR closes the loop. Then a computed value.
+
+01:26.889 --> 01:34.738
+Ecart is the reading at 24 volts minus the one at 5 volts. It is checked in Expected, like any reading.
+
+01:34.778 --> 01:38.382
+Last, the board's temperature, with @DO.
+
+01:38.422 --> 01:48.760
+@DO repeats its steps while the @WHILE line is true: two readings a second apart, again and again, until they differ by 0.2 degree or less.
+
+01:48.800 --> 01:54.849
+No fixed 30-second wait: the test goes on as soon as the temperature is stable.
+
+01:54.889 --> 01:57.560
+Under Expected, the limits.
+
+01:57.600 --> 02:07.116
+The three outputs within 2 % of 5 volts, the currents under imax, Ecart within 50 millivolts, the temperature under 60 degrees.
+
+02:07.156 --> 02:10.249
+Parse plus Generate makes the test.
+
+02:10.289 --> 02:13.893
+No error: the test is ready for Bench.
+
+02:14.000 --> 02:22.516
+In Bench, we run Supply regulation on board SN-0012.
+
+02:22.556 --> 02:31.760
+Each step of the loop shows its turn, i and v: 5 volts, then 12. Each reading has its own name: Vout 0, Vout 1.
+
+02:31.800 --> 02:42.071
+The third turn, at 24 volts. The current stayed under imax at every turn: step 8 and @ABORT never ran. Then Ecart is computed.
+
+02:42.111 --> 02:56.049
+The temperature loop ran three turns; here are the last two. At the third, 43.3 then 43.4 degrees: stable, so the test went on, after about six seconds instead of thirty.
+
+02:56.089 --> 02:59.582
+Every limit is met: PASS.
+
+02:59.622 --> 03:07.093
+Now board SN-0013: it draws too much current once its input goes over 10 volts.
+
+03:07.133 --> 03:09.182
+We run it again.
+
+03:09.222 --> 03:20.738
+At 12 volts, 0.82 amp: over imax. The @IF is taken: the supply is switched off, and @ABORT stops the test. The 24-volt turn never runs.
+
+03:20.778 --> 03:26.449
+The test is FAIL, and Bench says why: stopped by the procedure, by @ABORT.
+
+03:27.200 --> 03:32.404
+Now four short examples, each a small test. First, @TABLE.
+
+03:32.444 --> 03:39.604
+@TABLE lists the board's microcontroller pins, one row per pin: its name, its mode, its pull.
+
+03:39.644 --> 03:51.138
+One @FOR goes through the rows: row dot pin, row dot mode and row dot pull take the values of each row. One more pin? One more row, and no new step.
+
+03:51.178 --> 03:53.271
+Second, @BREAK.
+
+03:53.311 --> 04:02.249
+The fan's own supply, on channel 2, is raised step by step: 6, 8, 10, 12 volts, and its current is read at each step.
+
+04:02.289 --> 04:09.449
+As soon as the current shows the fan turning, @BREAK leaves the loop: no need to go higher.
+
+04:09.489 --> 04:11.649
+Third, @ALLOC.
+
+04:11.689 --> 04:22.649
+The same loop. @ALLOC reserves the reading numbers 10 to 13 for it, under the name I. Each turn's reading is I plus i: 10, then 11, 12, 13.
+
+04:22.689 --> 04:31.671
+The numbers are known in advance, so Expected can check them: reading 10, at 6 volts, must show the fan still stopped.
+
+04:31.711 --> 04:33.827
+Last, Timestamp.
+
+04:33.867 --> 04:43.427
+Timestamp reads the clock: once just before the fan is switched on, once when its current shows it turning. t is the time between the two.
+
+04:43.467 --> 04:48.293
+In Expected: the fan must turn within 2 seconds.
+
+04:48.333 --> 04:53.049
+These four tests are already generated. Let's run them in Bench.
+
+04:53.130 --> 04:57.734
+In Bench, Pin setup first.
+
+04:57.774 --> 05:10.023
+Bench writes the table out: steps 4 and 5 once per row, each with its pin: PB6, PB7, then PB3. Then the fan turns: 0.213 amp.
+
+05:10.063 --> 05:14.557
+The fan turned with the table's pins: PASS.
+
+05:14.597 --> 05:22.734
+Then Fan start.
+
+05:22.774 --> 05:34.134
+6 volts, 8 volts: the fan does not turn. At 10 volts, 0.183 amp: it turns, and @BREAK stops the loop. 12 volts is never set.
+
+05:34.174 --> 05:39.379
+Now Fan start, numbered readings.
+
+05:39.419 --> 05:43.646
+This one in Run interactively, to see its values.
+
+05:43.686 --> 05:49.357
+Run continuously, and Yes.
+
+05:49.397 --> 06:00.246
+Values: readings 10, 11 and 12, one per turn, and the name I, the block starting at 10. Reading 13 stays free: the loop stopped at 10 volts.
+
+06:00.286 --> 06:08.779
+The steps of each turn are listed, with their turn number. At the third, the fan turned, and the loop stopped.
+
+06:08.819 --> 06:12.023
+Finish & Save saves the result.
+
+06:12.063 --> 06:16.379
+Last, Fan start time.
+
+06:16.419 --> 06:28.868
+The first timestamp, then the fan is switched on, and its current is read again and again: 0.062 amp while it starts, then 0.213: it turns.
+
+06:28.908 --> 06:35.623
+The second timestamp, and t, the time between the two, as Bench measured it: under 2 seconds.
+
+06:35.663 --> 06:38.112
+Within its limit: PASS.
+
+06:38.152 --> 06:49.423
+That's it: values written once, loops, decisions, waits that end by themselves, time measured. Tests stay short, and Bench shows every turn.

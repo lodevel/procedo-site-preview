@@ -1,0 +1,88 @@
+WEBVTT
+
+00:04.000 --> 00:14.627
+Hi! Our documents should carry our own look. In this video, an AI makes our Word export and our report template, then we use them.
+
+00:14.667 --> 00:20.493
+In a terminal, in Procedo's folder, OpenCode, the AI that Procedo uses.
+
+00:20.533 --> 00:32.471
+We ask for a Word export of our procedures with the kit's new-procedure-export skill: our logo, and a title block with title, number, revision, author and date.
+
+00:32.511 --> 00:46.404
+It reads the skill, then the app's own export code and the built-in Word export, its model.
+
+00:46.444 --> 00:52.804
+It writes its package, then a small script that builds the Word template, our logo inside.
+
+00:52.844 --> 01:01.782
+It checks the result with the app's own code, fixing its own check script on the way: twenty checks pass.
+
+01:01.822 --> 01:09.849
+Done: in lab_export, schema.json, the five fields of the title block, and the Word template with the logo.
+
+01:09.889 --> 01:16.049
+Its verdict: PARTIAL. It cannot open Bench, so seeing the export there is our part.
+
+01:16.089 --> 01:27.160
+Then we ask for an HTML report template, with the same logo, from report_keywords: the kit's list of what a report can show.
+
+01:27.200 --> 01:35.604
+It starts from the built-in report, and checks it the same way, with the app's own code.
+
+01:35.644 --> 01:43.449
+To check it, it makes run records the way the app's own tests do.
+
+01:43.489 --> 01:51.538
+It writes the template from the built-in report, then puts our logo inside it: the report file stays whole on its own.
+
+01:51.578 --> 01:58.738
+Done too: the header with the logo, the serial number and the verdict, then each test with its measurements.
+
+01:58.830 --> 02:06.923
+Back in Bench, on our project: Project Configuration, Reports and exports.
+
+02:06.963 --> 02:15.834
+Exports, Add: we choose the Word export's folder, the one with its schema.json.
+
+02:15.874 --> 02:26.612
+It is in the project, with its version. We select it, then Set as default: the star moves to it.
+
+02:26.652 --> 02:31.768
+The same for the report: Report, Add, its folder, then Set as default.
+
+02:31.808 --> 02:40.990
+A template you write yourself, without the AI, is added the same way: a folder with its schema.json and its HTML file.
+
+02:45.497 --> 02:52.634
+Our report, made the default.
+
+02:52.674 --> 02:59.879
+Both carry the star: the project uses them unless we choose another. Apply.
+
+02:59.919 --> 03:04.057
+Now Project, Export Procedures.
+
+03:04.097 --> 03:08.546
+Our format is chosen: it is the project's default.
+
+03:08.586 --> 03:16.790
+On the right, its template as Word draws it: the logo, the title block, and the words between braces that Procedo fills in.
+
+03:16.830 --> 03:22.212
+Its form asks for the title block: title, number, revision, author, date.
+
+03:22.252 --> 03:24.901
+Then Export.
+
+03:24.941 --> 03:31.612
+In Word: our logo, and the title block filled in. Then the procedures, test after test.
+
+03:31.652 --> 03:35.412
+And the report of our board: Generate report.
+
+03:35.452 --> 03:46.368
+It is made with our template: the Demo Lab logo, the serial number, the verdict, then each test with its measurements.
+
+03:46.408 --> 03:55.390
+Our own Word export and our own report: an AI wrote them with the kit, Procedo fills them at every export and every report.

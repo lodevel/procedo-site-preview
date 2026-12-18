@@ -1,0 +1,76 @@
+WEBVTT
+
+00:04.000 --> 00:13.049
+Hi! In this video, we run several tests in a row, with the instruments kept open from one test to the next: a bench session.
+
+00:13.089 --> 00:19.404
+First, without a session: three tests on board SN-0004.
+
+00:19.444 --> 00:28.493
+Each test opens its instruments, resets them, and switches them off at its end.
+
+00:28.533 --> 00:32.093
+Three tests passed. Note the time.
+
+00:32.133 --> 00:36.360
+Now, in Bench, we choose Start Bench Session.
+
+00:36.400 --> 00:43.560
+Every instrument the project's tests use. Ticked under Hold: it stays connected for the whole session.
+
+00:43.600 --> 00:51.649
+Today's tests don't use the microcontroller: we untick it. A test that needs it opens it itself, as before.
+
+00:51.689 --> 00:59.471
+The fan's supply, PSU2, is set by hand: Bench can't switch it off. It will remind us at the end.
+
+00:59.511 --> 01:06.338
+Between tests, the outputs stay as the last test left them: the board stays powered.
+
+01:06.378 --> 01:12.427
+We click Start session: it connects the three instruments and checks who they are.
+
+01:12.467 --> 01:20.516
+The badge says the session is on. Outputs may stay live between tests: treat the bench as powered.
+
+01:20.556 --> 01:24.382
+Next board, SN-0005: the same three tests.
+
+01:24.422 --> 01:32.049
+The instruments are already open: no reconnection, no reset.
+
+01:32.089 --> 01:37.604
+Much faster, and the board stayed powered from one test to the next.
+
+01:37.644 --> 01:46.804
+Is it still powered? In Equipment Self-Test, we ask the supply.
+
+01:46.844 --> 01:53.182
+It still gives 5 V: the board kept its power. Without a session, it would read 0.
+
+01:53.222 --> 01:59.782
+During a session, a line goes through the session's own connection: never a second one beside it.
+
+01:59.822 --> 02:06.582
+Now someone unplugs the scope's cable and plugs it back: its connection is cut.
+
+02:06.622 --> 02:16.316
+Board SN-0006: we run Output ripple, which uses the scope.
+
+02:16.356 --> 02:25.404
+Before each test, the session checks its instruments. The scope did not answer: it reconnected it, and checked it is the same scope.
+
+02:25.444 --> 02:29.182
+Then the test ran as usual.
+
+02:29.222 --> 02:32.760
+At the end of the day: Bench, End Session.
+
+02:32.800 --> 02:42.649
+End Session switches every output off and closes the connections. PSU2 is set by hand: Bench asks us to switch it off ourselves.
+
+02:42.689 --> 02:46.293
+The bench is free: nothing is held any more.
+
+02:46.333 --> 02:54.338
+A bench session: the instruments opened once, the board kept powered between tests, and everything switched off at the end.

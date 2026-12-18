@@ -1,0 +1,67 @@
+WEBVTT
+
+00:04.000 --> 00:08.827
+Hi! In this video, we look at the results of our tests.
+
+00:08.867 --> 00:11.538
+Load regulation has failed.
+
+00:11.578 --> 00:15.116
+We double-click it to see why.
+
+00:15.156 --> 00:19.427
+The Results tab has its runs, and their reports.
+
+00:19.467 --> 00:27.293
+The load reads 4.82 V. But we know why: its cable loses some of the voltage. The board is good.
+
+00:27.333 --> 00:30.560
+So we change FAIL to PASS.
+
+00:30.600 --> 00:34.004
+And we write why.
+
+00:34.044 --> 00:37.116
+We click Save draft.
+
+00:37.156 --> 00:43.160
+The test is now passed. The star shows that the result was changed by hand.
+
+00:43.200 --> 00:47.738
+Later, we get a better cable. We run the test again.
+
+00:47.778 --> 00:56.738
+The previous result is kept in the history: we click Yes.
+
+00:56.778 --> 01:00.493
+This time, it passes. We go back to the tests.
+
+01:00.533 --> 01:04.027
+We double-click the test again.
+
+01:04.067 --> 01:06.782
+And we go to its Results.
+
+01:06.822 --> 01:11.582
+Nothing is lost: both runs are here, with their results.
+
+01:11.622 --> 01:16.782
+The newest one is marked current: it is the one that goes in the report.
+
+01:16.822 --> 01:21.360
+To use another run, we click its three dots.
+
+01:21.400 --> 01:25.849
+Set as current puts this run in the report instead.
+
+01:25.889 --> 01:31.827
+We keep the new one, and we add a comment to it.
+
+01:31.867 --> 01:36.360
+Now we click Generate report.
+
+01:36.400 --> 01:41.604
+The report takes the current run, with its result and our comment.
+
+01:41.644 --> 01:45.427
+In the next video, we finish this report.

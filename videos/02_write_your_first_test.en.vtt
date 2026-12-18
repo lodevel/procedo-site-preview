@@ -1,0 +1,142 @@
+WEBVTT
+
+00:04.000 --> 00:09.271
+Hi! In this video, we write our first test from start to finish.
+
+00:09.311 --> 00:16.627
+Here is our demo project. It has no test yet, and Bench tells us where to write one: in Procedo Studio.
+
+00:16.730 --> 00:23.890
+This is Procedo Studio, where tests are written. On the left, the list of tests: it is empty for now.
+
+00:23.930 --> 00:26.534
+Let's add one: New test.
+
+00:26.574 --> 00:33.068
+We want to check that the board does not draw too much current. So let's call it supply current.
+
+00:33.108 --> 00:39.268
+A test can be written as text or in Python. We keep text: no programming needed.
+
+00:39.308 --> 00:41.423
+And we create it.
+
+00:41.463 --> 00:46.957
+Here is our test. Before the steps, let's say what it is for. We click Edit.
+
+00:46.997 --> 00:50.934
+A title, so that everyone understands it.
+
+00:50.974 --> 00:57.468
+Now the steps. On the right, you find everything a step can do, sorted by instrument.
+
+00:57.508 --> 01:03.112
+First, the operator must connect the power supply. We double-click Connect.
+
+01:03.152 --> 01:07.268
+But where? The Board netlist tab knows our board.
+
+01:07.308 --> 01:13.468
+It lists every component of the board, and every net, that is every signal.
+
+01:13.508 --> 01:19.779
+We can search for a component. Our supply goes to connector J1, so we type J1.
+
+01:19.819 --> 01:22.823
+We open it to see its pins.
+
+01:22.863 --> 01:27.179
+Pin 2 is the 5 volt input, VIN. We click it.
+
+01:27.219 --> 01:33.668
+And here is its picture, with a red cross on the pin. The operator will see it during the test.
+
+01:33.708 --> 01:41.401
+We can also search for a signal. We open Nets, and type VIN.
+
+01:41.441 --> 01:47.379
+Studio shows every place where this signal goes: J1 pin 2 is one of them.
+
+01:47.419 --> 01:50.912
+So we write what to connect, and where.
+
+01:50.952 --> 02:01.957
+Studio spots every component we write, with or without its pin: during the test, the operator sees where it is on the board. The name in parentheses is only its label.
+
+02:03.263 --> 02:09.046
+Then we power the board. In Power supply, we double-click Set voltage.
+
+02:09.086 --> 02:16.023
+The step is added, and its settings open next to it: which power supply, which channel, and the voltage.
+
+02:16.063 --> 02:19.001
+Our board needs 5 volts.
+
+02:19.041 --> 02:27.868
+You can also drag a box where you want it. We drag Measure current under the last step: the blue line shows where it lands.
+
+02:27.908 --> 02:33.957
+The board needs a moment to start before we measure. We double-click Wait.
+
+02:33.997 --> 02:42.668
+A double-click adds the box after the selected step: here, after Measure current. We want it before, so we drag it up.
+
+02:42.708 --> 02:50.379
+One step is missing: nothing comes out of the power supply until its output is on. It goes after Set voltage.
+
+02:50.419 --> 02:54.468
+So this time, we first select Set voltage.
+
+02:54.508 --> 02:57.712
+Then we double-click Set output.
+
+02:57.752 --> 03:00.246
+It lands right after it.
+
+03:00.286 --> 03:07.112
+Notice the number in braces next to the measurement: it is its name. We use it in a moment.
+
+03:07.152 --> 03:12.357
+Last thing: when does the test pass? That goes in Expected.
+
+03:12.397 --> 03:18.112
+The current must be at most half an amp, so we double-click At most.
+
+03:18.152 --> 03:25.623
+Our measurement is already there. On this line, we replace the limit with 0.5 A: half an amp.
+
+03:25.663 --> 03:30.157
+Studio suggests the unit as we type. Enter accepts it.
+
+03:30.197 --> 03:33.623
+Our test is written. We click Save.
+
+03:33.663 --> 03:40.312
+You can also write a test as text. We click Text: it is the same test, in plain sentences.
+
+03:40.352 --> 03:48.023
+Let's add a safety: the power supply must never give more than 1 amp. We start a new line after step 2.
+
+03:48.063 --> 03:54.557
+We type Set PSU1, our power supply, then a space: Studio lists everything it can set.
+
+03:54.597 --> 03:59.757
+We type the first letters of current, and Enter writes the whole step.
+
+03:59.797 --> 04:04.934
+Tab goes to the next value to fill: here, the current. We type 1 A.
+
+04:04.974 --> 04:13.646
+A second after we stop typing, Studio updates the power supply's line in Equipment by itself. Ctrl+Z would take it back.
+
+04:13.686 --> 04:19.179
+Two steps now have the number 3. Renumber steps puts them in order.
+
+04:19.219 --> 04:29.023
+After a change in the text, click Parse plus Generate. It checks the text, then makes the program that runs the test.
+
+04:29.063 --> 04:31.512
+The test is up to date.
+
+04:31.552 --> 04:38.934
+That's it, you have written your first test! In the next video, we set up the instruments it needs.
