@@ -93,9 +93,12 @@ The measurement gets a verdict, and the result is saved for this board.
 The report keeps the measurements, limits and verdicts
 together with the identity of the board.
 
-00:02:29.200 --> 00:02:36.000
-If a test asks for an oscilloscope screenshot, Procedo automatically
-includes the captured image in the report.
+00:02:29.230 --> 00:02:32.100
+You can link a screenshot to a measurement.
+
+00:02:32.100 --> 00:02:36.000
+Here, the oscilloscope capture appears under
+the ripple reading in the report.
 
 00:02:36.750 --> 00:02:45.850
 Add a review comment and override the verdict when needed. Here, a damaged connector
