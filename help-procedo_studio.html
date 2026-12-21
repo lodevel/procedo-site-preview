@@ -1303,8 +1303,9 @@ written until you save.</p>
 <p>The window is titled <strong>New function, phase or sequence</strong>. Its <strong>Kind</strong> choices read
 <strong>Phase (drives instruments, takes readings)</strong>, <strong>Function (a calculation)</strong> and <strong>Sequence
 (text steps, written like a test)</strong>; the File is <strong>Existing</strong> (a list of the files of
-<code>functions/</code>) or <strong>New</strong> (<code>functions/</code> then the name to type, <code>.py</code> after it). <strong>Create</strong>
-writes the starter; <strong>Cancel</strong> writes nothing.</p>
+<code>functions/</code>) or <strong>New</strong> (<code>functions/</code> then the name to type, <code>.py</code> after it); for a
+<strong>Sequence</strong> it is a <strong>Folder</strong> instead (see <em>Sequences</em> below). <strong>Create</strong> puts the starter in
+the editor, written to the disk when you save; <strong>Cancel</strong> adds nothing.</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/new-phase.webp" alt="The New function, phase or sequence window with Kind Phase: Name Check rail, Function check_rail (Filled from the name. A text test writes: Call board.check_rail(…)), File Existing functions/board.py or New functions/….py, Cancel and Create" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/new-function.webp" alt="The same window with Kind Function: Name ripple_pct, Function ripple_pct, File Existing functions/board.py" /></p>
 <p>Phases run on OpenHTF, which every bundle ships. A file of <code>functions/</code> Studio cannot
@@ -1811,7 +1812,8 @@ own, with the pages <strong>LLM backend</strong>, <strong>Skills</strong>, <stro
 (<strong>Licence</strong> is the same page as in Bench's Settings, see <a href="help-index.html">Getting started</a>); Bench's other
 settings are not there. <strong>Validator</strong> is the project's: <strong>Enable deterministic
 validator</strong>, <strong>Correction attempts</strong> and <strong>Hidden net prefixes</strong>, kept in the project's
-<code>config/config.json</code> (<code>validator_loop</code>); it is greyed while no project is open.</p>
+<code>config/config.json</code> (<code>validator_loop</code> for the first two, <code>net_explorer.hide_prefixes</code> for the
+prefixes); it is greyed while no project is open.</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-file.webp" alt="Studio's File menu, Export open on Procedure to Markdown… and Procedure to Word…; Save reads Save Text in the Text view" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/settings-validator.webp" alt="Studio's Settings on its Validator page (this project): Enable deterministic validator, Correction attempts 3, Hidden net prefixes Net, stored in config/config.json (validator_loop)" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/settings-licence.webp" alt="Studio's Settings on its Licence page: Use, Personal use (free), Change…, Buy me a coffee and Read the licence text…" /></p>

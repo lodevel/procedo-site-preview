@@ -130,7 +130,9 @@ Studio</strong> opens it). Bench checks again when each test starts, from the fi
 a test a scenario or a bench session's queue holds, or one whose files changed after <strong>▶
 Run</strong> was clicked, is not started, and the terminal says <em>&quot;not started: not in sync: open it
 in Studio and use Parse + Generate (or acknowledge the sync).&quot;</em></p>
-<p>A release is in sync by construction (it keeps its own files), so a release always runs.
+<p>A release is in sync by construction (it keeps its own files), so a release always runs: with
+the project's <strong>What Run runs</strong> set to <strong>The latest release</strong>, a test that has a release runs
+it even when its files are not in sync.
 When Run runs each test's latest release (the <em>Runs</em> page), a test not in sync runs its
 latest trusted release instead of its files, as long as it has one: its row says
 <em>runs vN</em>, without the greyed look.</p>
@@ -725,7 +727,7 @@ another board, press F5, open another project, or a new run of the board arrives
 </tr>
 <tr>
 <td><strong>Delete</strong></td>
-<td>Moves the run to the evidence trash, with the reason you type; it can be restored for 90 days (<strong>Reports › Evidence Trash…</strong>). Deleting the current run makes the most recent earlier run current, or leaves the test with no result.</td>
+<td>Moves the run to the evidence trash, with the reason you type; it can be restored for the time the <strong>Delete result</strong> window says (90 days in an evidence folder) from <strong>Reports › Evidence Trash…</strong>. Deleting the current run makes the most recent earlier run current, or leaves the test with no result.</td>
 </tr>
 <tr>
 <td><strong>Mark as not run</strong></td>
