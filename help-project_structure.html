@@ -31,12 +31,14 @@ share that several benches open in place, or on a server (see
 │   │   ├── test.py              ← the text version, compiled to a script
 │   │   └── openhtf/             ← the code version: test.py (an OpenHTF test) + its helpers
 │   └── ...
-├── functions/                   ← Python files the tests share (optional)
+├── functions/                   ← Python files and text sequences the tests share (optional)
 ├── scenarios/
 │   └── full_test.json
 ├── config/
 │   ├── config.json              ← the project's settings and its project id
 │   ├── test_groups.json         ← how the test list is grouped
+│   ├── session_policies.json    ← how a live session holds each test's instruments
+│   ├── section_ownership.json   ← what Studio's AI may rewrite (optional)
 │   ├── project_rules/           ← the project's own rule documents for Procedo Studio
 │   └── templates/
 │       ├── reports/             ← the project's own HTML report packages
@@ -59,7 +61,7 @@ share that several benches open in place, or on a server (see
 </tr>
 <tr>
 <td><code>functions/</code></td>
-<td>Python files shared by the project's tests: a text test's Call steps and a code test's shared phases import them. Every run keeps a copy of them with its results.</td>
+<td>Python files shared by the project's tests: a text test's Call steps and a code test's shared phases import them. Its <code>.md</code> files are text sequences, groups of text steps a text test calls with one line (see <em>Sequences</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic). Every run keeps a copy of them with its results.</td>
 </tr>
 <tr>
 <td><code>scenarios/</code></td>
@@ -71,7 +73,15 @@ share that several benches open in place, or on a server (see
 </tr>
 <tr>
 <td><code>config/test_groups.json</code></td>
-<td>The groups of the test list (see the <em>Test execution and results</em> topic).</td>
+<td>The groups of the test list (see <em>Test groups</em> in the <em>Test execution and results</em> topic).</td>
+</tr>
+<tr>
+<td><code>config/session_policies.json</code></td>
+<td>Each test's instruments' <strong>Connection</strong> policy (see <em>Connection policy</em> in the <a href="help-equipment.html">Equipment and devices</a> topic).</td>
+</tr>
+<tr>
+<td><code>config/section_ownership.json</code></td>
+<td>Which sections of a text test Procedo Studio's AI may rewrite (see <em>section_ownership.json</em> in the <a href="help-config_structure.html">Configuration system</a> topic).</td>
 </tr>
 <tr>
 <td><code>config/project_rules/</code></td>
@@ -79,7 +89,7 @@ share that several benches open in place, or on a server (see
 </tr>
 <tr>
 <td><code>config/templates/</code></td>
-<td>Report and export packages of this project only (<strong>Project Configuration… › Reports and exports</strong>).</td>
+<td>Report and export packages and report tools of this project only (<strong>Project Configuration… › Reports and exports</strong>).</td>
 </tr>
 <tr>
 <td><code>bundle/</code></td>
@@ -110,11 +120,48 @@ an OpenHTF test, with its helper files). Bench runs either one, and Procedo Stud
 and edits either one (see the <a href="help-procedo_studio.html">Procedo Studio</a> topic). <code>test.json</code> says which one runs:</p>
 <pre><code class="language-json">{&quot;active&quot;: &quot;code&quot;, &quot;test_id&quot;: &quot;3f9c2a1e-7b4d-4e8a-9c61-2d5b8e0f4a17&quot;}
 </code></pre>
-<p>Procedo Studio's <strong>Text | Code</strong> switch writes it; nothing is converted, and the other
-version is kept as it is. Without <code>test.json</code>, a test with <code>procedure_text.md</code> runs its
-text, else one with <code>openhtf/test.py</code> runs its code. A <code>test.json</code> that cannot be read,
-or names neither, makes the test a code test. Bench shows the active version as a
-<strong>TXT</strong> or <strong>HTF</strong> pill. Nothing reads or writes the inactive version.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active</code></td>
+<td>text</td>
+<td><code>text</code> or <code>code</code></td>
+<td>Which version runs.</td>
+</tr>
+<tr>
+<td><code>test_id</code></td>
+<td>text</td>
+<td>a UUID in lower case, given by the apps</td>
+<td>The test's own id (see below). A value that is not a lower-case UUID is left as it is and gives the test no id: remove the line and open the project again to get one.</td>
+</tr>
+<tr>
+<td><code>in_sync</code></td>
+<td>object</td>
+<td>written by Procedo Studio; none until the test is first declared in sync</td>
+<td>The test declared in sync: the hash of each file a run uses (<code>procedure_text.md</code>, <code>procedure.json</code>, <code>test.py</code>, a code test's <code>openhtf/</code> files, the <code>functions/</code> files they use), by its name, as they were when the author said they agree. Bench runs the test's files only while they still match (see <em>A test not in sync</em> in the <em>Test Execution</em> topic). Never edit it by hand: Studio writes it.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>in_sync</code> looks like <code>{&quot;procedure_text.md&quot;: &quot;…&quot;, &quot;procedure.json&quot;: &quot;…&quot;, &quot;test.py&quot;: &quot;…&quot;, &quot;functions/power.py&quot;: &quot;…&quot;}</code>. The test's name is left out of each hash, so a renamed or
+duplicated test keeps it; a text file (<code>.md</code>, <code>.json</code>, <code>.py</code>…) is hashed as Studio reads it,
+without a byte-order mark and with its line endings as one, so a copy whose line endings
+changed stays in sync. <code>equipment.json</code> is not in it (the shared instrument settings, not
+what the text, the JSON and the code say), nor a file that never travels with the project
+(a <code>.bak</code> left in <code>openhtf/</code>, for example).</p>
+<p>Procedo Studio's <strong>Text | Code</strong> switch writes <code>active</code>; nothing is converted, and the other
+version is kept as it is. Without <code>test.json</code>, a test with <code>openhtf/test.py</code> and no
+<code>procedure_text.md</code> runs its code, any other its text. A <code>test.json</code> that cannot be read
+(not JSON, not UTF-8; a byte-order mark at its start is fine), or whose <code>active</code> is
+missing or another value, makes the test a code test, never its text run by mistake. Bench shows the active version as a <strong>TXT</strong> or <strong>HTF</strong> pill. Nothing reads
+or writes the inactive version.</p>
 <p><code>test_id</code> is the test's own id. Procedo Studio and Bench give it when the test is made, and
 when its project is opened if the test has none; a rename keeps it. Do not change it or copy
 it to another test by hand. Each run records it (<code>metadata.procedo.test_id</code> in its
@@ -132,7 +179,8 @@ fix it, delete the copy, or give it a new id: remove its <code>&quot;test_id&quo
 open the project again.</p>
 <p>A folder of <code>tests/</code> whose name starts with a dot is not a test: Bench and Procedo Studio do
 not list it, and a server project's sync does not send it. Procedo Studio copies a test into
-a hidden <code>.&lt;name&gt;.copying</code> folder before it gets its name, and sets a test it deletes aside as
+a hidden <code>.&lt;name&gt;.copying</code> folder before it gets its name, writes a new test into a hidden
+<code>.&lt;name&gt;.new-…</code> folder before it gets its name, and sets a test it deletes aside as
 <code>.&lt;name&gt;.deleting</code>. A test's name cannot start with a dot.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -148,7 +196,7 @@ a hidden <code>.&lt;name&gt;.copying</code> folder before it gets its name, and 
 </tr>
 <tr>
 <td><code>procedure.json</code></td>
-<td>The text compiled into a structured form. Written by Procedo Studio; do not edit it by hand. Its exact form is set by the rules of the project's bundle.</td>
+<td>The text compiled into a structured form. Written by Procedo Studio from the text: edit the text, not this file (a hand edit is replaced at the next Parse + Generate). Its exact form is set by the rules of the project's bundle: see <a href="#the-shape-of-procedurejson">The shape of procedure.json</a>.</td>
 </tr>
 <tr>
 <td><code>equipment.json</code></td>
@@ -171,10 +219,120 @@ a hidden <code>.&lt;name&gt;.copying</code> folder before it gets its name, and 
 <p>The instrument addresses a test uses on this PC are not written into its files: see
 <a href="#the-projects-per-pc-folder">The project's per-PC folder</a> and the <a href="help-equipment.html">Equipment and devices</a>
 topic.</p>
+<h3 id="the-header-and-meta-of-procedure_textmd">The header and Meta of procedure_text.md</h3>
+<p>A text procedure starts with its id, then optional <code>## Title</code> and <code>## Description</code>, then
+<code>## Meta</code>, <code>## Equipment</code>, <code>## Steps</code> and <code>## Expected</code>:</p>
+<pre><code># PSU-rail-check
+## Title
+Power supply rail check
+## Description
+Checks the 28 V input of the Demo Board.
+## Meta
+format_version: 2.0.1
+board: AX-2210
+rules_pack: rules_packager_base@4.5.0
+requirement: VOUT delivers 28 V under a 2 A load.
+authored_by: J. Smith
+authored_date: 2026-12-18
+</code></pre>
+<ul>
+<li><strong>The id</strong> (<code># &lt;id&gt;</code>, line 1): a letter (upper or lower case), then letters, digits, <code>_</code> or
+<code>-</code>, at most 64 characters.</li>
+<li><strong><code>## Title</code></strong>: one line (a second line is ignored, with a warning). <strong><code>## Description</code></strong>:
+any number of lines and paragraphs. Neither takes a tab or a control character.</li>
+<li><strong><code>## Meta</code></strong>: one <code>key: value</code> per line (a colon and one space), values as plain text. A
+key written twice is an error.</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Values</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format_version</code></td>
+<td>yes</td>
+<td>text: <code>2.0.1</code></td>
+<td>The text format: <code>2.0.1</code> for this grammar. Studio writes it when it is missing and keeps any other value as written; no check compares it.</td>
+</tr>
+<tr>
+<td><code>rules_pack</code></td>
+<td>yes</td>
+<td><code>rules_packager_base@&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;</code></td>
+<td>The engine's version the test was written for; Studio sets it to the bundle's engine when it brings <code>## Meta</code> in step and at <em>Save</em> (<code>rules_packager_base@4.5.0</code> in the example).</td>
+</tr>
+<tr>
+<td><em>a capability's pin</em></td>
+<td>when the test declares one of its equipment types</td>
+<td><code>&lt;name&gt;@&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;</code></td>
+<td>One line per capability whose instruments <code>## Equipment</code> declares; its key is named in that capability's rule document. Studio adds it.</td>
+</tr>
+<tr>
+<td><code>board</code></td>
+<td>no</td>
+<td>text, not empty</td>
+<td>The part number the test is for. Without it, the test is for every part number of its project.</td>
+</tr>
+<tr>
+<td><code>requirement</code></td>
+<td>no</td>
+<td>text, up to 1000 characters</td>
+<td>What the test proves, or a reference to the requirement.</td>
+</tr>
+<tr>
+<td><code>authored_by</code></td>
+<td>no</td>
+<td>text, up to 200 characters</td>
+<td>Who wrote the test.</td>
+</tr>
+<tr>
+<td><code>authored_date</code></td>
+<td>no</td>
+<td>text</td>
+<td>When it was written, as you write it.</td>
+</tr>
+<tr>
+<td><em>any other key</em></td>
+<td>no</td>
+<td>text</td>
+<td>Kept as written (a bench's own note, such as <code>lab_id</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>A bundle's or the project's <code>section_ownership.json</code> can require more <code>## Meta</code> keys (see
+<em>section_ownership.json</em> in the <a href="help-config_structure.html">Configuration system</a> topic). The rest of the text,
+<code>## Equipment</code>, <code>## Steps</code> and <code>## Expected</code>, follows the rule documents of the project's
+bundle: <code>bundle/rules/*_Canonical_Text_Procedure_v2.md</code> for the engine's own lines, then one
+document per capability (the same documents Studio's AI reads).</p>
+<h3 id="the-shape-of-procedurejson">The shape of procedure.json</h3>
+<p><code>procedure.json</code> is checked against the JSON Schema of the project's bundle,
+<code>&lt;project&gt;/bundle/rules/procedure_v2.schema.json</code>: the engine's schema with every capability
+of the bundle added (their equipment types, steps and <code>## Meta</code> pins). That file is the
+list of what <code>procedure.json</code> may hold for this project; open it to check a file you write or
+edit by hand (any JSON Schema tool reads it). It changes with the bundle. A smallest one:</p>
+<pre><code class="language-json">{
+    &quot;format_version&quot;: &quot;2.0.1&quot;,
+    &quot;id&quot;: &quot;PSU-rail-check&quot;,
+    &quot;description&quot;: &quot;&quot;,
+    &quot;meta&quot;: {&quot;format_version&quot;: &quot;2.0.1&quot;, &quot;rules_pack&quot;: &quot;rules_packager_base@4.5.0&quot;},
+    &quot;equipment&quot;: [],
+    &quot;steps&quot;: [],
+    &quot;expected&quot;: []
+}
+</code></pre>
+<p>One thing the file does not say: inside a <code>@FOR</code>, <code>@LET</code> or <code>@TABLE</code> macro, a field of a
+capability's step may hold a <code>${name}</code> substitution (for example a channel written <code>${ch}</code>) in
+place of the value the file asks for; the engine's own check takes it, and the value it stands
+for is checked when the macro is expanded. The rule: <em><code>${...}</code> substitution</em> in the bundle's
+<code>*_Canonical_Text_Procedure_v2.md</code>.</p>
 <hr />
 <h2 id="scenarios">Scenarios</h2>
 <p>A scenario is a saved selection of tests to run together, one file per scenario in
-<code>scenarios/</code>:</p>
+<code>scenarios/</code>, <code>scenarios/&lt;name&gt;.json</code>:</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;full_test&quot;,
   &quot;tests&quot;: [
@@ -187,18 +345,24 @@ topic.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Field</th>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>name</code></td>
-<td>Scenario display name</td>
+<td>text</td>
+<td>the name typed when it was saved</td>
+<td>The scenario's name as typed. The project's scenario list shows the file's name instead (<code>&lt;name&gt;.json</code>, each character but letters, digits, <code>_</code> and <code>-</code> saved as <code>_</code>); <em>Load Scenario from File…</em> shows this name (else the file's).</td>
 </tr>
 <tr>
 <td><code>tests</code></td>
-<td>Ordered list of test folder names to include</td>
+<td>list of texts</td>
+<td><code>[]</code></td>
+<td>The test folder names to select, in order. A name no test of the project has is skipped, with a warning.</td>
 </tr>
 </tbody>
 </table></div>
@@ -700,6 +864,12 @@ running);</li>
 after a confirmation that says what would be lost. The server is not touched. This is
 the way out for a project that was renamed or moved on the server.</li>
 </ul>
+<p>While another sync of the project is still running, these actions (and <strong>Delete on the
+server</strong> / <strong>Restore them here</strong> for missing files) say <em>Another sync of this project is still
+running. Try again when it ends.</em> and do nothing. <strong>Push now</strong> while a pull is owed says to use
+<strong>Refresh from server</strong> first.</p>
+<p>When no sign-in for the project's server is stored on this PC, the pull says so and asks
+<em>Open Settings to store it now?</em>: <strong>Yes</strong> opens <strong>File › Settings… › Server</strong>.</p>
 <p><strong>Project › Refresh</strong> (F5) reads the project again from the folder on this PC (tests,
 scenarios, equipment configuration). It does not contact the server; use
 <strong>Refresh from server</strong> for that.</p>
@@ -765,7 +935,8 @@ everything the Report Browser and Search show: runs with their pictures and file
 overrides, boards' lots and fields, reports (their records, and their pages when there are
 any), exports, drafts and the Evidence Trash, and the library report templates those reports
 name, at their exact version. Unticked, it holds the project only (tests, functions, scenarios,
-configuration, report templates, the bundle, releases); the results line stays shown, struck
+configuration, report templates, the bundle, releases, the project's own skills and
+wizards in <code>authoring_skills/</code> and <code>authoring_wizards/</code>); the results line stays shown, struck
 through, so it is clear what is left out.</li>
 <li><strong>Save as</strong>: the zip, <code>&lt;project name&gt;_&lt;date&gt;.zip</code> in your Documents folder to start with
 (no space in it: <code>Demo Board</code> is offered as <code>Demo_Board_2026-12-09.zip</code>);

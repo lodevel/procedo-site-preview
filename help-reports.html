@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-results-and-reports-are-kept">Where results and reports are kept</a><a href="#generate-report">Generate Report</a><a href="#view-reports">View Reports</a><a href="#search-results">Search Results</a><a href="#waiting-uploads">Waiting Uploads</a><a href="#evidence-trash">Evidence Trash</a><a href="#choosing-the-report-template">Choosing the report template</a><a href="#what-the-report-shows">What the report shows</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-results-and-reports-are-kept">Where results and reports are kept</a><a href="#generate-report">Generate Report</a><a href="#view-reports">View Reports</a><a href="#export-a-report">Export a report</a><a href="#search-results">Search Results</a><a href="#waiting-uploads">Waiting Uploads</a><a href="#evidence-trash">Evidence Trash</a><a href="#choosing-the-presentation-template">Choosing the presentation template</a><a href="#what-the-report-shows">What the report shows</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Reports and evidence</h1><p>This page covers generating HTML test reports, browsing them, searching results
 across projects, and the uploads that wait on this PC before they reach the
 evidence folder.</p>
@@ -62,6 +62,7 @@ evidence folder (see <a href="#waiting-uploads">Waiting Uploads</a>).</p>
 page when there is one, with the runs still waiting on this PC (see the <a href="help-project_structure.html">Project structure</a>
 topic, <em>Export Project to Zip</em>).</p>
 <h2 id="generate-report">Generate Report</h2>
+<p>The video tutorial <em>Generate a report</em> shows this window.</p>
 <p><strong>Reports › Generate Report…</strong> (or the <strong>Generate report</strong> button in the header)
 opens the <em>Generate Report</em> window for the <strong>checked</strong> tests; when no test is
 checked, for the highlighted test (the one <strong>Run interactively</strong> runs), so a test
@@ -129,12 +130,12 @@ it is read ahead again.</p>
 </tr>
 <tr>
 <td><strong>Template</strong></td>
-<td><strong>Browse…</strong> picks another <code>.html</code> template for this report only; <strong>Clear</strong> goes back to the project's template</td>
+<td><strong>Browse…</strong> picks another <code>.html</code> template for this report only; <strong>Clear</strong> goes back to the presentation template</td>
 </tr>
 </tbody>
 </table></div>
 <p>The template picked with <strong>Browse…</strong> is used for the generated report; the
-preview always uses the project's report template.</p>
+preview always uses the presentation template (see <em>Choosing the presentation template</em>).</p>
 <h3 id="comments-and-verdict-overrides">Comments and verdict overrides</h3>
 <p>The preview is editable: &quot;Click a value or a comment in the preview to correct
 it; the draft is kept with the run.&quot;</p>
@@ -251,6 +252,10 @@ waiting to be uploaded is listed as &quot;(pending upload)&quot; and opens from 
 <td>Saves the selected report's page where you choose, its pictures inside: one file to keep or to send. The report itself stays where it is</td>
 </tr>
 <tr>
+<td><strong>Export report…</strong></td>
+<td>Writes the selected report in a format you choose: an HTML template's page, or a report tool's file such as a PDF (see <em>Export a report</em>). Greyed when <strong>Save a copy…</strong> is</td>
+</tr>
+<tr>
 <td><strong>Delete</strong></td>
 <td>Moves the selected report (its data and its page) to the evidence trash, with the reason you type (greyed for a report not uploaded yet; greyed on a web server without a trash to put it in, its tooltip saying &quot;This server does not offer deleting results.&quot;)</td>
 </tr>
@@ -269,8 +274,11 @@ evidence folder is greyed, with the reason in its tooltip. A failed load offers
 operator as recorded and as the page names them, board, serial, part number, revision,
 lot, work order and fields, overall verdict), the test data with the run each test's
 results come from, how the tests are grouped, the comments and verdict overrides with
-who set each, the terminal output, and the template the page was drawn with (its name
-and exact version). It names no folder of the PC that made it. The <code>.html</code> page is
+who set each, the terminal output, and the template the page was drawn with: its name,
+exact version and where it came from (<code>&quot;template&quot;: {&quot;package_id&quot;: &quot;builtin_html_report&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;title&quot;: &quot;HTML report&quot;, &quot;source&quot;: &quot;procedo&quot;}</code>; <code>source</code> is <code>project</code>
+for the project's own template, else the id of the package holding it, <code>procedo</code> for the
+built-in one; a template file of no package has its title alone). It names no folder of the
+PC that made it. The <code>.html</code> page is
 drawn from that data alone: an export of it. The generation time is recorded in UTC,
 as a run's time is (<code>&quot;generated&quot;: &quot;2026-09-20T23:30:00Z&quot;</code>), so every evidence storage
 holds and searches the same moment; the Report Browser and Search Results show it in
@@ -284,10 +292,16 @@ When you open a report whose page is not there (the preview, <strong>Open in bro
 <em>Search Results</em>), Bench draws the page again from its data, once per session; the
 results are the report's own:</p>
 <ul>
-<li><strong>With its own template</strong> (the same name and version, found on this PC or in the
-library on your server; taken from the server for this session only, so the templates
-your projects use never change): a grey line over the preview says &quot;Drawn again from
-the report's data, with its own template (Standard report 1.2).&quot;</li>
+<li><strong>With its own template</strong> (the same name and version from the same place, its
+<code>source</code>: found on this PC or among the templates a project zip brought with it): a
+grey line over the preview says &quot;Drawn again from the report's data, with its own
+template (Standard report 1.2).&quot; A template of the same name and version from elsewhere
+(the project's own copy of the built-in one, say) is not its own.</li>
+<li><strong>With the library's copy</strong> (its own is not on this PC, and the library on your server
+holds that name and version: the library keeps one copy of each, whichever package
+sent it): taken from the server for this session only, so the templates your projects
+use never change. The grey line says &quot;Drawn again from the report's data, with the
+server library's copy of its template (Standard report 1.2).&quot;</li>
 <li><strong>When its template is no longer here</strong> (another version of it does not count), the
 project's current template draws it (in <em>Search Results</em>, for a project that is not
 open: this app's template). An amber line over the preview says &quot;⚠ Its template,
@@ -303,6 +317,94 @@ its file name; one that is not in its run shows &quot;File missing: … (not fou
 </ul>
 <p><em>Search Results</em> says the same, in the same line, on its status line when it opens such
 a report.</p>
+<p>Every report format reads the same data: see <em>Export a report</em>.</p>
+<h2 id="export-a-report">Export a report</h2>
+<p>The video tutorial <em>Export a report, and your own report tool</em> shows it, with the AI kit's PDF
+summary tool.</p>
+<p><strong>Export report…</strong> (in the <em>Report Browser</em>, or on a row of <em>Search Results</em>) writes a
+report already issued in another format: its results, comments and verdicts as they were
+issued, nothing run again. The report itself is not changed.</p>
+<p>When no format is installed at all (the built-in <em>Procedo</em> package switched off, nothing
+else installed), a box says &quot;No report format is installed. Switch Procedo on in Packages,
+or install one from Packages › Library…&quot;.</p>
+<p>The <em>Export report</em> window names the report and its board, then:</p>
+<ul>
+<li><strong>Format</strong>: every HTML template and every report tool this PC sees (the built-in ones,
+the packages' and Local's, the open project's own), in one list by title. Each line says
+its version, where it comes from and its kind: <code>HTML report — v1.0.0  [Procedo] · HTML</code>,
+<code>PDF summary — v1.0.0  [Local] · tool</code>. Under the list, what the format makes and the
+file it writes (&quot;Writes a .pdf file.&quot;, &quot;Writes a .html page, its pictures inside.&quot;).
+The format you used last on this PC is selected, as long as it is the same one: of the
+same kind, from the same place, with the same id, at the same version.</li>
+<li><strong>Arguments</strong> (a tool only): what the tool asks for, as its author declared it: a text
+box (Enter starts a new line), a number, a list to choose from, a tick box, or a file
+with <strong>Browse…</strong> and <strong>Clear</strong>. A red <code>*</code> marks what must be filled in: <strong>Export</strong> stays
+greyed until it is, its tooltip saying what is missing (&quot;Fill in Title first.&quot;). A muted
+line under a field is the author's help. The values you gave a tool last come back, each
+checked against what the tool asks for now (a value that no longer fits, or a file that
+is gone, goes back to the tool's default). A number is kept exactly as written, however
+large. Switching formats keeps what you typed while the window is open.</li>
+<li><strong>Save as</strong>: the file to write, with <strong>Browse…</strong>. It starts in the folder that format
+saved into last, else your <em>Documents</em> folder, named after the report. Switching formats
+keeps its folder and name and changes only the extension (a name you gave another ending,
+<code>board.custom</code>, is kept as you typed it). A file already there is asked
+about once (&quot;Replace r.html?&quot;, No by default), also when the window comes back; a file
+chosen with <strong>Browse…</strong> is not asked about again, the save dialog having asked.</li>
+</ul>
+<p>What you chose (the format, its folder, a tool's values) is remembered once the export
+starts: after the trust question for a tool. <strong>Cancel</strong> anywhere, or an export that cannot
+start, changes nothing.</p>
+<p>For a tool, the line at the bottom says &quot;Runs as a separate program: Stop ends it.&quot;</p>
+<p><strong>An HTML template</strong> is drawn by Procedo from the report's data, exactly as a page drawn
+again (see <em>A report is its data</em>), its pictures inside: no program runs, nothing is
+asked. Any HTML template can be chosen, the presentation template or another one. The page
+is then saved behind a wait with <strong>Stop</strong>, as a tool's file is: a slow share takes the time
+it takes, and after <strong>Stop</strong> the file at <em>Save as</em> is never replaced.</p>
+<p><strong>A report tool</strong> is a program a package brings (the <a href="help-report_tools.html">Report tools</a> topic says how to write
+one):</p>
+<ul>
+<li><strong>Asked once.</strong> The first time it runs on this PC, <strong>Run a program from a package?</strong>
+names it, its version and where it comes from, and shows the exact command, your
+arguments in it: all of it read from the copy that runs. If that copy now writes another
+type of file than the one listed (its folder changed meanwhile), <em>Save as</em> takes its
+extension (unless you gave it another ending); a file already there under that name is not replaced: a box asks you to choose
+<em>Save as</em> again. <strong>Cancel</strong> runs nothing and brings the <em>Export report</em> window back as you
+filled it. Your yes is kept for exactly that version and those files (<em>Programs a package
+runs</em> in the <em>Packages</em> topic); a built-in tool is never asked about.</li>
+<li><strong>What it gets.</strong> A copy of the report's data (its <code>.json</code>) and of its pictures, in a work
+folder of its own, never the report itself. It runs from a copy of its package in that
+work folder, which is deleted after the run, however the run ends.</li>
+<li><strong>While it runs</strong>, a wait counts the time and has <strong>Stop</strong>. There is no time limit.
+<strong>Stop</strong> ends the tool and every program it started: the line says &quot;Stopped: nothing was
+saved.&quot;, and a file already at <em>Save as</em> stays as it was. A program Windows starts on the
+tool's behalf (Word through COM) is not one it started: Stop may leave it running.
+Closing the window the export came from ends the tool too, and nothing is said.</li>
+</ul>
+<p>What came of it is said on the line beside the buttons (<em>Report Browser</em>) or the status
+line (<em>Search Results</em>):</p>
+<ul>
+<li><strong>Saved</strong>: &quot;Saved r.pdf in Documents. Show in folder&quot; (pointing at it shows the whole
+path; <strong>Show in folder</strong> opens its folder with the file selected). The file opens at
+once when it is a document: <code>.pdf</code>, <code>.csv</code>, <code>.xlsx</code>, <code>.xls</code>, <code>.docx</code>, <code>.odt</code>, <code>.ods</code>,
+<code>.txt</code>, <code>.html</code>, <code>.htm</code>, <code>.md</code>, <code>.json</code>, <code>.xml</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code> or <code>.svg</code>. Any
+other file is saved and not opened: on Windows, opening it could run it.</li>
+<li><strong>The tool failed</strong>: a box says &quot;PDF summary failed (exit code 1). Nothing was saved.&quot;
+with the last 30 lines it wrote, and &quot;The file at Save as, if there was one, is
+unchanged.&quot;; <strong>Copy</strong> copies it all. The line says the same in red.</li>
+<li><strong>It ended without writing a file</strong>: &quot;PDF summary ended without writing a file. Nothing
+was saved.&quot;, with its last lines.</li>
+<li><strong>The file could not be saved</strong> (the folder is locked, the disk is full): a box says
+&quot;The file could not be saved to …: … Nothing was replaced.&quot;</li>
+<li><strong>A place it may not go</strong> (<em>Save as</em> inside the evidence) or <strong>an HTML template that
+cannot draw this report</strong> (&quot;Lab report cannot draw this report: …&quot;): a box says so,
+nothing is written, and the <em>Export report</em> window comes back as you filled it.</li>
+</ul>
+<p>A file already at <em>Save as</em> is replaced only by a whole new file, never left half-written.</p>
+<p><strong>From Search Results</strong>, the formats listed are the ones this PC sees, plus the open
+project's own when the row is of the open project. A row of another project lists the
+others only (this PC knows where that project's evidence is, not its folder), and the
+window says why: &quot;Formats kept in project PSU-Board-AX2210 are not listed: it is not open
+on this PC.&quot; Open that project to use them.</p>
 <h2 id="search-results">Search Results</h2>
 <p><strong>Reports › Search Results…</strong> opens <em>Search results</em>, a search over the results
 and reports of <strong>every project this PC has opened, wherever its evidence is
@@ -400,9 +502,12 @@ The list appears once every project has answered. Each row is a report or a run:
 <strong>Project</strong>, <strong>Board</strong>, <strong>Test</strong>, <strong>Kind</strong> (report or run), <strong>Name / Run</strong>,
 <strong>Ended</strong> (in this PC's local time), <strong>Verdict</strong>, <strong>Machine</strong> (the PC that
 made it). Pointing at a <strong>Project</strong> cell shows where it is kept: its folder or its
-server. Rows are the newest first.</p>
+server. Rows are the newest first. A report appears once per test it covers, each row
+naming one of them in <strong>Test</strong>, so a search by test finds it: a report of four tests is
+four rows.</p>
 <p>The line under the table counts the results and the projects searched (and how
-many could not be reached), and how many projects a measurement left out. <strong>At most the newest 500 rows are shown</strong>, whichever storages they come from:
+many could not be reached), and how many projects a measurement left out, then &quot;double-click
+opens the report, right-click a row for its menu&quot;. <strong>At most the newest 500 rows are shown</strong>, whichever storages they come from:
 when there are more, the line says &quot;Showing the newest 500 — narrow the search to
 see the rest&quot;.</p>
 <p><strong>A server that does not answer</strong> (within 30 s) or refuses: the other projects'
@@ -417,6 +522,9 @@ copy that no longer matches the server is fetched again whole.</p>
 <p><strong>Double-click</strong> a row: a report opens in your browser, a run opens its folder. A
 row from a server is first fetched to this PC (<em>Opening…</em>): that run or report
 only. A row deleted or moved meanwhile says &quot;Not found: …&quot;.
+<strong>Right-click</strong> a row for its menu: <strong>Open</strong> (as a double-click) and <strong>Export report…</strong>
+(see <em>Export a report</em>), greyed on a run, its tooltip saying &quot;Only a report can be
+exported, not a run.&quot;
 The search reads what has reached the evidence storage; results still waiting on
 this PC to be uploaded are not found. The Part number, Board and Test you last
 searched for are remembered; Operator, Bench and Measurement are forgotten when
@@ -618,19 +726,45 @@ default, stops; <strong>Move anyway</strong> (<strong>Copy anyway</strong> for a
 nothing more is asked.</p>
 <p>Opening the window removes what is older than 90 days. Evidence kept in a database
 cannot be deleted from the app yet, so it has no Evidence Trash.</p>
-<h2 id="choosing-the-report-template">Choosing the report template</h2>
-<p>Report templates ship inside <strong>HTML report packages</strong>. The template used is, in
-order:</p>
+<h2 id="choosing-the-presentation-template">Choosing the presentation template</h2>
+<p>The <strong>presentation template</strong> is the HTML template the <em>Generate Report</em> preview draws:
+the one you type comments and changed verdicts into, and the one the page kept with the
+report is drawn with. Report templates ship inside <strong>HTML report packages</strong>. The template
+used is, in order:</p>
 <ol>
 <li><strong>For one report</strong>: the one picked with <em>Template › Browse…</em> in the Generate
-Report window.</li>
-<li><strong>The project's report template</strong>: chosen on the <em>Reports and exports</em> page of
-<strong>Project › Project Configuration…</strong>: select a package in the <strong>Report</strong> card
-and click <strong>Set as default</strong>, then <strong>Apply</strong>. <strong>Add…</strong> copies a package folder into the
-project.</li>
-<li>Otherwise the built-in <em>HTML report</em> package.</li>
+Report window (the preview still shows the presentation template).</li>
+<li><strong>The project's presentation template</strong>: chosen on the <em>Reports and exports</em> page of
+<strong>Project › Project Configuration…</strong>. The <strong>Report</strong> card lists the HTML templates and
+the report tools together, by title (whatever its case), each row ending with its kind (<code>· HTML</code> or
+<code>· tool</code>); the presentation template is bold, with <code>★ presentation</code>. Select an HTML
+template and click <strong>Set as presentation</strong>, then <strong>Apply</strong>. On a report tool the button
+is greyed: &quot;A tool makes another file: the presentation is an HTML template.&quot; <strong>Add…</strong>
+copies an HTML template folder or a report tool folder into the project (its
+<code>schema.json</code> says which), once checked as <code>procedo-kit</code> checks it: one that does not draw
+(its template missing, a tag left open), or a tool whose command cannot be built, is not
+added, and the window <em>Not added</em> says why, file and line. A variable the report does not
+give, or a field of one, is no error (every field is optional: it writes nothing, and a sum,
+a comparison, a loop or a filter on it does not fail). The choice remembers where its template comes from, so a
+project keeping its own copy of the built-in report under the same id can still use the
+built-in one.</li>
+<li>When the presentation template is not there any more (its package switched off, its copy
+removed), another copy of the same template (same id) from another place; else the
+built-in <em>HTML report</em> package; else, when that is switched off too, the first HTML
+template by title (then by id, then by where it comes from).</li>
 </ol>
-<p>How to write a template is described in the <em>HTML report keywords</em> topic.</p>
+<p>A template with no entry markup (see the <em>HTML report keywords</em> topic) can be the
+presentation template too: its preview then offers no comment box.</p>
+<p>Every HTML template in the Report card, the presentation template or not, and every report
+tool there, is also a format <strong>Export report…</strong> can write a report already issued in, in
+<em>Reports › View Reports</em> and in the right-click menu of <em>Reports › Search Results</em> (see <em>Export
+a report</em>).
+Procedo Studio's <em>Project Configuration</em> shows the same card; the note under it says the
+preview and <strong>Export report…</strong> are Procedo Bench's.</p>
+<p>How to write a template, starting from a copy of the built-in one (<em>Copy to Local…</em> in
+<em>Packages › Library…</em>), and how to check it, is described in the <em>HTML report keywords</em> topic;
+how to write a report tool, in the <a href="help-report_tools.html">Report tools</a> topic. The video tutorial <em>Use your own
+document templates</em> adds a report template to a project and sets it as the presentation template.</p>
 <h2 id="what-the-report-shows">What the report shows</h2>
 <p>For each test: its verdict, its <strong>Expected</strong> table, its readings, its evidence,
 the procedure's steps and the instrument log. With the built-in template, also

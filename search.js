@@ -33,6 +33,7 @@ if (one('#q')) {
   const items = [...document.querySelectorAll('[data-group]')];
   const catalog = one('#catalog');
   const docs = window.helpIndex;
+  const said = window.tutorialIndex || {};  // a tutorial's written page and its film's captions
   const params = new URLSearchParams(location.search);
   let group = buttons.find(b => b.dataset.category === params.get('group'))?.dataset.category || 'All';
   query.value = params.get('q') || '';
@@ -63,7 +64,7 @@ if (one('#q')) {
     } else {
       for (const b of buttons) b.setAttribute('aria-pressed',String(group===b.dataset.category));
       for (const a of items) {
-        a.hidden = !(group === 'All' || a.dataset.group===group) || !includes(a.querySelector('h2').textContent);
+        a.hidden = !(group === 'All' || a.dataset.group===group) || !includes(a.querySelector('h2').textContent+' '+(said[a.dataset.tutorial]||''));
         if (!a.hidden) total++;
       }
     }

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programs and DLLs in a test | Procedo</title>
+<meta name="description" content="Call a program or a DLL from a test, through a small Python function.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#step-by-step">Step by step</a><a href="#a-program">A program</a><a href="#a-classic-dll">A classic DLL</a><a href="#a-net-dll">A .NET DLL</a><a href="#the-time-limit-stop-and-a-crash">The time limit, Stop and a crash</a><a href="#when-the-program-or-the-dll-fails">When the program or the DLL fails</a><a href="#keeping-a-file-with-the-result">Keeping a file with the result</a><a href="#common-problems">Common problems</a><a href="#writing-it-with-an-ai">Writing it with an AI</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Programs and DLLs in a test</h1><p>A test can use code written in another language: a <strong>program</strong> (an <code>.exe</code>, or any command, made
+in C, C++, C#, LabVIEW, Rust…), a <strong>classic DLL</strong> (one that exports C functions) or a <strong>.NET DLL</strong>.
+It goes through a small Python function in the project's <code>functions</code> folder, which a <code>Call</code> step
+runs. Procedo gives one ready function for each case: copy it into the project, change the name
+of the program or of the DLL, and write the <code>Call</code> line. Its values become readings, checked by
+<code>## Expected</code> like any other.</p>
+<p>The program or the DLL must be <strong>installed on every bench PC</strong> that runs the test, at the same
+place (a program can also be found by its name on the PC's <code>PATH</code>). Procedo does not carry it
+with the project: install it on each bench as its maker says. Bench reads the <code>PATH</code> when it
+starts: after installing a program while Bench is open, close Bench and start it again.</p>
+<p>The three examples are in the AI kit's <code>examples\external_code\functions</code> folder
+(<code>procedo-kit help</code> prints where the kit's <code>examples</code> folder is; see <a href="help-extending.html">Extending Procedo</a>), and
+whole on this page.</p>
+<h2 id="step-by-step">Step by step</h2>
+<ol>
+<li>
+<p>Copy the example into the project's <code>functions</code> folder: <code>bench_program.py</code> for a program,
+<code>meter_dll.py</code> for a classic DLL, <code>meter_dotnet.py</code> for a .NET DLL. Give it a name of your
+own if you like (<code>fw_check.py</code>): the <code>Call</code> line names the file without <code>.py</code>. In Procedo
+Studio, <em>Workspace → Functions</em> lists its function as a <strong>FUNCTION</strong> card; <strong>✎ Edit</strong> opens it.</p>
+</li>
+<li>
+<p>Change what its top lines name: the program or the DLL, and what the function calls in it
+(the sections below say what to change in each).</p>
+</li>
+<li>
+<p>Write the <code>Call</code> step in the test: <strong>⧉ Copy line</strong> on the card copies it. Put the reading
+numbers and units after <code>as</code>, in the order the function returns its values:</p>
+<pre><code class="language-text">## Steps
+1. Call bench_program.check_board(port=&quot;COM3&quot;) (timeout = 40 s) as {5} V, {6}.
+
+## Expected
+{5} in [3.2, 3.4] V
+{6} = &quot;2.4.1&quot;
+</code></pre>
+</li>
+<li>
+<p>Try it: in <em>Bench › Sandbox…</em>, write the <code>Call</code> line and run it; the Values card shows what
+it returned. Then run the test.</p>
+</li>
+</ol>
+<p>The function's values reach the readings as a function's do (see <em>Functions and phases</em> in the
+<a href="help-procedo_studio.html">Procedo Studio</a> topic): a number, a text, <code>True</code>/<code>False</code>, a list. The unit after <code>as {5}</code> says
+what the number is in; the function's <code>Returns:</code> line, or its return annotation
+(<code>-&gt; Annotated[float, &quot;V&quot;]</code>), says the unit it returns, and Studio warns when the step writes
+another one.</p>
+<h2 id="a-program">A program</h2>
+<pre><code class="language-python">&quot;&quot;&quot;Run a program installed on the bench PC and read what it prints.
+
+Copy this file into the project's functions/ folder, then change PROGRAM and the arguments.
+The program may be written in any language (C, C++, C#, LabVIEW, Rust, ...): it only has to run
+from a command line, print its result and end with exit code 0 when all went well.
+
+A test calls it with:  Call bench_program.check_board(port=&quot;COM3&quot;) as {5} V, {6}.
+&quot;&quot;&quot;
+
+import json
+import os
+import subprocess
+
+from procedo_call import evidence
+
+#: The program: its name when it is on the bench's PATH, else its full path.
+PROGRAM = &quot;boardcheck&quot;
+#: How long it may run, in seconds: less than the Call's time limit (60 s, or the step's timeout).
+TIME_LIMIT_S = 30
+
+
+def check_board(port: str):
+    &quot;&quot;&quot;Supply voltage and firmware version of the board, as the board check program reads them.
+
+    Returns: V, -
+    &quot;&quot;&quot;
+    done = subprocess.run(
+        [PROGRAM, &quot;--port&quot;, port, &quot;--json&quot;],
+        stdin=subprocess.DEVNULL,  # a program that asks a question gets no answer, never waits
+        capture_output=True,
+        text=True,
+        encoding=&quot;utf-8&quot;,
+        errors=&quot;replace&quot;,
+        timeout=TIME_LIMIT_S,
+        creationflags=getattr(subprocess, &quot;CREATE_NO_WINDOW&quot;, 0),  # Windows: no console window
+    )
+    n = 1
+    while os.path.exists(f&quot;check_board_{n}.txt&quot;):  # a file of its own for each Call of the run
+        n += 1
+    kept = f&quot;check_board_{n}.txt&quot;
+    with open(kept, &quot;w&quot;, encoding=&quot;utf-8&quot;) as output:
+        output.write(done.stdout + done.stderr)
+    evidence(kept, &quot;Board check output&quot;)
+    if done.returncode != 0:
+        raise RuntimeError(f&quot;{PROGRAM} failed (exit code {done.returncode}): {done.stderr.strip()}&quot;)
+    result = json.loads(done.stdout)
+    return result[&quot;voltage&quot;], result[&quot;firmware&quot;]
+</code></pre>
+<p>What to change:</p>
+<ul>
+<li><code>PROGRAM</code>: the program's name when the bench's <code>PATH</code> holds its folder (<code>boardcheck</code>), else
+its full path (<code>r&quot;C:\Program Files\Example Maker\boardcheck.exe&quot;</code>, with the <code>r</code> before the
+quotes).</li>
+<li>The list after <code>subprocess.run(</code>: the program's arguments, one text each, in order. A value of
+the <code>Call</code> goes in as a text: <code>str(channel)</code> for a number.</li>
+<li><code>TIME_LIMIT_S</code>: how long the program may run. Keep it under the <code>Call</code>'s own time limit (see
+<em>The time limit, Stop and a crash</em>), so the program's own time-out is the one that says what
+happened.</li>
+<li>The last lines: how the result is read. Here the program prints one line of JSON,
+<code>{&quot;voltage&quot;: 3.31, &quot;firmware&quot;: &quot;2.4.1&quot;}</code>, and the function returns both values. A program
+that prints one number: <code>return float(done.stdout)</code>. A program that prints <code>key=value</code> lines:
+read the line you need from <code>done.stdout.splitlines()</code>.</li>
+</ul>
+<p>The program's printout and its messages are written to a file of their own for each <code>Call</code> of the
+run (<code>check_board_1.txt</code>, <code>check_board_2.txt</code>…), which the test result keeps (see <em>Keeping a
+file with the result</em>). The program gets no keyboard: one that asks a question gets an empty
+answer at once, never waits. An exit code other than 0 makes the function stop
+with an error naming the program, its exit code and its message: the <code>Call</code> fails (see <em>When the
+program or the DLL fails</em>).</p>
+<p>Other kinds of programs:</p>
+<ul>
+<li><strong>A script for another interpreter</strong>: put the interpreter first, then the script, then its
+arguments: <code>[&quot;node&quot;, r&quot;C:\Tools\check.js&quot;, &quot;--port&quot;, port]</code>,
+<code>[&quot;powershell&quot;, &quot;-NoProfile&quot;, &quot;-File&quot;, r&quot;C:\Tools\check.ps1&quot;, port]</code>.</li>
+<li><strong>A batch file</strong> (<code>.bat</code>, <code>.cmd</code>): <code>[&quot;cmd&quot;, &quot;/c&quot;, r&quot;C:\Tools\check.bat&quot;, port]</code>. The command
+prompt reads the arguments a second time: give it plain values only (no <code>&amp;</code>, <code>|</code>, <code>%</code>, <code>^</code> or
+quotes). Prefer the program the batch file starts: a batch file, or a script, that starts
+another program is not stopped by <code>TIME_LIMIT_S</code> on Windows, only by the <code>Call</code>'s own time
+limit.</li>
+<li><strong>A program that writes a file</strong>: give it a file name with no folder (<code>&quot;curve.csv&quot;</code>): it
+lands in the run's folder, where the function reads it and can keep it with <code>evidence</code>.</li>
+<li><strong>A program that gives only its exit code</strong>: return it, <code>return done.returncode</code> (in place
+of raising and reading JSON), and check it: <code>{7} = 0</code> in <code>## Expected</code>. A failure then reads
+<strong>FAIL</strong>.</li>
+</ul>
+<h2 id="a-classic-dll">A classic DLL</h2>
+<pre><code class="language-python">&quot;&quot;&quot;Call a function of a classic DLL installed on the bench PC.
+
+A classic DLL exports C functions, whatever it was written in (C, C++, Delphi, LabVIEW, ...).
+Copy this file into the project's functions/ folder, then change LIBRARY and declare each function
+you call as the DLL's header file (.h) gives it.
+
+A test calls it with:  Call meter_dll.read_voltage(2) as {7} V.
+&quot;&quot;&quot;
+
+import ctypes
+import functools
+from typing import Annotated
+
+#: The DLL, by its full path on the bench.
+LIBRARY = r&quot;C:\Program Files\Example Maker\Meter\meter.dll&quot;
+
+
+@functools.cache
+def _library():
+    &quot;&quot;&quot;The DLL, loaded once per run, its function declared as its header gives it:
+    int meter_read_voltage(int channel, double *volts);   returns 0 when done, else an error code.&quot;&quot;&quot;
+    library = ctypes.CDLL(LIBRARY)
+    library.meter_read_voltage.argtypes = (ctypes.c_int, ctypes.POINTER(ctypes.c_double))
+    library.meter_read_voltage.restype = ctypes.c_int
+    return library
+
+
+def read_voltage(channel: int) -&gt; Annotated[float, &quot;V&quot;]:
+    &quot;&quot;&quot;The voltage of one channel, read by the maker's DLL.&quot;&quot;&quot;
+    volts = ctypes.c_double()
+    status = _library().meter_read_voltage(channel, ctypes.byref(volts))
+    if status != 0:
+        raise RuntimeError(f&quot;meter_read_voltage(channel {channel}) returned error {status}&quot;)
+    return volts.value
+</code></pre>
+<p>What to change:</p>
+<ul>
+<li><code>LIBRARY</code>: the DLL's full path on the bench, with the <code>r</code> before the quotes.</li>
+<li>In <code>_library()</code>, one block of three lines per function the test calls, written from the DLL's
+header file (<code>.h</code>): its name, <code>argtypes</code> (the type of each parameter, in order) and <code>restype</code>
+(the type it returns).</li>
+<li>The functions below it: one per value the test reads, each calling the DLL and returning the
+value. Here the DLL writes the voltage into a variable it is given (<code>double *volts</code>) and
+returns 0, or an error code: any other code makes the function stop with an error.</li>
+</ul>
+<p>The C types and how a function gives them:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>In the header</th>
+<th>In <code>argtypes</code> / <code>restype</code></th>
+<th>Given or read in the function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>long</code>, <code>unsigned int</code></td>
+<td><code>ctypes.c_int</code>, <code>ctypes.c_long</code>, <code>ctypes.c_uint</code></td>
+<td>a Python number</td>
+</tr>
+<tr>
+<td><code>double</code>, <code>float</code></td>
+<td><code>ctypes.c_double</code>, <code>ctypes.c_float</code></td>
+<td>a Python number</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>ctypes.c_bool</code></td>
+<td><code>True</code> / <code>False</code></td>
+</tr>
+<tr>
+<td><code>BOOL</code> (Windows: a 4-byte number)</td>
+<td><code>ctypes.wintypes.BOOL</code></td>
+<td><code>True</code> / <code>False</code>; it returns 0 or 1</td>
+</tr>
+<tr>
+<td><code>const char *</code> (a text in)</td>
+<td><code>ctypes.c_char_p</code></td>
+<td><code>&quot;COM3&quot;.encode()</code></td>
+</tr>
+<tr>
+<td><code>const wchar_t *</code>, <code>LPCWSTR</code> (a text in)</td>
+<td><code>ctypes.c_wchar_p</code></td>
+<td><code>&quot;COM3&quot;</code></td>
+</tr>
+<tr>
+<td><code>char *buffer, int size</code> (a text out)</td>
+<td><code>ctypes.c_char_p, ctypes.c_int</code></td>
+<td><code>buffer = ctypes.create_string_buffer(256)</code>, then <code>buffer.value.decode()</code></td>
+</tr>
+<tr>
+<td><code>wchar_t *buffer, int size</code> (a text out)</td>
+<td><code>ctypes.c_wchar_p, ctypes.c_int</code></td>
+<td><code>buffer = ctypes.create_unicode_buffer(256)</code>, then <code>buffer.value</code></td>
+</tr>
+<tr>
+<td><code>double *</code> (a value out)</td>
+<td><code>ctypes.POINTER(ctypes.c_double)</code></td>
+<td><code>value = ctypes.c_double()</code>, <code>ctypes.byref(value)</code>, then <code>value.value</code></td>
+</tr>
+<tr>
+<td><code>int *</code> (a value out)</td>
+<td><code>ctypes.POINTER(ctypes.c_int)</code></td>
+<td><code>value = ctypes.c_int()</code>, <code>ctypes.byref(value)</code>, then <code>value.value</code></td>
+</tr>
+<tr>
+<td><code>void *</code>, a handle</td>
+<td><code>ctypes.c_void_p</code></td>
+<td>what an earlier call of the DLL returned</td>
+</tr>
+</tbody>
+</table></div>
+<p>Windows headers' own names (<code>DWORD</code>, <code>WORD</code>, <code>HANDLE</code>, <code>LPCSTR</code>…) have their ctypes type of the
+same name in <code>ctypes.wintypes</code>: add <code>import ctypes.wintypes</code> at the top and write
+<code>ctypes.wintypes.DWORD</code>.</p>
+<p>Good to know:</p>
+<ul>
+<li>Procedo runs 64-bit Python: it loads 64-bit DLLs only. A 32-bit DLL stops with
+<code>[WinError 193] %1 is not a valid Win32 application</code>: ask its maker for the 64-bit one.</li>
+<li>The DLLs it needs itself are found in its own folder and in Windows' folders, never through
+the <code>PATH</code>. A maker's kit that installs them in a folder of their own (often its <code>bin</code>) and adds
+that folder to the <code>PATH</code> needs one line in <code>_library()</code>, before <code>ctypes.CDLL</code>:
+<code>os.add_dll_directory(r&quot;C:\Program Files\Example Maker\bin&quot;)</code> (with <code>import os</code> at the top).</li>
+<li>A function written in C++ is found by its name only when the header declares it
+<code>extern &quot;C&quot;</code>.</li>
+<li>The DLL is loaded once per run (<code>functools.cache</code>). A DLL that must be opened and closed (a
+session, a connection) does both in the same function.</li>
+<li>A DLL that crashes ends the worker that runs the function, never the test: the <code>Call</code> fails
+with <em>…ended its worker (exit code …)</em>, and the next <code>Call</code> starts a new worker.</li>
+</ul>
+<h2 id="a-net-dll">A .NET DLL</h2>
+<p>pythonnet, the bridge to .NET, comes in every bundle: nothing to add to the project.
+All the .NET DLLs of a run share one .NET: give every function file of the project that calls
+.NET the same <code>RUNTIME</code>.</p>
+<pre><code class="language-python">&quot;&quot;&quot;Call a method of a .NET DLL installed on the bench PC, through pythonnet (every bundle ships it).
+
+Copy this file into the project's functions/ folder, then change DLL, RUNTIME, the namespace and
+class imported, and the method called.
+
+A test calls it with:  Call meter_dotnet.read_voltage(2) as {8} V.
+&quot;&quot;&quot;
+
+import functools
+from typing import Annotated
+
+import pythonnet
+
+#: The DLL, by its full path on the bench.
+DLL = r&quot;C:\Program Files\Example Maker\MeterNet\MeterNet.dll&quot;
+#: The .NET the DLL was made for: &quot;netfx&quot; (.NET Framework 4, part of Windows) or &quot;coreclr&quot;
+#: (.NET 6 or later, installed on the bench).
+RUNTIME = &quot;netfx&quot;
+
+
+@functools.cache
+def _meter_class():
+    &quot;&quot;&quot;The DLL's Meter class, loaded once per run.&quot;&quot;&quot;
+    pythonnet.load(RUNTIME)
+    import clr  # only once .NET is loaded
+
+    clr.AddReference(DLL)
+    from MeterNet import Meter  # the namespace, then the class
+
+    return Meter
+
+
+def read_voltage(channel: int) -&gt; Annotated[float, &quot;V&quot;]:
+    &quot;&quot;&quot;The voltage of one channel, read by the maker's .NET DLL.&quot;&quot;&quot;
+    meter = _meter_class()()
+    return float(meter.ReadVoltage(channel))
+</code></pre>
+<p>What to change:</p>
+<ul>
+<li><code>DLL</code>: the DLL's full path on the bench, with the <code>r</code> before the quotes. The DLLs it needs
+itself are found in its folder.</li>
+<li><code>RUNTIME</code>: <code>&quot;netfx&quot;</code> for a DLL made for the .NET Framework (4.x, part of Windows);
+<code>&quot;coreclr&quot;</code> for one made for .NET 6 or later, whose runtime must be installed on the bench (the
+version the DLL's maker names). Its maker's documentation says which.</li>
+<li><code>from MeterNet import Meter</code>: the namespace, then the class, as the maker's documentation, or
+Visual Studio's <em>Object Browser</em>, shows them.</li>
+<li>The functions below: one per value the test reads, each creating the class or using it, and
+calling its methods.</li>
+</ul>
+<p>Good to know:</p>
+<ul>
+<li>.NET numbers, texts and <code>true</code>/<code>false</code> come back as Python's; <code>float(…)</code> makes sure a
+number is one. A .NET array or list becomes a Python list with <code>list(…)</code>.</li>
+<li>A method with an <code>out</code> parameter returns its result, then each <code>out</code> value: pass any value
+of its type in its place, <code>ok, volts = meter.TryReadVoltage(2, 0.0)</code>. A method returning
+nothing (<code>void</code>) with one <code>out</code> returns that value alone: <code>volts = meter.ReadVoltage(2, 0.0)</code>.</li>
+<li>An exception the DLL throws stops the function: the <code>Call</code> fails with its message.</li>
+<li>Like a classic DLL, it is loaded once per run, and a DLL built for 32-bit (x86) only does not
+load.</li>
+<li>The .NET Framework does not load a DLL from a network folder (<code>\\server\share\…</code>, a mapped
+drive): install it on the bench's own disk.</li>
+</ul>
+<h2 id="the-time-limit-stop-and-a-crash">The time limit, Stop and a crash</h2>
+<p>The function runs in a process of its own, the functions worker, started for the run: its
+current folder is the run's folder.</p>
+<ul>
+<li><strong>A time limit</strong>: a <code>Call</code> may run 60 s. Write a longer or shorter one after its <code>)</code>, before
+<code>as</code>: <code>Call bench_program.check_board(port=&quot;COM3&quot;) (timeout = 40 s) as {5} V, {6}.</code> (in <code>s</code>,
+<code>ms</code> or <code>us</code>). Past it, the worker ends, and with it the program the function started:
+the <code>Call</code> fails with <em>…timed out after 40 s</em>, and the next <code>Call</code> starts a new worker.</li>
+<li><strong>■ Stop test</strong> ends the worker the same way, at once.</li>
+<li><strong>A crash</strong> (a DLL's, the worker's) fails that <code>Call</code> only.</li>
+</ul>
+<p>These apply to a function that takes values only, as the three examples do. A function that
+takes an instrument (<code>supply: Psu</code>) runs in the test's own process, with no time limit.</p>
+<h2 id="when-the-program-or-the-dll-fails">When the program or the DLL fails</h2>
+<p>The examples stop with an error (<code>raise RuntimeError(…)</code>) when the program or the DLL says it
+failed. The <code>Call</code> then fails, and:</p>
+<ul>
+<li>the test goes on with its next step;</li>
+<li>the <code>Call</code>'s readings stay empty, with the reason: <em>{5} not computed: bench_program.check_board
+raised RuntimeError: boardcheck failed (exit code 2): no board on COM9 (bench_program.py:…)</em>;</li>
+<li>the checks of those readings in <code>## Expected</code> are not done; the test's other checks decide the
+rest: <strong>FAIL</strong> when one of them failed, else <strong>PARTIAL</strong> when one passed, else <strong>SKIP</strong> — never
+<strong>PASS</strong>;</li>
+<li>the run's log has the line <em>CALL bench_program.check_board (bench_program.py) failed: …</em>, and
+the result's outcome details a <code>CALL_FAILED</code> entry with the same words. A test with no check at
+all reads <strong>ERROR</strong>.</li>
+</ul>
+<p>So give each <code>Call</code> at least one reading checked in <code>## Expected</code>: a <code>Call</code> with no reading that
+fails leaves a test with other checks at <strong>PASS</strong> (its failure only in the log and the outcome
+details). For <strong>FAIL</strong> in place of <strong>SKIP</strong>, return the exit code or the error code and check it
+(<code>{7} = 0</code>), as <em>A program that gives only its exit code</em> says.</p>
+<h2 id="keeping-a-file-with-the-result">Keeping a file with the result</h2>
+<pre><code class="language-python">from procedo_call import evidence
+
+evidence(&quot;check_board_1.txt&quot;, &quot;Board check output&quot;)
+</code></pre>
+<p><code>evidence(file, label, output)</code> keeps a file the function wrote with the test's result: the
+report lists it, with its label (the file's name when there is none).</p>
+<ul>
+<li><code>file</code>: its path from the run's folder, the function's current folder (<code>&quot;check_board_1.txt&quot;</code>,
+<code>&quot;plots/curve.png&quot;</code>). A function a test calls more than once writes a file of its own each
+time, as the program example does: one name for all would keep only the last.</li>
+<li><code>output</code>: the position of the returned value whose reading it documents (<code>output=1</code> for the
+first); without it, the file belongs to the whole test.</li>
+<li>It is checked when the function ends: a file missing then, or outside the run's folder, is not
+kept, and the run's log says why. A file declared before the function stops with an error is
+kept.</li>
+<li>Call it from the function itself, not from a thread the function started.</li>
+</ul>
+<h2 id="common-problems">Common problems</h2>
+<p>The run's log and the reading's reason give the error. The most frequent ones:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>The error says</th>
+<th>Why</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FileNotFoundError: [WinError 2] The system cannot find the file specified</code></td>
+<td>The program is not installed, or not on the <code>PATH</code> Bench started with</td>
+<td>Install it, or give <code>PROGRAM</code> its full path; after an install, start Bench again</td>
+</tr>
+<tr>
+<td><code>Command '[…]' timed out after 30 seconds</code></td>
+<td>The program ran longer than <code>TIME_LIMIT_S</code></td>
+<td>Raise <code>TIME_LIMIT_S</code>, and the <code>Call</code>'s <code>(timeout = …)</code> above it</td>
+</tr>
+<tr>
+<td><code>…timed out after 60 s</code></td>
+<td>The function ran longer than the <code>Call</code>'s time limit</td>
+<td>Give the <code>Call</code> a <code>(timeout = …)</code></td>
+</tr>
+<tr>
+<td><code>Could not find module '…\meter.dll' (or one of its dependencies)</code></td>
+<td>The path is wrong, or a DLL it needs is in another folder</td>
+<td>Check <code>LIBRARY</code>; add the maker's folder with <code>os.add_dll_directory</code> (<em>A classic DLL</em>)</td>
+</tr>
+<tr>
+<td><code>[WinError 193] %1 is not a valid Win32 application</code></td>
+<td>A 32-bit DLL</td>
+<td>Get the 64-bit DLL from its maker</td>
+</tr>
+<tr>
+<td><code>function 'meter_read_voltage' not found</code></td>
+<td>Another name in the DLL (C++ without <code>extern &quot;C&quot;</code>)</td>
+<td>Use the name the header declares</td>
+</tr>
+<tr>
+<td><code>Failed to create a .NET runtime (netfx)</code> / <code>(coreclr)</code></td>
+<td>The .NET the DLL needs is not on this PC, or <code>RUNTIME</code> names the wrong one</td>
+<td>Set <code>RUNTIME</code>; install the .NET its maker names</td>
+</tr>
+<tr>
+<td><code>No module named 'pythonnet'</code></td>
+<td>The project's bundle was built without it</td>
+<td>Build the bundle again (<em>Packages › Library… › Build bundle…</em>) and import it into the project</td>
+</tr>
+<tr>
+<td><code>Unable to find assembly '…\MeterNet.dll'</code></td>
+<td>The path is wrong</td>
+<td>Check <code>DLL</code></td>
+</tr>
+<tr>
+<td><code>No module named 'MeterNet'</code></td>
+<td>Another namespace</td>
+<td>Use the namespace the documentation shows</td>
+</tr>
+<tr>
+<td><code>…ended its worker (exit code …)</code></td>
+<td>The DLL crashed</td>
+<td>Check the values given to it with its maker's documentation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="writing-it-with-an-ai">Writing it with an AI</h2>
+<p>The AI kit holds this page (<code>procedo-kit help external_code</code>) and the three examples. Start the
+AI in the kit's folder (<em>With an AI</em> in <a href="help-extending.html">Extending Procedo</a>) and ask, for example: <em>&quot;Following
+the external_code reference, write a function that runs C:\Tools\fwcheck.exe with the port and
+returns the voltage it prints.&quot;</em> Give it what the program or the DLL needs: the program's command
+line and what it prints, the DLL's header file (<code>.h</code>), or the .NET DLL's documentation. It starts
+from the example, and you try the <code>Call</code> in the Sandbox.</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

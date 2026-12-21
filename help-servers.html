@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your own server | Procedo</title>
+<meta name="description" content="Build and check a server that keeps projects, results and reports.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#the-server-kit">The server kit</a><a href="#what-a-server-implements">What a server implements</a><a href="#check-a-server-with-the-kit">Check a server with the kit</a><a href="#try-it-with-bench">Try it with Bench</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Your own server</h1><p>Procedo keeps projects, results and reports on a <strong>web server</strong> of your choice: in Bench,
+<em>File › Settings… › Server</em>, <strong>Add server…</strong>, type <em>Web server</em>. Any program that follows the
+<strong>Procedo server contract</strong> is such a server, in any language, over any database. This page says
+where the contract is, what a server implements, and how to check one with the <strong>server kit</strong>,
+without Procedo's code.</p>
+<h2 id="the-server-kit">The server kit</h2>
+<p>The kit is one folder: in an installed Procedo, <code>ai_kit/server/</code> in the installation folder; on
+its own, the ZIP <code>procedo_server_kit-&lt;version&gt;-&lt;build&gt;.zip</code> (extract it into a new folder), also
+published as the repository <a href="https://github.com/lodevel/procedo-server-kit">https://github.com/lodevel/procedo-server-kit</a>. Copy it to a writable folder first when the
+installation folder is read-only. Its <code>VERSION</code> file names the Procedo release it checks.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>In the kit</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>procedo_server_contract.md</code></td>
+<td><strong>The contract</strong>: every call, every object field by field, every refusal. Start with its §0 (what you must, may and choose).</td>
+</tr>
+<tr>
+<td><code>suites/procedo_api.openapi.yaml</code></td>
+<td>The contract's machine-readable twin (OpenAPI 3.1), to generate a skeleton or validate bodies. Where the two seem to differ, the contract's text says what is meant.</td>
+</tr>
+<tr>
+<td><code>coverage.md</code></td>
+<td>Every rule of the contract, with the kit cases that fail when a server breaks it.</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>How to run the kit, every variable, the cases skipped and why, how to read a failure, the checks to make by hand, and a walk through the real app.</td>
+</tr>
+<tr>
+<td><code>docs/reading_a_test.md</code> and its annexes</td>
+<td>For a server that reads the tests and runs it stores: the test text, <code>procedure.json</code>, a run's record. A server that only stores them needs none of it.</td>
+</tr>
+<tr>
+<td><code>suites/reference_server/</code></td>
+<td>A complete server in standard-library Python, keeping everything in memory: an example of every rule, to compare answers with.</td>
+</tr>
+<tr>
+<td><code>serve_reference.py</code></td>
+<td>Starts that reference server on its own, as a server you can point the kit or Bench at.</td>
+</tr>
+<tr>
+<td><code>suites/</code></td>
+<td>The checks (pytest); most go through the app's own client, shipped unchanged in <code>vendor/</code>.</td>
+</tr>
+<tr>
+<td><code>kit_data.py</code></td>
+<td>Writes a known data set to a server, and checks later that it is all still there (backups, upgrades).</td>
+</tr>
+</tbody>
+</table></div>
+<p>From a Procedo source checkout, <code>python scripts/build_server_kit.py</code> builds the same kit as a ZIP
+(in <code>dist/</code>).</p>
+<h2 id="what-a-server-implements">What a server implements</h2>
+<p>Everything is JSON over HTTPS (<code>GET</code> reads, <code>POST</code> writes) under <code>&lt;your address&gt;api/v1/</code>, with
+<code>Authorization: Bearer &lt;token&gt;</code> on every call. A file is named in the JSON by its sha256; its bytes
+ride as parts of the same request or answer (<code>multipart/form-data</code> up, <code>multipart/mixed</code> down),
+or alone when over 1 MiB.</p>
+<ul>
+<li><strong>The core calls</strong>, which every server answers (contract §0): <code>/info</code> (who is signed in, the
+server's limits, the optional calls it offers), the storages list, opening, syncing and pushing
+a project, reading one test, releasing a test, pushing a run with its files, reading a run and a
+board's results, comments and verdicts changed by hand, reports and exports, and the large-file
+upload and download.</li>
+<li><strong>The optional calls</strong>, each a feature the app turns on only when <code>/info</code> lists it (contract
+§6.1): search, the current run chosen by hand, deleting and the trash, board fields, the
+library, the server's users, creating projects, moving data in.</li>
+<li><strong>The objects</strong> (contract §5): Project, File, Test, Draft, Release, Run, Phase, Measurement,
+RunFile, Annotation, Artifact, Board, BoardResults, TestPointer, Bench, Storage, LibraryItem,
+each with its fields, their types, what is required, and an example.</li>
+<li><strong>The errors</strong> (contract §4): one envelope, <code>{&quot;error&quot;: {&quot;code&quot;, &quot;kind&quot;, &quot;message&quot;, &quot;request_id&quot;, …}}</code>, a status and a <code>kind</code> for each refusal, and the order in which checks
+answer.</li>
+</ul>
+<p>Keep the bytes on the server itself: list one storage of backend <code>api</code>, active. The app reads
+and writes files only through the server today (contract §0, §7).</p>
+<p>How you issue tokens is yours. The app needs one token per login, with the roles of contract
+§3.5 (<code>bench</code> to push, <code>publisher</code> to publish code to the library, <code>manager</code> to delete: the app
+deletes with the PC's own sign-in, so a manager's login holds <code>bench</code> and <code>manager</code>). A person
+pastes the token in <em>Settings › Server</em> (<strong>Token:</strong>, <strong>Save sign-in</strong>); <strong>Test sign-in</strong> calls
+<code>/info</code> and shows <em>Signed in as <code>&lt;login&gt;</code> (<code>&lt;roles&gt;</code>)</em>.</p>
+<h2 id="check-a-server-with-the-kit">Check a server with the kit</h2>
+<p>Python 3.10 to 3.13. From the kit's folder (the one holding <code>VERSION</code>):</p>
+<pre><code>python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest
+</code></pre>
+<p>(PowerShell: <code>.venv\Scripts\python.exe</code> in place of <code>.venv/bin/python</code>.) With no variable set, the
+kit starts its reference server for each case and every case passes, except those that run only
+on demand: they are skipped, each saying why. That proves the kit works on your PC.</p>
+<p><strong>The reference server on its own</strong>, to compare with or to try Bench on, in a second terminal:</p>
+<pre><code>.venv/bin/python serve_reference.py --port 8765 --prefix /procedo/
+</code></pre>
+<p>It prints <code>PROCEDO_KIT_SERVER=http://127.0.0.1:8765/procedo/</code> and the other variables, with the
+tokens of its test logins, one <code>NAME=value</code> per line: set each in the first terminal (<code>export NAME=value</code>; PowerShell <code>$env:NAME = &quot;value&quot;</code>) and the kit runs against it. It stops with Ctrl+C
+and keeps its records in memory: they are gone when it stops. Files' bytes go to a temporary
+folder it removes at the end, or to <code>--data &lt;folder&gt;</code>, which it leaves in place (the bytes alone:
+nothing is restored from it on the next start). Its options: <code>--port</code> (8765; <code>0</code> picks a free one), <code>--prefix</code>
+(<code>/procedo/</code>; <code>/</code> for none), <code>--calls</code> (every optional call by default; <code>none</code> for the core
+calls alone, <code>P3,E2,U1</code> for those three beside them), <code>--boards</code> (it registers its boards
+itself: one board in a new project it prints as <code>PROCEDO_KIT_BOARDS_PROJECT</code>),
+<code>--no-report-pages</code> (each report kept as its record alone), <code>--body-timeout &lt;seconds&gt;</code> (when a
+stalled body is answered <code>408</code>; through its front, allow about twice that), <code>--until-stdin-closes</code>
+(stops when its standard input closes, for scripts), <code>--help</code>. It listens on <code>127.0.0.1</code> only.</p>
+<p><strong>Against your server.</strong> On a test instance, make two logins (one with <code>bench</code> and <code>publisher</code>,
+one with <code>manager</code> alone whose name is not <code>alice</code>) and limits of at least 4 MiB, then:</p>
+<pre><code>export PROCEDO_KIT_SERVER=https://your-host/your-prefix/
+export PROCEDO_KIT_BENCH_TOKEN=...
+export PROCEDO_KIT_MANAGER_TOKEN=...
+.venv/bin/python -m pytest -rs
+</code></pre>
+<p>(PowerShell: <code>$env:PROCEDO_KIT_SERVER = &quot;https://…&quot;</code>.) The first line of the run names the server
+under test. <code>-rs</code> lists the skipped cases with their reasons: a case is skipped when it needs an
+optional call your <code>/info</code> does not list, or a variable you did not set (an importer, a mover, a
+bench-only login: the kit's <code>README.md</code> lists them all). <code>-x</code> stops at the first failure, <code>-k &lt;words&gt;</code> runs only the cases whose name holds the words, <code>--lf</code> the cases that failed last time.</p>
+<p><strong>When a case fails</strong>, its name says what it checks, and <code>coverage.md</code> lists the rules each case
+checks, each linked to its place in the contract. pytest shows what the case expected and what
+your server answered: two values that differ (your server changed, lost or added something), an
+<code>EvidenceError</code> (your server refused what the case expected it to take: its <code>kind</code>, <code>code</code> and
+<code>message</code>), or the header, status or field that is wrong. Run the same case against
+<code>serve_reference.py</code> and compare both servers' answers to the same request. The kit's
+<code>README.md</code>, <em>Reading a failure</em>, says more.</p>
+<p><strong>When the kit stops before any case</strong>, it could not read your <code>/info</code>: the first lines say why.
+Check the address (<code>PROCEDO_KIT_SERVER</code> without <code>api/v1</code>, the prefix your proxy serves, <code>https</code>
+unless it is a loopback test server), the certificate (<code>PROCEDO_KIT_CA_BUNDLE</code>), and the bench
+token, with <code>curl -i -H &quot;Authorization: Bearer $PROCEDO_KIT_BENCH_TOKEN&quot; &quot;${PROCEDO_KIT_SERVER%/}/api/v1/info&quot;</code> (add <code>--cacert &quot;$PROCEDO_KIT_CA_BUNDLE&quot;</code> when you set that
+variable): it must answer <code>200</code> with the fields of contract §3.3
+and the header <code>X-Bench-Store: v1</code>. Run the kit from a folder you can write (pytest and the
+reference server write temporary files).</p>
+<p><strong>What the kit cannot see</strong> (HTTPS only, <code>Retry-After</code>, your proxy, <code>500</code> answers, reclaiming
+unused files): the kit's <code>README.md</code>, <em>Check these by hand</em>, gives each check, the <code>curl</code> command
+to run and what to expect.</p>
+<p><strong>Backups and upgrades.</strong> <code>python kit_data.py fill</code> writes a known data set and keeps a manifest
+of it; <code>python kit_data.py verify</code> later prints each difference and exits with 1, or exits with 0
+when nothing changed.</p>
+<h2 id="try-it-with-bench">Try it with Bench</h2>
+<ol>
+<li><em>File › Settings… › Server</em>, <strong>Add server…</strong>: a name, type <em>Web server</em>, your address
+(Bench adds <code>api/v1/</code> itself), the bench login's <strong>Token:</strong>, <strong>Save sign-in</strong>. For the
+reference server on this PC, which speaks plain HTTP, turn TLS off and <em>Plain HTTP</em> on in the
+advanced settings. <strong>Test sign-in</strong>, then <strong>Save</strong>.</li>
+<li><em>File › New Project…</em>, <strong>Location</strong> your server, <strong>Create project</strong>: the project is made on
+the server (your server must offer P11), and this PC works on a copy of it, kept in sync.</li>
+<li>Run a test; <em>Reports › Search Results…</em> finds the run on the server (when it offers search).</li>
+</ol>
+<p>When <strong>Test sign-in</strong> fails, what your server answered <code>/info</code> tells why:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Your server's answer to <code>/info</code></th>
+<th>What to fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none (refused, timed out, a TLS error)</td>
+<td>The address, its port and scheme; the certificate (a private authority: its file in the server's advanced settings, or <em>Accept any certificate</em> to try); for a test server on this PC, TLS off and <em>Plain HTTP</em> on.</td>
+</tr>
+<tr>
+<td>an answer without <code>X-Bench-Store: v1</code> (a proxy's page, a redirect)</td>
+<td>The address reaches something else: the prefix, the proxy's route (contract §3.1, §3.2). Bench follows no redirect: give it the final address.</td>
+</tr>
+<tr>
+<td><code>401</code></td>
+<td>The token: wrong, expired or revoked; paste it again and <strong>Save sign-in</strong>.</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td>The login may not use this server (contract §3.3).</td>
+</tr>
+<tr>
+<td><code>200</code> without <code>&quot;1&quot;</code> in <code>api_versions</code></td>
+<td>The server speaks another API version: Bench refuses it.</td>
+</tr>
+<tr>
+<td><code>200</code>, but a feature is greyed</td>
+<td><code>/info</code>'s <code>calls</code> does not list every call of that feature (contract §6.1), or the login lacks the role (<code>bench</code>, <code>publisher</code>, <code>manager</code>): the greyed entry says which.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The kit's <code>README.md</code>, <em>Try it with the real app</em>, walks through every feature with two PCs, and
+the tutorial video <a href="help-servers.html">Your own server</a> shows these steps.</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

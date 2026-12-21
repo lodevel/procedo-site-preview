@@ -19,6 +19,7 @@ window's list on the left.</p>
 for your Windows account, for both applications. The window behind it stays usable. A start that
 opens a project or a test at once (from the command line, or Studio opened from Bench) does not
 ask: the next ordinary start does.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/licence-window.webp" alt="The How will you use Procedo? window: Personal use: free, Professional use: free trial with Add a licence file…, then Cancel and OK" /></p>
 <ul>
 <li><strong>Personal use: free</strong>: for yourself, outside any paid work. There is no time limit and nothing
 to register. <strong>Buy me a coffee</strong> opens a web page; it is entirely optional.</li>
@@ -36,50 +37,107 @@ licence. It shows at such an ordinary start only, at most once a week; <strong>C
 test, hides it. Notices come one at a time: news of a newer Procedo waits until you close this
 window or this bar. None of them shows over a test that is already running.</p>
 <h2 id="first-steps">First steps</h2>
+<p>These steps take you from an empty window to a report. Each one names the menu to use and shows
+the window it opens. The video tutorials <a href="lesson-01.html">Create a project</a> to
+<a href="lesson-06.html">Generate a report</a> do the same on a demo board.</p>
 <ol>
-<li><strong>Open or create a project.</strong> <em>File › Open Project…</em> opens a project folder.
-<em>File › Open Project from Server…</em> makes this PC's working copy of a project
-kept on a server or in the database. <em>File › New Project…</em> creates one, in a
-folder, on a server or in the database, its results kept in the same place unless you
-choose another. <em>File › Open Recent</em>
-lists the last 10 projects. See <a href="help-project_structure.html">Project structure</a>.</li>
-<li><strong>Check the project's bundle and configuration.</strong> <em>Project › Project
-Configuration…</em> shows the bundle the tests use (the instrument drivers and
-rules), the evidence folder where results go, and the rest of the project's
-settings. See <a href="help-packages.html">Packages and bundles</a> and <a href="help-config_structure.html">Configuration system</a>.</li>
-<li><strong>Configure the equipment.</strong> <em>Bench › Configure Equipment…</em> opens
-<strong>Equipment Configuration</strong>: each instrument's address (VISA resource, serial
-port, baud rate…) and its settings. The fields shown come from the bundle, per
-equipment type. The values you enter are kept on this computer; they are not
-written into the tests. <em>Bench › Equipment Self-Test…</em> checks that each
-instrument answers. See <a href="help-equipment.html">Equipment and devices</a>.</li>
-<li><strong>Start a bench session (optional).</strong> <em>Bench › Start Bench Session…</em> keeps the
-instruments connected from one test to the next, so the board can stay powered.
-The badge in the header shows the session's state; click it to open the Bench
-menu. See <a href="help-bench_sessions.html">Bench sessions</a>.</li>
-<li><strong>Name the board and the operator.</strong> In the header, type or scan the board's
-serial number in <strong>Serial</strong> and choose yourself in <strong>Operator</strong>. Both are needed
-to run tests and to make a report. On a web server that keeps its own users or
-boards, pick the operator and the board from its lists (<em>Test Execution</em>, Operator
-and board from the server).</li>
-<li><strong>Select the tests and run them.</strong> Tick tests in the <strong>Tests</strong> list, or choose a
-saved scenario above it, then click <strong>▶ Run</strong>. While tests run, the header shows
-the progress with <strong>■ Stop test</strong> and <strong>■ Stop all</strong>. To go through one test step
-by step by hand, select it and choose <em>Test › Run Interactively…</em>. See <em>Test
-execution and results</em>.</li>
-<li><strong>See the results.</strong> Each row shows its test's last verdict. <em>Test › Details…</em>
-(or a double-click on the test) shows the procedure, its equipment and its runs.
-Results are stored in the project's evidence folder, under the board: its part
-number, revision and serial number. <em>Reports › Search Results…</em> finds runs across projects.</li>
-<li><strong>Make a report.</strong> With the tests ticked (none ticked: the highlighted test),
-<em>Reports › Generate Report…</em> (or
-<strong>Generate report</strong> in the header) opens the <strong>Generate Report</strong> window: a
-preview of the report where you add comments and override verdicts. <strong>Save
-draft</strong> keeps your work for later, <strong>Reset draft</strong> puts back the original
-verdicts and comments, <strong>Generate report</strong> writes the report. <em>Reports › View
-Reports…</em> lists the reports already made. See <a href="help-reports.html">Reports and evidence</a>.</li>
+<li>
+<p><strong>Open or create a project.</strong> Every test belongs to a project. In the <strong>File</strong> menu:
+<em>File › New Project…</em> creates one, in a folder, on a server or in the database, its results
+kept in the same place unless you choose another (see the tutorial
+<a href="lesson-01.html">Create a project</a>). <em>File › Open Project…</em> opens a project folder.
+<em>File › Open Project from Server…</em> makes this PC's working copy of a project kept on a server
+or in the database. <em>File › Open Recent</em> lists the last 10 projects. See <a href="help-project_structure.html">Project structure</a>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/file-menu.webp" alt="The File menu: New Project…, Open Project…, Open Project from Server…, Open Recent, Import Project from Zip…, Export Project to Zip…, Close Project, Settings…" /></p>
+</li>
+<li>
+<p><strong>Check the project's bundle and configuration.</strong> <em>Project › Project Configuration…</em> opens
+<strong>Project configuration</strong>: its pages on the left (<strong>Info</strong>, <strong>Runs</strong>, <strong>Run fields</strong>,
+<strong>Bundle</strong>, <strong>AI assistant</strong>, <strong>Reports and exports</strong>, <strong>Imaging</strong>, <strong>Evidence</strong>) show the
+bundle the tests use (the instrument drivers and rules), the evidence folder where results go,
+and the rest of the project's settings. Nothing is written until you click <strong>Apply</strong>. See
+<a href="help-packages.html">Packages and bundles</a> and <a href="help-config_structure.html">Configuration system</a>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/project-configuration.webp" alt="The Project configuration window on its Info page: Name, Folder, Part number(s), Version, Author, Description, with Cancel and Apply" /></p>
+</li>
+<li>
+<p><strong>Configure the equipment.</strong> <em>Bench › Configure Equipment…</em> opens <strong>Equipment
+Configuration</strong>: the project's instruments on the left, grouped by kind; for the one selected,
+its address (VISA resource, serial port, baud rate…), how Bench drives it (<strong>Manual</strong> or
+<strong>Remote</strong>) and its settings. <strong>Scan devices</strong> lists the instruments this PC finds, under
+<strong>Found during scan</strong>. The fields shown come from the bundle, per equipment type. The values
+you enter are kept on this computer; they are not written into the tests (see the tutorial
+<a href="lesson-03.html">Set up your instruments</a>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/equipment-configuration.webp" alt="The Equipment Configuration window: the instruments CTRL1, ELOAD1, PSU1, PSU2 on the left, CTRL1 selected with its serial port and baud rate, and the instruments found during the scan" /></p>
+<p><em>Bench › Equipment Self-Test…</em> checks that each instrument answers: pick one in <strong>Devices on
+this PC</strong>, then <strong>Quick test (*IDN?)</strong> or <strong>Run full self-test</strong>, or type a command in the
+console (see the tutorial <a href="lesson-09.html">Check an instrument connection</a> and <em>Equipment and
+devices</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/equipment-self-test.webp" alt="The Equipment Self-Test window: Devices on this PC (VISA instruments, a serial port, a Bluetooth device), the Quick test (*IDN?) and Run full self-test buttons, the console and its history" /></p>
+</li>
+<li>
+<p><strong>Start a bench session (optional).</strong> <em>Bench › Start Bench Session…</em> keeps the instruments
+connected from one test to the next, so the board can stay powered. Its window lists every
+instrument the project's tests use: those ticked under <strong>Hold</strong> stay connected for the whole
+session. <strong>Start session</strong> connects them. See <a href="help-bench_sessions.html">Bench sessions</a> and the tutorial
+<a href="lesson-10.html">Keep a bench session open</a>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/start-bench-session.webp" alt="The Start Bench Session window: four instruments ticked under Hold, their type, identity, the tests that use them and their status, and the Start session button" /></p>
+<p>The badge in the header shows the session's state (<strong>Bench: Disconnected</strong> without one;
+<strong>Bench: OUTPUTS MAY BE LIVE</strong> while a session holds the instruments, outputs possibly on
+between tests). Click it to open the Bench menu.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/session-badge.webp" alt="The header during a bench session: the badge Bench: OUTPUTS MAY BE LIVE ringed, beside Generate report, View reports and Run 3 tests" /></p>
+</li>
+<li>
+<p><strong>Name the board and the operator.</strong> In the header, choose the board's <strong>Part number</strong> and
+<strong>Revision</strong>, then type or scan its serial number in <strong>Serial</strong>, and choose yourself in
+<strong>Operator</strong> (the list ends with <strong>Manage operators…</strong>, to add a name the first time). All of
+them are needed to run tests and to make a report: a board is its part number, its revision
+and its serial. On a web server that keeps its own users or boards, pick the operator and the
+board from its lists (<em>Test execution and results</em>, Operator and board from the server).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/serial-operator.webp" alt="The header: Part number AX-2210, Revision A, Serial SN-0001, and the Operator list open with Alex and Manage operators…" /></p>
+</li>
+<li>
+<p><strong>Select the tests and run them.</strong> Tick tests in the <strong>Tests</strong> list, or choose a saved
+scenario above it. The <strong>Run</strong> button says how many tests are ticked; click it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/tests-list.webp" alt="The Tests list with Fan speed ticked" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/run-button.webp" alt="The Run 1 test button ringed, at the right of the header" /></p>
+<p>While tests run, the header shows the progress (<em>Test 1 of 2</em>) with <strong>■ Stop test</strong> (stops the
+running test) and <strong>■ Stop all</strong> (stops the run). When an instrument is on <strong>Manual</strong>, Bench
+tells you what to set and waits for <strong>Confirm</strong> (see the tutorial
+<a href="lesson-04.html">Run your tests</a> and <em>Test execution and results</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/running.webp" alt="The header while tests run: Test 1 of 2, the Bench badge, and the Stop test and Stop all buttons ringed" /></p>
+<p>To go through one test step by step by hand, select it and choose <em>Test › Run
+Interactively…</em> (or <strong>Run interactively</strong> above the test's details): the <strong>Interactive
+Execution</strong> window runs the steps one at a time, with <strong>Previous</strong>, <strong>Next</strong>, <strong>Run
+continuously</strong> and <strong>Break on fail</strong> (see the tutorial
+<a href="lesson-08.html">Debug a test step by step</a>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/run-interactively.webp" alt="The Interactive Execution window of the test fan_control: the steps on the left, the current step in the middle, the values and terminals on the right" /></p>
+</li>
+<li>
+<p><strong>See the results.</strong> Each row of the Tests list shows its test's last verdict. <em>Test ›
+Details…</em> (or a double-click on the test) opens <strong>Test Details</strong>: its <strong>Procedure</strong>, its
+<strong>Equipment</strong> and, on <strong>Results</strong>, its runs with the report of each. There you can correct a
+verdict, add a comment and <strong>Save draft</strong> (see the tutorial
+<a href="lesson-05.html">Check your results</a>). Results are stored in the project's evidence folder,
+under the board: its part number, revision and serial number. <em>Reports › Search Results…</em>
+finds runs across projects.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/test-details.webp" alt="The Test Details window of Load regulation on its Results tab: the run of 17 Dec, FAIL, its report with the measured value and the verdict, Reset draft and Save draft" /></p>
+</li>
+<li>
+<p><strong>Make a report.</strong> With the tests ticked (none ticked: the highlighted test),
+<em>Reports › Generate Report…</em> (or <strong>Generate report</strong> in the header) opens the <strong>Generate
+Report</strong> window: a preview of the report where you add comments and override verdicts.
+<strong>Save draft</strong> keeps your work for later, <strong>Reset draft</strong> puts back the original verdicts and
+comments, <strong>Generate report</strong> writes the report (see the tutorial
+<a href="lesson-06.html">Generate a report</a>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/generate-report.webp" alt="The Generate Report window: Board, Serial, File name, Folder and Template on the left, the preview of the Test Report with each test's verdict on the right, Reset draft, Save draft, Cancel and Generate report" /></p>
+<p><em>Reports › View Reports…</em> (or <strong>View reports</strong> in the header) opens the <strong>Report Browser</strong>:
+the project's reports for every board, with <strong>Open in browser</strong>, <strong>Open folder</strong>, <strong>Save a
+copy…</strong>, <strong>Export report…</strong> and <strong>Delete</strong>. See <a href="help-reports.html">Reports and evidence</a>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/view-reports.webp" alt="The Report Browser: the boards on the left, the reports of board AX-2210 rev A SN-0001, and the selected report with Open in browser, Open folder, Save a copy…, Export report… and Delete" /></p>
+</li>
 </ol>
-<p>To write a new test or change one, see <a href="help-procedo_studio.html">Procedo Studio</a>.</p>
+<p>To write a new test or change one, see <a href="help-procedo_studio.html">Procedo Studio</a>. To add an instrument, your own report or export, a Studio wizard or skill, or
+to share them in a package, see <a href="help-extending.html">Extending Procedo</a>.</p>
 <h2 id="concepts">Concepts</h2>
 <ul>
 <li><strong>Project</strong>: a folder holding the tests (one folder each under <code>tests/</code>), the
@@ -117,7 +175,7 @@ available, and the fields each one shows, come from the project's bundle.</li>
 <h2 id="configuration-templates-and-the-project">Configuration: templates and the project</h2>
 <ul>
 <li><strong>Configuration Templates</strong> (<em>Project › Configuration Templates…</em>, a window
-titled <strong>Template Manager</strong>): <strong>New…</strong>, <strong>Import zip…</strong>, and for the selected
+titled <strong>Configuration Templates</strong>): <strong>New…</strong>, <strong>Import zip…</strong>, and for the selected
 template <strong>Set as default</strong>, <strong>Copy…</strong>, <strong>Rename…</strong>, <strong>Export zip…</strong> and
 <strong>Delete</strong>; <strong>Save the open project as a template…</strong> makes a template from the
 project. A template needs the bundle it names. If it is missing, import it
@@ -132,11 +190,13 @@ library, as <em>Packages › Library…</em> › <strong>Import into this projec
 </ul>
 <h2 id="menus">Menus</h2>
 <h3 id="file">File</h3>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/file-menu.webp" alt="The File menu: New Project…, Open Project…, Open Project from Server…, Open Recent, Import Project from Zip…, Export Project to Zip…, Close Project, Settings…" /></p>
 <ul>
 <li><strong>New Project…</strong> creates a project: in a folder, on one of this PC's servers or in its
 database. Its results go to the same place (<strong>Same place as the project</strong>, ticked to
 start with) or to a place you choose. <strong>Create an empty starter test</strong> adds <code>empty_test</code>,
-a test with no step, generated as Studio's <strong>Parse + Generate</strong> does: it runs and passes. When
+a test with no step, generated and declared in sync as Studio's <strong>Parse + Generate</strong> does:
+it runs and passes. When
 it cannot be generated, New Project says so and the test has no script until it is generated
 in Studio.</li>
 <li><strong>Open Project…</strong> opens a project folder.</li>
@@ -154,10 +214,11 @@ to Zip</em>). Greyed while no project is open.</li>
 <li><strong>Settings…</strong> opens the application settings (see <a href="#settings">Settings</a>).</li>
 </ul>
 <h3 id="project">Project</h3>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/project-menu.webp" alt="The Project menu: Project Configuration…, Configuration Templates…, Export Procedures…, Refresh (F5), Move or Copy Project…, Re-point Project…" /></p>
 <ul>
 <li><strong>Project Configuration…</strong>: the open project's settings. On <strong>Bundle</strong>,
 <strong>Check Bundle Conformance…</strong> opens a read-only report for the active bundle.</li>
-<li><strong>Configuration Templates…</strong>: the Template Manager.</li>
+<li><strong>Configuration Templates…</strong>: the templates of this PC (the window above).</li>
 <li><strong>Export Procedures…</strong>: the tests you tick in its window as a Word or Markdown
 document (see <a href="help-ui_tips.html">Tips and shortcuts</a> and <a href="help-word_export.html">Word export workflow</a>).</li>
 <li><strong>Refresh</strong> (F5): reads the project again from its folder. Useful on a shared
@@ -166,7 +227,10 @@ folder that does not report changes.</li>
 project is closed first and opened again at its new place.</li>
 <li><strong>Re-point Project…</strong>: for a working copy whose project moved on the server.</li>
 </ul>
+<p>While a test runs, <strong>Project Configuration…</strong>, <strong>Refresh</strong>, <strong>Move or Copy
+Project…</strong> and <strong>Re-point Project…</strong> are greyed.</p>
 <h3 id="bench">Bench</h3>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/bench-menu.webp" alt="The Bench menu: Start Bench Session…, End Session, Restart Bench Session, Configure Equipment…, Equipment Self-Test…, Sandbox…" /></p>
 <ul>
 <li><strong>Start Bench Session…</strong>, <strong>End Session</strong>, <strong>Restart Bench Session</strong>: hold the
 instruments open across tests (see <a href="help-bench_sessions.html">Bench sessions</a>).</li>
@@ -179,6 +243,7 @@ Studio has and checked while you type; kept on this PC, never recorded (see
 <p>While a test runs, <strong>Configure Equipment…</strong> and <strong>Equipment Self-Test…</strong> are
 greyed.</p>
 <h3 id="packages">Packages</h3>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/packages-menu.webp" alt="The Packages menu: Library…, Create Package…" /></p>
 <ul>
 <li><strong>Library…</strong>: opens on <strong>On this PC</strong>. Use <strong>On the server</strong> to browse the
 server library. <strong>Package Sources…</strong> on this PC opens the Packages window
@@ -188,6 +253,7 @@ to enable, import, clone or remove packages. The <strong>Bundles</strong> tab ha
 archive to hand to another PC, where <strong>Import archive…</strong> takes it in.</li>
 </ul>
 <h3 id="test">Test</h3>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/test-menu.webp" alt="The Test menu: Details…, Edit…, Run Interactively…, Rename…, Open Procedo Studio…, Studio launch settings…" /></p>
 <p>These act on the test selected in the Tests list.</p>
 <ul>
 <li><strong>Details…</strong>: the Test Details window (procedure, equipment, runs).</li>
@@ -209,6 +275,7 @@ selected…</strong>. Right-click a group for
 <strong>Run group</strong>, <strong>New sub-group…</strong>, <strong>Rename group…</strong>, <strong>Delete group…</strong>, <strong>Expand
 all</strong> and <strong>Collapse all</strong>.</p>
 <h3 id="reports">Reports</h3>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/reports-menu.webp" alt="The Reports menu: Generate Report…, View Reports…, Search Results…, Waiting Uploads…, Evidence Trash…" /></p>
 <ul>
 <li><strong>Generate Report…</strong>: the Generate Report window for the ticked tests (none
 ticked: the highlighted test).</li>
@@ -222,6 +289,7 @@ web server also by operator, bench and a measurement. No project needs to be ope
 folder takes them, for every project.</li>
 </ul>
 <h3 id="help">Help</h3>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/help-menu.webp" alt="The Help menu: Documentation… (F1), Log, Buy me a coffee…, About…" /></p>
 <ul>
 <li><strong>Documentation…</strong> (F1): this window.</li>
 <li><strong>Log</strong>: what Bench did, as it happens (see <em>The log</em> below).</li>
@@ -329,7 +397,11 @@ half written) is never written over: <strong>Save sign-in</strong>, <strong>Remo
 so with the reason under their button (<em>Not saved</em>, <em>Not removed</em>, <em>The key was not saved</em>), <strong>Save</strong>
 says it in its <strong>Database</strong> warning box, and a change made elsewhere (the operator, the theme, the
 recent projects) is refused with an error line in the log. Bench and Studio write this file one
-at a time: a sign-in removed in one is not brought back by the other.</p>
+at a time: a sign-in removed in one is not brought back by the other. Every key of that file
+(<code>app_settings.json</code>), of the station name and of each server's and the database's settings is
+listed in the <a href="help-config_structure.html">Configuration system</a> topic (<em>This PC's settings file</em>, <em>Evidence storage and
+servers, key by key</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings.webp" alt="The Settings window on its Appearance page: the pages Appearance, Server, Database, Storage, Studio launcher and Licence on the left; the Theme and Indicators choices; Cancel and Save" /></p>
 <ul>
 <li>
 <p><strong>Appearance</strong>:</p>

@@ -20,7 +20,9 @@ Procedo. The driver is the Python library that talks to the instrument. The pack
 </ul>
 <p>Apart from the engine's own multimeter type (<code>dmm</code>), every instrument type comes from a pack,
 through the project's bundle. This page shows a pack's folders and files on a
-small example. The complete list of keys, file by file, is the AI kit's <em>pack format</em>
+small example. To choose how to add your instrument (a model added to a local LabSCPI copy, or a
+pack of its own; with the AI or by hand) and for each way step by step, see the <em>Adding an
+instrument</em> topic. The complete list of keys, file by file, is the AI kit's <em>pack format</em>
 reference: <code>ai_kit/reference/pack_format.md</code> in the app's folder, or
 <code>procedo-kit help pack_format</code> (<a href="#starting-procedo-kit">Starting procedo-kit</a>).</p>
 <h2 id="where-a-pack-goes">Where a pack goes</h2>
@@ -456,8 +458,13 @@ adds a draft <code>spec.json</code> for <code>procedo-kit pack scaffold</code> a
 its <code>driver_source</code> names into the pack's <code>lib/</code>, whatever its shape: a project folder as it
 is; a package folder (<code>lib/src/&lt;package&gt;/</code>), a one-file driver (<code>lib/demoload.py</code>) or a folder
 of loose <code>.py</code> files (each in <code>lib/</code>) with a <code>lib/pyproject.toml</code> the scaffold writes. It then prints a <code>DRIVER:</code> line: add the libraries
-the driver imports to that file's <code>dependencies</code>, and set <code>driver_source</code> to <code>&quot;lib&quot;</code>.</li>
-<li><code>procedo-kit pack test &quot;&lt;pack folder&gt;&quot;</code> runs the pack's own tests.</li>
+the driver imports to that file's <code>dependencies</code>, and set <code>driver_source</code> to <code>&quot;lib&quot;</code> (see
+<em>When <code>driver_source</code> becomes <code>&quot;lib&quot;</code></em> in <a href="help-add_instrument.html">Adding an instrument</a>).</li>
+<li><code>procedo-kit pack test &quot;&lt;pack folder&gt;&quot;</code> runs the pack's own tests on the pack as its wheel installs it
+(the kit's own environment): a wheel leaving out the rules files fails them. That needs the
+project's bundle built with an engine newer than 0.2.1; an older one tests the folder's <code>src/</code>. A pack with no <code>tests/</code> folder gets the scaffold's tests
+from <code>procedo-kit pack scaffold &quot;&lt;spec.json&gt;&quot; --target &quot;&lt;folder holding the pack&gt;&quot; --update</code>, the command
+<code>pack test</code> prints.</li>
 <li><code>procedo-kit pack bundle &quot;&lt;pack folder&gt;&quot; --out &quot;&lt;folder&gt;&quot;</code> builds a bundle holding only
 the engine, this pack and what they need, to try it.</li>
 <li><code>procedo-kit pack shrink &quot;&lt;pack folder&gt;&quot;</code> rewrites a pack written before the engine wrote the
@@ -493,7 +500,9 @@ reads 0.998 A and 11.995 V. At the end its window shows <code>INP OFF</code>.</l
 </ol>
 <p>Close the simulator's window when you are done.</p>
 <p>The AI kit's instrument skill (<code>ai_kit/skills/add-instrument/</code>) writes a pack from a driver
-for you, from a short spec, and runs these checks.</p>
+for you, from a short spec, and runs these checks: see <em>With the AI</em> in the <em>Adding an
+instrument</em> topic, which also writes a pack from a draft by hand (<code>procedo-kit pack show-driver</code>,
+then <code>pack scaffold</code>).</p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

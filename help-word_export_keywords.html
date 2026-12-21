@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Export Template Keywords | Procedo</title>
+<meta name="description" content="Fill a Word export template with the procedure’s keywords.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#template-location">Template Location</a><a href="#authoring-and-checking-a-package">Authoring and checking a package</a><a href="#schemajson-key-by-key">schema.json, key by key</a><a href="#reading-values-back-from-a-document-extractpy">Reading values back from a document (extract.py)</a><a href="#template-resolution">Template Resolution</a><a href="#docxtpl-syntax-primer">docxtpl Syntax Primer</a><a href="#the-sidecar-file">The Sidecar File</a><a href="#available-variables">Available Variables</a><a href="#image-pipeline">Image Pipeline</a><a href="#template-structure-example">Template Structure Example</a><a href="#markdown-template-variables">Markdown Template Variables</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Word Export Template Keywords</h1><p>The Word export uses a <code>.docx</code> template rendered with
+<a href="https://docxtpl.readthedocs.io/">docxtpl</a>. <code>docxtpl</code> embeds a Jinja2-like
+template engine <strong>inside a Word document</strong> — you write placeholders and loops
+directly in the <code>.docx</code> file using Word's normal editing tools.</p>
+<h2 id="template-location">Template Location</h2>
+<p>Templates live inside <strong>export packages</strong> — one folder per package holding
+the template plus its <code>schema.json</code> manifest (and, for Word, an optional <code>extract.py</code>).
+Such a folder is found in three places:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Folder</th>
+<th>How it gets there</th>
+<th>Seen by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A package (switched on)</td>
+<td><code>exports/&lt;folder&gt;/</code> of the package</td>
+<td>the package is imported (<a href="help-packages.html">Packages and bundles</a>)</td>
+<td>every project on this PC, a format card labelled with the package's name</td>
+</tr>
+<tr>
+<td>This PC's Local library</td>
+<td><code>packages/local/exports/&lt;id&gt;/&lt;version&gt;/</code> in Procedo's data folder (Windows: <code>%LOCALAPPDATA%\Procedo\packages\local\exports\&lt;id&gt;\&lt;version&gt;\</code>)</td>
+<td><strong>Copy to Local…</strong>, <strong>Add…</strong> or <strong>Download</strong> in <em>Packages › Library…</em> (<em>Export templates</em> tab, <em>On this PC</em>)</td>
+<td>every project on this PC, labelled <em>Local</em></td>
+</tr>
+<tr>
+<td>One project</td>
+<td><code>config/templates/exports/&lt;folder&gt;/</code> of the project</td>
+<td><strong>Add…</strong> on the <strong>Exports</strong> card of <em>Reports and exports</em> (<strong>Project › Project Configuration…</strong>)</td>
+<td>that project only, labelled <em>Project</em>; it wins a lookup by id</td>
+</tr>
+</tbody>
+</table></div>
+<p>Procedo brings two: <strong>Word report</strong> (<code>builtin_word_export</code>: its <code>.docx</code>, <code>schema.json</code> and
+<code>extract.py</code>) and <strong>Markdown summary</strong> (<code>builtin_markdown_summary</code>: <code>summary.md.j2</code> and
+<code>schema.json</code>). They are read-only. To get their files, make an editable copy (<em>Start from a
+copy of a built-in format</em> below).</p>
+<p>A project's own template stays with that project. To use it in other projects, put it
+in the library: <strong>To library…</strong> on the <strong>Exports</strong> card of the <em>Reports and exports</em>
+page (<strong>Project › Project Configuration…</strong>) copies it into this PC's library, then
+offers to publish it to the server (see <em>Templates on a server</em> in <em>Packages and
+bundles</em>).</p>
+<h2 id="authoring-and-checking-a-package">Authoring and checking a package</h2>
+<p><code>procedo-kit export check</code> checks a template as Procedo Bench does when you add it and export
+with it, with no project: it reads the folder as <strong>Add…</strong> does, draws a sample document with the
+template, and, with <code>--draw</code>, keeps it and reads it back with the package's <code>extract.py</code>
+(<em>Trying a template with procedo-kit</em> below). Bench then checks it on your own tests
+(<em>Checking in Bench</em>). These are the steps, by hand; the AI kit's procedure export skill
+(<code>ai_kit/skills/new-procedure-export/</code>) follows the same ones with the same command, and leaves
+the checks in Bench to you when it cannot run Bench. The video tutorials <em>Use your own document
+templates</em> (an export made with the AI, then added in Bench) and <em>Export procedures for
+review</em> (the form, <strong>Import from document…</strong>) show them.</p>
+<ol>
+<li><strong>Decide</strong> the format (Word, or Markdown), the layout, and the details the person
+exporting types in (a title, a revision, the authors…): each one is a field of
+<code>schema.json</code>. For Word, decide whether the details must be read back from a document
+edited in Word (<em>Import from document…</em>): that needs an <code>extract.py</code>.</li>
+<li><strong>Start the folder</strong>, from a copy of a built-in format or from nothing (both below).</li>
+<li><strong>Write <code>schema.json</code></strong>: its keys are in <em>schema.json, key by key</em>; give the package its
+own <code>package_id</code>, a <code>package_version</code> and a <code>title</code>.</li>
+<li><strong>Write the template</strong>: the variables are in <em>Available Variables</em> (Word) and <em>Markdown
+Template Variables</em>; each field is the variable of its <code>key</code>.</li>
+<li><strong>Optional, Word only: write <code>extract.py</code></strong> beside <code>schema.json</code> (<em>Reading values back
+from a document (extract.py)</em>).</li>
+<li><strong>Check it with <code>procedo-kit export check --draw</code></strong> (<em>Trying a template with procedo-kit</em>
+below) until it prints <code>OK:</code>, and look at the sample document it wrote. Then <strong>check it in
+Bench</strong> (<em>Checking in Bench</em> below), fixing what a message names.</li>
+<li><strong>Share it</strong> (<em>Sharing</em> below).</li>
+</ol>
+<h3 id="start-from-a-copy-of-a-built-in-format">Start from a copy of a built-in format</h3>
+<ol>
+<li>In Bench (or Studio) open <strong>Packages › Library…</strong>, select <strong>On this PC</strong>, then the
+<strong>Export templates</strong> tab. <em>Word report</em> and <em>Markdown summary</em> are listed as &quot;Delivered
+with Procedo · read-only&quot;.</li>
+<li>Select one and click <strong>Copy to Local…</strong>. Give the copy its id (letters, digits, <code>.</code>, <code>_</code>
+and <code>-</code>; <code>builtin_word_export_copy</code> is offered). The copy's <code>schema.json</code> takes that id
+as its <code>package_id</code>; every other file (the template, <code>extract.py</code>) is copied as it is.</li>
+<li>Open the copy's folder: <strong>Package Sources…</strong> (in the Library window), select <strong>Local</strong>,
+<strong>Open folder</strong>, then <code>exports\&lt;id&gt;\&lt;version&gt;\</code>.</li>
+<li>Change <code>title</code> in its <code>schema.json</code> (the copy keeps the original's title, so two cards
+would read the same), then its fields and its template.</li>
+</ol>
+<p>The copy is a format of every project on this PC at once, labelled <em>Local</em>: it needs no
+<strong>Add…</strong>. The template file and <code>extract.py</code> are read again at each export and each import;
+a change to <code>schema.json</code> is seen after the Packages window (<strong>Package Sources…</strong>) was
+opened once, or after a restart of the app.</p>
+<h3 id="start-from-nothing">Start from nothing</h3>
+<p>Make a folder anywhere (for example <code>example_word_export</code>), with these two files.</p>
+<p><code>schema.json</code>, one editable field:</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;report-schema-v1&quot;,
+  &quot;package_id&quot;: &quot;example_word_export&quot;,
+  &quot;package_version&quot;: &quot;1.0.0&quot;,
+  &quot;title&quot;: &quot;Example Word export&quot;,
+  &quot;kind&quot;: &quot;docx&quot;,
+  &quot;template&quot;: &quot;procedure_template.docx&quot;,
+  &quot;fields&quot;: [
+    { &quot;key&quot;: &quot;title&quot;, &quot;label&quot;: &quot;Title&quot;, &quot;type&quot;: &quot;scalar&quot; }
+  ]
+}
+</code></pre>
+<p><code>procedure_template.docx</code>: in Word, a new blank document holding these lines, saved as
+<em>Word Document (.docx)</em> under that name:</p>
+<pre><code>Title: {{ title }}
+{%p for test in tests %}
+{{ test.idx }}. {{ test.heading }}
+{%p for step in test.steps %}
+{{ step.idx }} {{ step.text }}
+{%p endfor %}
+{%p endfor %}
+</code></pre>
+<p><code>{{ title }}</code> is the value typed in the form; the loops write each exported test with its
+steps (<em>Available Variables</em> below has the rest). Type each tag in one go, with one
+formatting for the whole tag (<em>docxtpl Syntax Primer</em> below).</p>
+<p>A Markdown export is the same with <code>&quot;kind&quot;: &quot;markdown&quot;</code> and a text file as <code>template</code>
+(<code>&quot;template&quot;: &quot;summary.md.j2&quot;</code>); a complete one is in <em>Markdown Template Variables</em>.</p>
+<h3 id="trying-a-template-with-procedo-kit">Trying a template with procedo-kit</h3>
+<p><code>procedo-kit export check</code> checks an export template's folder with the app's own code, and draws
+a sample document with it (<em>Starting procedo-kit</em> in the AI kit's <code>README.md</code> says where the
+command is):</p>
+<pre><code class="language-text">procedo-kit export check [--draw &lt;file or folder&gt;] &lt;template folder&gt;
+</code></pre>
+<ul>
+<li><strong><code>&lt;template folder&gt;</code></strong> is the folder holding <code>schema.json</code> (the template beside it, and
+<code>extract.py</code> when there is one).</li>
+<li><strong><code>--draw</code></strong> keeps the sample document: this file, or <code>sample_export.docx</code> (Word) or
+<code>sample_export.md</code> (Markdown) in this folder. A name with no extension that is not there yet
+is a folder, made (<code>--draw out</code>). A file there is replaced; the template's folder is never
+written in.</li>
+</ul>
+<p>What it does, in order:</p>
+<ol>
+<li>Reads the folder as <strong>Add…</strong> on the <strong>Exports</strong> card does: the same refusals, in the same
+words (<em>Messages and what to do</em> below).</li>
+<li>Draws the template with the same code as <strong>Export</strong>, over the AI kit's sample
+(<code>examples/sample_export.json</code>: what an export gives a template for three written tests of a
+made-up board, two of them in a group <em>Power</em>, and, for Markdown, a fourth left out because
+it is written in Python) and the form's values: each field filled with <code>Sample-&lt;key&gt;</code> (a
+record's sub-field <code>Sample-&lt;key&gt;-&lt;sub-field&gt;</code>, a growable list one row), a field's <code>default</code>
+kept. The sample has no board pictures: <code>step.media</code> is always empty. A template error stops
+it: nothing is written. A name the sample does not give is no error: every field is
+optional, and an export writes nothing in its place, as the kit does. A filter, a sum, a
+comparison or a loop on it does not fail either: <code>{{ '%.2f' | format(gain) }}</code> writes
+nothing (with other values, only its own place is empty), <code>{% if limit &gt; 3 %}</code> is false,
+<code>tojson</code> gives <code>null</code>. A name the template calls that is no field (a macro misspelt) is an
+error.</li>
+<li>Word, with an <code>extract.py</code>: compiles it without running it, and says when it is not Python
+or names no <code>extract_metadata</code> at its top level (a <code>def</code>, an import or an assignment).
+Whether that function works is for <code>--draw</code> to tell.</li>
+<li>With <code>--draw</code>: writes the document. Word, with an <code>extract.py</code>: runs it on that document as
+<strong>Fill from ▾ › Import from document…</strong> runs it (a separate program, from a copy of the
+folder; nothing is asked: typing the command is the yes) and says, field by field, what came
+back.</li>
+<li>Ends with <code>OK:</code> and the format as the Exports card lists it (<code>[kit]</code> stands for where it
+comes from), then its field keys and whether it has an importer (<code>read back</code>, or <code>read back with --draw</code> when it was not run), with exit code 0. A
+<code>READ BACK DIFFERENT:</code> or <code>NOT READ BACK:</code> line is said but does not fail the check (a field
+may be meant not to come back): <code>OK:</code> follows, exit code 0. Anything else wrong gives exit
+code 1, without <code>OK:</code>.</li>
+</ol>
+<p>On the built-in <em>Word report</em> (a <strong>Copy to Local…</strong> of it) <code>procedo-kit export check --draw out &quot;&lt;folder&gt;&quot;</code> prints:</p>
+<pre><code class="language-text">Saved: &lt;out&gt;\sample_export.docx
+READ BACK: title
+READ BACK: project
+…
+READ BACK: definitions
+OK: Word report — v2.3.0  [kit] · docx
+  Fields: title, project, doc_ref, revision, doc_date, status, scope_purpose, author, control, approbation, revision_history, application_documents, reference_documents, acronyms, definitions
+  Importer: extract.py (read back)
+</code></pre>
+<p>Open the document to look at it: in Word for a <code>.docx</code> (or LibreOffice), any text editor for a
+<code>.md</code>. <code>procedo-kit</code> needs no Word: it writes the <code>.docx</code> itself, as Bench does.</p>
+<p>Each message, what it means and what to do. A refusal starts with <code>procedo-kit:</code> (its reason
+may follow on the next lines), exit code 1, and nothing is drawn:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>Why, and the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>procedo-kit: &lt;folder&gt; holds no schema.json: an export template's folder holds one.</code></td>
+<td>The folder given is not the template's: give the one holding <code>schema.json</code></td>
+</tr>
+<tr>
+<td><code>procedo-kit: The folder is not a valid export package:</code> and a reason (a key of <code>schema.json</code>, such as <code>field title: …</code> or <code>schema.fields must be a list</code>; JSON that does not read, <code>Expecting ',' delimiter: line 5 column 3</code>; <code>template file 'procedure_template.docx' missing from the package</code>)</td>
+<td>What <strong>Add…</strong> says (its window <em>Not added</em>, beside <code>schema.json</code>): fix that key or file</td>
+</tr>
+<tr>
+<td><code>procedo-kit: This pane accepts document export packages (kind &quot;docx&quot; or &quot;markdown&quot;).</code> then <code>This folder holds a 'html' package.</code></td>
+<td>What <strong>Add…</strong> says (<em>Wrong Package Kind</em>): the <code>kind</code> is <code>html</code> (an HTML report: <code>procedo-kit report-template draw</code>, <em>HTML report keywords</em>) or <code>tool</code> (a report tool: <code>procedo-kit report-tool check</code>); or fix <code>kind</code></td>
+</tr>
+<tr>
+<td><code>procedo-kit: &lt;file&gt; is in the template's folder the kit reads: give another file with --draw.</code></td>
+<td><code>--draw</code> would write into the template's folder (and could replace its template): give a file or folder outside it</td>
+</tr>
+<tr>
+<td><code>TEMPLATE ERROR: summary.md.j2, line 3: unexpected '}'</code> (Markdown), <code>TEMPLATE ERROR: procedure_template.docx: unexpected '}'</code> (Word: a Word file has no lines to give), or another of Jinja's messages (<code>Encountered unknown tag 'endfo'.</code>, <code>No filter named 'x'.</code>)</td>
+<td>The template does not draw: a tag cut or misspelt, a block left open, a filter Jinja does not have. A field the sample does not give, or a field of one, is no error: it writes nothing. In Word, find the tag and type it again in one go (<em>docxtpl Syntax Primer</em>). Bench says the same at <strong>Export</strong> (<em>Export Failed</em>). Nothing is written</td>
+</tr>
+<tr>
+<td><code>EXTRACT ERROR: extract.py, line 4: expected ':'</code></td>
+<td><code>extract.py</code> is not valid Python: fix that line. <strong>Import from document…</strong> would fail (<em>Import Failed</em>)</td>
+</tr>
+<tr>
+<td><code>EXTRACT ERROR: extract.py: defines no extract_metadata() function</code></td>
+<td>The importer must define <code>extract_metadata(docx_path, schema)</code> at its top level (<em>Reading values back from a document (extract.py)</em>)</td>
+</tr>
+<tr>
+<td><code>Saved: &lt;file&gt;</code></td>
+<td>The sample document is written there (<code>--draw</code>)</td>
+</tr>
+<tr>
+<td><code>READ BACK: &lt;key&gt;</code></td>
+<td>The importer gave back this field as the document holds it</td>
+</tr>
+<tr>
+<td><code>READ BACK DIFFERENT: &lt;key&gt;: &lt;what it read&gt; (drawn: &lt;what the document holds&gt;)</code></td>
+<td>The importer read this field, but not as it was written: its anchors or its split of the text are off. Fix <code>extract.py</code></td>
+</tr>
+<tr>
+<td><code>NOT READ BACK: &lt;key&gt; (the form keeps what it holds)</code></td>
+<td>The importer gave nothing for this field: <strong>Import from document…</strong> leaves it as it is in the form. Fine when the field is not meant to come back; else fix <code>extract.py</code></td>
+</tr>
+<tr>
+<td><code>WARNING: &lt;text&gt;</code></td>
+<td>A warning the importer returned: <strong>Import from document…</strong> shows it the same way</td>
+</tr>
+<tr>
+<td><code>FAILED: The importer of &lt;title&gt; failed (exit code 1). Nothing was imported.</code>, then <code>Its last lines:</code> and its traceback</td>
+<td><code>extract.py</code> raised an error on the sample document: the traceback's last lines say where. Bench says the same (<em>Import Failed</em>)</td>
+</tr>
+<tr>
+<td><code>FAILED: Could not extract metadata from sample_export.docx: title: a text is expected, not 3</code></td>
+<td>The importer returned a value of the wrong shape for its field (the table of shapes in <em>Reading values back from a document (extract.py)</em>): Bench refuses all of them the same way</td>
+</tr>
+<tr>
+<td><code>FAILED: The importer of &lt;title&gt; could not be prepared: …</code>, <code>FAILED: The importer gave no usable answer…</code></td>
+<td>What Bench says: the folder could not be copied (a link inside it), or <code>extract_metadata</code> returned something other than <code>(values, warnings)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>procedo-kit help word_export_keywords</code> prints this page.</p>
+<h3 id="checking-in-bench">Checking in Bench</h3>
+<p>On a test project with a few tests:</p>
+<ol>
+<li>
+<p><strong>Add it</strong> (a folder of your own; a <em>Local</em> copy is listed already): <strong>Project › Project
+Configuration… › Reports and exports</strong>, <strong>Add…</strong> on the <strong>Exports</strong> card, pick the folder
+that holds <code>schema.json</code>. It is copied into the project
+(<code>config/templates/exports/&lt;folder&gt;/</code>) and listed with its version. A refusal names what
+is wrong (<em>Messages and what to do</em> below). <strong>Set as default</strong> makes it the format
+selected first; <strong>Apply</strong> saves. The project has its own copy: after a change to your
+folder, <strong>Remove</strong> the project's copy and <strong>Add…</strong> the folder again (or edit the project's
+copy in <code>config/templates/exports/&lt;folder&gt;/</code>).</p>
+</li>
+<li>
+<p><strong>Export</strong>: <strong>Project › Export Procedures…</strong>, select its card, tick a few tests. The
+<strong>Preview</strong> shows the template as it is. Fill in the form, <strong>Export</strong>.</p>
+</li>
+<li>
+<p><strong>Read the result</strong>. Word: open the <code>.docx</code>; check the title (type a value such as
+<code>A &amp; B &lt; C</code>: it must survive intact), and that each ticked test is there with its heading
+and its steps. Markdown: open the <code>.md</code>; check the same, with a value holding Markdown
+punctuation (<code>*</code>, <code>|</code>).</p>
+<p>A template with group or picture tags (<code>sections</code>, <code>step.media</code>) needs more to check: a
+project whose tests are in groups (each group's heading must show), and, for pictures, a
+board archive on the project's <em>Imaging</em> page, a step that names a component, and
+<strong>Include board images</strong> ticked on the Settings page (the picture must show).</p>
+</li>
+<li>
+<p><strong>The details come back</strong>: open <strong>Export Procedures…</strong> again with the same folder and file
+name: the form opens with what you typed (it read the <code>.meta.json</code> beside the document). For Word, <strong>Fill from ▾ › Load manifest…</strong> on that
+<code>.meta.json</code> gives back its fields and its Settings choices.</p>
+</li>
+<li>
+<p><strong>With an <code>extract.py</code></strong>: change a field in the exported <code>.docx</code> in Word, save, then
+<strong>Fill from ▾ › Import from document…</strong> and pick it: the changed field is tinted green
+with its new text; a field the document does not hold keeps its value; the message lists
+the warnings. The first run asks <strong>Run a program from a package?</strong>: <strong>Run it</strong> (the package
+brings a program). Try one document of each layout the importer reads.</p>
+</li>
+</ol>
+<p>The format is ready when every field shows in the document, the details come back (step 4),
+and, with an importer, each layout it reads gives its fields back (step 5).</p>
+<h3 id="messages-and-what-to-do">Messages and what to do</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Message</th>
+<th>What is wrong</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add…</strong></td>
+<td>The window <em>Not added</em>: <code>schema.json</code> and the reason</td>
+<td>the reason says it: a key or a value of <code>schema.json</code> (the validator's sentences name the key, for example &quot;field title: …&quot;, &quot;schema.fields must be a list&quot;), JSON that does not read (&quot;Expecting ',' delimiter: line 5 column 3&quot;), no <code>schema.json</code> in the folder (&quot;No such file or directory&quot;), or &quot;template file 'procedure_template.docx' missing from the package&quot;</td>
+<td>fix that key or file, then <strong>Add…</strong> again</td>
+</tr>
+<tr>
+<td><strong>Add…</strong></td>
+<td><em>Wrong Package Kind</em>: &quot;This pane accepts document export packages (kind &quot;docx&quot; or &quot;markdown&quot;).&quot;</td>
+<td>the <code>kind</code> is <code>html</code> (an HTML report) or <code>tool</code> (a report tool)</td>
+<td>use the <strong>Report</strong> card for those, or fix <code>kind</code></td>
+</tr>
+<tr>
+<td><strong>Add…</strong></td>
+<td><em>Duplicate Package Id</em>: &quot;A package with id '…' already exists here&quot;</td>
+<td>the project already has another folder with this <code>package_id</code></td>
+<td><strong>Remove</strong> the project's other one, or change <code>package_id</code></td>
+</tr>
+<tr>
+<td><strong>Add…</strong></td>
+<td><em>Already Exists</em>: &quot;A package folder named '…' already exists.&quot;</td>
+<td>the project has a folder of that name</td>
+<td><strong>Remove</strong> it first (to replace it), or rename your folder</td>
+</tr>
+<tr>
+<td><strong>Add…</strong></td>
+<td><em>Copy Failed</em></td>
+<td>the folder could not be copied (a file in use, a link inside it)</td>
+<td>close the file, remove the link</td>
+</tr>
+<tr>
+<td>Lists</td>
+<td>the format is not listed (a <em>Local</em> copy, a package's)</td>
+<td>its <code>schema.json</code> is refused: such a template is left out of every list without a message</td>
+<td><strong>Add…</strong> on its folder says why (a project then gets the fixed copy: <strong>Remove</strong> it if you only wanted the reason)</td>
+</tr>
+<tr>
+<td><strong>Export</strong></td>
+<td><em>Template Not Found</em>: &quot;The template of export package '…' was not found&quot;</td>
+<td>the file <code>template</code> names is gone</td>
+<td>put it back, or fix <code>template</code></td>
+</tr>
+<tr>
+<td><strong>Export</strong></td>
+<td><em>Export Failed</em>: &quot;Could not generate Word document:&quot; then the reason (Word); &quot;Could not build the summary:&quot; (Markdown)</td>
+<td>the template's text: a tag cut or misspelt (<code>{{ title }</code>, <code>{% for %}</code> without <code>{% endfor %}</code>), a variable used on something that has none</td>
+<td>fix the tag the reason names; in Word, type the whole tag again in one go</td>
+</tr>
+<tr>
+<td><strong>Export</strong></td>
+<td><em>Nothing Exported</em></td>
+<td>none of the ticked tests can be exported (code tests, unreadable procedures)</td>
+<td>tick written tests</td>
+</tr>
+<tr>
+<td><strong>Import from document…</strong></td>
+<td><em>No Importer</em>, <em>Import Failed</em>, &quot;The importer gave no usable answer&quot;</td>
+<td>see <em>Reading values back from a document (extract.py)</em></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A field of the form that stays empty in the document is a <code>{{ key }}</code> that differs from the
+field's <code>key</code> (<code>{{ Title }}</code> for <code>title</code>): a variable the template does not know writes
+nothing, without a message: check each key against the form's.</p>
+<p><strong>Add…</strong> (on the Exports card, and in the Library) and a package's import run the same check,
+without <code>--draw</code>: a template that does not draw (a <code>TEMPLATE ERROR:</code>, an <code>EXTRACT ERROR:</code>, or a
+refusal above) is not added, and the window says why, file and line. What draws is added as
+before.</p>
+<h3 id="sharing">Sharing</h3>
+<p>A <em>Local</em> copy is on this PC only; a project's copy goes with the project (its sync takes it
+to the server, and every PC opening the project has it). To share one between projects or
+PCs: <strong>To library…</strong> on the <strong>Exports</strong> card copies the project's template into this PC's
+library and offers to publish it to the server (<em>Templates on a server</em> in <em>Packages and
+bundles</em>); or put the folder in a package's <code>exports/</code> folder (<a href="help-packages.html">Packages and bundles</a>).
+Raise <code>package_version</code> each time you change a template you have shared.</p>
+<h2 id="schemajson-key-by-key">schema.json, key by key</h2>
+<p>The manifest is checked when you <strong>Add…</strong> a template and each time the app
+reads the templates. A manifest that breaks one of the rules below is refused
+by <strong>Add…</strong>, which says why, and left out of the lists everywhere else. At the
+top level, a key not listed here (for example a <code>$comment</code> note) is allowed and
+ignored. In a field and in a sub-field, a key not listed is refused (&quot;field title:
+colour is not a key of a field (a note starts with $)&quot;), except a note whose name
+starts with <code>$</code> (<code>&quot;$comment&quot;: &quot;…&quot;</code>). In an <code>item</code> or a <code>cardinality</code>, any other key
+is refused. <code>null</code> is refused for every key below: leave the key out instead.</p>
+<h3 id="top-level-keys">Top-level keys</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Value</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$schema</code></td>
+<td>no</td>
+<td><code>&quot;report-schema-v1&quot;</code></td>
+<td>The manifest format. No other value is accepted; leaving the key out means the same.</td>
+</tr>
+<tr>
+<td><code>package_id</code></td>
+<td>yes</td>
+<td>text, not empty</td>
+<td>The template's identity. The project's default format, the <code>.meta.json</code> stamp and the library all name the template by this id, never by its folder. Use letters, digits, <code>.</code>, <code>_</code> and <code>-</code>, at most 64 characters, not starting or ending with <code>.</code>, and not a Windows device name (<code>CON</code>, <code>NUL</code>, <code>COM1</code>, <code>LPT1</code>…, also with an extension): the library uses it as a folder name and refuses anything else.</td>
+</tr>
+<tr>
+<td><code>package_version</code></td>
+<td>yes</td>
+<td>text, not empty</td>
+<td>The template's version, for example <code>1.0.0</code>. Same characters as <code>package_id</code>. A <code>.meta.json</code> written by another version of the same <code>package_id</code> still loads in the form.</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>yes</td>
+<td>text, not empty</td>
+<td>The template file, as a path relative to the folder of <code>schema.json</code> (<code>procedure_template.docx</code>, or <code>files/procedure_template.docx</code> in a sub-folder). It must exist and stay inside the folder: an absolute path or a <code>..</code> that leaves the folder is refused.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>no</td>
+<td>text, not empty</td>
+<td>The name shown on the format card and in the template lists. Without it, <code>package_id</code> is shown.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>no</td>
+<td><code>&quot;docx&quot;</code>, <code>&quot;markdown&quot;</code> or <code>&quot;html&quot;</code></td>
+<td>How the template is rendered: a Word document (<code>docx</code>, the default when the key is left out), a Jinja2 text file (<code>markdown</code>), or the HTML results report (<code>html</code>, see the <em>HTML report keywords</em> topic).</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>yes</td>
+<td>a list, may be <code>[]</code></td>
+<td>The editable document fields, one entry per field (see <em>Field keys</em> below). With <code>[]</code> there is nothing to fill in: a Markdown export opens no form and writes no <code>.meta.json</code>; a Word export still writes one, with its Settings choices and stamp. <code>html</code> templates must have <code>[]</code>.</td>
+</tr>
+<tr>
+<td><code>content_sha256</code></td>
+<td>no</td>
+<td>written by the app</td>
+<td>The hash of the template's files, stated by a copy published to a server. Never write it yourself. <strong>To library…</strong> keeps it; a copy under a new name (<em>Copy to Local…</em>) drops it.</td>
+</tr>
+<tr>
+<td><code>content_bytes</code></td>
+<td>no</td>
+<td>written by the app</td>
+<td>The size of the template's files, written and dropped with <code>content_sha256</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="field-keys">Field keys</h3>
+<p>Every text box of the form accepts line breaks (Enter), table cells included; they
+reach the document as line breaks and come back with <em>Import from document</em>.</p>
+<p>Each entry of <code>fields</code> is an object. These keys are read; all except <code>key</code>
+are optional.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Used by</th>
+<th>Value</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>every field</td>
+<td>text, not empty, unique in the manifest</td>
+<td>The field's name: the name of its value in the <code>.meta.json</code> and of its variable in the template (<code>{{ key }}</code>). Letters, digits and <code>_</code>, starting with a letter (<code>_x</code> and <code>2nd</code> are refused), and not a word of the template language (<code>for</code>, <code>if</code>, <code>none</code>, <code>true</code>…): <code>board-name</code> is refused, <code>{{ board-name }}</code> would be a subtraction. These names belong to the app and are refused: <code>tests</code>, <code>sections</code>, <code>scenario</code>, <code>steps_as_sentences</code>, <code>total_equipment</code>, <code>report_package</code>, <code>jpeg_images</code>, <code>include_images</code>, <code>alphabetical_order</code>, <code>show_titles</code>.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>every field</td>
+<td><code>&quot;scalar&quot;</code> (the default), <code>&quot;record&quot;</code> or <code>&quot;list&quot;</code></td>
+<td>What the field holds: one text, a few named texts, or rows (see <em>Field types</em> below).</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>every field</td>
+<td>text</td>
+<td>The label in the form: the row label of a text, the title of its box when <code>group</code> is not given. A record or a list in a box titled by <code>group</code> has its label above it. Without it, <code>key</code> is shown.</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>every field</td>
+<td>text</td>
+<td>The title of the form box the field is drawn in. Fields with the same <code>group</code> share one box, in the order of the manifest; without it, the box is titled with <code>label</code> (else <code>key</code>), and fields with the same title share it too. In a shared box the texts are labelled rows; a record or a list comes under its own label.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>scalar</code> field; <code>list</code> of <code>scalar</code> items</td>
+<td>text</td>
+<td>The grey hint shown in an empty box (<code>DD/MM/YYYY</code>). On a list of texts, the hint of its boxes: the box where new items are typed (<code>New item…</code> when not given) or each row's box of a fixed-length list. Refused on a record and on a list of records.</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td><code>scalar</code> field</td>
+<td>text, or <code>&quot;today&quot;</code></td>
+<td>The text the field starts with in a first export; <code>&quot;today&quot;</code> is today's date (<code>18/12/2026</code>). Refused on a record and on a list (give it to their sub-fields).</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td><code>record</code> field, required</td>
+<td>a list of sub-fields, not empty</td>
+<td>The named texts of the record (see <em>Sub-field keys</em>).</td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td><code>list</code> field, required</td>
+<td>an object (see <em><code>item</code> keys</em>)</td>
+<td>What one row of the list is: one text, or a record.</td>
+</tr>
+<tr>
+<td><code>cardinality</code></td>
+<td><code>list</code> field</td>
+<td>an object (see <em><code>cardinality</code> keys</em>)</td>
+<td>Whether the user adds rows or the list has a fixed number of them. Left out, the list is growable.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sub-field-keys">Sub-field keys</h3>
+<p>Each entry of the <code>fields</code> of a <code>record</code> field, or of a list's <code>item</code>, is a
+sub-field. A sub-field is always one text: a <code>type</code>, <code>item</code>,
+<code>cardinality</code> or <code>fields</code> on it is refused. Its <code>key</code> follows the same rule as a
+field's key, except that the app's reserved names are allowed and a dict's own
+names are refused (<code>items</code>, <code>keys</code>, <code>values</code>, <code>get</code>, <code>update</code>, <code>copy</code>…:
+<code>{{ owner.items }}</code> would write the dict's method, not the value).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Used by</th>
+<th>Value</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>every sub-field</td>
+<td>text, not empty, unique in this record</td>
+<td>The sub-field's name in the record's value (<code>{{ owner.name }}</code>).</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>every sub-field</td>
+<td>text</td>
+<td>The row label (record, fixed-length list) or the column header (growable list). Without it, <code>key</code> is shown.</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>every sub-field</td>
+<td>text, or <code>&quot;today&quot;</code></td>
+<td>The text the box starts with: in a record and in each row of a fixed-length list when the value is made, in a growable list's column when <strong>Add Row</strong> adds a row. <code>&quot;today&quot;</code> is today's date (<code>18/12/2026</code>).</td>
+</tr>
+<tr>
+<td><code>stretch</code></td>
+<td>growable <code>list</code> of <code>record</code> items</td>
+<td><code>0</code> or <code>1</code> (<code>false</code> or <code>true</code>)</td>
+<td><code>1</code>: the column takes the spare width of the table. The last column always does. No other number is accepted. Refused in a record and in a fixed-length list.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>growable <code>list</code> of <code>record</code> items, a column that does not stretch and is not the last one</td>
+<td>a whole number, 1 or more</td>
+<td>The column's starting width in pixels (180 when not given; never narrower than 70). The user can still drag it. Refused on the last column, on one with <code>stretch</code> <code>1</code>, in a record and in a fixed-length list.</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>—</td>
+<td>—</td>
+<td>Refused.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td>record; fixed-length <code>list</code> of <code>record</code> items</td>
+<td>text</td>
+<td>The grey hint of the sub-field's box. Refused in a growable list (a table cell has none).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="item-keys"><code>item</code> keys</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Used by</th>
+<th>Value</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>every list</td>
+<td><code>&quot;scalar&quot;</code> (the default) or <code>&quot;record&quot;</code></td>
+<td>One text per row, or one record per row.</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td><code>record</code> item, required</td>
+<td>a list of sub-fields, not empty</td>
+<td>The record's sub-fields (see <em>Sub-field keys</em>). Refused on a <code>scalar</code> item. Any other key of <code>item</code> is refused.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cardinality-keys"><code>cardinality</code> keys</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Used by</th>
+<th>Value</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td>every list</td>
+<td><code>&quot;growable&quot;</code> or <code>&quot;fixed&quot;</code></td>
+<td><code>growable</code>: the user adds and removes rows, starting with none. <code>fixed</code>: exactly <code>count</code> rows, always there, numbered 1 to <code>count</code>.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td><code>fixed</code> mode, required</td>
+<td>a whole number, 1 or more</td>
+<td>The number of rows. Refused on a <code>growable</code> list. Any other key of <code>cardinality</code> is refused.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="field-types">Field types</h3>
+<p>Each type below shows a declaration, what the form shows, the value saved in
+the <code>.meta.json</code>, and how the template uses it. The values are what a first
+export starts from until the user types something.</p>
+<p><strong>Text</strong> — <code>&quot;type&quot;: &quot;scalar&quot;</code> (or no <code>type</code>).</p>
+<pre><code>{ &quot;key&quot;: &quot;board&quot;, &quot;label&quot;: &quot;Board&quot;, &quot;group&quot;: &quot;Board&quot;, &quot;placeholder&quot;: &quot;Demo Board AX-2210&quot; }
+</code></pre>
+<p>The form shows a box one line high that grows with its lines.
+Saved value: a text, <code>&quot;board&quot;: &quot;Demo Board AX-2210&quot;</code>; empty: <code>&quot;&quot;</code>. In the
+template: <code>{{ board }}</code>.</p>
+<p><strong>Record</strong> — <code>&quot;type&quot;: &quot;record&quot;</code>: a few named texts that belong together, such
+as a person.</p>
+<pre><code>{ &quot;key&quot;: &quot;owner&quot;, &quot;label&quot;: &quot;Owner&quot;, &quot;type&quot;: &quot;record&quot;,
+  &quot;fields&quot;: [ { &quot;key&quot;: &quot;name&quot;, &quot;label&quot;: &quot;Name&quot; }, { &quot;key&quot;: &quot;function&quot;, &quot;label&quot;: &quot;Function&quot; } ] }
+</code></pre>
+<p>The form shows one box with a labelled box per sub-field. Saved value:
+an object with one text per sub-field, <code>&quot;owner&quot;: {&quot;name&quot;: &quot;A. Tester&quot;, &quot;function&quot;: &quot;Test engineer&quot;}</code>; empty: <code>{&quot;name&quot;: &quot;&quot;, &quot;function&quot;: &quot;&quot;}</code>. In the
+template: <code>{{ owner.name }}</code>, <code>{{ owner.function }}</code>.</p>
+<p><strong>List of records, growable</strong> — <code>&quot;type&quot;: &quot;list&quot;</code> with a record <code>item</code> and no
+<code>cardinality</code> (or <code>&quot;mode&quot;: &quot;growable&quot;</code>): a table the user fills row by row.</p>
+<pre><code>{ &quot;key&quot;: &quot;changes&quot;, &quot;label&quot;: &quot;Changes&quot;, &quot;type&quot;: &quot;list&quot;,
+  &quot;item&quot;: { &quot;type&quot;: &quot;record&quot;, &quot;fields&quot;: [
+    { &quot;key&quot;: &quot;version&quot;, &quot;label&quot;: &quot;Version&quot;, &quot;width&quot;: 90 },
+    { &quot;key&quot;: &quot;date&quot;, &quot;label&quot;: &quot;Date&quot;, &quot;default&quot;: &quot;today&quot;, &quot;width&quot;: 110 },
+    { &quot;key&quot;: &quot;text&quot;, &quot;label&quot;: &quot;What changed&quot;, &quot;stretch&quot;: 1 } ] } }
+</code></pre>
+<p>The form shows a table, one column per sub-field, with <strong>Add Row</strong> and
+<strong>Remove Row</strong>. Saved value: a list of objects, one per row,
+<code>&quot;changes&quot;: [{&quot;version&quot;: &quot;A&quot;, &quot;date&quot;: &quot;18/12/2026&quot;, &quot;text&quot;: &quot;First issue&quot;}]</code>;
+empty: <code>[]</code>. In the template, a table row repeated per entry: a row holding
+<code>{%tr for ch in changes %}</code>, the repeated row with <code>{{ ch.version }}</code>,
+<code>{{ ch.date }}</code>, <code>{{ ch.text }}</code>, then a row holding <code>{%tr endfor %}</code>.</p>
+<p><strong>List of texts, growable</strong> — <code>&quot;type&quot;: &quot;list&quot;</code> with <code>&quot;item&quot;: {&quot;type&quot;: &quot;scalar&quot;}</code>.</p>
+<pre><code>{ &quot;key&quot;: &quot;keywords&quot;, &quot;label&quot;: &quot;Keywords&quot;, &quot;type&quot;: &quot;list&quot;,
+  &quot;placeholder&quot;: &quot;New keyword…&quot;, &quot;item&quot;: { &quot;type&quot;: &quot;scalar&quot; } }
+</code></pre>
+<p>The form shows a list, a box to type a new item (Enter or <strong>Add</strong> adds it) and
+<strong>Remove</strong>. Saved value: a list of texts, <code>&quot;keywords&quot;: [&quot;power&quot;, &quot;reset&quot;]</code>;
+empty: <code>[]</code>. In the template: <code>{{ keywords | join(', ') }}</code>, or one paragraph
+per item between <code>{%p for k in keywords %}</code> and <code>{%p endfor %}</code> with <code>{{ k }}</code>
+on the line between them; <code>{{ keywords[0] }}</code> is the first item.</p>
+<p><strong>List of records, fixed length</strong> — <code>&quot;type&quot;: &quot;list&quot;</code> with a record <code>item</code> and
+<code>&quot;cardinality&quot;: {&quot;mode&quot;: &quot;fixed&quot;, &quot;count&quot;: N}</code>: always <code>N</code> rows, such as the
+people who sign the document.</p>
+<pre><code>{ &quot;key&quot;: &quot;checkers&quot;, &quot;label&quot;: &quot;Checked by&quot;, &quot;type&quot;: &quot;list&quot;,
+  &quot;cardinality&quot;: { &quot;mode&quot;: &quot;fixed&quot;, &quot;count&quot;: 2 },
+  &quot;item&quot;: { &quot;type&quot;: &quot;record&quot;, &quot;fields&quot;: [ { &quot;key&quot;: &quot;name&quot;, &quot;label&quot;: &quot;Name&quot; }, { &quot;key&quot;: &quot;date&quot;, &quot;label&quot;: &quot;Date&quot; } ] } }
+</code></pre>
+<p>The form shows a grid of <code>N</code> numbered rows, a box per sub-field, and
+no <strong>Add Row</strong>. Saved value: a list of exactly <code>N</code> objects,
+<code>&quot;checkers&quot;: [{&quot;name&quot;: &quot;B. Checker&quot;, &quot;date&quot;: &quot;18/12/2026&quot;}, {&quot;name&quot;: &quot;&quot;, &quot;date&quot;: &quot;&quot;}]</code>;
+empty: <code>N</code> objects of empty texts. In the template: <code>{{ checkers[0].name }}</code>
+for one row, or a loop <code>{%p for c in checkers %}</code> … <code>{{ c.name }}</code> …
+<code>{%p endfor %}</code> (empty rows are written too: test them with
+<code>{% if c.name %}</code>).</p>
+<p><strong>List of texts, fixed length</strong> — <code>&quot;type&quot;: &quot;list&quot;</code> with <code>&quot;item&quot;: {&quot;type&quot;: &quot;scalar&quot;}</code>
+and <code>&quot;cardinality&quot;: {&quot;mode&quot;: &quot;fixed&quot;, &quot;count&quot;: N}</code>: always <code>N</code> lines.</p>
+<pre><code>{ &quot;key&quot;: &quot;codes&quot;, &quot;label&quot;: &quot;Codes&quot;, &quot;type&quot;: &quot;list&quot;, &quot;placeholder&quot;: &quot;Code&quot;,
+  &quot;cardinality&quot;: { &quot;mode&quot;: &quot;fixed&quot;, &quot;count&quot;: 2 }, &quot;item&quot;: { &quot;type&quot;: &quot;scalar&quot; } }
+</code></pre>
+<p>The form shows <code>N</code> numbered rows, one box each (with the <code>placeholder</code> as its
+hint). Saved value: a list of exactly <code>N</code> texts, <code>&quot;codes&quot;: [&quot;C-12&quot;, &quot;&quot;]</code>;
+empty: <code>N</code> empty texts. In the template: <code>{{ codes[0] }}</code>, or a loop
+<code>{%p for c in codes %}</code> … <code>{{ c }}</code> … <code>{%p endfor %}</code>.</p>
+<p>In the template, a field the <code>.meta.json</code> does not hold is an empty text, an
+empty record or an empty list, so <code>{{ owner.name }}</code> writes nothing and a loop
+writes no row. Only the fields the manifest declares reach the template: other
+keys in a <code>.meta.json</code> are not template variables.</p>
+<h3 id="a-manifest-using-every-option">A manifest using every option</h3>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;report-schema-v1&quot;,
+  &quot;package_id&quot;: &quot;demo_board_procedures&quot;,
+  &quot;package_version&quot;: &quot;1.0.0&quot;,
+  &quot;title&quot;: &quot;Demo Board procedures&quot;,
+  &quot;kind&quot;: &quot;docx&quot;,
+  &quot;template&quot;: &quot;demo_template.docx&quot;,
+  &quot;$comment&quot;: &quot;Fields of the Demo Board procedures document.&quot;,
+  &quot;fields&quot;: [
+    { &quot;key&quot;: &quot;board&quot;, &quot;label&quot;: &quot;Board&quot;, &quot;group&quot;: &quot;Board&quot;, &quot;placeholder&quot;: &quot;Demo Board AX-2210&quot; },
+    { &quot;key&quot;: &quot;serial&quot;, &quot;label&quot;: &quot;Serial number&quot;, &quot;group&quot;: &quot;Board&quot;, &quot;placeholder&quot;: &quot;SN-0001&quot; },
+    { &quot;key&quot;: &quot;notes&quot;, &quot;label&quot;: &quot;Notes&quot;, &quot;type&quot;: &quot;scalar&quot;, &quot;group&quot;: &quot;Notes&quot; },
+    { &quot;key&quot;: &quot;owner&quot;, &quot;label&quot;: &quot;Owner&quot;, &quot;type&quot;: &quot;record&quot;, &quot;group&quot;: &quot;Owner&quot;,
+      &quot;fields&quot;: [
+        { &quot;key&quot;: &quot;name&quot;, &quot;label&quot;: &quot;Name&quot; },
+        { &quot;key&quot;: &quot;function&quot;, &quot;label&quot;: &quot;Function&quot; }
+      ] },
+    { &quot;key&quot;: &quot;checkers&quot;, &quot;label&quot;: &quot;Checked by&quot;, &quot;type&quot;: &quot;list&quot;, &quot;group&quot;: &quot;Checked by&quot;,
+      &quot;cardinality&quot;: { &quot;mode&quot;: &quot;fixed&quot;, &quot;count&quot;: 2 },
+      &quot;item&quot;: { &quot;type&quot;: &quot;record&quot;, &quot;fields&quot;: [
+        { &quot;key&quot;: &quot;name&quot;, &quot;label&quot;: &quot;Name&quot; },
+        { &quot;key&quot;: &quot;date&quot;, &quot;label&quot;: &quot;Date&quot; }
+      ] } },
+    { &quot;key&quot;: &quot;changes&quot;, &quot;label&quot;: &quot;Changes&quot;, &quot;type&quot;: &quot;list&quot;, &quot;group&quot;: &quot;Changes&quot;,
+      &quot;cardinality&quot;: { &quot;mode&quot;: &quot;growable&quot; },
+      &quot;item&quot;: { &quot;type&quot;: &quot;record&quot;, &quot;fields&quot;: [
+        { &quot;key&quot;: &quot;version&quot;, &quot;label&quot;: &quot;Version&quot;, &quot;stretch&quot;: 0, &quot;width&quot;: 90 },
+        { &quot;key&quot;: &quot;date&quot;, &quot;label&quot;: &quot;Date&quot;, &quot;default&quot;: &quot;today&quot;, &quot;width&quot;: 110 },
+        { &quot;key&quot;: &quot;text&quot;, &quot;label&quot;: &quot;What changed&quot;, &quot;stretch&quot;: 1 }
+      ] } },
+    { &quot;key&quot;: &quot;keywords&quot;, &quot;label&quot;: &quot;Keywords&quot;, &quot;type&quot;: &quot;list&quot;, &quot;group&quot;: &quot;Keywords&quot;,
+      &quot;placeholder&quot;: &quot;New keyword…&quot;,
+      &quot;item&quot;: { &quot;type&quot;: &quot;scalar&quot; } }
+  ]
+}
+</code></pre>
+<p>The form has six boxes: <em>Board</em> (two boxes), <em>Notes</em>, <em>Owner</em>,
+<em>Checked by</em> (two numbered rows), <em>Changes</em> (a table) and <em>Keywords</em> (a list).
+After an export, <code>demo.docx.meta.json</code> beside <code>demo.docx</code> holds the values, then
+the Settings page's choices and the stamp of the package that wrote it (its id, its version
+and where it comes from: <code>project</code> for a project's own, else the id of the package that
+brings it, <code>local</code> for the Local library; Procedo writes it, never write it yourself):</p>
+<pre><code class="language-json">{
+  &quot;board&quot;: &quot;Demo Board AX-2210&quot;,
+  &quot;serial&quot;: &quot;SN-0001&quot;,
+  &quot;notes&quot;: &quot;Line one\nLine two&quot;,
+  &quot;owner&quot;: { &quot;name&quot;: &quot;A. Tester&quot;, &quot;function&quot;: &quot;Test engineer&quot; },
+  &quot;checkers&quot;: [
+    { &quot;name&quot;: &quot;B. Checker&quot;, &quot;date&quot;: &quot;18/12/2026&quot; },
+    { &quot;name&quot;: &quot;&quot;, &quot;date&quot;: &quot;&quot; }
+  ],
+  &quot;changes&quot;: [
+    { &quot;version&quot;: &quot;A&quot;, &quot;date&quot;: &quot;18/12/2026&quot;, &quot;text&quot;: &quot;First issue&quot; }
+  ],
+  &quot;keywords&quot;: [&quot;power&quot;, &quot;reset&quot;],
+  &quot;include_images&quot;: false,
+  &quot;jpeg_images&quot;: true,
+  &quot;alphabetical_order&quot;: false,
+  &quot;show_titles&quot;: true,
+  &quot;report_package&quot;: { &quot;id&quot;: &quot;demo_board_procedures&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;source&quot;: &quot;project&quot; }
+}
+</code></pre>
+<p>A template using every field (type each line in Word; the table rows go in a
+Word table with three columns):</p>
+<pre><code>Board: {{ board }} ({{ serial }})
+{{ notes }}
+Owner: {{ owner.name }}, {{ owner.function }}
+{%p for c in checkers %}
+Checked by {{ c.name }} on {{ c.date }}
+{%p endfor %}
+{%p if keywords %}
+Keywords: {{ keywords | join(', ') }}
+{%p endif %}
+
+| Version            | Date            | What changed      |
+| {%tr for ch in changes %}                                |
+| {{ ch.version }}   | {{ ch.date }}   | {{ ch.text }}     |
+| {%tr endfor %}                                           |
+</code></pre>
+<p>A Markdown template (<code>kind: &quot;markdown&quot;</code>) uses the same variables with plain
+Jinja2: <code>{% for c in checkers %}</code> instead of <code>{%p … %}</code>, and no <code>{%tr … %}</code>.
+Its <code>.meta.json</code> (<code>&lt;name&gt;.md.meta.json</code>) holds the values and the
+<code>report_package</code> stamp, without the Settings choices.</p>
+<h2 id="reading-values-back-from-a-document-extractpy">Reading values back from a document (extract.py)</h2>
+<p>A package may ship an <code>extract.py</code> in the folder of its <code>schema.json</code> (not
+beside the template when <code>template</code> points into a sub-folder: there it is not
+found and the user gets <em>No Importer</em>). It is the reverse of the template: it
+reads the document fields back from a <code>.docx</code> made with that template, even
+one edited by hand in Word afterwards. The built-in <em>Word report</em> has one, which reads
+every field of its manifest back: a <strong>Copy to Local…</strong> of it (<em>Start from a copy of a
+built-in format</em> above) gives you its <code>extract.py</code> to read and adapt. The working
+example below is complete on its own.</p>
+<p><strong>When it runs.</strong> Only when the user clicks <strong>Fill from ▾ › Import from
+document…</strong> on the Word form (Export Procedures, a Word format selected) and
+picks a <code>.docx</code>. Never during an export. The Markdown form has no such command.
+The file is read again at each click, so a change to it needs no restart. It
+runs as a separate program, never inside the app: Procedo copies the package
+folder, starts its own Python on the copy (<code>python -B -X utf8 -m procedo.core.extract_child &lt;extract.py&gt; &lt;schema.json&gt; &lt;document.docx&gt; &lt;answer.json&gt;</code>), which calls <code>extract_metadata</code> and writes what it returns
+to <code>answer.json</code>. Its working folder is a private temporary folder, deleted
+after the run. While it runs the user sees a wait with <strong>Stop</strong>, which ends it
+and everything it started; there is no time limit. It never gets input: never
+ask for any. The first time a package's <code>extract.py</code> runs on a PC, the user is
+asked <strong>Run a program from a package?</strong> and sees that command; any change to
+the package's files or <code>schema.json</code>, or another version, asks again (<em>Programs
+a package runs</em> in the <em>Packages</em> help topic). The built-in package is never
+asked about.</p>
+<p><strong>Which extract.py.</strong> The one of the format selected in the window, with that
+format's <code>schema</code>, even when another template has the same <code>package_id</code>.</p>
+<p><strong>What it must define.</strong> A function <code>extract_metadata(docx_path, schema)</code>:</p>
+<ul>
+<li><code>docx_path</code>: the picked document, a <code>pathlib.Path</code>.</li>
+<li><code>schema</code>: the format's manifest (<code>schema.json</code>), as a dictionary. Its
+<code>fields</code> say which keys exist and of which type.</li>
+</ul>
+<p>It returns a pair <code>(values, warnings)</code>:</p>
+<ul>
+<li><code>values</code>: a dictionary holding only the fields found in the document,
+under their <code>key</code>, in the same shape as in the <code>.meta.json</code> (table below).
+Leave out a field that was not found: the form keeps what it had.</li>
+<li><code>warnings</code>: a list of texts, each a note on something uncertain (a value
+guessed, a row skipped). <code>[]</code> when there is nothing to say.</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field type</th>
+<th>What to put in <code>values</code></th>
+<th>What the form does with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scalar</code></td>
+<td>a text: <code>&quot;Demo Board AX-2210&quot;</code> (line breaks as <code>\n</code>)</td>
+<td>replaces the text</td>
+</tr>
+<tr>
+<td><code>record</code></td>
+<td>an object of texts: <code>{&quot;name&quot;: &quot;A. Tester&quot;, &quot;function&quot;: &quot;Test engineer&quot;}</code></td>
+<td>replaces the whole record: a sub-field left out becomes empty; a key that is not one of its sub-fields fails the import</td>
+</tr>
+<tr>
+<td><code>list</code> of <code>record</code> items, <code>growable</code></td>
+<td>a list of objects: <code>[{&quot;version&quot;: &quot;A&quot;, &quot;date&quot;: &quot;18/12/2026&quot;, &quot;text&quot;: &quot;First issue&quot;}]</code></td>
+<td>replaces all rows; a sub-field left out is an empty cell</td>
+</tr>
+<tr>
+<td><code>list</code> of <code>scalar</code> items, <code>growable</code></td>
+<td>a list of texts: <code>[&quot;power&quot;, &quot;reset&quot;]</code></td>
+<td>replaces all items</td>
+</tr>
+<tr>
+<td><code>list</code> of <code>record</code> items, <code>fixed</code></td>
+<td>a list of objects, row 1 first: <code>[{&quot;name&quot;: &quot;B. Checker&quot;, &quot;date&quot;: &quot;18/12/2026&quot;}]</code></td>
+<td>fills the rows in order; rows not given become empty; more rows than <code>count</code> fail the import</td>
+</tr>
+<tr>
+<td><code>list</code> of <code>scalar</code> items, <code>fixed</code></td>
+<td>a list of texts, row 1 first: <code>[&quot;B. Checker&quot;]</code></td>
+<td>fills the rows in order; rows not given become empty; more rows than <code>count</code> fail the import</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every value inside must be a text (<code>str</code>). The values are all checked before
+any is used: one of the wrong shape (a number, an unknown sub-field, too many
+rows) fails the import, naming the field, and the form keeps everything it
+had. A key the manifest does not declare is not used nor counted: leave it
+out. <code>warnings</code> must be a list of texts (or <code>None</code>); anything else fails the
+import the same way.</p>
+<p><strong>What the user sees.</strong> The fields found are replaced and tinted green
+(&quot;Imported from document&quot;); nothing is saved until the next export. A message
+lists the fields imported and the fields not found (left unchanged). With
+warnings, the message is a warning and lists each one.</p>
+<p><strong>When something goes wrong.</strong> If <code>extract.py</code> cannot be loaded (a syntax
+error, a missing import), defines no <code>extract_metadata</code>, raises an error, or
+returns something else than a pair, its program ends with an exit code that is
+not 0 and the user sees <em>Import Failed</em>: &quot;The importer of &lt;format&gt; failed
+(exit code N). Nothing was imported.&quot;, with the last 30 lines it wrote (at most
+its last 16 KB: the error's traceback), which <strong>Copy</strong> puts on the clipboard. A pair whose <code>values</code>
+is not a dictionary, or whose <code>warnings</code> is not a list of texts, gives &quot;The
+importer gave no usable answer&quot;, with the reason. What it returns must be
+JSON: texts, lists and dictionaries. Raise an error with a clear text for a
+document that cannot be read (not a <code>.docx</code>): it is the last line the user
+sees. What it prints goes to the same lines. A package without <code>extract.py</code>
+gives <em>No Importer</em>. Values typed on the JSON page of the form are taken
+before the import starts. In every case the form stays as it was.</p>
+<p><strong>Libraries.</strong> It runs with the app's own Python: the standard library and
+<code>python-docx</code> (imported as <code>docx</code>) are there. Import nothing else: not even
+another file of the package (its folder is not on the import path).</p>
+<p>A working example for the minimal manifest above. The template writes the
+title on a line starting with <code>Title:</code>; <code>extract.py</code> looks for that line in
+the body, in tables (not in a table inside a table cell) and in the headers
+and footers, wherever it was moved. <code>LABELS</code> names each field it reads back and the
+label its line starts with: for a second text field, <code>revision</code> written on a line
+<code>Revision: {{ revision }}</code>, add <code>&quot;revision&quot;: &quot;Revision:&quot;</code>.</p>
+<pre><code class="language-python">&quot;&quot;&quot;Reads the title back from a document made with procedure_template.docx.&quot;&quot;&quot;
+
+from docx import Document  # python-docx, installed with Procedo
+
+#: Each text field read back: its key in schema.json, and the label its line starts with.
+LABELS = {&quot;title&quot;: &quot;Title:&quot;}
+
+
+def _paragraphs(document):
+    &quot;&quot;&quot;The body's paragraphs, then the headers' and footers', each with its tables' cells.&quot;&quot;&quot;
+    parts = [document]
+    for section in document.sections:
+        parts += [section.header, section.first_page_header, section.even_page_header]
+        parts += [section.footer, section.first_page_footer, section.even_page_footer]
+    for part in parts:
+        yield from part.paragraphs
+        for table in part.tables:
+            for row in table.rows:
+                for cell in row.cells:
+                    yield from cell.paragraphs
+
+
+def extract_metadata(docx_path, schema):
+    declared = {field[&quot;key&quot;] for field in schema[&quot;fields&quot;]}
+    found = {key: [] for key in LABELS if key in declared}  # each different value, in order
+    for paragraph in _paragraphs(Document(str(docx_path))):
+        text = paragraph.text.strip()
+        for key in found:
+            label = LABELS[key]
+            if text.startswith(label) and text[len(label):].strip() not in found[key]:
+                found[key].append(text[len(label):].strip())
+    values, warnings = {}, []
+    for key, texts in found.items():
+        if texts:
+            values[key] = texts[0]
+        if len(texts) &gt; 1:
+            warnings.append(f&quot;{key}: {len(texts)} different '{LABELS[key]}' lines, the first one is kept&quot;)
+    return values, warnings
+</code></pre>
+<p>Put it in the package folder as <code>extract.py</code>. To check it, export a document,
+change its title line in Word, save it, and use <strong>Fill from ▾ › Import from
+document…</strong>: the form's <em>Title</em> shows the new text, tinted. Anchor each field
+on something the user does not change: a label as here, a paragraph style, a
+table's header row (the built-in <code>extract.py</code> uses all three), never a
+position.</p>
+<h2 id="template-resolution">Template Resolution</h2>
+<p>The template rendered is the one of the export package (format card) picked in
+<strong>Project › Export Procedures…</strong>. The project's default package is preselected
+(set it there with <em>Set as project default</em>, or on the <em>Reports and exports</em>
+page of <strong>Project › Project Configuration…</strong>). To use another template, add its
+package to the project (<em>Reports and exports</em> › <strong>Add…</strong>): it becomes a card.</p>
+<p>If the package's template file is missing, the export stops with <em>Template Not
+Found</em>.</p>
+<hr />
+<h2 id="docxtpl-syntax-primer">docxtpl Syntax Primer</h2>
+<p>Unlike HTML Jinja2, <code>docxtpl</code> uses <strong>Word paragraph text</strong> as the template
+source.  Type these constructs directly into Word:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{ variable }}</code></td>
+<td>Output a variable value</td>
+</tr>
+<tr>
+<td><code>{% if condition %} … {% endif %}</code></td>
+<td>Conditional block</td>
+</tr>
+<tr>
+<td><code>{% for item in list %} … {% endfor %}</code></td>
+<td>Loop over a list</td>
+</tr>
+<tr>
+<td><code>{% elif condition %}</code></td>
+<td>Else-if</td>
+</tr>
+<tr>
+<td><code>{% else %}</code></td>
+<td>Default branch</td>
+</tr>
+<tr>
+<td><code>{%p … %}</code></td>
+<td>The tag's whole paragraph is replaced by the tag (no empty line left)</td>
+</tr>
+<tr>
+<td><code>{%tr … %}</code></td>
+<td>The tag's whole table row is replaced: repeats table rows</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-rules">Important rules</h3>
+<ul>
+<li><strong>Loops and conditionals</strong> must each be in their own paragraph (Word
+line). You cannot mix <code>{% for … %}</code> on the same line as content.</li>
+<li>For <strong>table row loops</strong>, put <code>{%tr for … %}</code> and <code>{%tr endfor %}</code> in rows
+of their own around the repeated row (the built-in template does this for
+the revision history, documents and acronyms).  See the
+<a href="https://docxtpl.readthedocs.io/en/latest/#jinja2-like-syntax">docxtpl docs</a>
+for details.</li>
+<li>Board pictures are images placed with <code>{{ m.wide_image }}</code>: they expand to
+the picture, 75 mm wide. A missing picture is a short text instead.</li>
+<li>Procedo enables XML autoescaping for Word exports. Insert text directly
+with <code>{{ variable }}</code>. Keep each tag in one Word run by applying the
+same formatting to the whole tag.</li>
+</ul>
+<hr />
+<h2 id="the-sidecar-file">The Sidecar File</h2>
+<p>Every exported <code>.docx</code> gets a companion <strong>sidecar</strong> (manifest) named after it,
+<code>&lt;document&gt;.docx.meta.json</code>, in the same folder.  The sidecar stores
+document-level metadata (title, revision history, signatories, etc.)
+that persists across re-exports, while test procedure data is
+regenerated from the live procedure JSON files every time.</p>
+<p>The sidecar is edited through the Word form
+(<strong>Project › Export Procedures…</strong>, with a Word format selected; see the <em>Word
+export workflow</em> topic). Its fields are the document-level variables below. It
+also keeps the form's Settings page choices; those are not template variables.
+The first export writes it, starting from empty fields.</p>
+<p>The document-level field <em>definitions</em> come from the chosen <strong>export
+package</strong> — the <code>schema.json</code> manifest beside the template (<code>package_id</code>,
+<code>package_version</code>, optional <code>title</code>/<code>kind</code>, <code>template</code>, <code>fields</code>). The sidecar
+records which package wrote it under <code>report_package: {id, version, source}</code>. When the
+form opens, it loads the sidecar of the document it will write unless another
+template wrote it (another <code>package_id</code>, or the same id from another place: a project's
+copy and a <em>Local</em> copy of one id are two templates): then it starts from the package's
+empty fields, without a message. <strong>Fill from ▾ › Load manifest…</strong> loads any
+sidecar and warns when its stamp names another package or another version
+(unknown fields are dropped, new ones start blank).</p>
+<p>The value each kind of field saves, and a complete sidecar, are shown in
+<em>schema.json, key by key</em> above.</p>
+<hr />
+<h2 id="available-variables">Available Variables</h2>
+<h3 id="document-level-from-sidecar">Document-Level (from sidecar)</h3>
+<p>Every field the package's <code>schema.json</code> declares is a variable, under its
+<code>key</code>. The built-in <em>Word report</em> package declares these:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>string</td>
+<td>Document title</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>string</td>
+<td>Project name</td>
+</tr>
+<tr>
+<td><code>doc_ref</code></td>
+<td>string</td>
+<td>Document reference number</td>
+</tr>
+<tr>
+<td><code>revision</code></td>
+<td>string</td>
+<td>Revision number / letter</td>
+</tr>
+<tr>
+<td><code>doc_date</code></td>
+<td>string</td>
+<td>Document date (free text; the form suggests DD/MM/YYYY)</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>string</td>
+<td>Document status (e.g. &quot;Draft&quot;, &quot;Released&quot;)</td>
+</tr>
+<tr>
+<td><code>scope_purpose</code></td>
+<td>string</td>
+<td>Scope and purpose text (multi-line)</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>dict</td>
+<td>Author — see Person fields below</td>
+</tr>
+<tr>
+<td><code>control</code></td>
+<td>list</td>
+<td>Control signatories: 3 Persons (<code>control[0]</code> … <code>control[2]</code>)</td>
+</tr>
+<tr>
+<td><code>approbation</code></td>
+<td>list</td>
+<td>Approval signatories: 1 Person (<code>approbation[0]</code>)</td>
+</tr>
+<tr>
+<td><code>revision_history</code></td>
+<td>list</td>
+<td>Revision history entries — see below</td>
+</tr>
+<tr>
+<td><code>application_documents</code></td>
+<td>list</td>
+<td>Applicable documents — see Document entry fields below</td>
+</tr>
+<tr>
+<td><code>reference_documents</code></td>
+<td>list</td>
+<td>Reference documents — see Document entry fields below</td>
+</tr>
+<tr>
+<td><code>acronyms</code></td>
+<td>list</td>
+<td>Acronyms — <code>acronym</code>, <code>description</code></td>
+</tr>
+<tr>
+<td><code>definitions</code></td>
+<td>list</td>
+<td>Term definitions (list of strings)</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="person-fields-author-items-in-control-approbation">Person fields (<code>author</code>, items in <code>control</code> / <code>approbation</code>)</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>First name</td>
+</tr>
+<tr>
+<td><code>surname</code></td>
+<td>string</td>
+<td>Last name</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td>string</td>
+<td>Role / job title</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example in template:</p>
+<pre><code>Author: {{ author.name }} {{ author.surname }} ({{ author.function }})
+</code></pre>
+<h4 id="revision-history-entry-fields-inside-for-rev-in-revision_history">Revision history entry fields (inside <code>{% for rev in revision_history %}</code>)</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rev.version</code></td>
+<td>string</td>
+<td>Revision number</td>
+</tr>
+<tr>
+<td><code>rev.date</code></td>
+<td>string</td>
+<td>Date of revision</td>
+</tr>
+<tr>
+<td><code>rev.modified_pages</code></td>
+<td>string</td>
+<td>Pages modified</td>
+</tr>
+<tr>
+<td><code>rev.description</code></td>
+<td>string</td>
+<td>Description of changes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rows come from the form's Revision History table; nothing is added for you on a
+re-export (the form's <em>Add Row</em> fills Date with today's date).</p>
+<h4 id="document-entry-fields-inside-tr-for-doc-in-application_documents-or-reference_documents">Document entry fields (inside <code>{%tr for doc in application_documents %}</code> or <code>reference_documents</code>)</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>doc.id</code></td>
+<td>string</td>
+<td>ID</td>
+</tr>
+<tr>
+<td><code>doc.reference</code></td>
+<td>string</td>
+<td>Reference</td>
+</tr>
+<tr>
+<td><code>doc.description</code></td>
+<td>string</td>
+<td>Description</td>
+</tr>
+<tr>
+<td><code>doc.origin</code></td>
+<td>string</td>
+<td>Origin</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="acronym-fields-inside-tr-for-a-in-acronyms">Acronym fields (inside <code>{%tr for a in acronyms %}</code>)</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a.acronym</code></td>
+<td>string</td>
+<td>The acronym</td>
+</tr>
+<tr>
+<td><code>a.description</code></td>
+<td>string</td>
+<td>What it stands for</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="test-data-always-regenerated-from-procedures">Test Data (always regenerated from procedures)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests</code></td>
+<td>list</td>
+<td>List of test objects (see below), flat, in the project's test-group order (the picked order when the project has no groups); sorted by name within each group when <em>Write tests in alphabetical order</em> is ticked</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>list</td>
+<td>The same tests arranged by the project's test groups (see <em>Test Groups</em> below)</td>
+</tr>
+<tr>
+<td><code>scenario</code></td>
+<td>string</td>
+<td>The scenario picked in the Export window (<em>Scenario</em> above its tests); empty when none was. The built-in <em>Word report</em> writes &quot;Scenario: &lt;name&gt;&quot; under the title with <code>{% if scenario %}Scenario: {{ scenario }}{% endif %}</code></td>
+</tr>
+<tr>
+<td><code>steps_as_sentences</code></td>
+<td>bool</td>
+<td>True when <em>Readable text</em> is ticked in the export window: the steps and success conditions are sentences in the language picked there. False: they are the test's own lines</td>
+</tr>
+<tr>
+<td><code>total_equipment</code></td>
+<td>list</td>
+<td>Worst-case equipment across the selected tests — deduplicated by id and type, per-channel ratings MAX-merged (one test needs 4 A, another 10 A → shows 10 A)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="test-groups-inside-for-section-in-sections">Test Groups (inside <code>{% for section in sections %}</code>)</h3>
+<p>A project can organise its tests in nested groups (Bench's test list). <code>sections</code> hands the
+template one entry per group that holds tests, parents before their sub-groups, then one for the
+tests in no group. A project without groups gives a single section with an empty <code>name</code>, so a
+template that loops over <code>sections</code> and only writes a heading <code>{% if section.name %}</code> renders as
+before. A template that ignores <code>sections</code> keeps working: <code>tests</code> is the flat list, in tree order.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>section.name</code></td>
+<td>string</td>
+<td>The group's name; <code>&quot;Not in a group&quot;</code> for the tests in no group; empty when there are no groups</td>
+</tr>
+<tr>
+<td><code>section.path</code></td>
+<td>list</td>
+<td>The group names from the top down (<code>[&quot;Power&quot;, &quot;Rails&quot;]</code>); empty for the tests in no group</td>
+</tr>
+<tr>
+<td><code>section.depth</code></td>
+<td>int</td>
+<td>1 for a top-level group (and for &quot;Not in a group&quot;), 2 for its sub-group, …; 0 when there are no groups</td>
+</tr>
+<tr>
+<td><code>section.parent</code></td>
+<td>string</td>
+<td>The parent groups as a prefix, <code>&quot;Power › &quot;</code> for <code>Rails</code> (empty at the top level)</td>
+</tr>
+<tr>
+<td><code>section.count</code></td>
+<td>int</td>
+<td>Tests in the group, sub-groups included</td>
+</tr>
+<tr>
+<td><code>section.count_text</code></td>
+<td>string</td>
+<td><code>&quot;3 tests&quot;</code> / <code>&quot;1 test&quot;</code></td>
+</tr>
+<tr>
+<td><code>section.ungrouped</code></td>
+<td>bool</td>
+<td><code>true</code> for the &quot;Not in a group&quot; section</td>
+</tr>
+<tr>
+<td><code>section.tests</code></td>
+<td>list</td>
+<td>The group's own tests (not its sub-groups'), same objects as in <code>tests</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The builtin Word template draws each group as a heading (Heading 2, then Heading 3, then
+Heading 4 for deeper groups) with its count, then the tests as usual. Loop example:</p>
+<pre><code>{%p for section in sections %}
+{%p if section.name %}
+{{ section.parent }}{{ section.name }}
+{{ section.count_text }}
+{%p endif %}
+{% for test in section.tests %}
+{{ test.idx }}. {{ test.heading }}
+...
+{% endfor %}
+{%p endfor %}
+</code></pre>
+<h3 id="per-equipment-inside-for-eq-in-total_equipment-or-for-eq-in-testequipment">Per-Equipment (inside <code>{% for eq in total_equipment %}</code> or <code>{% for eq in test.equipment %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eq.id</code></td>
+<td>string</td>
+<td>Equipment variable name (e.g. <code>&quot;PSU1&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>eq.type</code></td>
+<td>string</td>
+<td>Equipment type, with its subtype after a comma when it has one (<code>psu</code>, <code>eload</code>, <code>&lt;type&gt;, &lt;subtype&gt;</code>, …)</td>
+</tr>
+<tr>
+<td><code>eq.channels</code></td>
+<td>string</td>
+<td>Per-channel requirements summary in engineering units — <code>&quot;CH1: max 24.0 V / 400.0 mA&quot;</code> (<code>; </code>-joined per channel), <code>&quot;4 channels&quot;</code> when only bare channels are declared, empty when none</td>
+</tr>
+<tr>
+<td><code>eq.subtype</code></td>
+<td>string</td>
+<td>Equipment subtype (only present when the equipment has one)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="per-test-inside-for-test-in-tests">Per-Test (inside <code>{% for test in tests %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test.idx</code></td>
+<td>int</td>
+<td>1-based test index</td>
+</tr>
+<tr>
+<td><code>test.id</code></td>
+<td>string</td>
+<td>The test's name (its folder name)</td>
+</tr>
+<tr>
+<td><code>test.heading</code></td>
+<td>string</td>
+<td>Display heading — <code>&quot;&lt;id&gt; (&lt;title&gt;)&quot;</code> when the procedure declares a distinct <code>## Title</code> and <em>Show test titles in headings</em> is ticked, else the bare <code>test.id</code></td>
+</tr>
+<tr>
+<td><code>test.title</code></td>
+<td>string</td>
+<td>The procedure's <code>## Title</code>; empty when not declared or when <em>Show test titles in headings</em> is unticked</td>
+</tr>
+<tr>
+<td><code>test.requirement</code></td>
+<td>string</td>
+<td>The procedure's requirement reference</td>
+</tr>
+<tr>
+<td><code>test.description</code></td>
+<td>string</td>
+<td>The procedure's description</td>
+</tr>
+<tr>
+<td><code>test.equipment</code></td>
+<td>list</td>
+<td>Equipment for this test (same structure as <code>total_equipment</code>)</td>
+</tr>
+<tr>
+<td><code>test.steps</code></td>
+<td>list</td>
+<td>Procedure steps — see below</td>
+</tr>
+<tr>
+<td><code>test.expected</code></td>
+<td>list</td>
+<td>Expected / success conditions — see below</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="per-step-inside-for-step-in-teststeps">Per-Step (inside <code>{% for step in test.steps %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>step.idx</code></td>
+<td>string</td>
+<td>Canonical step number, or empty for macro rows like <code>@TABLE</code> / <code>@FOR</code></td>
+</tr>
+<tr>
+<td><code>step.text</code></td>
+<td>string</td>
+<td>Instruction text (may contain <code>{1}</code>, <code>{2}</code> measurement placeholders). In readable text a loop's value stands between stars (<code>*v* V</code>). A Markdown template gets this text ready to write: the loop's value in italics, every other character Markdown would take for its own already escaped</td>
+</tr>
+<tr>
+<td><code>step.depth</code></td>
+<td>int</td>
+<td>0 for a line outside any block, 1 inside a block (<code>@FOR</code>, <code>@IF</code>, …), 2 inside a block of that block, and so on</td>
+</tr>
+<tr>
+<td><code>step.media</code></td>
+<td>list</td>
+<td>Attached images — see Media below</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="per-expected-condition-inside-for-cond-in-testexpected">Per-Expected Condition (inside <code>{% for cond in test.expected %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cond.text</code></td>
+<td>string</td>
+<td>Success condition text</td>
+</tr>
+<tr>
+<td><code>cond.depth</code></td>
+<td>int</td>
+<td>As <code>step.depth</code></td>
+</tr>
+<tr>
+<td><code>cond.media</code></td>
+<td>list</td>
+<td>Attached images — see Media below</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="media-inside-for-m-in-stepmedia-or-for-m-in-condmedia">Media (inside <code>{% for m in step.media %}</code> or <code>{% for m in cond.media %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>m.caption</code></td>
+<td>string</td>
+<td>Image caption (built from component/pin, e.g. <code>&quot;P4 pin 3&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>m.wide_image</code></td>
+<td>image or string</td>
+<td>Wide-view board image (75 mm width)</td>
+</tr>
+<tr>
+<td><code>m.zoomed_image</code></td>
+<td>image or string</td>
+<td>Zoomed-view board image (75 mm width)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>step.media</code> and <code>cond.media</code> are empty lists unless <em>Include board images</em> is
+ticked on the Word form's Settings page. When the image is found in the
+project's <code>.media_cache/</code>, it is an image (stored as JPEG when <em>Convert images
+to JPEG</em> is ticked). When it is <strong>missing</strong>, it is the text
+<code>⚠ Image not found: P4 pin 3</code> (<code>⚠ Image error: …</code> when the file cannot be
+read). Both render with <code>{{ m.wide_image }}</code>. A media entry that names no
+component has a caption only (test it with <code>{% if m.wide_image %}</code>).</p>
+<hr />
+<h2 id="image-pipeline">Image Pipeline</h2>
+<p>Board images are generated from the project's ODB archive (<code>.tgz</code>) and
+cached in <code>.media_cache/</code> — in this PC's folder for the project rather than
+in the project (see the <a href="help-project_structure.html">Project structure</a> topic):</p>
+<pre><code>.media_cache/
+├── wide/images/       ← full-board overview
+│   ├── P4.png
+│   └── P4_pad3.png
+└── zoomed/images/     ← zoomed crop around the component
+    ├── P4.png
+    └── P4_pad3.png
+</code></pre>
+<p>With <em>Include board images</em> ticked, missing images are generated during the
+export when the ODB rendering tool and an ODB archive are available. Images
+still missing produce a text fallback in the document rather than a failure.</p>
+<hr />
+<h2 id="template-structure-example">Template Structure Example</h2>
+<p>Below is a conceptual outline of how a <code>.docx</code> template is structured.
+You create this in Word — type the placeholders as normal text:</p>
+<h3 id="title-page-area">Title page area</h3>
+<pre><code>{{ title }}
+Project: {{ project }}
+Document Reference: {{ doc_ref }}
+Revision: {{ revision }}     Date: {{ doc_date }}
+Status: {{ status }}
+</code></pre>
+<h3 id="author-signatory-tables">Author / signatory tables</h3>
+<pre><code>Author: {{ author.name }} {{ author.surname }}   Function: {{ author.function }}
+
+Control:
+{% for c in control %}
+{{ c.name }} {{ c.surname }}   {{ c.function }}
+{% endfor %}
+</code></pre>
+<h3 id="revision-history-table">Revision history table</h3>
+<pre><code>| Version | Date | Modified Pages | Description |
+{% for rev in revision_history %}
+| {{ rev.version }} | {{ rev.date }} | {{ rev.modified_pages }} | {{ rev.description }} |
+{% endfor %}
+</code></pre>
+<h3 id="equipment-summary">Equipment summary</h3>
+<pre><code>{% for eq in total_equipment %}
+{{ eq.id }}  {{ eq.type }}  {{ eq.channels }}
+{% endfor %}
+</code></pre>
+<h3 id="test-procedures">Test procedures</h3>
+<pre><code>{% for test in tests %}
+{{ test.idx }}. {{ test.heading }}
+Requirement: {{ test.requirement }}
+Description: {{ test.description }}
+
+Equipment:
+{% for eq in test.equipment %}
+  - {{ eq.id }} ({{ eq.type }})
+{% endfor %}
+
+Steps:
+{% for step in test.steps %}
+  {% if step.idx %}{{ step.idx }}. {% endif %}{{ step.text }}
+  {% for m in step.media %}
+  {{ m.wide_image }}
+  {{ m.zoomed_image }}
+  {{ m.caption }}
+  {% endfor %}
+{% endfor %}
+
+Expected:
+{% for cond in test.expected %}
+  - {{ cond.text }}
+  {% for m in cond.media %}
+  {{ m.wide_image }}
+  {{ m.zoomed_image }}
+  {{ m.caption }}
+  {% endfor %}
+{% endfor %}
+{% endfor %}
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> In a real <code>.docx</code> template, table row loops and image
+placements follow <code>docxtpl</code> conventions (using Word table rows and
+inline image fields). The above is a simplified text representation.
+Refer to the <a href="https://docxtpl.readthedocs.io/">docxtpl documentation</a>
+for the exact <code>.docx</code> authoring technique.</p>
+</blockquote>
+<h2 id="markdown-template-variables">Markdown Template Variables</h2>
+<p>Packages with <code>kind: &quot;markdown&quot;</code> render a plain Jinja2 <em>text</em> template
+(e.g. <code>summary.md.j2</code>) instead of a docx. Output is written as UTF-8 text
+with Jinja's autoescaping disabled. If a value must appear literally in a
+Markdown table or heading, test it with Markdown punctuation and handle the
+characters required by that position in your template. In a pipe table, write a
+value through the <code>cell</code> filter, <code>| {{ owner.name | cell }} |</code>: its line breaks
+become <code>&lt;br&gt;</code> and its <code>|</code> is escaped, so the row stays one line. The context
+contains the following keys.</p>
+<ul>
+<li>
+<p><code>tests</code> — one entry per exported procedure, flat, in the project's test-group order (the
+export order when the project has no groups; a test that cannot be exported is listed too,
+with <code>load_failed</code>):</p>
+<ul>
+<li><code>idx</code> — 1-based number</li>
+<li><code>heading</code> — display name (test folder name when metadata is absent)</li>
+<li><code>load_failed</code> — <code>true</code> when the test is left out: its procedure could not be loaded, or
+not every line of it can be written (only <code>idx</code>/<code>heading</code>/<code>why</code> and <code>load_failed</code> are present then)</li>
+<li><code>why</code> — the reason it is left out, as the export's end message gives it</li>
+<li><code>requirement</code>, <code>description</code> — metadata strings (may be empty)</li>
+<li><code>equipment_lines</code> — pre-formatted equipment strings, one per item</li>
+<li><code>steps</code> — list of <code>{idx, text, depth}</code>; <code>idx</code> is the canonical step number
+and is empty for <code>@</code>-macro lines; <code>text</code> is ready to write (as <code>step.text</code> above: with
+<em>Readable text</em>, a loop's value in italics and Markdown's own characters escaped);
+<code>depth</code> as <code>step.depth</code> above</li>
+<li><code>expected</code> — list of <code>{text, depth}</code> success conditions</li>
+</ul>
+</li>
+<li>
+<p><code>steps_as_sentences</code> — <code>true</code> when <em>Readable text</em> is ticked in the Export window (the
+steps are sentences), <code>false</code> when they are the tests' own lines.</p>
+</li>
+<li>
+<p><code>scenario</code> — the scenario picked in the Export window, empty when none was; the
+built-in summary writes <code>**Scenario:** &lt;name&gt;</code> under its title only when there is one.</p>
+</li>
+<li>
+<p><code>sections</code> — the tests arranged by the project's test groups: a list of <code>{name, path, depth, parent, count, count_text, ungrouped, tests}</code> (fields as in <em>Test Groups</em> above; <code>tests</code> holds
+the entries described here). A project without groups gives one section with an empty <code>name</code>.
+The built-in summary writes <code>## &lt;group&gt;</code> / <code>### &lt;group&gt;</code> (by depth) with the parent path and
+the count, then its tests, and &quot;Not in a group&quot; last. A Jinja loop:</p>
+</li>
+</ul>
+<pre><code>{% for section in sections %}
+{% if section.name %}{{ &quot;#&quot; * (section.depth + 1) }} {{ section.parent }}{{ section.name }}{% endif %}
+{% for test in section.tests %}
+- {{ test.idx }}. {{ test.heading }}
+{% endfor %}
+{% endfor %}
+</code></pre>
+<p>When the package manifest declares metadata <code>fields</code>, a metadata form opens
+after you click <strong>Export</strong> and each field's <code>key</code> is additionally available as a
+top-level template variable (values persist in the output's <code>&lt;name&gt;.md.meta.json</code>
+sidecar, like the Word export; the next export of the same file starts from them). A
+Markdown format's form in the Export window is only <strong>Save as</strong> (<strong>Folder</strong>, <strong>File name</strong>,
+<code>test_procedures_summary.md</code> by default, in the project's <code>exports</code> folder of the evidence
+folder, as for Word). With
+<code>fields: []</code> the export runs without any form and only <code>tests</code>, <code>sections</code>, <code>scenario</code> and
+<code>steps_as_sentences</code> are available. The Markdown form has no <strong>Fill from ▾</strong>.</p>
+<p>A complete Markdown export, a folder holding these two files. <code>schema.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;report-schema-v1&quot;,
+  &quot;package_id&quot;: &quot;example_markdown_export&quot;,
+  &quot;package_version&quot;: &quot;1.0.0&quot;,
+  &quot;title&quot;: &quot;Example Markdown export&quot;,
+  &quot;kind&quot;: &quot;markdown&quot;,
+  &quot;template&quot;: &quot;summary.md.j2&quot;,
+  &quot;fields&quot;: [
+    { &quot;key&quot;: &quot;title&quot;, &quot;label&quot;: &quot;Title&quot;, &quot;type&quot;: &quot;scalar&quot;, &quot;default&quot;: &quot;Test procedures&quot; }
+  ]
+}
+</code></pre>
+<p><code>summary.md.j2</code>:</p>
+<pre><code># {{ title }}
+{% if scenario %}
+Scenario: {{ scenario }}
+{% endif %}
+{% for test in tests %}
+## {{ test.idx }}. {{ test.heading }}
+{% if test.load_failed %}
+*Left out: {{ test.why }}.*
+{% else %}
+{% for line in test.equipment_lines %}
+- {{ line }}
+{% endfor %}
+{% for step in test.steps %}
+{{ &quot;   &quot; * step.depth }}{{ step.idx ~ &quot;.&quot; if step.idx else &quot;-&quot; }} {{ step.text }}
+{% endfor %}
+{% for cond in test.expected %}
+- Expected: {{ cond.text }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+</code></pre>
+<p>The built-in <em>Markdown summary</em> (a <strong>Copy to Local…</strong> gives you its <code>summary.md.j2</code>) writes
+the same, with the test groups as headings and blank lines placed with <code>{%-</code> and <code>-%}</code> (they
+remove the line break before or after a tag).</p>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

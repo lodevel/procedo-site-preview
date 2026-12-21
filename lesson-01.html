@@ -4,7 +4,7 @@
 <title>Create a project | Procedo</title>
 <meta name="description" content="Watch the Procedo video tutorial “Create a project”.">
 <link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=video-library"><script src="search.js?v=video-library" defer></script></head>
+<link rel="stylesheet" href="style.css?v=tutorial-text"><script src="search.js?v=tutorial-text" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap inner tutorial-watch">
@@ -24,6 +24,140 @@
       <a href="lesson-01.html" aria-current="page">Create a project</a><a href="lesson-02.html">Write your first test</a><a href="lesson-03.html">Set up your instruments</a><a href="lesson-04.html">Run your tests</a><a href="lesson-05.html">Check your results</a><a href="lesson-06.html">Generate a report</a><a href="lesson-07.html">Export procedures for review</a>
     </nav>
   </div>
+  <article class="prose tutorial-text"><p>Every test in Procedo belongs to a <strong>project</strong>. A project is one folder that holds the tests of
+one product (here, a small demo board), the <strong>bundle</strong> that tells the tests which instruments they
+can drive, the board's part numbers and, by default, the results of every run. This video creates
+the project that all the following tutorials use: it ends with an empty project, ready for its
+first test.</p>
+<p>You need Procedo Bench installed. Nothing else: no instrument, no board, no test yet.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open the <strong>New Project</strong> window.</li>
+<li>Name the project and choose where it is kept.</li>
+<li>Choose its bundle.</li>
+<li>Enter the board's part number and, if you have it, its ODB++ file.</li>
+<li>Choose where the test results go.</li>
+<li>Create the project, then check what Bench shows.</li>
+</ol>
+<h2>1. Open the New Project window</h2>
+<p>When Bench starts with no project, the <strong>Tests</strong> pane on the left says <em>No project open</em> and
+offers two buttons: <strong>New Project…</strong> makes a new project, <strong>Open Project…</strong> opens one that already
+exists.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/01/start-window.webp" alt="The Tests pane of Procedo Bench with no project open: the New Project… and Open Project… buttons" /></p>
+<p>The same command is in the menu bar: click <strong>File</strong>, then <strong>New Project…</strong>. The video uses the
+menu. Both open the same window.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/01/file-menu.webp" alt="The File menu open, New Project… ringed" /></p>
+<p>The <strong>New Project</strong> window has four numbered parts. Fill them from top to bottom. The line at the
+bottom left always says what is still missing (<em>Choose a name and a location</em>) or what will be
+created (<em>Creates …\Demo_Board</em>).</p>
+<h2>2. Name and place</h2>
+<p><img loading="lazy" decoding="async" src="tutorials/01/name-and-place.webp" alt="Part 1 of New Project, Name and place: Name Demo_Board, Location Folder (this PC or a network share), Parent folder" /></p>
+<ul>
+<li>
+<p><strong>Name</strong>: the project's name, which is also its folder's name. The video types <code>Demo_Board</code>.</p>
+</li>
+<li>
+<p><strong>Location</strong>: where the project is kept. Open the list to see the choices this PC has:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/01/location-list.webp" alt="The Location list open: Folder (this PC or a network share), Lab server, Database (PostgreSQL)" /></p>
+<ul>
+<li><strong>Folder (this PC or a network share)</strong>: a folder on this computer or on a shared drive.
+This is what the video chooses, and all you need to start.</li>
+<li>A <strong>server</strong> (here one named <em>Lab server</em>): the project is kept on a server, and this PC
+works on a copy of it. The list shows the servers set in <em>File › Settings… › Server</em>.</li>
+<li><strong>Database (PostgreSQL)</strong>: the project is kept in the database set in
+<em>File › Settings… › Database</em>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Parent folder</strong>: the folder the project's folder is made in. Type it or click <strong>Browse…</strong>.
+The video types <code>/srv/Projects</code> because it was filmed on a demo PC; on Windows it is a folder
+such as <code>C:\Tests</code>. The project then lives in <code>C:\Tests\Demo_Board</code>.</p>
+</li>
+</ul>
+<h2>3. Starting point: the bundle</h2>
+<p><img loading="lazy" decoding="async" src="tutorials/01/bundle.webp" alt="Part 2 of New Project, Starting point, with the Bundle list highlighted" /></p>
+<ul>
+<li><strong>Template</strong>: leave <strong>(none – use base files)</strong> for a first project. A configuration template
+copies the settings of an earlier project (they are made in <em>Project › Configuration
+Templates…</em>, see the tutorial <a href="lesson-18.html">Reuse project settings</a>).</li>
+<li><strong>Bundle</strong>: the most important choice. A bundle is a package of instrument drivers and rules: it
+decides which instruments the project's tests can drive and which steps they can write. Each
+line reads <code>name@version — packs</code>; the video keeps <code>demo_bench@1.0.0</code>, which holds LabSCPI
+(<code>labscpi_pack</code>), Procedo's driver for common power supplies, loads, oscilloscopes and
+signal generators. You can change the bundle later in <em>Project › Project Configuration… ›
+Bundle</em>.</li>
+<li><strong>Configuration name</strong>: filled with the project's name. Leave it.</li>
+</ul>
+<h2>4. Board</h2>
+<p><img loading="lazy" decoding="async" src="tutorials/01/board.webp" alt="Part 3 of New Project, Board: Part numbers AX-2210, ODB++ file, and Create an empty starter test unticked (ringed)" /></p>
+<ul>
+<li><strong>Part numbers</strong>: the part number of the board this project tests, here <code>AX-2210</code>. Several part
+numbers can be written, separated by commas. Bench offers them in its header before you type a
+board's serial number. You can change them later in <em>Project › Project Configuration… › Info</em>.</li>
+<li><strong>ODB++ file</strong> (optional): the board's layout file (<code>.tgz</code>) exported by your PCB layout
+software. With it, Procedo draws pictures of the board in the tests and the reports (for
+example, where to put a probe). Type its path or click <strong>Browse…</strong>.</li>
+<li><strong>Create an empty starter test</strong>: when ticked, the project starts with one test, <code>empty_test</code>,
+that has no step: it runs and passes. The video <strong>unticks</strong> it, because the next tutorial writes
+the project's first real test.</li>
+</ul>
+<h2>5. Where results are kept</h2>
+<p><strong>Same place as the project</strong> is ticked to start with: every run's results go into the project's
+own <code>evidence</code> folder, and the line under the box says where.</p>
+<p>The video unticks the box to show the other choice. The <strong>Storage</strong> list then appears, with the
+same kinds of places as the project's location: a folder, a server or the database. Under it,
+<strong>Evidence folder</strong> is where the results go, and <strong>Check access</strong> checks that this PC can reach
+that place.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/01/results-elsewhere.webp" alt="Part 4 of New Project, Where results are kept, unticked: the Storage list open with Folder, Lab server and Database (PostgreSQL), and the Evidence folder" /></p>
+<p>Keep the results elsewhere when several benches, or several copies of the project, should file
+their runs in one shared place (see <a href="lesson-20.html">Choose where results are stored</a>). For this
+project, the video ticks <strong>Same place as the project</strong> again.</p>
+<h2>6. Create the project</h2>
+<p>Click <strong>Create project</strong> at the bottom right.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/01/create-project.webp" alt="The bottom of the New Project window: Same place as the project ticked, and the Create project button ringed" /></p>
+<p>The <strong>Creating Project</strong> window shows each step: the folders are made, the bundle is installed,
+the ODB++ file is copied and the settings are applied. It ends with <em>Project created successfully</em>.
+Click <strong>Close</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/01/creating-project.webp" alt="The Creating Project window: Project created successfully, 100 %, and the steps it took" /></p>
+<h2>What you see after</h2>
+<p>The project is open. Its name is at the top left, and the header holds the fields a run needs:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/01/project-open.webp" alt="Procedo Bench with the Demo_Board project open: Part number AX-2210, Revision marked required, Serial, Operator, and an empty Tests pane with Open Procedo Studio…" /></p>
+<ul>
+<li><strong>Part number</strong> shows <code>AX-2210</code>, the part number you entered.</li>
+<li><strong>Revision</strong> is outlined in red with <em>Revision is required to run</em>: a board is identified by its
+part number, its revision and its serial number. You fill in the revision and the serial before
+running a test, in <a href="lesson-04.html">Run your tests</a>. Nothing is wrong with the project.</li>
+<li><strong>Operator</strong> is the person who runs the tests.</li>
+<li>The <strong>Tests</strong> pane says <em>No tests in this project yet</em>. <strong>Open Procedo Studio…</strong> opens Procedo
+Studio, where tests are written: that is the next tutorial,
+<a href="lesson-02.html">Write your first test</a>.</li>
+</ul>
+<p>The status bar at the bottom of the window confirms the project, its configuration, its ODB++ file
+and its bundle:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/01/status-bar.webp" alt="The status bar: Project Demo_Board, Configuration Demo_Board (project), ODB AX-2210.tgz, Bundle demo_bench@1.0.0" /></p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>A red line such as <em>Parent folder is required</em>.</strong> A field marked with <code>*</code> is empty: the
+<strong>Name</strong> and the <strong>Parent folder</strong> (or the server or database) are always needed. The line at
+the bottom left also says what is missing.</li>
+<li><strong>Create project is greyed and the window says <em>No bundles installed</em>.</strong> This PC has no
+bundle yet. Build one with <em>Packages › Library… › Build bundle…</em>, or add a bundle zip you received
+with <strong>Install from file…</strong> (see the help topic <a href="help-packages.html">Packages and bundles</a>), then
+open New Project again.</li>
+<li><strong>&quot;The directory … already exists. Overwrite?&quot;</strong> A folder with this name is already in the parent
+folder. Choose <strong>No</strong> and change the name or the parent folder, unless you really mean to
+replace it.</li>
+<li><strong>On a server or in the database, nothing is created and a red line says why</strong> (no sign-in, no
+answer, a name another project already has there). Check the server or database settings in
+<em>File › Settings…</em>, use <strong>Check access</strong>, then click <strong>Create project</strong> again.</li>
+<li><strong>A starter test could not be generated.</strong> New Project says so; the project is created, and the
+test gets its script the first time it is generated in Procedo Studio.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-02.html">Write your first test</a> opens Procedo Studio from this project and writes its first
+test. The help topic <a href="help-project_structure.html">Project structure</a> describes what is inside the
+project's folder.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

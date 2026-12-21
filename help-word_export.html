@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#export-procedures">Export Procedures</a><a href="#the-word-form">The Word form</a><a href="#the-manifest--metajson">The manifest ( .meta.json )</a><a href="#board-images">Board images</a><a href="#template-selection">Template selection</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#export-procedures">Export Procedures</a><a href="#the-word-form">The Word form</a><a href="#the-manifest-metajson">The manifest ( .meta.json )</a><a href="#board-images">Board images</a><a href="#template-selection">Template selection</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Word export workflow</h1><p>This page covers exporting test procedures to a Word (<code>.docx</code>) document: the
 Export Procedures window (its tests, scenario and preview), the Word form and its
 settings, and the manifest that keeps the document's details between exports.</p>
@@ -159,7 +159,9 @@ built-in <em>Word report</em> has:</p>
 </tr>
 </tbody>
 </table></div>
-<p>Tables have <strong>Add Row</strong> / <strong>Remove Row</strong>; <strong>Add Row</strong> fills the Revision History
+<p>Every text box accepts line breaks (Enter): the box grows with its lines and the
+document keeps them. In a table, the row grows too; Tab or a click elsewhere leaves
+the cell. Tables have <strong>Add Row</strong> / <strong>Remove Row</strong>; <strong>Add Row</strong> fills the Revision History
 Date with today's date. The Definitions list has a text field with <strong>Add</strong> and
 <strong>Remove</strong>.</p>
 <h3 id="settings">Settings</h3>
@@ -203,10 +205,33 @@ dropped and new ones start blank.</li>
 <li><strong>Import from document…</strong>: reads the details back from an exported (possibly
 hand-edited) <code>.docx</code>. Only the fields found are replaced; they are tinted in the
 form (&quot;Imported from document&quot;) and a summary lists what was imported, what was
-not found and any warnings. It needs the package to include a document importer
-(the built-in <em>Word report</em> has one).</li>
+not found and any warnings. It needs the package to include a document importer,
+an <code>extract.py</code> beside its <code>schema.json</code> (the built-in <em>Word report</em> has one; how to
+write one is in <em>Reading values back from a document</em> in the <em>Word export
+keywords</em> topic). A format without one says <em>No Importer</em>.
+<ul>
+<li>The importer is the one of the format selected, at that version, never another
+package's with the same id. It is a program: it runs as a separate program, from a
+copy of the package, never inside Procedo.</li>
+<li>The first time a package's importer runs on this PC, <strong>Run a program from a
+package?</strong> asks first and shows the command that will run (<em>Programs a package
+runs</em> in the <em>Packages</em> topic). <strong>Cancel</strong> runs nothing, not even the importer's
+first line, and the form stays as it was. The built-in <em>Word report</em> is never asked
+about.</li>
+<li>While it reads, a wait says &quot;Reading the document with &lt;format&gt;…&quot; and counts the
+time: the window takes no input but never freezes, and there is no time limit.
+<strong>Stop</strong> ends the importer and everything it started; the form stays exactly as it
+was. A program Windows starts on the importer's behalf (Word through COM) is not one
+the importer started: Stop may leave it running.</li>
+<li>If the importer fails, <em>Import Failed</em> says so with its exit code (&quot;Nothing was
+imported.&quot;) and shows the last 30 lines it wrote (at most its last 16 KB); <strong>Copy</strong> puts them on the
+clipboard. An importer that answers something else than its values and warnings
+gives &quot;The importer gave no usable answer&quot;, with the reason. The form stays as it
+was in both cases.</li>
 </ul>
-<h2 id="the-manifest--metajson">The manifest (<code>.meta.json</code>)</h2>
+</li>
+</ul>
+<h2 id="the-manifest-metajson">The manifest (<code>.meta.json</code>)</h2>
 <p>Each exported document is paired with a manifest named after it,
 <code>&lt;document&gt;.docx.meta.json</code> (for example <code>test_procedures_summary.docx.meta.json</code>).
 It keeps the Document page's details, the Settings page's choices and which
@@ -214,7 +239,8 @@ package wrote it, so you enter authors, controllers and revision history once.</
 <p>When the Export Procedures window opens, the Word form loads the manifest of the
 document in the default folder under the default file name, if there is one: a
 re-export resumes where you left off. Each format's form does the same when you
-first select it. A manifest written by another format's package is not loaded:
+first select it. A manifest written by another format (another id, or the same id from
+another place: the project's copy and a <em>Local</em> copy are two formats) is not loaded:
 that form starts from the format's defaults, as for a first export, with no
 message (one written by another version of the same package is loaded). To use
 it anyway, or for another document, use
@@ -249,7 +275,19 @@ exports</em> page of <strong>Project › Project Configuration…</strong>, <str
 <p>The project's default format is set with <strong>Set as project default</strong> in that
 window, or on the same <em>Reports and exports</em> page (<strong>Exports</strong> card, <strong>Set as
 default</strong>).</p>
-<p>How to write a Word template is described in the <em>Word export keywords</em> topic.</p>
+<p>To make your own format, start from an editable copy of a built-in one: <strong>Packages ›
+Library…</strong>, <strong>On this PC</strong>, <strong>Export templates</strong> tab, select <em>Word report</em> (or <em>Markdown
+summary</em>), <strong>Copy to Local…</strong>. The copy is a format of every project on this PC at once,
+labelled <em>Local</em>; <strong>Package Sources… › Local › Open folder</strong> opens its files
+(<code>exports\&lt;id&gt;\&lt;version&gt;\</code>).</p>
+<p>How to write a template, every key of its <code>schema.json</code> with the form's fields it makes, the
+optional <code>extract.py</code> that <strong>Import from document…</strong> runs, how to check a format in Bench and
+what each message means are in the <em>Word export keywords</em> topic (<em>Authoring and checking a
+package</em>). The AI kit's procedure export skill (<code>ai_kit/skills/new-procedure-export/</code>) writes
+one with an AI, following the same steps.</p>
+<p>Video tutorials: <em>Export procedures for review</em> (this window, the form, <strong>Import from
+document…</strong>) and <em>Use your own document templates</em> (a format of your own, added on the
+<em>Reports and exports</em> page and set as the project's default).</p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

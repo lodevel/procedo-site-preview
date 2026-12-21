@@ -35,7 +35,9 @@ none is checked) need from each instrument.</li>
 all manual (✋) or mixed, and at its right edge its format, <strong>TXT</strong> (a text test) or
 <strong>HTF</strong> (a code test, see <a href="#code-tests-openhtf">Code tests</a>), then its verdict.
 A greyed row is a test Bench cannot run (its script is missing): it is never run,
-even when checked. Hover a row to read what its verdict means and why.</p>
+even when checked. A row with the <strong>Not in sync</strong> pill is a test that is not declared in
+sync (see <a href="#a-test-not-in-sync">A test not in sync</a>): its files do not run either. Hover a
+row to read what its verdict means and why.</p>
 <h2 id="running-tests">Running tests</h2>
 <ol>
 <li>
@@ -80,6 +82,36 @@ open when its turn comes (its files were missing when <strong>▶ Run</strong> w
 start, and says so: run it again, and the session ends first.
 <strong>▶ Run</strong> pressed again before the previous run has ended, or while the bench session is
 ending or restarting, does nothing: the status line says so.</p>
+<h3 id="a-test-not-in-sync">A test not in sync</h3>
+<p>Bench runs a test's files only when the test is <strong>declared in sync</strong>: its author said in
+Procedo Studio that its text, <code>procedure.json</code> and <code>test.py</code> agree (<strong>Parse + Generate</strong>,
+acknowledging the sync, <strong>Mark Procedure In Sync</strong>, <strong>Project › Regenerate Test
+Procedures…</strong>, <strong>Declare in sync</strong> after a function changed; for a code test, saving its code in
+Studio). A new project's starter test is declared in sync when it is made (not when the new project overwrites a folder whose <code>empty_test</code> already held your text or <code>procedure.json</code>). The declaration is part of the test: Studio writes it in the test's
+<code>test.json</code>, which travels with the test (a share, a server, a project zip). It covers
+every file the run uses: the text, <code>procedure.json</code>, <code>test.py</code>, and each <code>functions/</code> file
+the test calls or imports, also through another function file; a code test's
+<code>openhtf/</code> files and the <code>functions/</code> files they import. On each PC, Bench reads the
+files again and compares: a test never declared in sync, or one whose files changed since
+(here or on another PC, a function it uses included), is <strong>Not in sync</strong>.</p>
+<p>Such a test shows the <strong>Not in sync</strong> pill on its row and beside its name in the selected
+test; hovering the row says why (<em>&quot;procedure_text.md was changed after procedure.json and
+test.py were made.&quot;</em>, <em>&quot;functions/power.py changed since it was declared in sync.&quot;</em>, <em>&quot;it
+was never declared in sync in Studio.&quot;</em>) and what to do. It does not run, even when
+checked: <strong>▶ Run</strong> counts only the tests that run and its tooltip names the others; with
+only such tests checked it is greyed. <strong>Run group</strong> leaves it out the same way. <strong>🧭 Run
+interactively</strong> is greyed for it, and <strong>Run version…</strong> refuses its files (<strong>Edit in
+Studio</strong> opens it). Bench checks again when each test starts, from the files it reads then:
+a test a scenario or a bench session's queue holds, or one whose files changed after <strong>▶
+Run</strong> was clicked, is not started, and the terminal says <em>&quot;not started: not in sync: open it
+in Studio and use Parse + Generate (or acknowledge the sync).&quot;</em></p>
+<p>A release is in sync by construction (it keeps its own files), so a release always runs.
+When Run runs each test's latest release (the <em>Runs</em> page), a test not in sync runs its
+latest trusted release instead of its files, as long as it has one: its row says
+<em>runs vN</em>, without the greyed look.</p>
+<p>Bench cannot declare a test in sync: open it in Studio (<strong>✎ Edit</strong>) and use <strong>Parse +
+Generate</strong>, or acknowledge the sync. <strong>Project › Regenerate Test Procedures…</strong> in Studio
+declares many tests in one go: each one whose files really agree is declared in sync.</p>
 <p>A project whose bundle was built for an older version of the app is refused: opening it,
 and then <strong>▶ Run</strong>, <strong>Run interactively</strong> or a bench session, say in the status line
 <em>This project's bundle is older than this app needs: rebuild it with Packages › Library › Build bundle…</em>, and nothing starts. Build the bundle again and import it into
@@ -156,6 +188,59 @@ the <strong>■ Stop test</strong> and <strong>■ Stop all</strong> buttons.</l
 <p>When the run ends, the banner above the terminal sums it up (<strong>3 tests · 2 passed · 1 failed</strong>,
 with the first reason a test did not pass) and offers <strong>Generate report</strong> (see the
 <a href="help-reports.html">Reports and evidence</a> topic) and <strong>← Back to tests</strong>.</p>
+<h3 id="a-sequence-step">A sequence step</h3>
+<p>A text sequence (see <em>Sequences</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic) is a group of text steps kept in
+<code>functions/</code>, called from a text test with one line numbered by the range of steps it takes:
+<code>6-9. Call power.power_up(meter=DMM1) as Vin={7} V.</code>. The run takes its steps as the test's
+own, numbered 6 to 9: Stop at first fail, pictures and the record work as for any step. The
+terminal shows the call around them:</p>
+<pre><code>STEPS 6-9 - Call power.power_up(meter=DMM1) as Vin={7} V
+  Power the board up — functions/power/power_up.md
+STEP 6 - Set DMM1 DC voltage range = 10 V
+STEP 7 - Wait 100 ms
+STEP 8 - Measure DMM1 DC voltage as {7}
+STEP 9 - Operator: confirm the power LED is on
+  Vin = 5.01 V   (4.75 … 5.25 V)   OK
+Steps 6-9  PASS
+</code></pre>
+<ul>
+<li>The first line is the call as the test writes it, the second the sequence's title and its
+file. Each step then runs as any step: its text is the sequence's line with the test's values
+in it (<code>${meter}</code> is <code>DMM1</code>) and each reading the call binds written as the test's own number
+(<code>{7}</code>, not <code>{Vin}</code>).</li>
+<li>After the steps, each of the sequence's own checks (its <code>## Expected</code>), as a phase's reading
+with a limit: the reading by the sequence's name, its value, its limit, <code>OK</code> or <code>FAIL</code>
+(<code>skipped</code> for a reading not made); a check that is not a limit shows its line and its verdict.</li>
+<li>The last line is the call's verdict: <code>FAIL</code> when one of its checks failed, <code>PASS</code> when one
+passed, <code>done</code> when it has none. The test's verdict counts each check as any limit.</li>
+<li>A step that stops the test stops the call there: no check line, no verdict line; the call is
+still in the report's <strong>Calls</strong> table, with why it stopped.</li>
+<li><strong>Run Interactively</strong> shows the sequence's steps as ordinary steps (6 to 9), with no <code>STEPS</code>
+line, no check lines and no <strong>Calls</strong> row; its checks still count in the test's verdict.</li>
+</ul>
+<p>The report lists the call as one step, its steps under it with their real numbers; the
+<strong>Calls</strong> table has one row for it (Step <code>6-9</code>, File the <code>.md</code>, its values as the test writes
+them, the readings it took, each by its name); each of its checks is in the limits table named
+by the sequence and the steps: <code>power_up: {Vin} in [4.75, 5.25] V · steps 6-9</code>.</p>
+<h4 id="a-sequence-called-in-a-loop">A sequence called in a loop</h4>
+<p>Inside a <code>@FOR</code> or <code>@DO</code> the call runs once per turn, its readings bound to items of a list
+(<code>as Vin={Vin[ch]} V</code>). Each turn shows its <code>STEPS</code> lines, its steps, its own check lines for that
+turn's item and <code>Steps 6-9  PASS</code> or <code>FAIL</code> for that turn:</p>
+<pre><code>STEPS 6-9 - Call power.power_up(meter=DMM1) as Vin={Vin[ch]} V
+  Power the board up — functions/power/power_up.md
+STEP 6 - Set DMM1 DC voltage range = 10 V   (ch = 2)
+...
+  Vin = 5.01 V   (4.75 … 5.25 V)   OK
+Steps 6-9  PASS
+</code></pre>
+<p>Each check of the sequence is judged whole in each turn, on that turn's items (<code>{Vin} &gt; {V3v3}</code>
+is <code>{Vin[2]} &gt; {V3v3[2]}</code> in the turn <code>ch=2</code>). The test's verdict counts every turn: the limits
+table has one row per turn (<code>power_up: {Vin[1]} in [4.75, 5.25] V · steps 6-9</code>, then <code>{Vin[2]}</code> …),
+and the <strong>Calls</strong> table one row per turn with the loop's values. The checks are judged like the
+test's own (a runtime <code>@IF</code> in <code>## Expected</code>, <strong>Run Interactively</strong>, a call the run never reached:
+not measured). A procedure export lists each check once, as the call binds it
+(<code>power_up: {Vin[ch]} in [4.75, 5.25] V · steps 6-9</code>). A sequence with checks is called only in a
+<code>@FOR</code> whose values are written in the test, never in a <code>@DO</code>.</p>
 <h3 id="a-phase-step">A phase step</h3>
 <p>A text test's <code>Call</code> of a phase (see <em>Functions and phases</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic) is
 one step. The terminal shows it as it runs:</p>
@@ -468,6 +553,27 @@ correct the listed line and column or choose another file. <strong>Skip</strong>
 the chooser without a file skips the reading and its checks. The result keeps
 the unchanged source (for example <code>Wave.original.csv</code>) as well as <code>Wave.csv</code>,
 which contains just the samples used by the test.</p>
+<p>How the file is read:</p>
+<ul>
+<li>UTF-8 text (a byte-order mark at its start is fine), its separator a tab, <code>;</code> or <code>,</code>: the
+first of these that splits a line into at least one number.</li>
+<li>Lines before the first line holding a number (an instrument's header) and empty lines are
+skipped. From the first line holding a number on, each line gives one value.</li>
+<li>The column is the one the step's pack names for the reading (counted from 1); without one,
+the last column holding a number in that first line. Every following line must have a number
+in that column, or the file is refused, naming the line.</li>
+<li>A number may use a decimal comma (<code>1,25</code>): as it is when the separator is not <code>,</code>, in quotes
+(<code>&quot;1,25&quot;</code>) when it is.</li>
+<li>A file Bench wrote itself (a first line <code>name=…</code> and <code>unit=…</code>, as in <code>Wave.csv</code>) is read
+from its one column; one holding that line alone gives no reading, and no error.</li>
+<li>Any other file with no number is refused.</li>
+</ul>
+<p>For example, with no column named, this file gives the readings 1.25 and 1.27:</p>
+<pre><code>Instrument: AX-2210 scope
+Time;Voltage
+0,000;1,25
+0,001;1,27
+</code></pre>
 <p>Each run is saved in the project's evidence folder, under its board and test: a board
 with no part number in <code>&lt;serial&gt;/results/&lt;test id&gt;/runs/&lt;run&gt;</code>, any other in
 <code>parts/&lt;part number&gt;/&lt;revision&gt;/&lt;serial&gt;/results/&lt;test id&gt;/runs/&lt;run&gt;</code> (<code>_none</code> for a
@@ -606,19 +712,63 @@ checked. A change shows at once and is saved in the background, into the groups 
 they are on disk at that moment, so a test another app made or renamed meanwhile
 keeps its place. If a save fails, the message under the list says so and the list
 shows what is on disk.</p>
+<p>The groups are kept in the project's <code>config/test_groups.json</code>. Its top is an object with a
+<code>children</code> list; a child is either a test (its folder name, a text) or a group, an object
+with its <code>group</code> name and its own <code>children</code>, nested as deep as you like:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>children</code></td>
+<td>list</td>
+<td>test folder names (texts) and groups (objects)</td>
+<td>What the top, or a group, holds, in the list's order. Required in each.</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>text</td>
+<td>not empty, unique among the groups beside it</td>
+<td>A group's name.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">{
+    &quot;children&quot;: [
+        {&quot;group&quot;: &quot;Power&quot;, &quot;children&quot;: [
+            &quot;input_current&quot;,
+            {&quot;group&quot;: &quot;Rails&quot;, &quot;children&quot;: [&quot;rail_3v3&quot;, &quot;rail_5v&quot;]}
+        ]},
+        &quot;self_test&quot;
+    ]
+}
+</code></pre>
+<p>The order of the lists is the list's order. When the project is opened, a test the file names
+that is no longer in <code>tests/</code> is left out, a test named twice keeps its first place, and a test
+the file does not name goes at the end of the top level. Two groups side by side with the same
+name, an empty group name, or any other shape make the file unreadable: every test is then
+shown at the top level, and the file is left as it is until a group is changed.</p>
 <h2 id="scenarios">Scenarios</h2>
 <p>A scenario is a named selection of tests saved for reuse, in the project's
 <code>scenarios</code> folder. Its actions are in the <strong>⋯</strong> button beside the scenario list.</p>
 <ul>
 <li><strong>Save Selection as Scenario…</strong>: name the checked tests' selection, or pick an
 existing scenario to update it. Characters other than letters, digits, <code>_</code> and <code>-</code>
-become <code>_</code> in the name.</li>
+become <code>_</code> in the name; a name that then matches an existing scenario (<code>a b</code> and
+<code>a_b</code>, or <code>Smoke</code> and <code>smoke</code>: letter case does not count) asks before it updates
+that one, under its own name.</li>
 <li><strong>Load</strong>: choose a scenario in the list (<strong>(No scenario)</strong> is none) and its tests
 are checked, alone. <strong>Load Scenario from File…</strong> loads a scenario file from
 elsewhere. A test the scenario names that the project does not have is listed in a
 warning.</li>
 <li><strong>Delete Scenario…</strong> deletes the scenario the checked tests match, after
-confirmation.</li>
+confirmation. A delete that fails says so.</li>
 </ul>
 <p>The list shows the scenario that matches the checked tests, if any.</p>
 <h2 id="code-tests-openhtf">Code tests (OpenHTF)</h2>
@@ -627,6 +777,32 @@ made in Procedo Studio (<strong>+ New test…</strong>, then <strong>Python (Ope
 Studio</em> topic) and runs in Bench like any other test: check it and click <strong>▶ Run</strong>.
 Its row shows the <strong>HTF</strong> pill (a text test shows <strong>TXT</strong>), and its tooltip says
 <em>&quot;Code test: runs openhtf/test.py.&quot;</em></p>
+<p>What <code>openhtf/test.py</code> must hold, when you write it yourself:</p>
+<ul>
+<li><strong>One <code>openhtf.Test</code> at module level</strong>, made of its phases: none, or two, and the test
+does not load (<em>openhtf/test.py defines no openhtf.Test at module level</em>).</li>
+<li><strong>Nothing that runs when it is imported.</strong> Bench imports the file to read its instruments
+and to run it, under another name than <code>__main__</code>: <code>test.execute()</code> belongs under
+<code>if __name__ == &quot;__main__&quot;:</code> (called at import, it is refused: <em>openhtf/test.py runs its test
+when it is imported</em>), and an instrument is opened only in a plug or a phase.</li>
+<li><strong>Its imports</strong>: the test's folder and the project's <code>functions/</code> are on the import path, so
+a helper beside it is <code>import helpers</code>, never <code>from . import helpers</code>.</li>
+<li>A <code>%</code> alone in a phase's or measurement's name or description is read by OpenHTF as a
+placeholder: write <code>%%</code>.</li>
+</ul>
+<pre><code class="language-python">import openhtf as htf
+
+
+@htf.measures(htf.Measurement(&quot;vout&quot;).in_range(4.9, 5.1))
+def check_rail(test):
+    test.measurements.vout = 5.0
+
+
+test = htf.Test(check_rail)
+
+if __name__ == &quot;__main__&quot;:
+    test.execute()
+</code></pre>
 <p>What differs from a text test:</p>
 <ul>
 <li>It runs on the OpenHTF every bundle ships.</li>
@@ -706,7 +882,9 @@ interactively</strong> button, or the same button in <strong>Test › Details…
 when a text test is selected (clicked, not only checked), a serial is entered (or
 <em>No serial</em> picked) and no run is in progress. While the test is read, the window waits for it;
 after a moment a small window says <em>Opening the interactive run…</em>, with <strong>Stop waiting</strong>:
-stopping opens nothing.</p>
+stopping opens nothing. When the project's engine could not read the test (it failed, or it
+is not there), nothing opens and a message says so with the engine's error: fix what it names
+(often the bundle's packs, see <em>Packages › Library…</em>), then start it again.</p>
 <h3 id="the-interactive-window">The interactive window</h3>
 <ul>
 <li><strong>Steps</strong> (left): click a step to go to it. Double-click a step to set a ●
@@ -887,12 +1065,15 @@ The record keeps every reading, decision and Console line, with its time.</p>
 <p>Nothing may touch the equipment while a test runs: <strong>Bench › Configure Equipment…</strong>,
 <strong>Bench › Equipment Self-Test…</strong>, <strong>Test › Details…</strong> and <strong>Test › Rename…</strong> are
 greyed, and an Equipment or Self-Test window left open is greyed whole. Opening,
-creating or closing a project is greyed too. All come back when the run ends.</p>
+creating or closing a project is greyed too, and so are <strong>Project › Project
+Configuration…</strong>, <strong>Refresh</strong> (F5), <strong>Move or Copy Project…</strong> and <strong>Re-point Project…</strong>.
+All come back when the run ends.</p>
 <h2 id="test-menu">Test menu</h2>
 <ul>
 <li><strong>Test › Details…</strong> (or <strong>ⓘ Details…</strong>, or a double-click on a test): the test's
 <strong>Procedure</strong>, <strong>Equipment</strong> and <strong>Results</strong> tabs, with <strong>Run version…</strong> to run
-the test's draft or a release.</li>
+the test's draft or a release (its files only when the test is in sync: see
+<a href="#a-test-not-in-sync">A test not in sync</a>).</li>
 <li><strong>Test › Edit…</strong> (or <strong>✎ Edit</strong>): opens the test in Procedo Studio, once Studio is set
 up (<strong>Test › Studio launch settings…</strong>; see the <a href="help-procedo_studio.html">Procedo Studio</a> topic). A Studio
 already open on the project comes to the front with the test; while a Studio starts,

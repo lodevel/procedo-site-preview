@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#opening-studio-from-bench">Opening Studio from Bench</a><a href="#settings">Settings</a><a href="#studios-ai-backend">Studio&#x27;s AI backend</a><a href="#when-studio-does-not-start">When Studio does not start</a><a href="#writing-tests-text-or-code">Writing tests: text or code</a><a href="#the-boxes-view">The Boxes view</a><a href="#functions-and-phases">Functions and phases</a><a href="#release-a-test">Release a test</a><a href="#projects-on-a-server-in-studio">Projects on a server in Studio</a><a href="#studios-menus">Studio&#x27;s menus</a><a href="#board-data-in-the-chat">Board data in the chat</a><a href="#the-power-regulator-test-wizard">The Power Regulator test wizard</a><a href="#project-rule-documents">Project rule documents</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#opening-studio-from-bench">Opening Studio from Bench</a><a href="#settings">Settings</a><a href="#studios-ai-backend">Studio&#x27;s AI backend</a><a href="#studios-settings-files">Studio&#x27;s settings files</a><a href="#when-studio-does-not-start">When Studio does not start</a><a href="#writing-tests-text-or-code">Writing tests: text or code</a><a href="#the-boxes-view">The Boxes view</a><a href="#functions-and-phases">Functions and phases</a><a href="#release-a-test">Release a test</a><a href="#projects-on-a-server-in-studio">Projects on a server in Studio</a><a href="#studios-menus">Studio&#x27;s menus</a><a href="#board-data-in-the-chat">Board data in the chat</a><a href="#the-power-regulator-test-wizard">The Power Regulator test wizard</a><a href="#project-rule-documents">Project rule documents</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Procedo Studio</h1><p><strong>Procedo Studio</strong> is the application where tests are written and changed. Bench
 runs the tests; Studio writes them into the same project folder. Studio is a
 separate program with its own window and menus; Bench opens it. This page covers
@@ -51,7 +51,8 @@ are kept under the test's hidden id, which a rename does not change.</li>
 </ul>
 <p><strong>Edit…</strong>, <strong>Open Procedo Studio…</strong> and <strong>Edit in Procedo Studio</strong> are offered only
 once Studio is set up: its location found and the settings below saved. On a new
-PC, open <em>Test › Studio launch settings…</em> and click <strong>Save</strong> once.</p>
+PC, open <em>Test › Studio launch settings…</em> and click <strong>Save</strong> once. While they are
+greyed, their tooltip says why: Studio not set up, Studio starting, or no test selected.</p>
 <h2 id="settings">Settings</h2>
 <p><em>Test › Studio launch settings…</em> opens <em>File › Settings…</em> on its <strong>Studio launcher</strong> page.</p>
 <ul>
@@ -98,12 +99,48 @@ example of the command.</p>
 </li>
 </ul>
 <p><strong>Save</strong> keeps the page (with the rest of Settings). A location that does not
-exist is saved only if you confirm it.</p>
+exist is saved only if you confirm it. The page is checked only when you changed
+it in this window: a Studio location gone missing never holds up, nor asks about, a
+Save made on another page. Never saved on this PC, the page is saved as shown with
+any Save, without a question.</p>
+<p>Bench keeps the two values for your account in Qt's settings, not in
+<code>app_settings.json</code>: on Windows the registry key
+<code>HKEY_CURRENT_USER\Software\Procedo\Procedo\WorkflowEditor</code>, on Linux the
+<code>[WorkflowEditor]</code> section of <code>~/.config/Procedo/Procedo.conf</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WorkflowEditor/Path</code></td>
+<td>the Studio installed with Bench (from a source folder: <code>external/test_procedure_generation_helper</code>)</td>
+<td><strong>Location</strong></td>
+</tr>
+<tr>
+<td><code>WorkflowEditor/Command</code></td>
+<td><code>&quot;{python}&quot; -m procedo.studio</code></td>
+<td><strong>Launch command</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The page shows the defaults when nothing is saved; Bench uses them only as follows. Installed
+by its Windows setup, Bench starts the Studio installed with it and does not read these two
+values: the page shows them greyed, under <em>Installed by the setup: Bench starts the Studio
+installed with it, so these values are not used.</em> Otherwise, with nothing saved, an installed Bench starts the Studio installed with it
+with the default command, and a Bench started from its source folder has no Studio to start
+until <strong>Save</strong> stores the two values.</p>
 <h2 id="studios-ai-backend">Studio's AI backend</h2>
 <p>Studio's Assistant, skill chats and wizards talk to an AI model through OpenCode:
-OpenCode 1 (<code>npm i -g opencode-ai</code>) or OpenCode 2 (<code>npm install -g @telekom/opencode-cli</code>,
-tried with 2.4.4-aie). Studio reads <code>opencode --version</code> and speaks the matching OpenCode
-API; an OpenCode 2 server gets a password Studio picks, which Studio's own requests send.
+OpenCode 1 (<code>npm i -g opencode-ai</code>, see https://opencode.ai/docs/) or OpenCode 2
+(installed as your provider or IT instructions say; with no such instructions, use
+OpenCode 1). Studio was verified with OpenCode 2.4.4. Studio reads
+<code>opencode --version</code> and speaks the matching OpenCode API; an OpenCode 2 server gets a
+password Studio picks, which Studio's own requests send.
 Other versions (0.x, 3.x…) are refused: the server pill says <strong>unsupported version</strong>;
 install OpenCode 1 or 2, then use <strong>Restart server</strong>. Studio starts its own OpenCode
 server and keeps it for the session.</p>
@@ -120,55 +157,124 @@ choice: Studio runs the <code>opencode</code> on the PATH, and the row only says
 When no OpenCode can run, the server pill says <strong>not installed</strong> (or <strong>no WSL</strong>,
 <strong>unsupported version</strong>); its tooltip names each place looked at and the one thing to
 do, such as installing OpenCode for Windows or choosing WSL.</p>
-<p>Set it up in Studio's <em>File › Settings…</em> › <strong>LLM backend</strong> (the backend <strong>none</strong>
-switches the AI off):</p>
+<p>Set it up in Studio's <em>File › Settings…</em> (pages <strong>LLM backend</strong>, <strong>Skill chat defaults</strong>,
+<strong>Models</strong>, <strong>Views</strong>). Each field is kept in <code>settings.json</code> under its key (see <em>Studio's
+settings files</em> below):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
+<th>Key</th>
 <th>Field</th>
+<th>Value</th>
 <th>Default</th>
-<th>Meaning</th>
+<th>What it is</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><code>llm_backend</code></td>
+<td><strong>Backend</strong></td>
+<td><code>opencode</code> or <code>none</code></td>
+<td><code>opencode</code></td>
+<td><code>none</code> switches the AI off</td>
+</tr>
+<tr>
+<td><code>opencode.place</code></td>
 <td><strong>OpenCode</strong></td>
-<td>Automatic</td>
+<td><code>auto</code>, <code>windows</code> or <code>wsl</code></td>
+<td><code>auto</code></td>
 <td>Windows only: <strong>Automatic</strong>, <strong>Windows</strong> or <strong>WSL</strong>; then <strong>Using:</strong> what runs</td>
 </tr>
 <tr>
-<td><strong>Host · port</strong></td>
-<td><code>127.0.0.1</code> · <code>4096</code></td>
-<td>Where the OpenCode server Studio starts listens: this PC only (<code>127.0.0.1</code> or <code>localhost</code>). Another address is refused: whoever reaches the server uses your AI accounts</td>
+<td><code>opencode.host</code></td>
+<td><strong>Host</strong></td>
+<td><code>localhost</code> or <code>127.x.x.x</code></td>
+<td><code>127.0.0.1</code></td>
+<td>Where the OpenCode server Studio starts listens: this PC only. Another address is refused: whoever reaches the server uses your AI accounts. With <strong>Port</strong>, also where <strong>Refresh</strong> asks for the models while Studio's own server is not running</td>
 </tr>
 <tr>
+<td><code>opencode.port</code></td>
+<td><strong>Port</strong></td>
+<td>1024 to 65535</td>
+<td><code>4096</code></td>
+<td>Not used to start the server: Studio starts it on a free port the system gives it at each start. While Studio's own server is not running, <strong>Refresh</strong> asks for the models at <strong>Host</strong> and this port</td>
+</tr>
+<tr>
+<td><code>opencode.model</code></td>
 <td><strong>Model</strong></td>
-<td>empty</td>
-<td><code>provider/model</code>; empty means OpenCode's own default. <strong>Refresh</strong> lists the server's models (on OpenCode 2 the list can be empty for a moment after the server starts: <strong>Refresh</strong> again)</td>
+<td><code>provider/model</code>, or <code>&quot;&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>Empty: OpenCode's own default. With the <strong>opencode</strong> backend, <strong>Save</strong> and <strong>Test Connection</strong> refuse a model without its provider (<code>gemma-3-27b</code>): OpenCode would ignore it. Save shows this page first. <strong>Refresh</strong> lists the server's models (on OpenCode 2 the list can be empty for a moment after the server starts: <strong>Refresh</strong> again)</td>
 </tr>
 <tr>
+<td><code>opencode.startup_timeout</code></td>
 <td><strong>Startup timeout</strong></td>
-<td>60 s</td>
+<td>seconds, 10 to 300</td>
+<td><code>60</code></td>
 <td>How long a request waits for the server to start; a server still starting then keeps starting</td>
 </tr>
 <tr>
+<td><code>common_llm.request_timeout</code></td>
+<td><strong>Request timeout</strong></td>
+<td>seconds, 10 to 10800</td>
+<td><code>300</code></td>
+<td>How long one answer may take; raise it for slow models</td>
+</tr>
+<tr>
+<td><code>wizard.max_concurrent_sessions</code></td>
 <td><strong>Wizard sessions</strong></td>
-<td>5</td>
+<td>1 to 16</td>
+<td><code>5</code></td>
 <td>How many AI sessions a wizard may run at once</td>
 </tr>
 <tr>
-<td><strong>Config</strong></td>
-<td></td>
-<td><strong>Open…</strong> opens Studio's OpenCode configuration, <code>master.json</code>; its path is shortened in the middle when long (whole on hover; right-click › <strong>Copy path</strong>)</td>
+<td><code>opencode.web_default</code></td>
+<td><strong>Web access on by default</strong></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>false</code></td>
+<td>A new skill chat starts with Web access ticked</td>
 </tr>
 <tr>
-<td><strong>Server</strong></td>
-<td></td>
-<td><strong>Start server</strong> and <strong>Test connection</strong></td>
+<td><code>opencode.save_docs_default</code></td>
+<td><strong>Save downloaded datasheets by default</strong></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>false</code></td>
+<td>A new skill chat starts with 💾 Save datasheets ticked</td>
+</tr>
+<tr>
+<td><code>opencode.project_tools_default</code></td>
+<td><strong>Project data tools on by default</strong></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>false</code></td>
+<td>A new skill chat starts with the project data tools ticked</td>
+</tr>
+<tr>
+<td><code>opencode.fold_system_into_prompt</code></td>
+<td><strong>Fold skill into prompt</strong></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>false</code></td>
+<td>For models with no system role in their chat template: the skill goes into the message instead. Leave it off for the others</td>
+</tr>
+<tr>
+<td><code>views.show_generated_files</code></td>
+<td><strong>Show the generated files</strong></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>false</code></td>
+<td>See <em>Views</em> below</td>
+</tr>
+<tr>
+<td><code>custom_output_format</code></td>
+<td>none (advanced)</td>
+<td>text</td>
+<td><code>&quot;&quot;</code></td>
+<td>Replaces the answer format Studio asks the AI for; empty: Studio's own</td>
 </tr>
 </tbody>
 </table></div>
-<p>The same page holds the <strong>Request timeout</strong> (300 s; raise it for slow models).</p>
+<p>A <code>true</code> or <code>false</code> written another way, such as <code>&quot;false&quot;</code> in quotes, reads as the default.</p>
+<p>The <strong>LLM backend</strong> page also has <strong>Config</strong> (<strong>Open…</strong> opens Studio's OpenCode
+configuration, <code>master.json</code>; its path is shortened in the middle when long, whole on hover;
+right-click › <strong>Copy path</strong>) and <strong>Server</strong> (<strong>Start server</strong> and <strong>Test connection</strong>).</p>
 <p><strong>The context line</strong> under the Assistant's chat and a skill chat's says how much of the
 model's context the conversation fills: the tokens used out of the model's size, with
 the share, when the AI server gives that size; else only the tokens used
@@ -180,27 +286,29 @@ for you on this PC (<code>settings.json</code>); it takes effect at <strong>Save
 <p><strong>Save</strong> writes only the fields you changed: a value saved meanwhile from another Settings window
 (or by a wizard) is kept.</p>
 <p><strong>The Model.</strong> The text before the first <code>/</code> is the OpenCode provider, the rest is
-the model: <code>my_vllm/org/model-27b</code> is provider <code>my_vllm</code>, model <code>org/model-27b</code>. A
+the model: <code>lab_server/org/model-27b</code> is provider <code>lab_server</code>, model <code>org/model-27b</code>. A
 model with no <code>/</code> is ignored and OpenCode's default answers instead.</p>
-<p><strong>Your own server</strong> (vLLM, Ollama or any OpenAI-compatible address): add it as a
+<p><strong>Your own server</strong> (any OpenAI-compatible address): add it as a
 provider in <code>master.json</code> (in <code>%APPDATA%\Procedo\studio\opencode\</code>, <strong>Config ›
 Open…</strong>), then use its name before the <code>/</code>:</p>
 <pre><code class="language-json">{
   &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
   &quot;provider&quot;: {
-    &quot;my_vllm&quot;: {
+    &quot;lab_server&quot;: {
       &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
-      &quot;name&quot;: &quot;My vLLM&quot;,
+      &quot;name&quot;: &quot;Lab server&quot;,
       &quot;options&quot;: { &quot;baseURL&quot;: &quot;http://127.0.0.1:8000/v1&quot; },
       &quot;models&quot;: { &quot;org/model-27b&quot;: { &quot;name&quot;: &quot;Model 27B&quot; } }
     }
   }
 }
 </code></pre>
-<p>This <code>master.json</code> works with OpenCode 1 and 2 alike. Built-in providers (<code>anthropic</code>,
-<code>openai</code>…) need only their API key in OpenCode. On OpenCode 2 with the aifs provider, log
-in once with <code>opencode auth login</code> where Studio's OpenCode runs (Windows or WSL; or
-<code>/connect</code> in OpenCode's own window), then set a <strong>Model</strong> such as <code>aifs/GLM-5.3</code>.
+<p>This <code>master.json</code> works with OpenCode 1 and 2 alike. Built-in providers need only
+their API key in OpenCode. A provider that asks you to log in: log in
+once with <code>opencode auth login</code> in the same place as Studio's OpenCode (Windows or WSL, as
+<strong>File › Settings › LLM backend</strong> chooses; or <code>/connect</code> in OpenCode's own window there).
+Then <strong>Refresh</strong> next to <strong>Model</strong> lists the model ids it offers: pick one, written
+<code>provider/model-name</code>.
 Studio makes <code>master.json</code> at its first server start, with no provider in it, and builds
 each server start's configuration from it. A project's <code>opencode.json</code> is never read: a
 project does not choose where your requests go. To use a provider written in one, copy its
@@ -247,11 +355,11 @@ Windows and WSL each have, failed tests included), or:</p>
 </tr>
 <tr>
 <td><strong>✗ Could not start OpenCode</strong></td>
-<td>Check that <code>opencode --version</code> runs where Studio looks (Windows: a command prompt; WSL: <code>wsl bash -ic &quot;opencode --version&quot;</code>); free the port or choose another</td>
+<td>Check that <code>opencode --version</code> runs where Studio looks (Windows: a command prompt; WSL: <code>wsl bash -ic &quot;opencode --version&quot;</code>)</td>
 </tr>
 <tr>
 <td><strong>✗ Server started but /health was not reachable</strong></td>
-<td>Raise the <strong>Startup timeout</strong>; check the host and port</td>
+<td>Raise the <strong>Startup timeout</strong>; check the host</td>
 </tr>
 <tr>
 <td><strong>✗ No answer within 90 s</strong></td>
@@ -266,13 +374,45 @@ Windows and WSL each have, failed tests included), or:</p>
 <p>A request that times out: send it again, or raise the <strong>Request timeout</strong>; if the server
 stays silent, <strong>Restart server</strong>. <em>Context
 length exceeded</em>: send less context, or use a model with a larger window.</p>
+<h2 id="studios-settings-files">Studio's settings files</h2>
+<p>Studio keeps your settings in <code>%APPDATA%\Procedo\studio\</code> (on Linux
+<code>~/.config/Procedo/studio/</code>). The theme, the servers, the database and their sign-ins are
+Bench's (<code>app_settings.json</code>, see the <a href="help-config_structure.html">Configuration system</a> topic).</p>
+<p><strong><code>settings.json</code></strong>, written by <em>File › Settings…</em>, holds the keys of the table in <em>Studio's
+AI backend</em> above. Sections are JSON objects: <code>opencode.port</code> is written
+<code>{&quot;opencode&quot;: {&quot;port&quot;: 4096}}</code>. <strong>Save</strong> writes only the keys you changed and keeps every
+other key of the file. A wizard may keep values of its own under <code>wizard</code>.</p>
+<p>Ranges and choices are checked by the Settings window: a value written by hand is used as it
+is at the next start, with two exceptions. <code>wizard.max_concurrent_sessions</code> is brought back
+between 1 and 16 by the Power Regulator test wizard (5 when it is not a number). An
+<code>opencode.host</code> other than <code>localhost</code> or <code>127.x.x.x</code> is refused when the server starts: the
+server does not start, and the reason given is <em>The host … is not this PC alone</em>. Write the switches as JSON
+<code>true</code> or <code>false</code>: a quoted <code>&quot;false&quot;</code> turns the three skill chat defaults and <strong>Fold skill
+into prompt</strong> on, and anything but <code>true</code> turns <strong>Show the generated files</strong> off.</p>
+<p><strong><code>autocomplete.json</code></strong> holds one JSON value, the <strong>Autocomplete</strong> switch beside <strong>Save</strong>
+(see <em>Python autocompletion</em>): <code>false</code> turns suggestions while typing off; <code>true</code>, a missing
+file or anything else leaves them on.</p>
+<p><strong><code>opencode\master.json</code></strong> is OpenCode's own configuration (see <a href="help-servers.html">Your own server</a> above).
+Studio uses it as written, except three keys it sets itself at each server start and drops
+from the file's copy: <code>model</code> (the <strong>Model</strong> field), <code>small_model</code> and <code>mcp</code> (the tools Studio
+gives the AI).</p>
+<p>Example <code>settings.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;llm_backend&quot;: &quot;opencode&quot;,
+  &quot;common_llm&quot;: {&quot;request_timeout&quot;: 600},
+  &quot;opencode&quot;: {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: 4096, &quot;model&quot;: &quot;lab_server/org/model-27b&quot;, &quot;place&quot;: &quot;auto&quot;},
+  &quot;wizard&quot;: {&quot;max_concurrent_sessions&quot;: 3},
+  &quot;views&quot;: {&quot;show_generated_files&quot;: false}
+}
+</code></pre>
 <h2 id="when-studio-does-not-start">When Studio does not start</h2>
 <p>Bench reports a Studio that stops before its window opens, however long that
 took (on a busy PC it can take a while):</p>
 <ul>
 <li><strong>Missing Dependencies</strong>: a Python module Studio needs is not installed. Bench
 asks before doing anything; <strong>Yes</strong> runs <code>pip install -e &lt;Procedo Studio folder&gt;</code> in Bench's own Python environment, then starts Studio again. Nothing is
-installed without that answer.</li>
+installed without that answer. When the launch command runs another Python than
+Bench's, Bench offers nothing and says to install them in that Python.</li>
 <li><strong>Outdated Launch Command</strong>: the launch command names Studio's old module
 name. Settings opens on the <strong>Studio launcher</strong> page to change it.</li>
 <li><strong>Launch Failed</strong>: any other error, with Studio's message and the command run.</li>
@@ -282,7 +422,10 @@ project's bundle, it uses the project's own Python environment (see <em>Virtual
 environments</em>).</p>
 <h2 id="writing-tests-text-or-code">Writing tests: text or code</h2>
 <p>In Studio's <strong>Workspace</strong> column, <strong>+ New test…</strong> opens <strong>New test</strong>: the <strong>Test
-folder name</strong> and how the test is <strong>Written as</strong>:</p>
+folder name</strong> and how the test is <strong>Written as</strong>. A test that cannot be made is said, with
+why (the tests folder out of reach, a file that cannot be written). Studio writes a new test in
+a hidden folder (<code>.&lt;name&gt;.new-…</code>, never listed as a test) and names it only once it is whole:
+a failure leaves no test of that name, so the same name can be tried again.</p>
 <ul>
 <li>
 <p><strong>Text procedure</strong>: the procedure written as text (<code>procedure_text.md</code>), from
@@ -300,6 +443,12 @@ Assistant's chat: coming back to one shows its chat scrolled where you left it.
 its own conversations and AI session until Studio closes: another one opens on its
 own chat (empty the first time), and back on the first, its chat and its AI session
 go on, a reply still being written landing there (or &quot;No reply: …&quot; when it failed).
+A reply that lands while another view is shown stays in its own view: its lines in its
+chat. Each view's conversation keeps its latest findings (a reply's, a text check's): the
+<strong>Findings</strong> tab always shows those of the conversation the <strong>Chat</strong> tab shows (in
+<strong>Traceability</strong>, the chat of the view you came from), and is empty for a conversation
+that has none. A review that came back after you opened another test shows when that
+test opens again. <strong>Clear</strong> empties that conversation's findings until its next check.
 A change the AI proposed that you had not accepted shows &quot;Discarded&quot; when you come
 back: ask again. A renamed test procedure keeps its chat; a deleted one's chat goes
 with it. Another project opens on empty chats.
@@ -309,7 +458,10 @@ of them by default.
 Fewer rules use fewer tokens.
 The AI works on the text: its tasks are <strong>Review Text</strong> (in <strong>Text</strong> and <strong>Text–JSON</strong>)
 and <strong>Review Code</strong> (in <strong>JSON–Code</strong>: a review only, its findings in the chat and the
-<strong>Findings</strong> tab, a fix told as a change of the text), with the chat beside them. The
+<strong>Findings</strong> tab, a fix told as a change of the text), with the chat beside them. Their
+prompts come from the project's bundle, or from its own configuration: a project with no
+bundle shows a task with no prompt greyed, its tooltip saying <em>The project has no bundle</em> (a
+task its bundle does not provide: <em>Not provided by this bundle</em>). The
 JSON always comes from the engine (<strong>⚡ Text → JSON</strong>, <strong>⚡ Parse + Generate</strong>, the Boxes
 view's Save), and the test script from the JSON (<strong>⚡ Parse + Generate</strong>, <strong>⚡ Quick
 Code</strong>): the AI tasks that wrote, reviewed or converted the JSON are gone. Asked in the
@@ -335,9 +487,11 @@ when you edited it here). When <code>test.py</code> has
 unsaved edits (typed in <strong>Traceability</strong>), it asks first: <strong>Discard</strong> replaces them,
 <strong>Cancel</strong> writes nothing and keeps them. A <code>procedure.json</code> not
 saved yet (generated by <strong>⚡ Text → JSON</strong>) shows <strong>● Modified</strong> in <strong>JSON–Code</strong>: <strong>Save
-all</strong> (Ctrl+S) or <strong>⚡ Quick Code</strong> saves it. After a text changed since the JSON and the
-code were last acknowledged in sync, <strong>⚡ Quick Code</strong> leaves the test out of sync (the
-JSON may not say the text any more). Turning the setting off while one of these views is
+all</strong> (Ctrl+S) or <strong>⚡ Quick Code</strong> saves it. <strong>⚡ Quick Code</strong> keeps the test in sync only
+when its text, its <code>procedure.json</code> and the <code>functions/</code> files it uses are still the ones
+last declared in sync; after any of them changed (a <code>procedure.json</code> from <strong>⚡ Text → JSON</strong>
+included), it leaves the test <strong>Not in sync</strong>: use <strong>⚡ Parse + Generate</strong> (or acknowledge
+the sync) once you have checked them. Turning the setting off while one of these views is
 shown goes to <strong>Text</strong>; nothing is lost (text not yet saved in <strong>Text–JSON</strong> is the same
 file <strong>Text</strong> shows, still not saved).</p>
 </li>
@@ -446,7 +600,11 @@ test, the numbered steps of its <code>## Steps</code> as the text holds them now
 <code>procedure.json</code> may not be made yet); for a code test, its number of phases.</p>
 <p>A code test opens in Studio's code view: the file's editor with <strong>Open in my
 editor</strong> and <strong>Save</strong>, then <strong>Check</strong>, which checks the file and lists what is
-wrong. The <strong>Phases</strong> tab on the right lists the test's phases; click one to go to
+wrong. <strong>Save</strong> of <code>openhtf/test.py</code> also declares the code test in sync (its
+<code>openhtf/</code> files and the <code>functions/</code> files they import): Bench runs a code test only
+while it is (see <em>A test not in sync</em> in the <em>Test Execution</em> topic). A code test changed
+outside Studio is declared again with <strong>Mark Procedure In Sync</strong> (right-click it in the
+Tests list). The <strong>Phases</strong> tab on the right lists the test's phases; click one to go to
 it. After a <strong>Check</strong>, its <strong>Equipment</strong> line names each instrument the loaded test plugs
 and the instrument Bench gives it (<code>Equipment (last Check): Psu (PSU1)</code>): which plugs are
 instruments is the loaded test's answer, never read from the text. The line stays while
@@ -469,8 +627,9 @@ Studio's AI conversation is not copied. If the test is open with unsaved changes
 Studio first asks to save them (<strong>Save</strong>: the copy has them; <strong>Discard</strong>: the copy
 is what is saved). The copy is listed at the end of its source's group and opens.
 A test's name cannot start with a dot: a folder of <code>tests/</code> named so is not a test.
-New test and Duplicate check a name as Bench's <em>Rename Test…</em> does: it cannot hold
-<code>&lt; &gt; : &quot; / \ | ? *</code>, and is at most 200 characters.</p>
+New test, Duplicate and <em>Rename Test…</em> check a name as Bench's <em>Rename Test…</em>
+does: it cannot hold <code>&lt; &gt; : &quot; / \ | ? *</code>, and is at most 200 characters. A name
+refused says why; the folder takes the name as typed.</p>
 <p><strong>+ New group…</strong> in the Workspace column makes a test group, as in Bench.</p>
 <h2 id="the-boxes-view">The Boxes view</h2>
 <p>The <strong>Text | Boxes</strong> switch in the header, beside the test's name, shows a text test
@@ -484,8 +643,25 @@ first thing that is not (<strong>● Text modified</strong>, <strong>○ No JSON
 acknowledge</strong>…); point at it to read each one. When it shows the sync unconfirmed,
 clicking it acknowledges that the JSON and the code agree. Leaving a test out of sync asks
 first, and says what was changed: the text alone, saved without <strong>Parse + Generate</strong> (the
-test runs without that change until you use it), or <code>procedure.json</code> and <code>test.py</code> one
+test does not run in Bench until you use it), or <code>procedure.json</code> and <code>test.py</code> one
 without the other. When the change was undone since, it only asks whether the three agree.</p>
+<p>Acknowledging (and <strong>Parse + Generate</strong>, which acknowledges what it wrote) <strong>declares the
+test in sync</strong>: Studio writes the hash of each file a run uses into the test's <code>test.json</code>
+(its text, <code>procedure.json</code>, <code>test.py</code> and every <code>functions/</code> file the test uses, also
+through another one; a text sequence's <code>.md</code> file too, also one it calls in turn). A changed
+sequence file takes every test calling it out of sync until it is updated (<em>Saving a sequence
+that tests use</em> in <em>Sequences</em>): its steps are in the test's JSON and code, so it is never
+offered to be declared in sync again without <strong>Parse + Generate</strong>, as a changed Python file is,
+and acknowledging such a test (the indicator, or <strong>Mark Procedure In Sync</strong> in the Tests list)
+is refused: <em>A text sequence it runs changed (functions/power/power_up.md): its steps are in
+its procedure.json and test.py. Parse + Generate it.</em> A test that runs a sequence and was never
+declared in sync is refused the same way (<em>… was never declared in sync: its steps are in its
+procedure.json and test.py. Parse + Generate it.</em>). The declaration travels with the test, and Bench runs a test's files
+only while they still match it (see <em>A test not in sync</em> in the <em>Test Execution</em> topic). A
+test whose files changed since, on this PC or another one, or that was never declared, shows
+<strong>⇄ Sync unconfirmed · acknowledge</strong> here too once its version is read, and the <strong>Not in
+sync</strong> pill in the Tests list of the Workspace column (its tooltip says why). Bench cannot
+declare a test in sync: only Studio does.</p>
 <p>In the Boxes mode Studio shows only the boxes: the views' switch (Text–JSON, JSON–Code,
 Traceability), the Assistant and File bars, the editor's own header, the status pill,
 the <strong>Runs</strong> switch, the LLM pill and <strong>Skill chat</strong> are hidden. The Assistant stays in
@@ -926,7 +1102,8 @@ text when a test is opened or a view is shown for the first time: the text is th
 <h2 id="functions-and-phases">Functions and phases</h2>
 <p>The <strong>Functions</strong> tab of the Workspace column lists the project's functions and
 phases: the Python files of <code>functions/</code>, its folders too (<code>functions/dsp/filters.py</code>
-is <code>dsp.filters</code>). It is there for text and code tests. <strong>Search functions…</strong>
+is <code>dsp.filters</code>). It is there for text and code tests. It lists the project's text
+sequences too, the <code>.md</code> files of <code>functions/</code> (see <em>Sequences</em> below). <strong>Search functions…</strong>
 filters the list by name, title or description.</p>
 <p>The list is grouped by file. Each card shows:</p>
 <ul>
@@ -949,7 +1126,9 @@ limits (<em>none</em> when it takes none), a number far from its unit in enginee
 against one value reads as
 its <code>## Expected</code> line does: <code>eye = TRUE</code>, <code>status = &quot;OK&quot;</code>;</li>
 <li>how many tests use it (<em>not used</em> when none does). A text test counts as soon as
-its text has the <code>Call</code> line, before you Parse and Generate it.</li>
+its text has the <code>Call</code> line, before you Parse and Generate it. A test that calls a
+sequence calling it counts too. Rename… and 🗑 Delete list the sequences calling it;
+Rename changes their <code>Call</code> lines with it.</li>
 </ul>
 <p>Click a card to open its file in Studio's editor, at the function. The selected card,
 and the card under the mouse, show their buttons:</p>
@@ -968,6 +1147,17 @@ So is a test whose <code>procedure.json</code> calls it but whose text does not 
 no text): <em>its procedure.json calls it: update by hand</em>.
 A renamed test's text changed, so the Tests list shows it out of sync until you
 Parse and Generate it.</li>
+<li><strong>Saving a file of <code>functions/</code></strong> changes what each test using it runs: those tests are
+no longer in sync, and Bench does not run them. Once saved, Studio lists them in a
+<strong>Declare in sync</strong> window (the file changed, then each test with the <code>functions/</code> files
+changed in it), all ticked: review them, untick any that is not ready, and <strong>Declare in
+sync</strong> declares the ticked ones in sync again (nothing to regenerate for a Python
+function). <strong>Cancel</strong> leaves them Not in sync: declare each one later with <strong>Mark
+Procedure In Sync</strong> (right-click it in the Tests list). A test that also has another
+change since it was declared is not listed: open it and use <strong>Parse + Generate</strong>. A test
+that changed again while the window was open is not declared: Studio says so, review it
+again. <strong>Rename…</strong> and <strong>🗑 Delete</strong> open the same window for the tests whose only change is
+that file (a code test that imports it, a test left unticked in <em>Tests to update</em>).</li>
 <li><strong>🗑 Delete</strong> removes the function, and its decorators, from its file. When tests
 use it, Studio says how many and lists them first: after the delete they show the
 error <em>Unknown function</em> and cannot run until fixed. When nothing else is left in
@@ -988,6 +1178,208 @@ sub-step; a function with one parameter, its description and its return. Nothing
 written until you save.</p>
 <p>Phases run on OpenHTF, which every bundle ships. A file of <code>functions/</code> Studio cannot
 read is shown as a warning line at the top of the list.</p>
+<h3 id="sequences">Sequences</h3>
+<p>A <strong>sequence</strong> is a group of text steps written once and called from many text tests, as a
+phase is: power the board up, check a rail. It is a <code>.md</code> file of <code>functions/</code>:
+<code>functions/power/power_up.md</code> is the sequence <code>power.power_up</code>. A test calls it with ONE line,
+numbered by the range of step numbers its steps take; the next step takes the number after it:</p>
+<pre><code>5. Connect PSU1 CH1 + to TP VIN, - to TP GND.
+6-11. Call power.power_up(supply=PSU1, vset=5 V) as Vin={7} V, Iin={8} A.
+12. Measure DMM1 DC voltage as {9}.
+</code></pre>
+<p>The run takes the sequence's steps as the test's own, numbered 6 to 11 (see <em>A sequence step</em>
+in the <em>Test execution</em> topic). The file is written like a test:</p>
+<pre><code># power_up
+
+## Title
+Power the board up
+
+## Description
+Sets the supply, switches it on and checks the input.
+
+## Equipment
+supply : psu
+
+## Parameters
+vset = 5 V
+
+## Steps
+1. Set ${supply} CH1 voltage = ${vset}.
+2. Set ${supply} CH1 output = ON.
+3. Wait 100 ms.
+4. Measure ${supply} CH1 voltage as {Vin}.
+5. Measure ${supply} CH1 current as {Iin}.
+6. Operator: confirm the power LED is on.
+
+## Expected
+{Vin} in [4.75, 5.25] V
+{Iin} &lt;= 0.5 A
+</code></pre>
+<ul>
+<li><code># &lt;name&gt;</code>: the first line, the sequence's name (its file's).</li>
+<li><code>## Title</code>: the line its card, its Calls row and the run's terminal show.</li>
+<li><code>## Description</code>: what it does, on its card and in the Call list.</li>
+<li><code>## Equipment</code>: its instrument <strong>slots</strong>, one per line, <code>&lt;slot&gt; : &lt;type&gt;</code> (<code>supply : psu</code>).
+The test's Call passes one of its own instruments of that type: <code>supply=PSU1</code>. Inside the
+steps the slot is <code>${supply}</code>.</li>
+<li><code>## Parameters</code>: its <strong>values</strong>, one per line, <code>&lt;name&gt; = &lt;default&gt;</code> (<code>vset = 5 V</code>). A Call
+that leaves one out takes its default; <code>vset=12 V</code> gives another. Inside the steps it is
+<code>${vset}</code>, replaced by the text the Call gives.</li>
+<li><code>## Steps</code>: its steps, numbered from 1, as a test writes them. Its readings are <strong>named</strong>,
+<code>{Vin}</code>, never numbered. A step may call another sequence the same way, numbered inside
+these steps (<code>1-6. Call power.power_up(supply=${supply}) as Vin={Vin} V.</code>); a sequence calling
+itself, also through another, is refused.</li>
+<li><code>## Expected</code>: its checks, on its named readings. They apply at every call, as a phase's
+limits do. The test may add its own lines on the numbers it binds (<code>{7} &lt;= 5.1 V</code>).</li>
+</ul>
+<p>A test binds a reading to one of its own numbers with <code>as Vin={7} V</code> (the unit as it is read).
+A reading it does not bind is still recorded, under the name <code>power_up_Vin_6</code> (the sequence,
+the reading, the first step of the call), and the sequence's own checks still judge it. That
+name moves with the call's first step: to check a reading in the test, or use it in a later
+step, bind it (<code>as Vin={7} V</code>). A number or a name of the test, as you choose: <code>as Vin={7} V</code>
+and <code>as Vin={Vin} V</code> both work. A sequence of one step is called with a range of one, <code>6-6.</code>.</p>
+<p><strong>In a loop.</strong> Inside a <code>@FOR</code> or <code>@DO</code> the call runs once per turn, so each reading is bound to
+an item of a list of the test, as an ordinary step's reading in a loop:</p>
+<pre><code>@FOR ch IN [1, 2, 3]
+6-11. Call power.power_up(supply=PSU1, vset=5 V) as Vin={Vin[ch]} V, Iin={Iin[ch]} A.
+@ENDFOR
+</code></pre>
+<p>A number takes no index (<code>{7[ch]}</code> is no reading), so the list has a name, any you choose
+(<code>{Vrail[ch]}</code>). A reading bound to one reading (<code>{7}</code>, <code>{Vin}</code>) or left unbound there is
+refused with the form to write (<code>as Vin={Vin[ch]} V</code>); a sequence with a list of its own is
+called outside the loop, one with checks is never called in a <code>@DO</code> (its turns are not known
+when the test is written), and an index that is not computed from the loop's variables (<code>{Vin[1]}</code>, <code>{Vin[K]}</code>: the same item
+every turn) is refused too; in nested loops it reads each loop's variable
+(<code>{Vin[board * 100 + ch]}</code>). The
+sequence's own checks are judged whole in each turn on that turn's items, one row per turn in the
+report; the test's own lines check the list as any list (<code>{Vin[1..3]} &lt; 5.1 V</code>). The Call
+completion writes this form when the line is inside a loop, with a list name no other line of the
+test uses (<code>Vin2</code> when <code>Vin</code> is taken).
+Every key, form and refusal of the file and of the
+Call line is in the text grammar reference (<em>Sequences — reusable text steps</em>).</p>
+<p><strong>The card.</strong> A sequence's card shows the <strong>SEQUENCE</strong> label, its title and its Call line, then
+its rows: <strong>Steps</strong> (<code>6 · a call takes 6 numbers (1-6)</code>; one calling another sequence says how
+many of its steps come from it), <strong>Slots</strong>, <strong>Values</strong> (each with its default), <strong>Readings</strong>
+with their checks, and <em>used by N tests</em>, those through another sequence said too (<em>used by 4
+tests (1 through power.full_start)</em>). <strong>⧉ Copy line</strong>, <strong>✎ Edit</strong>, <strong>Rename…</strong> and <strong>🗑 Delete</strong>
+work as for a function, on its file: Rename renames <code>power_up.md</code> and its <code># power_up</code> line,
+Delete deletes the file. The text sequences that call it are listed too, ticked and greyed:
+their <code>Call</code> lines always change with it. A test that calls it only through another sequence
+is listed too, greyed (<em>through power.full_start</em>): its text has nothing to change, but its
+JSON and code hold the call: Parse + Generate it after a rename (until then it is <strong>Not in
+sync</strong>); after a delete it shows the error <em>Unknown function</em>. The same goes for a function or
+phase called inside a sequence.</p>
+<p><strong>+ New…</strong> with <strong>Kind</strong> <strong>Sequence (text steps, written like a test)</strong> asks a <strong>Folder</strong> in
+place of a File: <code>power</code> makes <code>functions/power/power_up.md</code>. Its starter has every section,
+the title, a description to write over and one step.</p>
+<p><strong>The sequence's editor.</strong> <strong>✎ Edit</strong> opens the file in the code view, with a test text's
+colours and the <strong>SEQUENCE</strong> label in its header. It has no JSON or code of its own, so it has
+no Parse + Generate and no Check: once you stop typing for a second, Studio checks it as a
+call reads it and says so in the action bar: <em>✓ No problems found · 6 steps · a call takes 6
+numbers</em>, else each problem with its line (<em>✗ Line 19: a sequence's readings are named…</em>).
+Under it, who uses it: <em>Used by EPO, power.full_start (and NESTED through it)</em>. <strong>Renumber
+steps</strong> numbers its steps 1, 2, 3… (a Call's range keeps its width). It is edited as text only.</p>
+<p><strong>Saving a sequence that tests use.</strong> When no test uses it, <strong>Save</strong> writes the file. When
+tests use it, Save opens <strong>Save and update</strong>: its headline says what changed (<em>6 steps → 7
+steps</em>), then one line per user: each test that calls it, then each sequence that calls it
+with the tests calling that one indented under it (<em>through power.full_start</em>). Each line says
+what moves (<em>6-11 → 6-12 · steps 12 → 13</em>). There is nothing to tick: every user is updated.
+Saving the sequence takes every test that calls it, directly or not, out of sync (its file is
+part of each one's declaration); each test updated is declared in sync again, each one left
+to fix stays <strong>Not in sync</strong>. A sequence file changed outside Studio does the same: its tests
+show <strong>Not in sync</strong> until each is updated (its Call line fixed, then <strong>Parse + Generate</strong>).</p>
+<ul>
+<li><strong>Cancel</strong> saves nothing.</li>
+<li><strong>Save and update</strong> saves the sequence, then for each user changes ONLY the step numbers of
+its text (its Call line's range and the steps after it; its readings keep their numbers) and
+runs Parse + Generate, which declares it in sync again. A wait shows each one (<em>Updating tests… 2 of 5: EPO</em>); <strong>Stop after
+this one</strong> stops after the test running. Parse + Generate here never changes anything else in
+a test's text: a test whose <code># id</code>, Equipment or Meta it would also change is left to you.</li>
+<li>The window then says each line's result: <strong>updated</strong>, or <strong>to fix by hand</strong> with why:
+<ul>
+<li>a test whose <code>procedure.json</code> or <code>test.py</code> was changed by hand is not touched: <em>Not touched:
+its procedure.json changed by hand. Fix its Call line (1-2 → 1-3) and the steps after it,
+then Parse + Generate.</em></li>
+<li>a test the new sequence no longer fits (a slot or value it lost, say) gets its numbers in
+its text, but Parse + Generate refuses it: <em>Numbers updated in its text (…). JSON and code
+not made:</em> and the first error. Its JSON and code stay as they were, so it is <strong>Not in
+sync</strong>: Bench does not run it until you fix its text and Parse + Generate it. So is one
+whose <code># id</code>, Equipment or Meta Parse + Generate would also change, and one whose JSON and
+code were only partly written (<em>only partly written: … Parse + Generate it again</em>), or both
+written but not declared in sync because a file changed during the write or <code>test.json</code>
+could not be written (<em>JSON and code written, not declared in sync: … Parse + Generate it
+again</em>);</li>
+<li>a test another of whose files changed since it was declared in sync (a <code>functions/</code> Python
+file, a sequence this update did not save, or one changed again after this update saved it)
+gets its numbers in its text, but no JSON or code:
+<em>JSON and code not made: functions/tools.py changed since it was declared in sync. Review,
+then Parse + Generate.</em> The update declares in sync only what it changed itself, and never a
+test whose new JSON uses a <code>functions/</code> file it did not look at;</li>
+<li>a file changed since the window opened is not touched: <em>Not touched: it changed since the
+window opened. Fix its Call line (…) and the steps after it, then Parse + Generate.</em>;</li>
+<li>after <strong>Stop after this one</strong>, every line not reached says <em>Not updated, still to do:
+stopped before it</em>, and what to fix: the sequence is saved, so these still take the old
+range. A test left to fix is <strong>Not in sync</strong>, whatever its files say.</li>
+</ul>
+</li>
+<li>A released version of a test is never changed: it keeps its own copy of the sequence, as of
+every file of <code>functions/</code> (see <em>Release a test</em>). Its line says <em>v2 keeps the sequence as it
+was</em>.</li>
+<li>Save or discard your changes to an open test that uses the sequence first: Studio says so.</li>
+<li>A sequence saved that does not read yet (no step left, or a problem) changes no user: each
+line says <em>waits: the sequence does not read yet, its numbers stay</em>, then <em>Not touched: the
+sequence does not read yet. Fix it and save it again: its users are updated then.</em></li>
+</ul>
+<p><strong>Writing a call.</strong> In a text test, the <strong>Call</strong> list (see <em>Autocompletion of Call lines</em>)
+offers the sequences, with the <strong>SEQUENCE</strong> label. Its right side shows its values, slots,
+readings with their checks and <em>its file · 6 steps: a call takes 6 numbers</em>. <strong>Enter</strong> writes
+the call over the range it takes (<code>6-11.</code>), each reading bound by name to the next free number
+(<code>as Vin={7} V, Iin={8} A</code>), and moves the number of every step after it; a short note at the
+cursor says so: <em>Steps 7-10 are now 12-15 · readings keep their numbers</em>. The range is coloured
+as a step number; hovering over the line shows the sequence.</p>
+<p><strong>In Boxes.</strong> A call of a sequence is ONE box, its number column showing the range (<code>6-11</code>).
+Its form edits only its own options: the <strong>Sequence</strong> list offers only sequences (another one
+changes the range, never the box's kind), its slots, values and <strong>Readings, bound by name</strong>.
+<strong>Open sequence ↗</strong> opens its file. <strong>▸</strong> on the box's row (where a step's 👤 sits) unfolds its
+steps under it, greyed and read only (<strong>▾</strong> folds them). A new sequence call is written in the
+Text view.</p>
+<h3 id="what-a-file-of-functions-holds">What a file of functions/ holds</h3>
+<p>Studio reads the files of <code>functions/</code> without running them. In each <code>.py</code> file (its
+folders too, <code>__pycache__</code> aside):</p>
+<ul>
+<li>a <strong>function</strong> is a top-level <code>def</code> with no decorator whose name does not start with <code>_</code>;</li>
+<li>a <strong>phase</strong> is a top-level <code>def</code> decorated with <code>@htf.PhaseOptions(name=&quot;…&quot;)</code>, its
+instruments given by <code>@htf.plug(…)</code> and its readings by <code>@htf.measures(…)</code>, as in a code
+test;</li>
+<li>anything else (a class, a value, a <code>def</code> with another decorator, an <code>async def</code>) is not
+listed, and a Call to it cannot be checked.</li>
+</ul>
+<p>A Call step names it by its file and its name: <code>functions/power.py</code>'s <code>ripple</code> is
+<code>power.ripple</code>, <code>functions/dsp/filters.py</code>'s <code>smooth</code> is <code>dsp.filters.smooth</code>. Its values bind
+to the parameters as Python binds them (by position or by name, defaults filled in); a value
+the function cannot take is an error on its line. A file may import another file of
+<code>functions/</code> (<code>from . import helpers</code>).</p>
+<p>A function says the unit of each value it returns, when it wants the reading checked against
+<code>## Expected</code>, by its return annotation or by a <code>Returns:</code> line of its docstring, one unit per
+value, in order; <code>-</code> (or <code>bool</code>) says none for that value:</p>
+<pre><code class="language-python">from typing import Annotated
+
+
+def ripple(samples: list[float]) -&gt; Annotated[float, &quot;mV&quot;]:
+    &quot;&quot;&quot;Peak-to-peak ripple of a capture.&quot;&quot;&quot;
+    return (max(samples) - min(samples)) * 1000
+
+
+def efficiency(vin, iin, vout, iout):
+    &quot;&quot;&quot;Efficiency and input power.
+
+    Returns: -, W
+    &quot;&quot;&quot;
+    pin = vin * iin
+    return vout * iout / pin, pin
+</code></pre>
+<p>A Call step writes each value's unit after it (<code>as {5} mV</code>). When the function declares a unit
+for that value and the step writes another one, or none, the line gets a warning.</p>
 <p>A bundle built for an older version of the app has an engine that lacks what this Studio
 asks of it. Opening the project then says in the footer <em>This project's bundle is older than
 this app needs: rebuild it with Packages › Library › Build bundle…</em>, and Studio's
@@ -1027,7 +1419,10 @@ and leave opening and closing to Procedo. Sync counts
 the instrument as used; Call completion and the Call box offer matching instruments.
 In Manual, the pack must declare that the driver handles manual mode itself.</p>
 <p>Functions taking a driver run in the test process, with no worker isolation or Call
-timeout. Value-only functions still run in the worker (60 s by default).</p>
+timeout. Value-only functions still run in the worker: a Call may run 60 s, or the time
+its step writes after its <code>)</code>, before <code>as</code>: <code>Call tools.slow_scan(5) (timeout = 90 s) as {2}.</code>
+(in <code>s</code> or <code>ms</code>). A function can also run a program, or call a classic or .NET DLL,
+installed on the bench: see <a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
 <h3 id="python-autocompletion">Python autocompletion</h3>
 <p>In a Python test or project function, type a name or a dot, or press <strong>Ctrl+Space</strong>.
 For example, type <code>Us</code> after <code>from openhtf.plugs.user_input import</code> to complete
@@ -1133,7 +1528,10 @@ bundle.</p>
 <h2 id="release-a-test">Release a test</h2>
 <p>The chip beside the test's name says what its files are: <strong>v4</strong> (exactly release
 4), <strong>Draft (from v4)</strong> (changed since v4) or <strong>Draft</strong> (never released).</p>
-<p><strong>Release…</strong> keeps the test's files as they are now as its next version, with the
+<p><strong>Release…</strong> refuses a test that is not declared in sync (<em>&quot;This test is not in sync: …
+Use Parse + Generate (or acknowledge the sync), then release it.&quot;</em>): a release is in sync
+by construction, so it always runs in Bench. It keeps the test's files as they are now as
+its next version, with the
 <code>functions/</code> files its Call steps name and those its Python imports: a change to one of
 them makes the test a draft again. It shows
 the number it will take, the files changed since the last release, and a box for
@@ -1225,7 +1623,8 @@ settings</em> in Bench (the CA bundle and Save sign-in, or Accept any certificat
 click the item, then <strong>Refresh from server</strong>.</p>
 <h2 id="studios-menus">Studio's menus</h2>
 <ul>
-<li><strong>File</strong>: <strong>New Project…</strong>, <strong>Open Project…</strong>, <strong>Open Project from Server…</strong>,
+<li>
+<p><strong>File</strong>: <strong>New Project…</strong>, <strong>Open Project…</strong>, <strong>Open Project from Server…</strong>,
 <strong>Open Recent</strong>, <strong>Save</strong>, <strong>Save All</strong>, <strong>Export</strong> › <strong>Procedure to Markdown…</strong> /
 <strong>Procedure to Word…</strong>, <strong>Settings…</strong>, <strong>Exit</strong>. Studio's <strong>Settings…</strong> is its own, with the pages <strong>LLM
 backend</strong>, <strong>Skills</strong>, <strong>Views</strong>, <strong>Validator</strong> and <strong>Licence</strong> (the same page as in Bench's
@@ -1239,12 +1638,22 @@ tests as Bench's export (see <em>Export Procedures</em> in the <a href="help-wor
 the report is saved, a message names them and says why (<em>&quot;Not in the document: …&quot;</em>); the
 footer says how many tests the report has. With no test left, a message says so and nothing is written. On a project with
 no bundle, <strong>Export anyway?</strong> gives a report without steps; only a test that cannot be
-read is left out.</li>
-<li><strong>Edit</strong>: <strong>Find…</strong>, <strong>Replace…</strong> (on a read-only generated file: find only),
+read is left out.</p>
+</li>
+<li>
+<p><strong>Edit</strong>: <strong>Find…</strong>, <strong>Replace…</strong> (on a read-only generated file: find only),
 <strong>Mark Artifacts In Sync</strong> (confirms that the
-procedure and the test script agree).</li>
-<li><strong>View</strong>: <strong>Show Workspace</strong>, <strong>Show Assistant</strong> (the left and right columns).</li>
-<li><strong>Project</strong>: <strong>Project Configuration…</strong>, <strong>Template Manager…</strong>, <strong>Scenarios…</strong>
+procedure text, <code>procedure.json</code> and the test script agree, and declares the test in
+sync; greyed, saying why, while no text test is open: a Python test has no generated
+files to mark). In the Workspace column, right-click a test › <strong>Mark Procedure In Sync</strong>
+declares any test in sync, a code test too; it is greyed when the test is in sync
+already.</p>
+</li>
+<li>
+<p><strong>View</strong>: <strong>Show Workspace</strong>, <strong>Show Assistant</strong> (the left and right columns).</p>
+</li>
+<li>
+<p><strong>Project</strong>: <strong>Project Configuration…</strong>, <strong>Configuration Templates…</strong>, <strong>Scenarios…</strong>
 (create, load or delete scenarios; Bench runs them), <strong>Regenerate Test Procedures…</strong>
 (greyed while no project is open). <strong>Regenerate Test Procedures…</strong> makes <code>procedure.json</code>
 and <code>test.py</code> again from the text of every test procedure you tick, each one as
@@ -1253,25 +1662,39 @@ brought in step first (the text is saved with them when they change). Regenerati
 shared settings in <code>equipment.json</code> and initializes that file on first
 generation. Bench keeps this PC's addresses and Manual / Remote settings
 separately. Its window lists the project's test procedures in the order
-of the tests list. One with a text is ticked. One whose <code>procedure.json</code> or <code>test.py</code> was
-changed by hand (or by an accepted Assistant proposal) since it was last in sync is left
-unticked, its line saying &quot;JSON changed by hand&quot; or &quot;code changed by hand&quot;: regenerating
-replaces that change, so the tick is yours. A code test and a test procedure with no
-text are greyed and never touched. While it works, a wait over the window says which
-test procedure it is on; <strong>Stop after this one</strong> finishes that one and starts no other,
-and the ones already done stay done. The window then says what was done with each
-ticked one: <em>regenerated</em> (the two files written again), <em>no change</em> (the files made are
-the ones on disk: they are not written again; one that was flagged out of sync is
-recorded in sync) or <em>refused</em> (nothing is written: an error or a warning in its text,
-the first one shown under its name; &quot;open with unsaved changes&quot; for the test open in the
-editor; &quot;changed since the list was read&quot; when one of its files was changed meanwhile,
-by you elsewhere or by a colleague). One exception: a write that could not be finished
+of the tests list. One with a text is ticked. The window goes by each test's declaration in
+its <code>test.json</code> (the one that travels with the test, on every PC): one changed since it was
+declared in sync other than by its text — its <code>procedure.json</code> or <code>test.py</code> edited by hand
+or by an accepted Assistant proposal, or a <code>functions/</code> file it uses — is left unticked,
+its line naming those files (<em>&quot;test.py changed since it was declared in sync&quot;</em>):
+regenerating replaces that change, or declares it without your review, so the tick is
+yours. A test never declared in sync is ticked. A test procedure with no text is greyed and
+never touched; a code test is ticked, its line saying <em>code test: declared in sync</em>
+(unticked, naming the files, when one changed since its declaration). While it works, a
+wait over the window says which test procedure it is on; <strong>Stop after this one</strong> finishes
+that one and starts no other, and the ones already done stay done. The window then says
+what was done with each ticked one:</p>
+<ul>
+<li><em>regenerated</em>: the two files written again;</li>
+<li><em>no change</em>: the files made are the ones on disk, not written again; one that was
+flagged out of sync, or not declared in sync in its <code>test.json</code>, is declared in sync,
+and a ticked code test too (nothing is made for it);</li>
+<li><em>refused</em>: nothing is written: an error or a warning in its text, the first one shown
+under its name; &quot;open with unsaved changes&quot; for the test open in the editor; &quot;changed
+since the list was read&quot; when one of its files was changed meanwhile, by you elsewhere
+or by a colleague, or the test was switched between text and code.</li>
+</ul>
+<p>Regenerate is the way to declare many tests in one go: each ticked one whose files really
+agree is declared in sync. One exception: a write that could not be finished
 (<code>procedure.json</code> written and <code>test.py</code> not, on a full disk or a share that went away; or
-an edit of yours landing in the open test while its files were being saved): the line
+an edit of yours landing in the open test while its files were being saved, or a
+<code>functions/</code> file it uses saved by a colleague after Regenerate looked at it): the line
 says so, and a test procedure whose files it changed is left flagged out of sync (one
 whose files are as they were stays as it was). A released test procedure whose files
-change becomes a draft of its release, as after any edit.</li>
-<li><strong>Skills</strong>: <strong>Skill chat…</strong> (run an authoring skill), <strong>Open skills folder…</strong>,
+change becomes a draft of its release, as after any edit.</p>
+</li>
+<li>
+<p><strong>Skills</strong>: <strong>Skill chat…</strong> (run an authoring skill), <strong>Open skills folder…</strong>,
 <strong>How to write a skill…</strong>. In a skill chat, <strong>Insert into procedure</strong> copies the
 latest reply into the open test's procedure text: the whole reply, or, for a skill that
 declares an output contract, only what the contract names — the <em>Power Regulator test
@@ -1293,15 +1716,31 @@ in a bubble of its own. A block of a reply written between two <code>```</code> 
 builder's test) is drawn as a code block on a shade, its <code>```</code> lines not shown and
 a line too long for the bubble wrapped, its JSON laid out one field per line, in the
 Assistant's replies too. Stop ends the turn at once: what the AI still sends for it is
-dropped.</li>
-<li><strong>Wizards</strong>: <strong>Choose a wizard…</strong>.</li>
-<li><strong>Packages</strong>: <strong>Library…</strong>, with <strong>Package Sources…</strong> on <strong>On this PC</strong>.</li>
-<li><strong>Help</strong>: <strong>Documentation…</strong>, <strong>DSL Syntax Reference</strong> (F1), <strong>Word Export Keywords…</strong>,
+dropped. Your own skills, tools and wizards: <a href="help-wizards.html">Studio wizards, skills and tools</a> and
+<a href="help-authoring-a-skill.html">Writing a chat skill</a>.</p>
+</li>
+<li>
+<p><strong>Wizards</strong>: <strong>Choose a wizard…</strong> (greyed, its tooltip saying why, when no switched-on
+package nor the project's bundle has a wizard; a wizard in the project's own folder is not
+listed: its code runs only from a package or the bundle). Opening another project, a New
+Project made, or closing Studio closes the open wizards and skill chats first, their turns
+stopped; a wizard holding unsaved work asks, and <strong>Cancel</strong> keeps it open: Studio then stays
+open, the other project is not opened (a new one is made but not opened: the <em>Project
+Created</em> box says where, and to open it with <strong>File › Open Project…</strong>, or <strong>File › Open
+Project from Server…</strong> for one made on a server or in the database). Cancelling the New
+Project window leaves them open.</p>
+</li>
+<li>
+<p><strong>Packages</strong>: <strong>Library…</strong>, with <strong>Package Sources…</strong> on <strong>On this PC</strong>.</p>
+</li>
+<li>
+<p><strong>Help</strong>: <strong>Documentation…</strong>, <strong>DSL Syntax Reference</strong> (F1), <strong>Word Export Keywords…</strong>,
 <strong>Log</strong>, <strong>Buy me a coffee…</strong> (until a licence is added), <strong>About</strong> (Studio's version and your use of
 Procedo; <strong>Licence…</strong> opens the Settings page). <strong>Documentation…</strong> opens this help, as in Bench. <strong>Log</strong> opens the same Log window as Bench's (see <em>The log</em> in <a href="help-index.html">Getting started</a>) on
 Studio's own log, <code>studio.log</code> in <code>%LOCALAPPDATA%\Procedo\studio\</code>, written line for line
 as Bench's: Studio's errors, its Qt warnings, what it prints on its error output
-(<code>stderr: …</code>, a printed trace as one entry) and the calls it makes to a server.</li>
+(<code>stderr: …</code>, a printed trace as one entry) and the calls it makes to a server.</p>
+</li>
 </ul>
 <p>The shortcuts are listed in the <a href="help-ui_tips.html">Tips and shortcuts</a> topic.</p>
 <h3 id="same-windows-different-names">Same windows, different names</h3>
@@ -1324,11 +1763,6 @@ as Bench's: Studio's errors, its Qt warnings, what it prints on its error output
 <td><em>Packages › Library…</em></td>
 <td><em>Packages › Library…</em></td>
 <td><strong>Library</strong>, on <strong>On this PC</strong></td>
-</tr>
-<tr>
-<td><em>Project › Configuration Templates…</em></td>
-<td><em>Project › Template Manager…</em></td>
-<td><strong>Template Manager</strong></td>
 </tr>
 <tr>
 <td><em>Project › Project Configuration…</em></td>
@@ -1374,6 +1808,11 @@ about the whole board.</li>
 </ul>
 <p>Ticking the box reads nothing: the chat reads the board only when it needs it.
 Unticking it stops new reads; what the chat already read stays in the conversation.</p>
+<p>The chat can also read the board's bill of materials, when one sits beside the board's ODB++
+archive: the first of <code>bom.csv</code>, <code>BOM.csv</code>, <code>bom.txt</code>, <code>BOM.txt</code>, <code>bom.json</code> and <code>BOM.json</code>
+found there, read as plain UTF-8 text, as it is (a byte that is not UTF-8 is replaced; a
+<code>.json</code> file is not checked). An Excel file is
+not read.</p>
 <p>With the board comes the <strong>net guide</strong>: the rules for following a net that the chat, the
 skills and the wizards share. Pins on one net are a direct connection. A rail goes on
 through any part that passes its voltage unchanged: a 0 Ω link, a ferrite bead, an
@@ -1470,7 +1909,7 @@ with Web access unticked, it is greyed and keeps its tick, and it works again wh
 tick Web access.</p>
 <p><strong>Web access and the OpenCode version.</strong> Web access switches reading web pages
 (<code>webfetch</code>) and web search on or off, on OpenCode 1 and 2. On OpenCode 2, a provider
-whose configuration forbids web search (aifs does) keeps it forbidden: Web access then
+whose configuration forbids web search keeps it forbidden: Web access then
 gives reading web pages only. Otherwise OpenCode 2 searches with a provider it picks
 itself, so no question about one stops the answer.</p>
 <p><strong>Reading again.</strong> On page 2:</p>
@@ -1501,7 +1940,10 @@ replaces them. A build stopped on page 3 is built again by <strong>🔨 Build ch
 <h2 id="project-rule-documents">Project rule documents</h2>
 <p>A project can carry its own rule documents, sent to the AI alongside the bundle's rules.</p>
 <ul>
-<li>They live in <code>&lt;project&gt;/config/project_rules/</code>, as <code>.md</code>, <code>.txt</code> or <code>.pdf</code> files.</li>
+<li>They live in <code>&lt;project&gt;/config/project_rules/</code>, as <code>.md</code>, <code>.txt</code> or <code>.pdf</code> files (the
+suffix in any case), at the top of the folder: a sub-folder, and any other file there, is
+not a rule document. A task's <code>selected_rules</code> names one as <code>project/&lt;file name&gt;</code> (see
+<em>Workflows section</em> in the <a href="help-config_structure.html">Configuration system</a> topic).</li>
 <li>The rules picker (<strong>Rules · n of N</strong> in the assistant panel) lists them under <strong>Project</strong>, each with its size. What you tick is saved when you click <strong>OK</strong>; <strong>Cancel</strong> keeps the selection as it was.</li>
 <li><strong>Add document…</strong> copies a file into that folder and never overwrites: a document with the same name must be removed first.</li>
 <li><strong>Open folder</strong> opens the folder, to edit or delete documents by hand.</li>

@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Report Template Keywords | Procedo</title>
+<meta name="description" content="Fill an HTML report template with the run’s keywords.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#template-location">Template Location</a><a href="#authoring-and-checking-a-package">Authoring and checking a package</a><a href="#template-resolution">Template Resolution</a><a href="#jinja2-primer">Jinja2 Primer</a><a href="#available-variables">Available Variables</a><a href="#css-classes-for-verdicts">CSS Classes for Verdicts</a><a href="#preview-mode-inline-comments-verdict-overrides">Preview Mode, Inline Comments &amp; Verdict Overrides</a><a href="#verdict-overrides">Verdict Overrides</a><a href="#minimal-template-example">Minimal Template Example</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>HTML Report Template Keywords</h1><p>The HTML report uses a <a href="https://jinja.palletsprojects.com/">Jinja2</a> template
+(<code>report_template.html</code>). You can fully customise the report layout by editing
+the template or creating your own from scratch.</p>
+<h2 id="template-location">Template Location</h2>
+<p>Templates ship inside <strong>HTML report packages</strong>: folders holding a
+<code>schema.json</code> manifest (<code>kind: &quot;html&quot;</code>) beside the template file. They come from
+three places, and each is listed with where it comes from:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Folder</th>
+<th>How it gets there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A package (the built-in <em>Procedo</em> one, or one you imported)</td>
+<td><code>&lt;package&gt;/reports/&lt;folder&gt;/</code></td>
+<td>It comes with the package; the built-in one is <em>HTML report</em> (<code>builtin_html_report</code>). Read-only</td>
+</tr>
+<tr>
+<td>This PC, for every project (<em>Local</em>)</td>
+<td><code>packages/local/reports/&lt;id&gt;/&lt;version&gt;/</code> of this PC's library (<code>%LOCALAPPDATA%\Procedo\packages\local\reports\…</code> in an installed Procedo)</td>
+<td><em>Copy to Local…</em> or <strong>Add…</strong> in <em>Packages › Library…</em> (<em>Reports</em> tab, on <em>On this PC</em>), or <strong>To library…</strong> on the project's <strong>Report</strong> card</td>
+</tr>
+<tr>
+<td>One project (synced with it)</td>
+<td><code>config/templates/reports/&lt;folder&gt;/</code> of the project</td>
+<td><strong>Add…</strong> on the <strong>Report</strong> card of the <em>Reports and exports</em> page, <strong>Project › Project Configuration…</strong>, which copies a folder there</td>
+</tr>
+</tbody>
+</table></div>
+<p>The project's own copies win a lookup by id. To use a project's template in other projects,
+<strong>To library…</strong> on the same card copies it into this PC's library, then offers to publish it
+to the server (see <em>Templates on a server</em> in <a href="help-packages.html">Packages and bundles</a>).</p>
+<p>Watch the video tutorials <em>Generate a report</em> (the Generate Report window, its comments and
+changed verdicts) and <em>Use your own document templates</em> (an AI writes a report template, which
+is then added to a project and set as its presentation template).</p>
+<h2 id="authoring-and-checking-a-package">Authoring and checking a package</h2>
+<p>A template is written by hand, or by an AI that you give this page: there is no AI kit skill
+for it. Both ways give the same folder and are checked the same way: first with <code>procedo-kit report-template draw</code> (<em>Trying a template with procedo-kit</em> below), which needs no project, then
+in Bench (<em>Checking a template</em>).</p>
+<h3 id="start-from-a-copy-of-the-built-in-report">Start from a copy of the built-in report</h3>
+<p>The built-in report is the most complete example: every variable below is used in it. To get
+its files:</p>
+<ol>
+<li>Open <em>Packages › Library…</em>, select <strong>On this PC</strong>, then the <strong>Reports</strong> tab.</li>
+<li>Select the row <em>HTML report</em>, the one from <em>Procedo</em> (read-only), and click <strong>Copy to
+Local…</strong>. Give the copy its own id, for example <code>lab_report</code> (letters, digits, <code>.</code>, <code>_</code>
+and <code>-</code>). A name Local already has is refused: &quot;'lab_report' already exists in Local.&quot;</li>
+<li>The copy is in <code>packages/local/reports/lab_report/1.0.0/</code>: open <em>Packages › Library… ›
+Package Sources…</em>, select <em>Local</em> and click <em>Open folder</em>, then <code>reports</code>. Its
+<code>schema.json</code> already names the new id; give it your own <code>title</code>.</li>
+</ol>
+<p>Or start from <a href="#minimal-template-example">the minimal template</a> at the end of this page: put
+it in a new folder, beside the <code>schema.json</code> below.</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;report-schema-v1&quot;,
+  &quot;package_id&quot;: &quot;example_html_report&quot;,
+  &quot;package_version&quot;: &quot;1.0.0&quot;,
+  &quot;title&quot;: &quot;Example HTML report&quot;,
+  &quot;kind&quot;: &quot;html&quot;,
+  &quot;template&quot;: &quot;report_template.html&quot;,
+  &quot;fields&quot;: []
+}
+</code></pre>
+<h3 id="schemajson-key-by-key">schema.json, key by key</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Value</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$schema</code></td>
+<td>no</td>
+<td><code>&quot;report-schema-v1&quot;</code></td>
+<td>The manifest format. No other value is accepted; leaving the key out means the same.</td>
+</tr>
+<tr>
+<td><code>package_id</code></td>
+<td>yes</td>
+<td>text: letters, digits, <code>.</code>, <code>_</code> and <code>-</code></td>
+<td>The template's identity: the project's presentation template, a report's record and the library name it by this id, never by its folder.</td>
+</tr>
+<tr>
+<td><code>package_version</code></td>
+<td>yes</td>
+<td>text, such as <code>&quot;1.0.0&quot;</code>, same characters</td>
+<td>The template's version. A report records the id and version it was drawn with: give a changed template a new version (<em>A changed template</em> below).</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>yes</td>
+<td>a path relative to the folder of <code>schema.json</code></td>
+<td>The Jinja2 template file, UTF-8 (<code>report_template.html</code>). It must exist and stay inside the folder.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>no</td>
+<td>text, not empty</td>
+<td>The name the lists show. Without it, <code>package_id</code>.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>yes for a report</td>
+<td><code>&quot;html&quot;</code></td>
+<td>That it is an HTML report. Left out, the folder is read as a Word export (<code>docx</code>), and the <strong>Report</strong> card refuses it: &quot;This card accepts HTML report templates (kind &quot;html&quot;) and report tools (kind &quot;tool&quot;). This folder holds a 'docx' package.&quot;</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>yes</td>
+<td><code>[]</code></td>
+<td>An HTML report has no form of its own to fill in: its data comes from the results. Any field is refused: &quot;schema.fields must be [] for kind 'html' (fields are never rendered)&quot;.</td>
+</tr>
+<tr>
+<td><code>content_sha256</code></td>
+<td>no</td>
+<td>written by the app</td>
+<td>The hash of the template's files, stated by a copy published to a server. Never write it yourself.</td>
+</tr>
+<tr>
+<td><code>content_bytes</code></td>
+<td>no</td>
+<td>written by the app</td>
+<td>The size of the template's files, written with <code>content_sha256</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>null</code> is refused for <code>$schema</code>, <code>title</code> and <code>kind</code>: leave the key out instead. Other keys
+(a <code>&quot;$comment&quot;</code> note) are read by nothing.</p>
+<h3 id="what-the-folder-holds">What the folder holds</h3>
+<ul>
+<li><strong>The template file</strong>, and any other file it takes in with <code>{% include &quot;header.html&quot; %}</code> or
+<code>{% extends &quot;base.html&quot; %}</code>: these names are read from the template's own folder.</li>
+<li><strong>Nothing the page links to.</strong> The report is saved as one <code>.html</code> file, its runs' pictures
+inside it; a picture, a stylesheet or a script of the folder linked by its name
+(<code>&lt;img src=&quot;logo.png&quot;&gt;</code>) is not there once the page is saved. Write the styles in a
+<code>&lt;style&gt;</code> block, and put a logo in the template itself, as a <code>data:</code> address
+(<code>&lt;img src=&quot;data:image/png;base64,iVBORw0…&quot;&gt;</code>) or an inline <code>&lt;svg&gt;</code>.</li>
+</ul>
+<h3 id="trying-a-template-with-procedo-kit">Trying a template with procedo-kit</h3>
+<p><code>procedo-kit report-template draw</code> draws a report's page with your template exactly as Bench
+draws a report's page again from its record: the same reading of the folder as <strong>Add…</strong> on the
+<strong>Report</strong> card, the same variables, the same Jinja2 settings, the same pictures. It needs no
+project and opens no window (<em>Starting procedo-kit</em> in the AI kit's <code>README.md</code> says where the
+command is):</p>
+<pre><code class="language-text">procedo-kit report-template draw [--out &lt;file or folder&gt;] &lt;template folder&gt; &lt;report.json&gt;
+</code></pre>
+<ul>
+<li><strong><code>&lt;template folder&gt;</code></strong> is the folder holding <code>schema.json</code> (the template file beside it).</li>
+<li><strong><code>&lt;report.json&gt;</code></strong> is a report's record: the AI kit's <code>examples/sample_report.json</code> (a
+made-up board, three tests, readings, an operator's changed verdict, comments and two
+pictures: one held inside the record, one a file of a run that is not there), or the <code>.json</code>
+beside a report's page in a project's evidence folder
+(<code>&lt;evidence folder&gt;\&lt;board&gt;\reports\&lt;name&gt;.json</code>).</li>
+<li><strong><code>--out</code></strong> is the page to write, or a folder to write it in (a name with no extension that is
+not there yet is a folder, made). Without it, the page is
+<code>&lt;report&gt;.html</code> in the current folder (<code>sample_report.html</code>). A file there is replaced. The
+record itself, and the template's folder, are never written in.</li>
+</ul>
+<p>What it does, in order:</p>
+<ol>
+<li>Reads the folder as <strong>Add…</strong> does: the same refusals, in the same words (<em>schema.json, key
+by key</em>).</li>
+<li>Reads the record, and the pictures of its runs. A record inside its board's <code>reports</code>
+folder of an evidence folder has its pictures read from the runs beside it
+(<code>&lt;board&gt;\results\&lt;test id&gt;\runs\&lt;run id&gt;\</code>), as a page drawn again reads them. Any other
+record shows only the pictures it holds itself; each other one is named.</li>
+<li>Draws the page with the template. An error stops it: nothing is written. A name the record
+does not give is no error, nor is a field of one: every field is optional, and Bench writes
+nothing in its place, as the kit does. A filter, a sum, a comparison or a loop on it does not
+fail either: <code>{{ (gain * 1000) | round(1) }}</code> writes nothing, <code>{% if limit &gt; 3 %}</code> is false,
+<code>{% for c in codes %}</code> turns no time. In <code>format</code> it is an empty text in its own place only
+(<code>{{ '%s %s' | format(value, unit) }}</code> still writes the value), in <code>tojson</code> it is <code>null</code>. A
+name the template calls that is no field (<code>raeding(x)</code>, a macro misspelt) is an error. Check a value that comes out empty on the page (<em>Troubleshooting</em>).</li>
+<li>Writes the page, and says where.</li>
+</ol>
+<p><strong>Add…</strong> (in <em>Reports and exports</em>, and in the Library) and a package's import run the same
+check: a template that does not draw (a <code>TEMPLATE ERROR:</code>, or a refusal below) is not added,
+and the window says why, file and line. What draws is added as before.</p>
+<p>Open the page in a browser to look at it. On the sample, the built-in template prints:</p>
+<pre><code class="language-text">MISSING FILE: Clock check: File missing: scope_2.png (not found)
+Saved: C:\Users\&lt;you&gt;\sample_report.html
+</code></pre>
+<p>and ends with exit code 0. The page is the report's page as Bench saves it: no comment box and
+no verdict list (those are the preview's, <em>Preview Mode, Inline Comments &amp; Verdict
+Overrides</em>), the changed verdict marked <code>*</code>.</p>
+<p>Each message, what it means and what to do. A refusal starts with <code>procedo-kit:</code> (its reason
+may follow on the next lines), exit code 1, and nothing is drawn:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>Why, and the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>procedo-kit: &lt;folder&gt; holds no schema.json: a report template's folder holds one.</code></td>
+<td>The folder given is not the template's: give the one holding <code>schema.json</code></td>
+</tr>
+<tr>
+<td><code>procedo-kit: The folder is not a valid report package:</code> and a reason, such as <code>schema.package_id must be a non-empty string</code>, <code>template file 'report.html' missing from the package</code>, <code>template 'x' resolves outside the package folder</code>, or JSON that does not read (<code>Expecting ',' delimiter: line 5 column 3</code>)</td>
+<td>What <strong>Add…</strong> says (its window <em>Not added</em>, beside <code>schema.json</code>): <code>schema.json</code> breaks the rule of <em>schema.json, key by key</em> it quotes, or names a template file that is not there or is outside the folder. Fix that key or file</td>
+</tr>
+<tr>
+<td><code>procedo-kit: This card accepts HTML report templates (kind &quot;html&quot;) and report tools (kind &quot;tool&quot;).</code> then <code>This folder holds a 'docx' package.</code></td>
+<td>What <strong>Add…</strong> says (<em>Wrong Package Kind</em>): <code>&quot;kind&quot;: &quot;html&quot;</code> is missing, or the folder is a Word or Markdown export (check it with <code>procedo-kit export check</code>, <em>Word export keywords</em>)</td>
+</tr>
+<tr>
+<td><code>procedo-kit: &lt;folder&gt; holds a report tool, which Procedo runs: try it with procedo-kit report-tool check.</code></td>
+<td>The folder is a report tool (<code>&quot;kind&quot;: &quot;tool&quot;</code>), a program, not a template (<a href="help-report_tools.html">Report tools</a>)</td>
+</tr>
+<tr>
+<td><code>procedo-kit: &lt;file&gt; is no JSON: …</code>, <code>procedo-kit: &lt;file&gt; is not a report's record: it has no tests list.</code> or <code>… it has no 'metadata'.</code> (another key)</td>
+<td>The record given is not a report's <code>.json</code>: use <code>examples/sample_report.json</code>, or the <code>.json</code> beside a report's page</td>
+</tr>
+<tr>
+<td><code>procedo-kit: &lt;file&gt; is the report's record the kit reads: give another file with --out.</code></td>
+<td><code>--out</code> names the record itself</td>
+</tr>
+<tr>
+<td><code>procedo-kit: &lt;file&gt; is in the template's folder the kit reads: give another file with --out.</code></td>
+<td><code>--out</code> (or the current folder, without <code>--out</code>) is inside the template's folder: the page could replace the template. Write it elsewhere</td>
+</tr>
+<tr>
+<td><code>TEMPLATE ERROR: report_template.html, line 12: Encountered unknown tag 'endfo'.</code> (or <code>unexpected '}'</code>, <code>Expected an expression, got 'end of statement block'</code>, <code>'part.html' not found</code>, <code>No filter named 'x'.</code>, <code>division by zero</code>…)</td>
+<td>The template does not draw: a tag misspelt or left open, a file it includes missing, a filter Jinja does not have. A field the record does not give, or a field of one (<code>{{ metadata.customer.name }}</code>), is no error: it writes nothing. The line is the template's (a line of a file it includes names that file). Exit code 1; no page written. Fix the line, run again. In Bench the same template gives &quot;Render error:&quot; in the preview</td>
+</tr>
+<tr>
+<td><code>MISSING FILE: &lt;test&gt;: File missing: scope_1.png (not found)</code>, or <code>… Picture not available: its run was deleted. (scope_1.png)</code></td>
+<td>A file of the test's run the page cannot show: it shows that sentence in its place, as Bench's does. Not the template's fault: the exit code stays 0. The sample has one on purpose</td>
+</tr>
+<tr>
+<td><code>Saved: &lt;file&gt;</code></td>
+<td>The page is written there</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>procedo-kit help report_keywords</code> prints this page.</p>
+<h3 id="checking-a-template">Checking a template</h3>
+<p>Then check it in Bench, on a project with at least one saved run.</p>
+<ol>
+<li><strong>Add it to the project</strong>: <em>Project › Project Configuration… › Reports and exports</em>, on
+the <strong>Report</strong> card <strong>Add…</strong>, and choose the folder that holds the <code>schema.json</code>. A copy in
+Local is listed already: select it instead. Then <strong>Set as presentation</strong>, and <strong>Apply</strong>.
+A project copy made with <strong>Add…</strong> is a copy: after changing your folder, select the
+project's row, <strong>Remove</strong>, and <strong>Add…</strong> it again.</li>
+<li><strong>Draw the preview</strong>: select a test that has a run, then <em>Reports › Generate Report…</em>.
+Check that the verdict, the readings, the checks and the pictures are where you want them.
+When the template has comment boxes or verdict lists: type a comment in each box, change a
+verdict, then <strong>Save draft</strong>, open the window again and check that both came back.</li>
+<li><strong>Generate the report</strong> and open the <code>.html</code> it wrote (<em>Reports › View Reports… › Open in
+browser</em>): it shows what the preview showed; the comments and a changed verdict (with its
+<code>*</code>), when the template has them, are written as text, no box left. Also try a test whose
+name holds <code>&amp;</code>, <code>&lt;</code> and <code>&gt;</code>, and a comment holding them when there are comment boxes.</li>
+<li><strong>Export it</strong>: <em>Reports › View Reports…</em>, a report, <strong>Export report…</strong>, your template as
+the <strong>Format</strong>: the page drawn without the preview's boxes.</li>
+</ol>
+<p>What you may see, and what to do:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What it says</th>
+<th>Why, and the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add…</strong></td>
+<td>The window <em>Not added</em>: <code>schema.json</code> and a reason, such as &quot;schema.package_id must be a non-empty string&quot;, &quot;template file 'report.html' missing from the package&quot; or &quot;template 'x' resolves outside the package folder&quot;</td>
+<td>The <code>schema.json</code> breaks a rule of <em>schema.json, key by key</em>, names a template file that is not there, or one outside the folder: fix that key. The reason quotes the key</td>
+</tr>
+<tr>
+<td><strong>Add…</strong></td>
+<td>&quot;Wrong Package Kind: This card accepts HTML report templates (kind &quot;html&quot;) and report tools (kind &quot;tool&quot;). This folder holds a 'docx' package.&quot;</td>
+<td><code>&quot;kind&quot;: &quot;html&quot;</code> is missing (or another kind). Add it</td>
+</tr>
+<tr>
+<td><strong>Add…</strong></td>
+<td>&quot;Duplicate Package Id: A package with id 'lab_report' already exists here (folder '…'). Remove it first, or change the incoming package's package_id.&quot;</td>
+<td>The project has a template of that id in another folder: <strong>Remove</strong> it, or give yours another <code>package_id</code></td>
+</tr>
+<tr>
+<td><strong>Add…</strong></td>
+<td>&quot;Already Exists: A package folder named 'lab_report' already exists.&quot;</td>
+<td>The same folder is in the project already: <strong>Remove</strong> it first to add the new one</td>
+</tr>
+<tr>
+<td>The preview</td>
+<td>&quot;Render error:&quot; and Jinja2's message, such as &quot;Encountered unknown tag 'endfo'.&quot; or &quot;'dict object' has no attribute 'x'&quot;</td>
+<td>The template does not draw: a block left open, a misspelt tag, an attribute read on a value that has none. The message names the problem</td>
+</tr>
+<tr>
+<td><strong>Export report…</strong></td>
+<td>&quot;Lab report cannot draw this report: …&quot;</td>
+<td>The same, on a report already issued</td>
+</tr>
+<tr>
+<td>Generate Report</td>
+<td>&quot;Missing Information: Board name is required.&quot; (or Filename, or one of the report's own fields marked required)</td>
+<td>Not the template: fill in that box of the window. &quot;Serial number is required.&quot;: type the board's serial in <strong>Serial</strong>, in Bench's header, then open the window again.</td>
+</tr>
+<tr>
+<td>Generate Report</td>
+<td>&quot;No HTML report template found&quot;</td>
+<td>No HTML template at all: the built-in <em>Procedo</em> package is switched off and no other is there. Switch it on in <em>Package Sources</em></td>
+</tr>
+<tr>
+<td>The page</td>
+<td>A value is empty</td>
+<td>Jinja2 writes nothing for a variable that does not exist: check its spelling against the tables below (<code>test.verdict</code>, not <code>test.Verdict</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-changed-template">A changed template</h3>
+<p>A report keeps its page: the <code>.html</code> written when it was generated is never drawn again while
+it is there. Bench draws a page again from the report's data only when the page is not there
+(a web server that keeps the data alone, a report moved from such a server; see <em>A report is
+its data</em> in the <a href="help-reports.html">Reports and evidence</a> topic). It then uses the template the data names: the
+same <code>package_id</code>, at the same version, from the same place (<code>project</code> for the project's own
+copy, else the package's id: <code>local</code> for this PC's library), else the copy of that id and
+version in the server's library, else the project's current template, with a banner saying so.</p>
+<p>So raise <code>package_version</code> whenever you change a template that reports were made with. To keep
+those pages drawable with their own layout:</p>
+<ul>
+<li><strong>A template of this PC's library</strong> (Local): <strong>Add…</strong> each new version on the <em>Reports</em> tab
+of <em>Packages › Library…</em>: the library keeps every version side by side, so each report finds
+its own.</li>
+<li><strong>A project's own template</strong>: a project holds one copy of an id, and a report stamped
+<code>project</code> is never drawn with the library's Local copy (another place). Before replacing the
+project's copy, <strong>To library…</strong> on the <strong>Report</strong> card and <strong>Publish</strong> it to the server:
+Bench takes the server library's copy of that id and version when the report's own is gone.
+Then <strong>Remove</strong> the project's copy and <strong>Add…</strong> the new version.</li>
+</ul>
+<p>A template changed under the same version draws those reports with the new layout.</p>
+<p>A template is not part of a bundle: nothing is built, and no bundle has to be imported for it.</p>
+<h2 id="template-resolution">Template Resolution</h2>
+<p>Templates are resolved in priority order:</p>
+<ol>
+<li>The template picked for one report (<em>Template › Browse…</em> in the Generate
+Report window). It is used for the generated report; the preview shows the
+presentation template.</li>
+<li>The project's presentation template: select it in the <strong>Report</strong> card of
+the <em>Reports and exports</em> page (<strong>Project › Project Configuration…</strong>) and
+click <strong>Set as presentation</strong>.</li>
+<li>When the presentation template is not there any more (its package switched off, its copy
+removed), another copy of the same <code>package_id</code> from another place; else the built-in
+<code>builtin_html_report</code> package; else, when that is switched off too, the first HTML
+template by title (then by <code>package_id</code>, then by where it comes from), whichever place it
+is in.</li>
+</ol>
+<p>If none is found, generation fails with &quot;No HTML report template found&quot;.</p>
+<p>The presentation template is drawn with <code>preview_mode</code> true in the preview. Any HTML template
+exported with <strong>Export report…</strong> is drawn with <code>preview_mode</code> false.</p>
+<hr />
+<h2 id="jinja2-primer">Jinja2 Primer</h2>
+<p>Templates use <a href="https://jinja.palletsprojects.com/en/3.1.x/templates/">Jinja2 syntax</a>.
+The most common constructs:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{ variable }}</code></td>
+<td>Output a variable value</td>
+</tr>
+<tr>
+<td><code>{% if condition %} … {% endif %}</code></td>
+<td>Conditional block</td>
+</tr>
+<tr>
+<td><code>{% for item in list %} … {% endfor %}</code></td>
+<td>Loop over a list</td>
+</tr>
+<tr>
+<td><code>{% elif condition %}</code></td>
+<td>Else-if inside a conditional</td>
+</tr>
+<tr>
+<td><code>{% else %}</code></td>
+<td>Default branch</td>
+</tr>
+<tr>
+<td><code>{# comment #}</code></td>
+<td>Template comment (not rendered)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Autoescaping is <strong>on</strong>: every variable is shown as text. The variables built as
+HTML (<code>terminal_html</code>, <code>test.log_html</code>, <code>crit.measured_values_html</code>,
+<code>meas.value_str</code>) are marked safe and render as HTML. Use <code>|default('…')</code>
+for a missing value and <code>|length</code> for the size of a list. Leave automatic
+escaping enabled for names, comments and other plain-text fields.</p>
+<hr />
+<h2 id="available-variables">Available Variables</h2>
+<h3 id="report-level">Report-Level</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timestamp</code></td>
+<td>string</td>
+<td>Report generation timestamp (<code>YYYY-MM-DD HH:MM:SS</code>), in the local time of the PC that made the report (its data, the <code>.json</code>, records the same moment in UTC)</td>
+</tr>
+<tr>
+<td><code>scenario_name</code></td>
+<td>string</td>
+<td>Name of the test scenario</td>
+</tr>
+<tr>
+<td><code>board_name</code></td>
+<td>string</td>
+<td>The board: its part number and revision (<code>AX-2210 rev C</code>), else the project's name, as the Generate report window starts it and as it was typed there (<code>(not specified)</code> when blank)</td>
+</tr>
+<tr>
+<td><code>serial_number</code></td>
+<td>string</td>
+<td>Serial number of the DUT (<code>(not specified)</code> when blank)</td>
+</tr>
+<tr>
+<td><code>part_number</code></td>
+<td>string</td>
+<td>The board's part number, as picked in Bench's header; empty when it has none</td>
+</tr>
+<tr>
+<td><code>board_revision</code></td>
+<td>string</td>
+<td>The board's revision, as picked in Bench's header; empty when it has none</td>
+</tr>
+<tr>
+<td><code>lot</code></td>
+<td>string</td>
+<td>The board's lot: kept with the board, entered once in Bench's header (<em>Project Configuration › Run fields</em>, Lot). On a web server that keeps no board fields, the lot the report's runs recorded (the first that recorded one; each run's own is also in <code>test.run_fields</code>). Empty when none was entered</td>
+</tr>
+<tr>
+<td><code>work_order</code></td>
+<td>string</td>
+<td>The report's work order, typed in the Generate report window (Run fields, Work order); empty when not set</td>
+</tr>
+<tr>
+<td><code>report_fields</code></td>
+<td>list</td>
+<td>The project's own fields entered in the report (Run fields, <em>In the report</em>), typed in the Generate report window, each with <code>name</code> and <code>value</code>; only the ones set. The built-in report prints each on a line of its own under the work order</td>
+</tr>
+<tr>
+<td><code>operator_name</code></td>
+<td>string</td>
+<td>Name of the test operator (<code>(not specified)</code> when blank)</td>
+</tr>
+<tr>
+<td><code>test_count</code></td>
+<td>int</td>
+<td>Number of tests in the report</td>
+</tr>
+<tr>
+<td><code>overall_text</code></td>
+<td>string</td>
+<td>Overall verdict display text — includes <code>*</code> suffix when overridden</td>
+</tr>
+<tr>
+<td><code>overall_text_raw</code></td>
+<td>string</td>
+<td>Effective overall verdict (without <code>*</code> suffix) — use for <code>selected</code> matching and CSS class on <code>&lt;select&gt;</code></td>
+</tr>
+<tr>
+<td><code>overall_text_original</code></td>
+<td>string</td>
+<td>Original overall verdict from test results (before any draft override) — use for <code>data-original</code></td>
+</tr>
+<tr>
+<td><code>overall_picked</code></td>
+<td>bool</td>
+<td><code>true</code> when the operator picked the overall verdict (even its original value) — set <code>data-picked</code> on the overall <code>&lt;select&gt;</code></td>
+</tr>
+<tr>
+<td><code>overall_class</code></td>
+<td>string</td>
+<td>CSS class for verdict styling</td>
+</tr>
+<tr>
+<td><code>report_comment</code></td>
+<td>string</td>
+<td>Report-level comment text (empty string when absent)</td>
+</tr>
+<tr>
+<td><code>terminal_html</code></td>
+<td>string</td>
+<td>The main window's terminal output as HTML (escaped, one line per line: each line end is one line break however it was written, and a lone carriage return ends its line too, so a <code>&lt;pre&gt;</code> block is never double-spaced); a phase's sub-step reads as in the run view, its time first (<code>3.1  10:02:01.120  Output on</code>); empty when blank</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td>list</td>
+<td>List of test objects (see below), flat, in the project's test-group order (the run's own order when the project has no groups)</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>list</td>
+<td>The tests organised by test group (see below)</td>
+</tr>
+<tr>
+<td><code>has_groups</code></td>
+<td>bool</td>
+<td><code>true</code> when at least one test sits in a group, so the report shows group headings</td>
+</tr>
+<tr>
+<td><code>preview_mode</code></td>
+<td>bool</td>
+<td><code>true</code> in the Generate report preview, <code>false</code> during final export</td>
+</tr>
+<tr>
+<td><code>single_test_mode</code></td>
+<td>bool</td>
+<td><code>true</code> when the report shows one test in the <em>Test Details</em> window (<em>Results</em>, drawn with the project's presentation template): hide the report-level header (overall verdict, report comment) and show the test expanded</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="test-groups-inside-for-section-in-sections">Test Groups (inside <code>{% for section in sections %}</code>)</h3>
+<p>A project can organise its tests in nested groups (Bench's test list). <code>sections</code> hands the
+templates that organisation ready-made: one entry per group in tree order (a group before its
+sub-groups), then one for the tests in no group. A project without groups gives a single section
+with no name, so a template that loops over <code>sections</code> reads like one that loops over <code>tests</code>.
+In the Generate report preview the group's verdict is computed when the preview is rendered, from the tests' verdicts as picked so far (like the Overall: it is shown as is, with no dropdown of its own).
+A group none of whose tests are in the report has no section.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>section.name</code></td>
+<td>string</td>
+<td>The group's name (empty for the tests in no group and when there are no groups)</td>
+</tr>
+<tr>
+<td><code>section.path</code></td>
+<td>list</td>
+<td>The group's path, outermost first (<code>[&quot;Supplies&quot;, &quot;Power-up&quot;]</code>); empty for no group</td>
+</tr>
+<tr>
+<td><code>section.parent_path</code></td>
+<td>string</td>
+<td>The parents as a prefix to show in muted text (<code>Supplies › </code>); empty at the top level</td>
+</tr>
+<tr>
+<td><code>section.depth</code></td>
+<td>int</td>
+<td><code>1</code> for a top-level group, <code>2</code> for its sub-groups, ...; <code>0</code> for no group</td>
+</tr>
+<tr>
+<td><code>section.heading</code></td>
+<td>bool</td>
+<td><code>true</code> when the section has a group name to show</td>
+</tr>
+<tr>
+<td><code>section.ungrouped</code></td>
+<td>bool</td>
+<td><code>true</code> for the tests in no group, when the report has groups</td>
+</tr>
+<tr>
+<td><code>section.tests</code></td>
+<td>list</td>
+<td>The group's own tests (not its sub-groups': those have their own sections), same objects as in <code>tests</code></td>
+</tr>
+<tr>
+<td><code>section.counts</code></td>
+<td>dict</td>
+<td><code>tests</code> (all the tests of the group, sub-groups included), then <code>pass</code>, <code>fail</code>, <code>skip</code>, <code>partial</code>, <code>error</code>, <code>aborted</code>: only the verdicts that occur</td>
+</tr>
+<tr>
+<td><code>section.verdict</code></td>
+<td>string</td>
+<td>The group's combined verdict over all its tests, sub-groups included, by the same rule as the report's Overall (a test's operator override counts, as for the Overall)</td>
+</tr>
+<tr>
+<td><code>section.verdict_class</code></td>
+<td>string</td>
+<td>CSS class for the verdict, as <code>test.verdict_class</code></td>
+</tr>
+<tr>
+<td><code>section.verdict_symbol</code></td>
+<td>string</td>
+<td>Symbol for the verdict, as <code>test.verdict_symbol</code></td>
+</tr>
+<tr>
+<td><code>section.counts_text</code></td>
+<td>string</td>
+<td>The count line, ready to show: <code>4 tests · 3 pass · 1 fail</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Example:</p>
+<pre><code>{% for section in sections %}
+  {% if section.heading %}
+    &lt;h2&gt;{{ section.parent_path }}{{ section.name }}&lt;/h2&gt;
+    &lt;p&gt;{{ section.counts_text }}
+       &lt;span class=&quot;{{ section.verdict_class }}&quot;&gt;{{ section.verdict_symbol }} {{ section.verdict }}&lt;/span&gt;&lt;/p&gt;
+  {% elif section.ungrouped and has_groups %}
+    &lt;p&gt;Not in a group&lt;/p&gt;
+  {% endif %}
+  {% for test in section.tests %}
+    &lt;div&gt;{{ test.name }}: {{ test.verdict }}&lt;/div&gt;
+  {% endfor %}
+{% endfor %}
+</code></pre>
+<p>A template that only loops over <code>tests</code> keeps working: it shows every test, in the same order, without headings.</p>
+<h3 id="per-test-inside-for-test-in-tests">Per-Test (inside <code>{% for test in tests %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test.name</code></td>
+<td>string</td>
+<td>Test procedure name</td>
+</tr>
+<tr>
+<td><code>test.verdict</code></td>
+<td>string</td>
+<td>Test verdict display text — includes <code>*</code> suffix when overridden; <code>PASS (marginal)</code> for a code test's marginal pass</td>
+</tr>
+<tr>
+<td><code>test.verdict_raw</code></td>
+<td>string</td>
+<td>Effective verdict (without <code>*</code>) — use for <code>selected</code> matching and CSS class on <code>&lt;select&gt;</code></td>
+</tr>
+<tr>
+<td><code>test.verdict_original</code></td>
+<td>string</td>
+<td>Original verdict from test results (before any draft override) — use for <code>data-original</code></td>
+</tr>
+<tr>
+<td><code>test.verdict_class</code></td>
+<td>string</td>
+<td>CSS class for styling</td>
+</tr>
+<tr>
+<td><code>test.verdict_symbol</code></td>
+<td>string</td>
+<td>Emoji symbol for verdict</td>
+</tr>
+<tr>
+<td><code>test.comment</code></td>
+<td>string</td>
+<td>Test-level comment text</td>
+</tr>
+<tr>
+<td><code>test.cid</code></td>
+<td>string</td>
+<td>Comment identifier — <code>&quot;test:&lt;name&gt;&quot;</code></td>
+</tr>
+<tr>
+<td><code>test.verdict_mark</code></td>
+<td>dict</td>
+<td>Who set the test's current verdict (<code>by</code>), how many entries its history holds (<code>history</code>) and what the preview's history link names (<code>ref</code>)</td>
+</tr>
+<tr>
+<td><code>test.comment_mark</code></td>
+<td>dict</td>
+<td>The same for the test's comment</td>
+</tr>
+<tr>
+<td><code>test.criteria</code></td>
+<td>list</td>
+<td>Criteria evaluations</td>
+</tr>
+<tr>
+<td><code>test.measurements</code></td>
+<td>list</td>
+<td>Raw measurement values</td>
+</tr>
+<tr>
+<td><code>test.steps</code></td>
+<td>list</td>
+<td>Procedure step texts, as the run ran them: from the release it ran, or from the copy a run on a draft keeps; a run that kept neither (made before runs kept them) shows the project's procedure as it is now; a test without a procedure: the steps its run recorded</td>
+</tr>
+<tr>
+<td><code>test.step_rows</code></td>
+<td>list</td>
+<td>The same steps as the default report lists them, one dict each: <code>step.n</code> (its number, empty for none) and <code>step.text</code>; the steps of a text sequence's call are in one row of the call, <code>step.text</code> its line (<code>6-9. Call power.power_up(meter=DMM1).</code>), <code>step.n</code> its first number and <code>step.steps</code> its steps (each <code>n</code> and <code>text</code>); <code>step.steps</code> is empty for any other row</td>
+</tr>
+<tr>
+<td><code>test.has_result</code></td>
+<td>bool</td>
+<td>Whether the test has a run (a test without one is a SKIP row)</td>
+</tr>
+<tr>
+<td><code>test.log_html</code></td>
+<td>string</td>
+<td>Formatted log output</td>
+</tr>
+<tr>
+<td><code>test.bundle_name</code></td>
+<td>string</td>
+<td>Name of the bundle the run was made with (empty for a run that recorded none)</td>
+</tr>
+<tr>
+<td><code>test.bundle_version</code></td>
+<td>string</td>
+<td>Version of that bundle (empty when not recorded)</td>
+</tr>
+<tr>
+<td><code>test.bundle_modified</code></td>
+<td>bool</td>
+<td>Whether that bundle did not match its signature when the run ran: its files had been changed by hand, on this PC or on the server. The built-in report adds <em>(modified)</em> in amber after the bundle's version</td>
+</tr>
+<tr>
+<td><code>test.procedure_fingerprint</code></td>
+<td>string</td>
+<td>First 8 characters of the fingerprint of the procedure that ran (its <code>procedure.json</code> and <code>test.py</code>); changes when the procedure changes (empty when not recorded)</td>
+</tr>
+<tr>
+<td><code>test.procedure_fingerprint_full</code></td>
+<td>string</td>
+<td>The full fingerprint (sha256), for a precise comparison (empty when not recorded)</td>
+</tr>
+<tr>
+<td><code>test.test_version</code></td>
+<td>string</td>
+<td>The test's release that ran (<code>4</code>), or the release its draft comes from (Studio's <em>Release…</em> gives the numbers); empty for a test never released, or a run that recorded none</td>
+</tr>
+<tr>
+<td><code>test.test_version_note</code></td>
+<td>string</td>
+<td><code>older version</code> when the test has a later number now, <code>edited</code> when what ran was a draft, changed since that release (both: <code>edited, older version</code>); empty otherwise</td>
+</tr>
+<tr>
+<td><code>test.test_version_label</code></td>
+<td>string</td>
+<td>The test version that ran, as Bench shows it: <code>v4</code> (a release), <code>Draft (from v4) · a1b2c3d4</code> (a draft, changed since v4, with its fingerprint's first 8 characters), <code>Draft · a1b2c3d4</code> (a test never released, or a run from before versions); empty for a run that recorded none</td>
+</tr>
+<tr>
+<td><code>test.test_version_warning</code></td>
+<td>string</td>
+<td>For a run on a draft: <code>This run used a draft, not a released version. Its procedure is shown as it ran.</code> (the second sentence only when the steps come from what ran). When what the run ran could not be read and the report was made anyway: <code>This run used a draft, not a released version. Its procedure could not be read (&lt;why&gt;): the steps are shown as the test is now.</code> (the first sentence only for a run on a draft). Empty for a run on a release otherwise</td>
+</tr>
+<tr>
+<td><code>test.part_number</code></td>
+<td>string</td>
+<td>The board's part number the run recorded (Bench's header, before the run); empty when not set</td>
+</tr>
+<tr>
+<td><code>test.board_revision</code></td>
+<td>string</td>
+<td>The board's revision the run recorded; empty when not set</td>
+</tr>
+<tr>
+<td><code>test.firmware_version</code></td>
+<td>string</td>
+<td>The firmware version the run recorded (Bench's header, Firmware); empty when not set. The built-in report prints it under the board line when set</td>
+</tr>
+<tr>
+<td><code>test.run_fields</code></td>
+<td>list</td>
+<td>The project's own fields the run recorded (<em>Project Configuration › Run fields</em>, <em>At each run</em>), each with <code>name</code> and <code>value</code>; only the ones set</td>
+</tr>
+<tr>
+<td><code>test.board_line</code></td>
+<td>string</td>
+<td>The board as one line: <code>AX-2210 rev C · Fixture F-7</code>; never a work order, nor a Lot the run recorded that is the report's <code>lot</code> (said once, in the header); empty for a run that recorded none</td>
+</tr>
+<tr>
+<td><code>test.problems</code></td>
+<td>list</td>
+<td>The run's problems, one text line each (empty when none)</td>
+</tr>
+<tr>
+<td><code>test.ungrouped_evidence</code></td>
+<td>list</td>
+<td>Evidence not shown with a reading (see <em>Evidence</em> below)</td>
+</tr>
+<tr>
+<td><code>test.calls</code></td>
+<td>list</td>
+<td>The function calls the run made, in order (see <em>Calls</em> below); absent for a test without a run</td>
+</tr>
+<tr>
+<td><code>test.python_packages</code></td>
+<td>string</td>
+<td>The Python packages the run had (<code>scipy&gt;=1.13 → scipy==1.14.1</code>, …); absent for a test without a run</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="per-criterion-inside-for-crit-in-testcriteria">Per-Criterion (inside <code>{% for crit in test.criteria %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crit.expr</code></td>
+<td>string</td>
+<td>The check's expression: a text test's Expected line; a phase's limit named after the phase and written as an Expected line writes it, every check joined by <em>and</em> (<code>Power up: Vin in [27.5, 28.5] V</code>, <code>Status: status = &quot;OK&quot;</code>, <code>Checks: x in [0, 10] V and &lt;= 5 V</code>); else the measurement name and its limits (<code>rise_time: x &lt;= 5e-06</code>)</td>
+</tr>
+<tr>
+<td><code>crit.measured_values_html</code></td>
+<td>string</td>
+<td>Formatted measurement values (HTML); in hexadecimal, with the decimal in a tooltip, when the first limit on the reading is written in hex (<code>{1} = 0x1A00</code>), whichever check the row is</td>
+</tr>
+<tr>
+<td><code>crit.verdict</code></td>
+<td>string</td>
+<td>Criterion verdict display text — includes <code>*</code> suffix when overridden</td>
+</tr>
+<tr>
+<td><code>crit.verdict_raw</code></td>
+<td>string</td>
+<td>Effective verdict (without <code>*</code>) — use for <code>selected</code> matching and CSS class on <code>&lt;select&gt;</code></td>
+</tr>
+<tr>
+<td><code>crit.verdict_original</code></td>
+<td>string</td>
+<td>Original verdict from test results (before any draft override) — use for <code>data-original</code></td>
+</tr>
+<tr>
+<td><code>crit.verdict_cell_class</code></td>
+<td>string</td>
+<td>CSS class for verdict cell</td>
+</tr>
+<tr>
+<td><code>crit.comment</code></td>
+<td>string</td>
+<td>Criterion-level comment text</td>
+</tr>
+<tr>
+<td><code>crit.cid</code></td>
+<td>string</td>
+<td>Comment identifier — <code>&quot;crit:&lt;test_name&gt;:&lt;criterion key&gt;&quot;</code> (the criterion's stable key; a code check: its name)</td>
+</tr>
+<tr>
+<td><code>crit.verdict_mark</code></td>
+<td>dict</td>
+<td>Who set the criterion's current verdict (<code>by</code>), how many entries its history holds (<code>history</code>) and what the preview's history link names (<code>ref</code>)</td>
+</tr>
+<tr>
+<td><code>crit.comment_mark</code></td>
+<td>dict</td>
+<td>The same for the criterion's comment</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="per-measurement-inside-for-meas-in-testmeasurements">Per-Measurement (inside <code>{% for meas in test.measurements %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>meas.id</code></td>
+<td>string</td>
+<td>Measurement identifier: the reading's ref (<code>5</code>, <code>Vrail[2]</code>); a reading a phase's <code>Call</code> does not bind is named after the phase, the reading and its step (<code>power_up.Iin @ step 3</code>, in a loop <code>power_up.Iin @ step 3 (i=1)</code>, a loop's values met again <code>power_up.Iin @ step 3 (i=1, #2)</code>)</td>
+</tr>
+<tr>
+<td><code>meas.name</code></td>
+<td>string</td>
+<td>The reading's name in its step's line, for a step giving several readings (<code>scale</code> of <code>as scale={1}, offset={2}</code>); empty for any other</td>
+</tr>
+<tr>
+<td><code>meas.value_str</code></td>
+<td>string</td>
+<td>Formatted value with units (HTML: a dimensioned measurement is a table; one whose first limit is written in hex reads in hex, its decimal in a tooltip)</td>
+</tr>
+<tr>
+<td><code>meas.evidence</code></td>
+<td>list</td>
+<td>Evidence attached to this reading (see <em>Evidence</em> below)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only readings that were measured are listed, in natural order (<code>Vrail[2]</code> before
+<code>Vrail[10]</code>).</p>
+<h3 id="evidence-inside-for-ev-in-measevidence-or-for-ev-in-testungrouped_evidence">Evidence (inside <code>{% for ev in meas.evidence %}</code> or <code>{% for ev in test.ungrouped_evidence %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ev.label</code></td>
+<td>string</td>
+<td>The evidence's label; for a reading the run never took, it says so (<code>… (for Vout, not measured)</code>)</td>
+</tr>
+<tr>
+<td><code>ev.is_image</code></td>
+<td>bool</td>
+<td><code>true</code> for a picture (PNG, JPG, GIF, WebP, BMP, SVG)</td>
+</tr>
+<tr>
+<td><code>ev.src</code></td>
+<td>string</td>
+<td>For a picture, the address to put in <code>&lt;img src&gt;</code>: the picture itself (a <code>data:</code> address) in the saved report, a file of this PC in the preview</td>
+</tr>
+<tr>
+<td><code>ev.file</code></td>
+<td>string</td>
+<td>The file's name in the run folder</td>
+</tr>
+<tr>
+<td><code>ev.missing</code></td>
+<td>string</td>
+<td>Empty, or the sentence shown in place of a file that is not there to show: <code>File missing: scope_1.png (not found)</code> (also <code>damaged, not shown</code>, <code>storage not reachable, will retry</code>), or <code>Picture not available: its run was deleted.</code> and its name. Test it first: <code>{% if ev.missing %}…{% elif ev.is_image %}&lt;img src=&quot;{{ ev.src }}&quot;&gt;{% endif %}</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="calls-inside-for-call-in-testcalls">Calls (inside <code>{% for call in test.calls %}</code>)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>call.step</code></td>
+<td>string</td>
+<td>The step that made the call; a text sequence's call, the range of its steps (<code>6-9</code>)</td>
+</tr>
+<tr>
+<td><code>call.function</code></td>
+<td>string</td>
+<td>The function called</td>
+</tr>
+<tr>
+<td><code>call.file</code></td>
+<td>string</td>
+<td>The file it came from (a text sequence's: its <code>.md</code>)</td>
+</tr>
+<tr>
+<td><code>call.arguments</code></td>
+<td>string</td>
+<td>Its arguments: a text in quotes, as a Call writes it (<code>edge=&quot;&quot;</code>, <code>trigger=&quot;CH1, rising&quot;</code>); any other value as the measurement table writes it (a whole number with every digit, any other number to 7 significant digits, a list by its first five values); a text sequence's values as the test writes them, its parameters left out with their defaults (<code>meter=DMM1, settle=100 ms</code>)</td>
+</tr>
+<tr>
+<td><code>call.returned</code></td>
+<td>string</td>
+<td>What it returned; a text sequence's readings taken, each by its name (<code>Vin=5.01 V</code>)</td>
+</tr>
+<tr>
+<td><code>call.stored</code></td>
+<td>string</td>
+<td>The values it stored (<code>{x} = 1.2</code>)</td>
+</tr>
+<tr>
+<td><code>call.duration</code></td>
+<td>string</td>
+<td>How long it took (<code>0.12 s</code>)</td>
+</tr>
+<tr>
+<td><code>call.error</code></td>
+<td>string</td>
+<td>Its error, empty when none</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="css-classes-for-verdicts">CSS Classes for Verdicts</h2>
+<p>The context provides CSS class names you can style however you like:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pass</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>fail</code></td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td><code>skip</code></td>
+<td>SKIP</td>
+</tr>
+<tr>
+<td><code>partial</code></td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>ERROR</td>
+</tr>
+<tr>
+<td><code>aborted</code></td>
+<td>ABORTED</td>
+</tr>
+</tbody>
+</table></div>
+<p>Per-criterion cells use prefixed variants: <code>verdict-pass</code>, <code>verdict-fail</code>,
+<code>verdict-skip</code>, <code>verdict-partial</code>, <code>verdict-error</code>, <code>verdict-aborted</code>,
+<code>verdict-unknown</code>.</p>
+<hr />
+<h2 id="preview-mode-inline-comments-verdict-overrides">Preview Mode, Inline Comments &amp; Verdict Overrides</h2>
+<p>The Generate report dialog renders the template with <code>preview_mode = true</code>.
+When the user clicks <strong>Generate report</strong>, it is rendered again with
+<code>preview_mode = false</code>. This two-pass design lets you add <strong>editable
+comment fields</strong> and <strong>verdict override dropdowns</strong> that appear only in
+the preview and are captured before export.</p>
+<h3 id="generate-report-buttons">Generate Report Buttons</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generate report</strong></td>
+<td>Extract comments and overrides, render the final HTML and JSON reports</td>
+</tr>
+<tr>
+<td><strong>Save draft</strong></td>
+<td>Save comments, verdict overrides, and metadata for later, then close without generating</td>
+</tr>
+<tr>
+<td><strong>Reset draft</strong></td>
+<td>Reset all verdict dropdowns to their original test-result values and clear all comments</td>
+</tr>
+<tr>
+<td><strong>Cancel</strong></td>
+<td>Close the dialog without saving</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="draft-system">Draft System</h3>
+<p>The <strong>Save draft</strong> button stores per-test and per-criterion comments and
+verdict overrides with each test's run, and the report-level state (report
+comment, overall override, board name, work order and the report's own fields,
+template path) as the board's draft in
+its reports folder of the evidence folder. When the Generate Report window is
+opened again, it loads both, restores the board name, the work order, the
+report's own fields and the template path, and
+re-applies saved comments and verdict overrides to the preview.</p>
+<p>Drafts also survive report generation — after a successful generation the
+draft is updated (not deleted), so the next preview session retains the
+operator's comments and overrides.</p>
+<h3 id="how-comments-work">How comments work</h3>
+<ol>
+<li>During <strong>preview</strong> (<code>preview_mode</code> is <code>true</code>), the template renders
+<code>contenteditable</code> HTML elements with a <code>data-cid</code> attribute.</li>
+<li>The operator types comments directly into those fields.</li>
+<li>On <strong>Generate report</strong>, JavaScript collects every element with <code>[data-cid]</code>,
+reads its text content, and passes the collected comments dictionary
+(<code>{ cid: text }</code>) back into the final render as the <code>comment</code> fields.</li>
+<li>During <strong>export</strong> (<code>preview_mode</code> is <code>false</code>), the template shows the
+saved comment text (if any) as static content, with no editable UI.</li>
+</ol>
+<h3 id="the-data-cid-attribute">The <code>data-cid</code> attribute</h3>
+<p>Every commentable element <strong>must</strong> have a <code>data-cid</code> attribute. The value
+identifies which comment slot the text belongs to. Three formats are
+recognised:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>data-cid</code> value</th>
+<th>Scope</th>
+<th>Populated from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;report&quot;</code></td>
+<td>Entire report</td>
+<td><code>report_comment</code></td>
+</tr>
+<tr>
+<td><code>&quot;test:&lt;test_name&gt;&quot;</code></td>
+<td>One test</td>
+<td><code>test.comment</code> (use <code>{{ test.cid }}</code>)</td>
+</tr>
+<tr>
+<td><code>&quot;crit:&lt;test_name&gt;:&lt;criterion_id&gt;&quot;</code></td>
+<td>One criterion</td>
+<td><code>crit.comment</code> (use <code>{{ crit.cid }}</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can use <code>{{ test.cid }}</code> and <code>{{ crit.cid }}</code> to output the correctly
+formatted identifier automatically.</p>
+<h3 id="comment-extraction-rule">Comment extraction rule</h3>
+<p>The Generate report dialog runs this JavaScript on Generate report:</p>
+<pre><code class="language-js">document.querySelectorAll('[data-cid]').forEach(function(el) {
+    var text = el.textContent.trim();
+    // Skip placeholder spans
+    if (text &amp;&amp; !el.querySelector('.comment-placeholder')) {
+        result[el.getAttribute('data-cid')] = text;
+    }
+});
+</code></pre>
+<p>This means:</p>
+<ul>
+<li>Only elements with a <code>data-cid</code> attribute are scanned.</li>
+<li>Empty elements or elements containing only a <code>.comment-placeholder</code>
+child are ignored.</li>
+<li>The <strong>text content</strong> (not inner HTML) is captured.</li>
+</ul>
+<hr />
+<h2 id="verdict-overrides">Verdict Overrides</h2>
+<p>During preview, verdicts can be displayed as <code>&lt;select&gt;</code> dropdowns so the
+operator can override an automated verdict. This uses the <code>data-vid</code>
+attribute.</p>
+<h3 id="how-verdict-overrides-work">How verdict overrides work</h3>
+<ol>
+<li>During <strong>preview</strong>, each verdict is a <code>&lt;select&gt;</code> with <code>data-vid</code> and
+<code>data-original</code> attributes.</li>
+<li>The operator changes a dropdown to override a verdict.</li>
+<li>On <strong>Generate report</strong> or <strong>Save draft</strong>, JavaScript compares each select's
+current value to its <code>data-original</code> attribute. Only <strong>changed</strong> values
+are captured as overrides, and a select carrying <code>data-picked</code> (the overall
+verdict picked by the operator, even at its original value: see <em>The
+<code>data-original</code> attribute</em>).</li>
+<li>Overridden verdicts display with a <code>*</code> suffix (e.g. <code>ERROR*</code>) in the
+final export.</li>
+</ol>
+<h3 id="the-values-a-verdict-list-offers">The values a verdict list offers</h3>
+<p>A verdict <code>&lt;select&gt;</code> offers these values, written exactly so: <code>PASS</code>, <code>FAIL</code>, <code>SKIP</code>,
+<code>PARTIAL</code>, <code>ERROR</code>, <code>ABORTED</code>. Any other value picked is not kept. <code>verdict_raw</code> and
+<code>verdict_original</code> are always one of them (a code test's marginal pass is <code>PASS</code>: only
+<code>test.verdict</code> writes <code>PASS (marginal)</code>), so <code>{% if vopt == test.verdict_raw %}selected{% endif %}</code>
+always selects one option. The option's text may be anything: the value is what is kept.</p>
+<h3 id="the-data-vid-attribute">The <code>data-vid</code> attribute</h3>
+<p>Every verdict <code>&lt;select&gt;</code> <strong>must</strong> have a <code>data-vid</code> attribute. Three
+formats are recognised:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>data-vid</code> value</th>
+<th>Scope</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;overall&quot;</code></td>
+<td>Overall report verdict</td>
+<td><code>data-vid=&quot;overall&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;test:&lt;test_name&gt;&quot;</code></td>
+<td>One test</td>
+<td><code>data-vid=&quot;test:{{ test.name }}&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;crit:&lt;test_name&gt;:&lt;criterion_id&gt;&quot;</code></td>
+<td>One criterion</td>
+<td><code>data-vid=&quot;{{ crit.cid }}&quot;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-data-original-attribute">The <code>data-original</code> attribute</h3>
+<p>Every verdict <code>&lt;select&gt;</code> <strong>must</strong> also have a <code>data-original</code> attribute
+set to the <strong>original</strong> verdict from the test results (before any draft
+override). This is used for two purposes:</p>
+<ul>
+<li><strong>Change detection</strong>: only selects where <code>value !== data-original</code> (or
+that the operator picked explicitly, e.g. the overall verdict set to its
+original value) are captured as overrides.</li>
+<li><strong>Reset draft</strong>: the Reset draft button restores each select to its
+<code>data-original</code> value.</li>
+</ul>
+<p>The overall <code>&lt;select&gt;</code> also carries <code>data-picked=&quot;1&quot;</code> when <code>overall_picked</code> is
+true, and sets it in its <code>onchange</code>: an explicit pick of the overall verdict is
+then kept even when it equals the original.</p>
+<p>Use the <code>_original</code> template variables for this attribute:</p>
+<ul>
+<li><code>{{ overall_text_original }}</code> for overall</li>
+<li><code>{{ test.verdict_original }}</code> for tests</li>
+<li><code>{{ crit.verdict_original }}</code> for criteria</li>
+</ul>
+<h3 id="verdict-extraction-rule">Verdict extraction rule</h3>
+<p>The Generate report dialog runs this JavaScript alongside comment extraction:</p>
+<pre><code class="language-js">document.querySelectorAll('select[data-vid]').forEach(function(el) {
+    var orig = el.getAttribute('data-original');
+    if (el.value !== orig || el.hasAttribute('data-picked')) {
+        verdicts[el.getAttribute('data-vid')] = el.value;
+    }
+});
+</code></pre>
+<h3 id="adding-a-verdict-override-dropdown-example">Adding a verdict override dropdown — example</h3>
+<pre><code class="language-html">{% if preview_mode %}
+&lt;select class=&quot;verdict-override-select vsel-{{ crit.verdict_raw|lower }}&quot;
+        data-vid=&quot;{{ crit.cid }}&quot;
+        data-original=&quot;{{ crit.verdict_original }}&quot;&gt;
+    {% for vopt in ['PASS','FAIL','SKIP','PARTIAL','ERROR','ABORTED'] %}
+    &lt;option value=&quot;{{ vopt }}&quot; {% if vopt == crit.verdict_raw %}selected{% endif %}&gt;
+        {{ vopt }}
+    &lt;/option&gt;
+    {% endfor %}
+&lt;/select&gt;
+{% else %}
+{{ crit.verdict }}
+{% endif %}
+</code></pre>
+<p>Key points:</p>
+<ul>
+<li>Use <code>crit.verdict_raw</code> (without <code>*</code> suffix) for <code>selected</code> matching and
+CSS class.</li>
+<li>Use <code>crit.verdict_original</code> for <code>data-original</code> so reset goes to the
+true test result.</li>
+<li>Use <code>crit.verdict</code> (with possible <code>*</code> suffix) for static display in
+non-preview mode.</li>
+</ul>
+<h3 id="adding-a-commentable-section-step-by-step">Adding a commentable section — step by step</h3>
+<h4 id="1-report-level-comment">1. Report-level comment</h4>
+<pre><code class="language-html">{% if preview_mode %}
+&lt;div contenteditable=&quot;true&quot; data-cid=&quot;report&quot;
+     class=&quot;comment-box comment-editable&quot;&gt;
+    {% if report_comment %}
+        {{ report_comment }}
+    {% else %}
+        &lt;span class=&quot;comment-placeholder&quot;&gt;Add report comment…&lt;/span&gt;
+    {% endif %}
+&lt;/div&gt;
+{% elif report_comment %}
+{# Static read-only rendering for the final export #}
+&lt;div class=&quot;comment-box&quot;&gt;{{ report_comment }}&lt;/div&gt;
+{% endif %}
+</code></pre>
+<p>Key points:</p>
+<ul>
+<li><code>contenteditable=&quot;true&quot;</code> makes the div editable in the WebEngine preview.</li>
+<li><code>data-cid=&quot;report&quot;</code> tells the extractor which slot to store the text in.</li>
+<li>The <code>{% elif report_comment %}</code> branch renders the saved comment as plain
+(non-editable) text in the final export.</li>
+<li>If the operator leaves the field empty, nothing is rendered in the export.</li>
+</ul>
+<h4 id="2-per-test-comment-inside-for-test-in-tests">2. Per-test comment (inside <code>{% for test in tests %}</code>)</h4>
+<pre><code class="language-html">{% if preview_mode %}
+&lt;div contenteditable=&quot;true&quot; data-cid=&quot;{{ test.cid }}&quot;
+     class=&quot;comment-box comment-editable&quot;&gt;
+    {% if test.comment %}
+        {{ test.comment }}
+    {% else %}
+        &lt;span class=&quot;comment-placeholder&quot;&gt;Add test comment…&lt;/span&gt;
+    {% endif %}
+&lt;/div&gt;
+{% elif test.comment %}
+&lt;div class=&quot;comment-box&quot;&gt;{{ test.comment }}&lt;/div&gt;
+{% endif %}
+</code></pre>
+<h4 id="3-per-criterion-inline-comment-inside-for-crit-in-testcriteria">3. Per-criterion inline comment (inside <code>{% for crit in test.criteria %}</code>)</h4>
+<p>This example shows an inline comment inside a table cell:</p>
+<pre><code class="language-html">&lt;td&gt;
+    {% if preview_mode %}
+    &lt;div contenteditable=&quot;true&quot; data-cid=&quot;{{ crit.cid }}&quot;
+         class=&quot;comment-inline&quot;&gt;{{ crit.comment }}&lt;/div&gt;
+    {% else %}
+    {{ crit.comment }}
+    {% endif %}
+&lt;/td&gt;
+</code></pre>
+<h3 id="recommended-css-for-comment-fields">Recommended CSS for comment fields</h3>
+<p>Place these styles inside <code>{% if preview_mode %} … {% endif %}</code> in your
+<code>&lt;style&gt;</code> block so they only apply during preview:</p>
+<pre><code class="language-css">{% if preview_mode %}
+.comment-editable {
+    border: 1px dashed #e0d54a;
+    cursor: text;
+}
+.comment-editable:focus {
+    outline: none;
+    border-color: #fbc02d;
+    box-shadow: 0 0 4px rgba(251, 192, 45, 0.4);
+}
+.comment-placeholder {
+    color: #bbb;
+    font-style: italic;
+}
+.comment-inline {
+    background-color: #fffde7;
+    border: 1px dashed #e0d54a;
+    border-radius: 3px;
+    padding: 4px 8px;
+    min-height: 18px;
+    font-size: 13px;
+    color: #555;
+}
+.comment-inline:focus {
+    outline: none;
+    border-color: #fbc02d;
+    box-shadow: 0 0 3px rgba(251, 192, 45, 0.4);
+}
+{% endif %}
+</code></pre>
+<h3 id="custom-comment-slots">Custom comment slots</h3>
+<p>You are not limited to the three built-in <code>data-cid</code> formats. You can
+invent your own identifiers (e.g. <code>&quot;summary&quot;</code>, <code>&quot;notes&quot;</code>, <code>&quot;custom:xyz&quot;</code>).
+The extraction JavaScript captures <strong>all</strong> <code>[data-cid]</code> elements. However,
+only the three standard keys (<code>report</code>, <code>test:…</code>, <code>crit:…:…</code>) are
+passed back to the template. Custom keys are written to the report's data (its <code>.json</code>),
+but are not kept in the draft.</p>
+<hr />
+<h3 id="what-the-preview-adds-to-the-page">What the preview adds to the page</h3>
+<p>The Generate Report window adds scripts of its own to the page it draws in preview, whatever
+the template, so that a template only writes the elements above:</p>
+<ul>
+<li>A comment box whose <code>data-cid</code> is <code>report</code> or <code>test:…</code> shows &quot;Add comment...&quot; again when it
+is left empty (a <code>.comment-placeholder</code> span), and the placeholder goes when the box is
+clicked. A criterion's box (<code>crit:…</code>) is left empty.</li>
+<li>Every <code>select[data-vid]</code> opens Bench's own list of verdicts instead of the system's. The
+<code>&lt;select&gt;</code> keeps its value and fires its <code>change</code> event, so its <code>onchange</code> runs as written.</li>
+<li>The overall verdict follows the tests' verdicts as they are changed: Bench sets the overall
+<code>&lt;select data-vid=&quot;overall&quot;&gt;</code> to the verdict the tests now give (unless it carries
+<code>data-picked</code>), its <code>data-original</code> to it, and its class to <code>verdict-override-badge vsel-&lt;verdict&gt;</code>, plus <code>modified</code> when it differs. Style these classes to colour it.</li>
+</ul>
+<h3 id="who-set-a-verdict-or-a-comment-the-history-link">Who set a verdict or a comment: the history link</h3>
+<p><code>test.verdict_mark</code>, <code>test.comment_mark</code>, <code>crit.verdict_mark</code> and <code>crit.comment_mark</code> say who
+set the current verdict or comment (<code>by</code>: who and when, <code>bob · today 09:12</code> in the preview,
+the full date in a saved report; empty when nobody changed it),
+how many entries its history holds (<code>history</code>), and <code>ref</code>, what a history link names. In the
+preview, a link that writes <code>procedo-history:</code> and the <code>ref</code> to the page's console opens that
+history in Bench (each entry, with <em>Use this one</em>):</p>
+<pre><code class="language-html">{% macro mark(m) -%}
+{% if m and m.by %}&lt;span class=&quot;ann-mark&quot;&gt;{{ m.by }}&lt;/span&gt;{% endif %}
+{% if preview_mode and m and m.history &gt; 1 %}
+&lt;a href=&quot;#&quot; data-history=&quot;{{ m.ref }}&quot;
+   onclick=&quot;console.log('procedo-history:' + this.getAttribute('data-history')); return false;&quot;&gt;history ({{ m.history }})&lt;/a&gt;
+{% endif %}
+{%- endmacro %}
+
+{{ test.verdict }}{{ mark(test.verdict_mark) }}
+</code></pre>
+<p>In the saved report (<code>preview_mode</code> false) there is no history to open: show <code>by</code> alone.</p>
+<hr />
+<h2 id="minimal-template-example">Minimal Template Example</h2>
+<p>Below is a bare-bones template showing the essential structure: the board, a list for the
+overall verdict and for each test's, a comment box for the report, each test and each check,
+and each test's checks. Saved as <code>report_template.html</code> beside the <code>schema.json</code> of
+<em>Start from a copy of the built-in report</em>, it is a complete package:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Report - {{ timestamp }}&lt;/title&gt;
+    &lt;style&gt;
+        .pass { color: green; }
+        .fail { color: red; }
+        {% if preview_mode %}
+        .comment-editable {
+            border: 1px dashed #ccc;
+            padding: 4px;
+            min-height: 24px;
+        }
+        .comment-placeholder { color: #aaa; font-style: italic; }
+        {% endif %}
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Test Report&lt;/h1&gt;
+    &lt;p&gt;{{ timestamp }} — {{ scenario_name }}&lt;/p&gt;
+    &lt;p&gt;Board: {{ board_name }} — S/N: {{ serial_number }}&lt;/p&gt;
+    &lt;p&gt;Operator: {{ operator_name }}&lt;/p&gt;
+    {# ── Overall verdict: a list in the preview, text in the saved report ── #}
+    {% if preview_mode %}
+    &lt;p&gt;Overall:
+    &lt;select data-vid=&quot;overall&quot; data-original=&quot;{{ overall_text_original }}&quot;
+            {% if overall_picked %}data-picked=&quot;1&quot;{% endif %}
+            onchange=&quot;this.setAttribute('data-picked', '1')&quot;&gt;
+        {% for v in ['PASS','FAIL','SKIP','PARTIAL','ERROR','ABORTED'] %}
+        &lt;option value=&quot;{{ v }}&quot; {% if v == overall_text_raw %}selected{% endif %}&gt;{{ v }}&lt;/option&gt;
+        {% endfor %}
+    &lt;/select&gt;&lt;/p&gt;
+    {% else %}
+    &lt;p class=&quot;{{ overall_class }}&quot;&gt;Overall: {{ overall_text }}&lt;/p&gt;
+    {% endif %}
+
+    {# ── Report-level comment ── #}
+    {% if preview_mode %}
+    &lt;div contenteditable=&quot;true&quot; data-cid=&quot;report&quot; class=&quot;comment-editable&quot;&gt;
+        {% if report_comment %}{{ report_comment }}{% else %}
+        &lt;span class=&quot;comment-placeholder&quot;&gt;Add comment…&lt;/span&gt;{% endif %}
+    &lt;/div&gt;
+    {% elif report_comment %}
+    &lt;p&gt;&lt;em&gt;{{ report_comment }}&lt;/em&gt;&lt;/p&gt;
+    {% endif %}
+
+    {% for test in tests %}
+    &lt;h2 class=&quot;{{ test.verdict_class }}&quot;&gt;{{ test.verdict_symbol }} {{ test.name }}&lt;/h2&gt;
+
+    {# ── Per-test verdict: a list in the preview, text in the saved report ── #}
+    {% if preview_mode %}
+    &lt;select data-vid=&quot;{{ test.cid }}&quot; data-original=&quot;{{ test.verdict_original }}&quot;&gt;
+        {% for v in ['PASS','FAIL','SKIP','PARTIAL','ERROR','ABORTED'] %}
+        &lt;option value=&quot;{{ v }}&quot; {% if v == test.verdict_raw %}selected{% endif %}&gt;{{ v }}&lt;/option&gt;
+        {% endfor %}
+    &lt;/select&gt;
+    {% else %}
+    &lt;p&gt;Verdict: {{ test.verdict }}&lt;/p&gt;
+    {% endif %}
+
+    {# ── Per-test comment ── #}
+    {% if preview_mode %}
+    &lt;div contenteditable=&quot;true&quot; data-cid=&quot;{{ test.cid }}&quot; class=&quot;comment-editable&quot;&gt;
+        {% if test.comment %}{{ test.comment }}{% else %}
+        &lt;span class=&quot;comment-placeholder&quot;&gt;Add comment…&lt;/span&gt;{% endif %}
+    &lt;/div&gt;
+    {% elif test.comment %}
+    &lt;p&gt;&lt;em&gt;{{ test.comment }}&lt;/em&gt;&lt;/p&gt;
+    {% endif %}
+
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Expression&lt;/th&gt;
+            &lt;th&gt;Measured&lt;/th&gt;
+            &lt;th&gt;Verdict&lt;/th&gt;
+            &lt;th&gt;Comment&lt;/th&gt;
+        &lt;/tr&gt;
+        {% for crit in test.criteria %}
+        &lt;tr&gt;
+            &lt;td&gt;{{ crit.expr }}&lt;/td&gt;
+            &lt;td&gt;{{ crit.measured_values_html }}&lt;/td&gt;
+            &lt;td class=&quot;{{ crit.verdict_cell_class }}&quot;&gt;{{ crit.verdict }}&lt;/td&gt;
+            &lt;td&gt;
+                {% if preview_mode %}
+                &lt;div contenteditable=&quot;true&quot; data-cid=&quot;{{ crit.cid }}&quot;
+                     class=&quot;comment-editable&quot;&gt;{{ crit.comment }}&lt;/div&gt;
+                {% else %}
+                {{ crit.comment }}
+                {% endif %}
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        {% endfor %}
+    &lt;/table&gt;
+    {% endfor %}
+
+    {% if terminal_html %}
+    &lt;h2&gt;Terminal Output&lt;/h2&gt;
+    &lt;pre&gt;{{ terminal_html }}&lt;/pre&gt;
+    {% endif %}
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

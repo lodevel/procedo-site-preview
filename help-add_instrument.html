@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding an instrument | Procedo</title>
+<meta name="description" content="Add an instrument Procedo does not drive yet, with the AI or by hand.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#which-way">Which way</a><a href="#what-you-need">What you need</a><a href="#with-the-ai">With the AI</a><a href="#a-model-in-a-local-labscpi-copy-by-hand">A model in a local LabSCPI copy, by hand</a><a href="#a-new-pack-by-hand">A new pack, by hand</a><a href="#trying-it-on-the-instrument">Trying it on the instrument</a><a href="#trying-it-without-the-instrument">Trying it without the instrument</a><a href="#finishing-what-to-note">Finishing: what to note</a><a href="#using-it-in-a-project">Using it in a project</a><a href="#common-problems">Common problems</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Adding an instrument</h1><p>Procedo drives an instrument through a <strong>pack</strong> (in the menus, a <strong>capability</strong>): it links the
+instrument's driver, the Python code that talks to it, to the steps a test writes. LabSCPI, the
+pack that comes with Procedo, already drives many power supplies, electronic loads,
+oscilloscopes and signal generators. This page says how to add an instrument Procedo does not
+drive yet, step by step, in each of the four ways:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>With the AI</th>
+<th>By hand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Add the model to a local copy of LabSCPI</strong></td>
+<td><a href="#with-the-ai">With the AI</a></td>
+<td><a href="#a-model-in-a-local-labscpi-copy-by-hand">A model in a local LabSCPI copy, by hand</a></td>
+</tr>
+<tr>
+<td><strong>B. Write a pack around the instrument's driver</strong></td>
+<td><a href="#with-the-ai">With the AI</a></td>
+<td><a href="#a-new-pack-by-hand">A new pack, by hand</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The AI follows the AI kit's skill <strong>add-instrument</strong>; the by-hand sections below do the same
+steps with the same <code>procedo-kit</code> commands. Whatever the way, the end is the same: the pack is in
+your package library, you build a bundle with it and import the bundle into your project
+(<a href="#using-it-in-a-project">Using it in a project</a>).</p>
+<p>Videos: <a href="lesson-21.html">Add an instrument with the AI Kit</a> (way B with the AI),
+<a href="lesson-22.html">Choose an integration method</a> (way A with the AI, and the other cases),
+<a href="lesson-26.html">Build an instrument pack by hand</a> (way B, every file by hand),
+<a href="lesson-09.html">Check an instrument connection</a> (is the model supported?),
+<a href="lesson-03.html">Set up your instruments</a> (its address in a project).</p>
+<h2 id="which-way">Which way</h2>
+<p>First see whether LabSCPI already drives the instrument (a supply, load, oscilloscope or signal
+generator on VISA): <em>Bench › Equipment Self-Test…</em>, click the instrument in <strong>Devices on this
+PC</strong>, <strong>Quick test (*IDN?)</strong>, choose its <strong>Instrument</strong> type and a <strong>Channel</strong>, then <strong>Run full
+self-test</strong> (disconnect the board first: it switches an output on). The console says which adapter LabSCPI
+picked. A model it knows works with no change. <code>generic adapter (maker 'X' not known)</code>, failed
+commands or missing features mean LabSCPI does not know the model well; a known maker's
+adapter with no model of its own may still work, as the report's working and failed commands
+say (see the <em>Equipment and
+devices</em> topic, <em>Equipment Self-Test window</em>).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Your instrument</th>
+<th>Take</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A power supply, electronic load, oscilloscope or signal generator that speaks SCPI over VISA (network, USB, GPIB)</td>
+<td><strong>A</strong>: tests then use LabSCPI's usual steps (<code>Set PSU1 CH1 voltage = 5 V.</code>) and can swap it for any other instrument of that kind. Take <strong>B</strong> instead when its driver has many useful functions beyond those steps</td>
+</tr>
+<tr>
+<td>The same kinds, but not speaking SCPI (a maker's own protocol)</td>
+<td><strong>B</strong>, around its driver</td>
+</tr>
+<tr>
+<td>Any other kind (a relay box, a chamber, a meter, a board controller…)</td>
+<td><strong>B</strong>, around its driver; for a SCPI instrument with no driver, B with a driver written from its manual</td>
+</tr>
+<tr>
+<td>A device the operator sets by hand only, never by the PC</td>
+<td><strong>B</strong>, a manual-only pack</td>
+</tr>
+<tr>
+<td>Only the maker's library (a C or .NET DLL its software installs), no Python driver, and the instrument does not speak SCPI (a SCPI one: the rows above, from its programming manual), or you want the library's own functions</td>
+<td><strong>B</strong>, around a small Python wrapper of it you write (<a href="#only-the-makers-library-a-dll">Only the maker's library</a>)</td>
+</tr>
+<tr>
+<td>Not SCPI, and no driver, nor its source code, nor the maker's library</td>
+<td>Neither: ask the maker for the driver</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>With the AI or by hand?</strong> The AI reads the driver or the programming manual, writes every
+file, runs every check and tells you what works. By hand you write each file yourself, with
+<code>procedo-kit</code> writing and checking most of it: take it when you want to know each file, or to
+change a pack the AI made.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>
+<p>Procedo installed, and a project to try the instrument in.</p>
+</li>
+<li>
+<p><strong>The driver</strong> (way B): the maker's Python driver, as a project folder (with its
+<code>pyproject.toml</code>), a package folder (with its <code>__init__.py</code>), one <code>.py</code> file, a folder of
+<code>.py</code> files, or a wheel (<code>.whl</code>: see <em>A driver that comes as a wheel</em>). Without
+a driver, for a SCPI instrument: its <strong>programming manual</strong>; with only the maker's library (a
+DLL), its header or manual (see <em>Only the maker's library</em>).</p>
+</li>
+<li>
+<p>An internet connection: the checks install the driver's Python packages.</p>
+</li>
+<li>
+<p>For a USB or GPIB instrument on VISA: the VISA library its maker gives (the maker's own,
+or NI-VISA), installed on Windows; <em>Devices on this PC</em> lists the instrument once it is there.
+A network or serial instrument also answers without it (<code>PyVISA-py</code>, installed with LabSCPI).</p>
+</li>
+<li>
+<p><code>procedo-kit</code>, the command that writes, checks and tests packs. It has no window: type it in a
+Command Prompt (Start menu, <code>cmd</code>). In each new Command Prompt, first tell it where Procedo is:</p>
+<pre><code>set &quot;PATH=%LOCALAPPDATA%\Programs\Procedo;%PATH%&quot;
+procedo-kit help
+</code></pre>
+<p>When Procedo was installed for all users, the first line is
+<code>set &quot;PATH=%ProgramFiles%\Procedo;%PATH%&quot;</code>. The last line <code>procedo-kit help</code> prints names
+<strong>Procedo's folder</strong>: in <code>Examples: C:\Users\you\AppData\Local\Programs\Procedo\versions\0.1.3-1\ai_kit\examples</code>
+it is <code>C:\Users\you\AppData\Local\Programs\Procedo\versions\0.1.3-1</code>, the part before
+<code>\ai_kit\examples</code> (its last folder changes with each update of Procedo). It holds the AI kit
+(<code>ai_kit</code>, with its examples and references), the built-in packages (<code>packages\builtin</code>) and
+the files the AI reads first (<code>AGENTS.md</code>, <code>opencode.json</code>). When Procedo runs from its source
+folder, that folder is Procedo's folder, and <code>procedo-kit</code> is in its <code>.venv\Scripts</code> (Linux:
+<code>.venv/bin</code>). <code>procedo-kit help &lt;name&gt;</code> prints one of the AI kit's references, such as
+<code>procedo-kit help pack_format</code>.</p>
+</li>
+<li>
+<p><strong>Your package library</strong>, where your packs go: <code>%LOCALAPPDATA%\Procedo\packages</code> (from a
+source folder: its <code>packages</code> folder). Your own packs go in <code>local\capabilities\</code>, a local
+LabSCPI copy in <code>installed\</code>. Opening <em>Packages › Library… › Package Sources…</em> once makes the
+<code>local</code> folders.</p>
+</li>
+</ul>
+<h2 id="with-the-ai">With the AI</h2>
+<p>The AI kit's skill <strong>add-instrument</strong> does both ways. It runs in <strong>OpenCode</strong>, an AI assistant
+started in a terminal.</p>
+<ol>
+<li>
+<p><strong>Install OpenCode</strong> once (see <em>Studio's AI backend</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic: OpenCode 1
+with <code>npm i -g opencode-ai</code>, which needs Node.js from https://nodejs.org/; OpenCode 2 as
+OpenCode's own install page says, https://opencode.ai/docs/) and give it an AI model: start <code>opencode</code>, type
+<code>/connect</code> and follow its questions, or run <code>opencode auth login</code> (see
+https://opencode.ai/docs/). The OpenCode you start yourself uses OpenCode's own settings, not
+those of Studio's <strong>LLM backend</strong> page.</p>
+</li>
+<li>
+<p><strong>Start it from Procedo's folder</strong>, always: there it finds the skill, and its
+<code>opencode.json</code> makes OpenCode ask you before the AI touches an instrument. In a Command
+Prompt, after the <code>PATH</code> line of <em>What you need</em> (so that the AI finds <code>procedo-kit</code>):</p>
+<pre><code>cd /d &quot;C:\Users\you\AppData\Local\Programs\Procedo\versions\0.1.3-1&quot;
+opencode
+</code></pre>
+<p>(the <code>cd</code> line with your Procedo's folder, as <code>procedo-kit help</code> printed it). A source folder
+has no <code>opencode.json</code>: there OpenCode does not ask, and only the AI's own question about the
+wiring stands before its first command.</p>
+</li>
+<li>
+<p><strong>Tell it what you have</strong>, naming the skill, the instrument and where its files are. For
+example:</p>
+<ul>
+<li><code>Use the add-instrument skill to add the DemoLoad DL-1 electronic load. Its driver is C:\Users\you\Documents\demoload.py.</code></li>
+<li><code>Use the add-instrument skill: our PSX-3 power supply is not supported by LabSCPI, the Equipment Self-Test uses the generic adapter. Its programming manual is C:\Users\you\Documents\PSX-3_programming.pdf.</code></li>
+<li><code>Use the add-instrument skill: I only have the manufacturer's DLL for the DM-10 voltmeter, C:\Program Files\DemoVendor\DemoMeter\demometer.dll, and its header C:\Users\you\Documents\demometer.h.</code></li>
+<li>With neither driver nor manual for a SCPI instrument, it looks for the manual on the
+maker's website and uses one only after you say it is the right one.</li>
+</ul>
+</li>
+<li>
+<p><strong>Answer its questions.</strong> It asks only what the files do not say, in one list:</p>
+<ul>
+<li>which way, for a supply, load, oscilloscope or signal generator: a separate pack (B) or
+the model added to a local LabSCPI copy (A), with its advice. When a local copy is
+already there, it asks whether to add the model to it (advised) or make another;</li>
+<li>can it reach the instrument from this PC, and at which address; is anything wired to its
+outputs or inputs; if wired, may it try it in place, within which limits (maximum voltage,
+maximum current, which outputs may switch on);</li>
+<li>for a separate pack only: the list of operations it read, numbered, and &quot;all, or which to
+leave out?&quot;. Dangerous ones (calibration, factory reset, firmware, saving to the
+instrument's memory, network settings) are left out unless you name them.</li>
+</ul>
+</li>
+<li>
+<p><strong>Before its first command</strong> to the instrument, it asks you again whether the wiring is
+still the same. Then OpenCode asks permission for its <em>checkpoint</em>: read what it says is
+wired, answer <strong>Allow once</strong> when it is right, <strong>Reject</strong> (and say why) when not. In
+OpenCode 1 never answer <strong>Allow always</strong> nor use auto mode: later checkpoints would then pass
+without asking you (see <a href="help-equipment.html">Equipment and devices</a>, <em>Checking the connection</em>, on this lock). An
+instrument not reachable from this PC is normal: it is then tried in simulation only.</p>
+</li>
+<li>
+<p><strong>Read its verdict.</strong></p>
+<ul>
+<li><strong>SUCCESS</strong>: every check passes and every operation it tried did what the driver or the
+manual says. With a driver you gave and an instrument it could not reach, it says &quot;not
+tried on the instrument&quot;.</li>
+<li><strong>PARTIAL</strong>: the checks pass, but some commands it wrote from a manual were not tried on
+the instrument, or some operations do not work: it lists which.</li>
+<li><strong>FAILED</strong>: nothing to build on (no driver, no manual), checks still failing after its
+fixes, or no operation working on the instrument: it says what is missing, removes what it
+made and puts back a pack it had changed (a LabSCPI copy it added a model to).</li>
+</ul>
+<p>It also lists each file it made. A new pack is in
+<code>%LOCALAPPDATA%\Procedo\packages\local\capabilities\&lt;pack&gt;\</code>; a local LabSCPI copy in
+<code>%LOCALAPPDATA%\Procedo\packages\installed\&lt;id&gt;\</code> (for example <code>labscpi-local</code>, shown as
+<em>LabSCPI (local)</em>). It never builds a bundle: that is yours.</p>
+</li>
+<li>
+<p><strong>Check it yourself</strong> if you want, in a Command Prompt with <code>procedo-kit</code> found:
+<code>procedo-kit pack check &quot;&lt;the pack's folder&gt;&quot;</code> ends with <code>PACK CHECK: GREEN</code> (for a LabSCPI
+copy, the folder is <code>&lt;copy&gt;\capabilities\labscpi_pack</code>, and a <code>NOTE … not compared with …</code>
+line is expected).</p>
+</li>
+<li>
+<p><strong>Use it</strong>: <a href="#using-it-in-a-project">Using it in a project</a>.</p>
+</li>
+</ol>
+<p>The skill works with other AI assistants that read files and run commands, started in the same
+folder, but only OpenCode asks you before each checkpoint.</p>
+<h2 id="a-model-in-a-local-labscpi-copy-by-hand">A model in a local LabSCPI copy, by hand</h2>
+<p>You copy LabSCPI into your package library, add an <strong>adapter</strong> for your model (a small Python
+class saying how this model's commands differ from the usual SCPI ones), test it with LabSCPI's
+fake instrument, then build a bundle that takes your copy instead of the built-in LabSCPI. The
+built-in LabSCPI is never changed. The AI does the same steps (the skill's
+<code>paths\labscpi_extension.md</code> in the AI kit).</p>
+<p>The example: a made-up two-output power supply, the Example Labs PSX-3. Its <code>*IDN?</code> reply is
+<code>EXAMPLE LABS,PSX-3,000001,1.0</code>. Its manual says: <code>INST:NSEL &lt;n&gt;</code> selects an output,
+<code>SOUR:VOLT</code>, <code>SOUR:CURR</code>, their read-backs <code>SOUR:VOLT?</code> and <code>SOUR:CURR?</code>, <code>MEAS:VOLT?</code> and
+<code>MEAS:CURR?</code> work as usual, but an output switches with
+<code>OUTP&lt;n&gt;:STAT ON|OFF</code> and reads back with <code>OUTP&lt;n&gt;:STAT?</code> (<code>1</code> or <code>0</code>), and the supply has no
+protections (OVP, OCP), no remote sensing, no tracking and no &quot;maximum current&quot; command.</p>
+<h3 id="1-make-the-copy">1. Make the copy</h3>
+<p>A copy is made once; a second model goes into the same copy (skip to step 2, and raise the
+version as point 4 says).</p>
+<ol>
+<li>
+<p>Copy the folder <code>packages\builtin\labscpi</code> of Procedo's folder (see <em>What you need</em>) into
+<code>%LOCALAPPDATA%\Procedo\packages\installed\</code>, and rename the copy <code>labscpi-local</code>. Make the
+<code>installed</code> folder when it is not there. From a source folder, leave out every <code>.git</code> file
+and folder and the <code>__pycache__</code> folders. When <code>capabilities\labscpi_pack\lib\src\labscpi</code>
+is missing, the source folder's submodules are not fetched: run
+<code>git submodule update --init --recursive</code> in it first.</p>
+</li>
+<li>
+<p>In the copy, open <code>package.json</code> and write:</p>
+<pre><code class="language-json">{&quot;id&quot;: &quot;labscpi-local&quot;, &quot;name&quot;: &quot;LabSCPI (local)&quot;, &quot;version&quot;: &quot;0.1.0&quot;,
+ &quot;replaces&quot;: {&quot;package&quot;: &quot;labscpi&quot;, &quot;capability&quot;: &quot;labscpi_pack&quot;}}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What to write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>The copy's own id, a plain folder name: never <code>labscpi</code>, <code>procedo</code>, <code>local</code>, <code>project</code> or the id of another installed package, in any letter case. Keep it equal to the folder's name</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>The name the windows show beside its items, such as <em>LabSCPI (local)</em></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>Your copy's version, shown in <em>Package Sources</em></td>
+</tr>
+<tr>
+<td><code>replaces</code></td>
+<td>Always this line: the copy stands for the built-in LabSCPI's <code>labscpi_pack</code>, so <code>procedo-kit pack check</code> does not count the two as a clash</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>In <code>capabilities\labscpi_pack\spec.json</code>, set <code>&quot;driver_source&quot;: &quot;lib&quot;</code> (it names the built-in
+LabSCPI's folder; with <code>&quot;lib&quot;</code> the copy keeps its own driver).</p>
+</li>
+<li>
+<p>In <code>capabilities\labscpi_pack\lib\pyproject.toml</code>, give the driver a version of its own:
+<code>version = &quot;0.1.0+local.1&quot;</code>. The Equipment Self-Test and the run's log show it, so you see
+which LabSCPI runs. Raise it (<code>+local.2</code>, …) at each later change.</p>
+</li>
+</ol>
+<p>Keep everything else: the capability's id <code>labscpi_pack</code>, its types, its steps. An adapter needs
+no new step. To add one anyway, do points 4 to 13 of <em>From a draft</em> below on the copy (point 4:
+the step in the right type's <code>steps</code> of the copy's <code>spec.json</code>), with
+<code>procedo-kit pack scaffold &quot;&lt;copy&gt;\capabilities\labscpi_pack\spec.json&quot; --target &quot;&lt;copy&gt;\capabilities&quot; --update</code>,
+<code>procedo-kit pack rule-docs &quot;&lt;copy&gt;\capabilities\labscpi_pack\src\labscpi_pack\rules\2.0.1&quot;</code> and
+<code>procedo-kit pack check</code> / <code>pack test</code> on <code>&lt;copy&gt;\capabilities\labscpi_pack</code> (<code>&lt;copy&gt;</code> is
+<code>%LOCALAPPDATA%\Procedo\packages\installed\labscpi-local</code>). Your tests keep
+working as with the built-in LabSCPI. The paths below are inside
+<code>capabilities\labscpi_pack\lib\</code> of the copy. Its <code>docs\api\</code> folder holds each family's
+contract (<code>SCPI_PSU_API_Contract_v2.md</code>, <code>SCPI_Electronic_Load_API_Contract_v2.md</code>,
+<code>SCPI_Oscilloscope_API_Contract_v2.md</code>, <code>SCPI_Signal_Generator_API_Contract_v2.md</code>): the methods
+each kind offers (section 2, <em>Class API summary</em>; a signal generator's sections 4 and 5), with
+what each must do.</p>
+<h3 id="2-write-the-adapter">2. Write the adapter</h3>
+<p>LabSCPI reads the instrument's <code>*IDN?</code> reply, <code>vendor,model,serial,firmware</code>, and picks the
+adapter from its first two parts. Each family keeps its adapters in its own place:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>File</th>
+<th>How the adapter is chosen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power supply</td>
+<td><code>src\labscpi\psu_scpi.py</code></td>
+<td>A <strong>brand</strong> class (a direct subclass of <code>BrandAdapter</code>) whose <code>matches()</code> recognises the vendor part; then that brand's <strong>model</strong> classes, registered with <code>@&lt;Brand&gt;.register_model</code>, in order, the first whose <code>MODEL_PATTERNS</code> finds the model part; no model found: the brand's class; no brand: the generic one</td>
+</tr>
+<tr>
+<td>Electronic load</td>
+<td><code>src\labscpi\eload_scpi.py</code></td>
+<td>The same (no <code>ADAPTERS</code> list there)</td>
+</tr>
+<tr>
+<td>Oscilloscope</td>
+<td>a new file <code>src\labscpi\oscilloscope\&lt;maker&gt;.py</code></td>
+<td>Every class of the folder is found by itself. One general class per brand (<code>brand</code>, <code>vendor_aliases</code>, no <code>MODEL_PATTERNS</code>), its models subclasses of it with <code>MODEL_PATTERNS</code>; the rules are at the top of <code>oscilloscope\__init__.py</code></td>
+</tr>
+<tr>
+<td>Signal generator</td>
+<td>a new file <code>src\labscpi\signal_generator\&lt;maker&gt;.py</code></td>
+<td>Every class of the folder is found by itself: a <code>BrandAdapter</code> subclass with <code>brand</code> and <code>MODEL_PATTERNS</code> (<code>signal_generator\aim_tti.py</code> is a small one); a model close to an existing adapter subclasses it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The parts reach the patterns as follows: a supply's and a load's as the instrument sends them,
+a space after the comma kept (so write <code>^\s*PSX-3\s*$</code>); an oscilloscope's and a generator's
+in capitals, without the spaces at their ends (<code>^PSX-3$</code>; a space inside a name stays). Start the pattern with <code>^</code> and end it with <code>$</code>, so
+that <code>PSX-30</code> is not taken for a <code>PSX-3</code>. A brand's name must be distinctive: it is searched
+inside the vendor part.</p>
+<ul>
+<li><strong>Another model of a brand LabSCPI knows</strong>: only a model class, a subclass of that brand's
+class, registered on it (a supply: <code>@EAAdapter.register_model</code>, as <code>EA9080Adapter</code> is).</li>
+<li><strong>A new brand</strong>: its brand class, then the model class. In <code>psu_scpi.py</code>, write them beside
+the other brands, before the line <code># Registry order matters</code> (the <code>ADAPTERS</code> list under it
+chooses nothing: leave it); in <code>eload_scpi.py</code>, before the <code># Public façade</code> block. An
+oscilloscope's or a generator's go in a new file of its folder; a model of a brand that has
+its file there may go in that file.</li>
+</ul>
+<p>The PSX-3, in <code>psu_scpi.py</code>, before <code># Registry order matters</code>:</p>
+<pre><code class="language-python">class ExampleLabsAdapter(BrandAdapter):
+    &quot;&quot;&quot;Example Labs supplies: the *IDN? vendor field holds EXAMPLE LABS.&quot;&quot;&quot;
+    brand = &quot;Example Labs&quot;
+
+    @staticmethod
+    def matches(idn: str) -&gt; bool:
+        return &quot;EXAMPLE LABS&quot; in idn.upper()
+
+
+@ExampleLabsAdapter.register_model
+class ExampleLabsPSX3Adapter(ExampleLabsAdapter):
+    &quot;&quot;&quot;PSX-3: two outputs, each switched by OUTP&lt;n&gt;:STAT; no protections, no remote sense.&quot;&quot;&quot;
+    MODEL_PATTERNS = (re.compile(r&quot;^\s*PSX-3\s*$&quot;, re.I),)
+    channel_count = 2
+
+    def _sel(self, ch: int) -&gt; None:
+        if not 1 &lt;= ch &lt;= 2:
+            raise ChannelError(f&quot;PSX-3 has outputs 1 and 2, not {ch}&quot;)
+        self.s.write(f&quot;INST:NSEL {ch}&quot;)
+
+    def output(self, ch: int, on: bool) -&gt; None:
+        self._sel(ch)
+        self.s.write(f&quot;OUTP{ch}:STAT {self._bstr(on)}&quot;)
+        self._check_ch_out_state(ch, on)
+
+    def _get_ch_out_state(self, ch: int) -&gt; Optional[bool]:
+        return self._parse_bool(self.s.query(f&quot;OUTP{ch}:STAT?&quot;))
+
+    def set_max_current(self, ch: int) -&gt; None:
+        raise NotSupportedError(&quot;set_max_current not supported on this model&quot;)
+
+    def set_ovp(self, ch: int, volts: float, on: bool = True) -&gt; None:
+        raise NotSupportedError(&quot;set_ovp not supported on this model&quot;)
+
+    def set_ocp(self, ch: int, amps: float, on: bool = True) -&gt; None:
+        raise NotSupportedError(&quot;set_ocp not supported on this model&quot;)
+
+    def sense_remote(self, ch: int, on: bool) -&gt; None:
+        raise NotSupportedError(&quot;sense_remote not supported on this model&quot;)
+
+    def tracking(self, mode: str) -&gt; None:
+        raise NotSupportedError(&quot;tracking not supported on this model&quot;)
+</code></pre>
+<p>What to write, for your own model:</p>
+<ul>
+<li><code>self.s.write(...)</code> sends a command, <code>self.s.query(...)</code> sends a query and returns the reply.
+A supply, a load or an oscilloscope: after a write LabSCPI reads the error queue
+(<code>SYST:ERR?</code>) and waits for <code>*OPC?</code>; after a query it reads the error queue. A generator, after
+each write (a setting, <code>*TRG</code>, <code>*RST</code>) only: <code>*OPC?</code> first, then <code>*ESR?</code> (and <code>EER?</code> or <code>QER?</code>
+when it reports an error). The adapter switches them off in its <code>startup()</code> when the model
+lacks them: <code>self.s.wait_opc = False</code> (as <code>EA9080Adapter</code> does), <code>self.s.check_errors = False</code>
+(as <code>TTICPX400DPAdapter</code> does).
+A command the instrument refuses then raises an error by itself. The PSX-3 example takes it that the supply answers both, as its manual would say.</li>
+<li>Go through every method of the family's contract. Each one the base adapter does with commands
+your manual writes otherwise (a query included) gets its own method in your class: one you
+leave out sends the usual SCPI form to your instrument. Read the base adapter of the same file
+(<code>BaseAdapter</code>) for the commands it sends.</li>
+<li>An operation the model does not have raises the family's <code>NotSupportedError</code>: a supply's and a
+load's <code>NotSupportedError(&quot;&lt;operation&gt; not supported on this model&quot;)</code>, an oscilloscope's the
+module's <code>NotSupportedError</code>, a signal generator's <code>self._unsupported(&quot;&lt;method&gt;&quot;)</code>. Never for
+switching an output off, and never where the contract says the call does nothing (a load's
+<code>set_mode</code>).</li>
+<li><code>channel_count</code>: the model's number of outputs, for a supply and a signal generator. At the end
+of a code test LabSCPI switches each of them off; at the end of a text test, the outputs listed
+in the instrument's <strong>Channels</strong> (<em>Configure Equipment</em>, <code>1</code> by default).</li>
+<li>Keep the methods' names, arguments, units (volts, amps, seconds) and channel numbers (from 1)
+as the contract says: the pack's steps call them.</li>
+<li><code>startup()</code> runs once the adapter is chosen (some adapters lock the front panel there),
+<code>shutdown()</code> before closing: they never switch an output or set a level.</li>
+<li>Copy the style of the nearest adapter of the same file and change only what differs.</li>
+</ul>
+<p>LabSCPI opens the instrument, reads <code>*IDN?</code> (lines ending with a newline; a generator reads
+replies ending with <code>\r\n</code>) and picks the adapter: an instrument that answers only with other line
+ends cannot be picked (see <em>A serial instrument</em> below, or use way B).</p>
+<h4 id="with-the-makers-python-driver">With the maker's Python driver</h4>
+<p>The driver is read like a manual and never changed; it never opens its own connection: LabSCPI
+opens the instrument. Two cases:</p>
+<ul>
+<li><strong>The driver takes an open PyVISA resource</strong>, leaves it open and sends nothing when it is built
+(no reset, no setting): the adapter calls it. Below.</li>
+<li><strong>Otherwise</strong> (it takes only an address, or sets the instrument when built): read the commands
+in its code and write them in the adapter as you would from a manual, as the PSX-3 above; the
+driver is not copied.</li>
+</ul>
+<p>To call it:</p>
+<ol>
+<li>
+<p><strong>Put the driver in the copy</strong>, in <code>lib\src\</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>The driver</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One <code>.py</code> file</td>
+<td><code>lib\src\labscpi\&lt;name&gt;.py</code>, imported as <code>labscpi.&lt;name&gt;</code></td>
+</tr>
+<tr>
+<td>A package (a folder with <code>__init__.py</code>)</td>
+<td>Copied whole, unchanged, to <code>lib\src\&lt;its name&gt;\</code>, beside <code>labscpi\</code>; its files other than <code>.py</code> listed in <code>[tool.setuptools.package-data]</code> of <code>lib\pyproject.toml</code> (<code>&lt;its name&gt; = [&quot;*.dll&quot;, &quot;*.json&quot;]</code>)</td>
+</tr>
+<tr>
+<td>A package on PyPI</td>
+<td>No file: its name in <code>dependencies</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Never inside <code>oscilloscope\</code> or <code>signal_generator\</code>: they import every file they hold.</p>
+</li>
+<li>
+<p><strong>Its dependencies</strong> (its <code>pyproject.toml</code>'s <code>dependencies</code> or its <code>requirements.txt</code>) go into
+<code>dependencies</code> of the copy's <code>lib\pyproject.toml</code>: the bundle installs them.</p>
+</li>
+<li>
+<p><strong>The adapter</strong> builds the driver in its <code>__init__</code>, after <code>super().__init__(...)</code>, on
+<code>self.s.resource</code> (the resource LabSCPI opened), and overrides every method of the contract:
+each one the driver covers calls it, converting units and channel numbers to the contract's;
+one it does not cover sends the manual's command through <code>self.s</code> when you have the manual,
+else raises <code>NotSupportedError</code> (never for switching an output off: when neither the driver
+nor the manual can switch it off, the model cannot be added this way: ask the maker). Leave none to an inherited SCPI command nobody checked on the model.
+Never call the driver's close: LabSCPI closes the resource.</p>
+</li>
+<li>
+<p><strong>Its errors</strong>: the driver's calls do not go through <code>self.s</code>, so LabSCPI's error check and
+<code>*OPC?</code> wait do not run on them. After each driver call, do what LabSCPI does after its own
+commands (<code>_done()</code> below): the error queue, then <code>*OPC?</code> after a setting. A setting the
+instrument refuses then still fails. A generator checks after its settings only, and its
+<code>safe_off</code> checks always; an oscilloscope's <code>single</code> waits for no <code>*OPC?</code> (it would wait for a
+trigger). When the driver's documentation gives other line ends than LabSCPI's, set them in
+the adapter's <code>__init__</code> right after <code>super().__init__(...)</code>, before building the driver
+(<code>self.s.resource.read_termination = &quot;\r\n&quot;</code>).</p>
+</li>
+</ol>
+<p>A maker's driver for an Example Labs PSX-4, one file <code>psx_driver.py</code> (made up for this page),
+copied as <code>lib\src\labscpi\psx_driver.py</code>:</p>
+<pre><code class="language-python">&quot;&quot;&quot;Example Labs' own driver for its PSX-4 supply (as the maker gives it).&quot;&quot;&quot;
+
+
+class PSX4:
+    &quot;&quot;&quot;A PSX-4 on an open PyVISA resource; outputs 1 and 2.&quot;&quot;&quot;
+
+    def __init__(self, resource):
+        self.res = resource
+
+    def set_volts(self, out: int, volts: float) -&gt; None:
+        self.res.write(f&quot;VSET{out} {volts:.3f}&quot;)
+
+    def set_amps(self, out: int, amps: float) -&gt; None:
+        self.res.write(f&quot;ISET{out} {amps:.3f}&quot;)
+
+    def switch(self, out: int, on: bool) -&gt; None:
+        self.res.write(f&quot;OUT{out} {1 if on else 0}&quot;)
+
+    def is_on(self, out: int) -&gt; bool:
+        return self.res.query(f&quot;OUT{out}?&quot;).strip() == &quot;1&quot;
+
+    def volts(self, out: int) -&gt; float:
+        return float(self.res.query(f&quot;VOUT{out}?&quot;).strip().rstrip(&quot;V&quot;))
+
+    def amps(self, out: int) -&gt; float:
+        return float(self.res.query(f&quot;IOUT{out}?&quot;).strip().rstrip(&quot;A&quot;))
+</code></pre>
+<p>The adapter in <code>psu_scpi.py</code>, the import beside the file's other imports at its top
+(<code>from labscpi.psx_driver import PSX4</code>), the class beside the PSX-3's:</p>
+<pre><code class="language-python">
+
+@ExampleLabsAdapter.register_model
+class ExampleLabsPSX4Adapter(ExampleLabsAdapter):
+    &quot;&quot;&quot;PSX-4: driven through Example Labs' own driver (labscpi.psx_driver), outputs 1 and 2.&quot;&quot;&quot;
+    MODEL_PATTERNS = (re.compile(r&quot;^\s*PSX-4\s*$&quot;, re.I),)
+    channel_count = 2
+
+    def __init__(self, session: _Session, idn: str):
+        super().__init__(session, idn)
+        self.drv = PSX4(self.s.resource)        # the resource LabSCPI opened; never closed here
+
+    def _done(self, read: bool = False) -&gt; None:
+        &quot;&quot;&quot;What LabSCPI does after its own commands: the error queue, then *OPC? after a write.&quot;&quot;&quot;
+        if self.s.check_errors:
+            self.s._drain_error_queue()
+        if self.s.wait_opc and not read:
+            self.s.query(&quot;*OPC?&quot;)
+
+    def _out(self, ch: int) -&gt; int:
+        if not 1 &lt;= ch &lt;= 2:
+            raise ChannelError(f&quot;PSX-4 has outputs 1 and 2, not {ch}&quot;)
+        return ch
+
+    def set_voltage(self, ch: int, volts: float) -&gt; None:
+        self.drv.set_volts(self._out(ch), volts)
+        self._done()
+
+    def set_current(self, ch: int, amps: float) -&gt; None:
+        self.drv.set_amps(self._out(ch), amps)
+        self._done()
+
+    def output(self, ch: int, on: bool) -&gt; None:
+        self.drv.switch(self._out(ch), on)
+        self._done()
+        self._check_ch_out_state(ch, on)
+
+    def _get_ch_out_state(self, ch: int) -&gt; Optional[bool]:
+        on = self.drv.is_on(self._out(ch))
+        self._done(read=True)
+        return on
+
+    def measure_voltage(self, ch: int) -&gt; float:
+        volts = self.drv.volts(self._out(ch))
+        self._done(read=True)
+        return volts
+
+    def measure_current(self, ch: int) -&gt; float:
+        amps = self.drv.amps(self._out(ch))
+        self._done(read=True)
+        return amps
+
+    def get_voltage_config(self, ch: int) -&gt; float:
+        raise NotSupportedError(&quot;get_voltage_config not supported on this model&quot;)
+
+    def get_current_config(self, ch: int) -&gt; float:
+        raise NotSupportedError(&quot;get_current_config not supported on this model&quot;)
+
+    def set_max_current(self, ch: int) -&gt; None:
+        raise NotSupportedError(&quot;set_max_current not supported on this model&quot;)
+
+    def set_ovp(self, ch: int, volts: float, on: bool = True) -&gt; None:
+        raise NotSupportedError(&quot;set_ovp not supported on this model&quot;)
+
+    def set_ocp(self, ch: int, amps: float, on: bool = True) -&gt; None:
+        raise NotSupportedError(&quot;set_ocp not supported on this model&quot;)
+
+    def sense_remote(self, ch: int, on: bool) -&gt; None:
+        raise NotSupportedError(&quot;sense_remote not supported on this model&quot;)
+
+    def tracking(self, mode: str) -&gt; None:
+        raise NotSupportedError(&quot;tracking not supported on this model&quot;)
+</code></pre>
+<p>Its test, <code>tests\test_example_labs_psx4.py</code> (point 3), with the fake taught the driver's
+commands and one setting the instrument refuses:</p>
+<pre><code class="language-python">&quot;&quot;&quot;The Example Labs PSX-4 adapter: the maker's driver called, a refused setting still fails.&quot;&quot;&quot;
+
+import pytest
+
+from labscpi.psu_scpi import (MockResourceManager, MockVisaResource, NotSupportedError,
+                              PowerSupply, SCPIError)
+
+IDN = &quot;EXAMPLE LABS,PSX-4,000001,1.0&quot;
+
+
+class PSX4Resource(MockVisaResource):
+    &quot;&quot;&quot;The fake supply, taught the commands the maker's driver sends; the rest is the base fake's.&quot;&quot;&quot;
+
+    def __init__(self):
+        super().__init__(IDN)
+        self.sent = []
+
+    def write(self, cmd):
+        self.sent.append(cmd)
+        name, _, value = cmd.strip().upper().partition(&quot; &quot;)
+        if name[:4] in (&quot;VSET&quot;, &quot;ISET&quot;):
+            if float(value) &gt; 30:                       # beyond the model: the instrument refuses it
+                self.state[&quot;err&quot;].append('-222,&quot;Data out of range&quot;')
+                return
+            self.state[&quot;v&quot; if name[0] == &quot;V&quot; else &quot;i&quot;][int(name[4])] = float(value)
+        elif name[:3] == &quot;OUT&quot;:
+            self.state[&quot;out&quot;][int(name[3])] = value == &quot;1&quot;
+        else:
+            super().write(cmd)
+
+    def query(self, cmd):
+        u = cmd.strip().upper()
+        if u[:3] == &quot;OUT&quot; and u.endswith(&quot;?&quot;) and u[3].isdigit():
+            return &quot;1\n&quot; if self.state[&quot;out&quot;][int(u[3])] else &quot;0\n&quot;
+        if u[:4] in (&quot;VOUT&quot;, &quot;IOUT&quot;):
+            return f&quot;{self.state['v' if u[0] == 'V' else 'i'][int(u[4])]}{u[0]}\n&quot;
+        return super().query(cmd)
+
+
+def _supply():
+    fake = PSX4Resource()
+    dev = PowerSupply(&quot;TCPIP0::192.0.2.10::INSTR&quot;, rm=MockResourceManager(fake))
+    dev.connect()
+    dev.initialize()
+    return dev, fake
+
+
+def test_the_drivers_commands_reach_the_instrument():
+    dev, fake = _supply()
+    dev.set_voltage(2, 3.3)
+    dev.output(2, True)
+    assert {&quot;VSET2 3.300&quot;, &quot;OUT2 1&quot;} &lt;= set(fake.sent)
+    assert dev.measure_voltage(2) == 3.3
+    dev.output_all(False)
+    assert {&quot;OUT1 0&quot;, &quot;OUT2 0&quot;} &lt;= set(fake.sent)
+    dev.close()
+
+
+def test_a_setting_the_instrument_refuses_fails():
+    dev, _fake = _supply()
+    with pytest.raises(SCPIError):
+        dev.set_voltage(1, 40)
+    dev.close()
+
+
+def test_what_the_driver_lacks_is_not_supported():
+    dev, _fake = _supply()
+    with pytest.raises(NotSupportedError):
+        dev.set_ovp(1, 5.0)
+    dev.close()
+</code></pre>
+<h4 id="a-serial-instrument">A serial instrument</h4>
+<p>LabSCPI opens a serial instrument (<code>ASRL3::INSTR</code>) with PyVISA's serial settings: 9600 baud, 8
+data bits, no parity, 1 stop bit, lines ending with a newline. An instrument answering <code>*IDN?</code>
+with those works as any other. Most serial instruments let you set their baud rate (and the
+other serial settings) in their own menu: set them there to 9600, 8 data bits, no parity, 1 stop
+bit first. Only when the instrument cannot be set that way:</p>
+<ul>
+<li>
+<p><strong>A supply with another baud rate</strong>: in the copy's <code>capabilities\labscpi_pack\spec.json</code>, in the
+<code>psu</code> type, add a setting and a call between <code>connect</code> and <code>initialize</code>:</p>
+<pre><code class="language-json">{&quot;name&quot;: &quot;baud&quot;, &quot;type&quot;: &quot;integer&quot;, &quot;label&quot;: &quot;Baud rate (serial)&quot;, &quot;keep&quot;: &quot;pc&quot;, &quot;default&quot;: 9600}
+</code></pre>
+<pre><code class="language-json">&quot;open&quot;: [{&quot;call&quot;: &quot;connect&quot;}, {&quot;call&quot;: &quot;configure_serial&quot;, &quot;kwargs&quot;: {&quot;baud&quot;: &quot;$baud&quot;}}, {&quot;call&quot;: &quot;initialize&quot;}]
+</code></pre>
+<p>then <code>procedo-kit pack scaffold &quot;&lt;copy&gt;\capabilities\labscpi_pack\spec.json&quot; --target &quot;&lt;copy&gt;\capabilities&quot; --update</code>,
+the <code>rule-docs</code> command it prints, and <code>pack check</code>. <em>Configure Equipment</em> then shows
+<strong>Baud rate (serial)</strong> for each supply (a network supply ignores it). The Equipment Self-Test
+does not read it: it opens with PyVISA's settings.</p>
+</li>
+<li>
+<p><strong>Other serial settings for a supply</strong>: <code>configure_serial</code> also takes <code>data_bits</code> (<code>8</code>),
+<code>parity</code> (<code>0</code> none, <code>1</code> odd, <code>2</code> even), <code>stop_bits</code> (<code>10</code> for 1, <code>20</code> for 2),
+<code>write_termination</code> and <code>read_termination</code>, all set before <code>initialize</code>. Each can be a setting
+as <code>baud</code> is (an <code>integer</code>), except the line ends, which cannot be typed in a field: give them
+as fixed values in the call (<code>&quot;read_termination&quot;: &quot;\r\n&quot;</code>); every supply of the copy then
+opens with them, network ones included.</p>
+</li>
+<li>
+<p><strong>A load, an oscilloscope or a generator on serial</strong> with other settings: they have no
+<code>configure_serial</code>: use way B (a driver of your own that opens the port with them).</p>
+</li>
+</ul>
+<h3 id="3-test-it-without-the-instrument">3. Test it without the instrument</h3>
+<p>Each family has a fake instrument that answers the usual commands: <code>MockVisaResource</code> with
+<code>MockResourceManager</code> in <code>psu_scpi.py</code> (supply), <code>MockLoadResource</code> in <code>eload_scpi.py</code> (load),
+<code>MockScopeResource</code> in <code>oscilloscope\mocks.py</code> (oscilloscope), <code>MockGeneratorResource</code> in
+<code>tests\test_signal_generator.py</code> (generator). Teach it your model's own commands in a subclass
+and hand everything else to the base fake (<code>super()</code>): it answers <code>*OPC?</code> and the error query.
+Write the test as <code>tests\test_example_labs_psx3.py</code>:</p>
+<pre><code class="language-python">&quot;&quot;&quot;The Example Labs PSX-3 adapter: picked from its *IDN? reply, its own commands sent.&quot;&quot;&quot;
+
+import pytest
+
+from labscpi import psu_scpi
+from labscpi.psu_scpi import MockResourceManager, MockVisaResource, NotSupportedError, PowerSupply
+
+IDN = &quot;EXAMPLE LABS,PSX-3,000001,1.0&quot;
+
+
+class PSX3Resource(MockVisaResource):
+    &quot;&quot;&quot;The fake supply, taught the PSX-3's output commands; the rest is the base fake's.&quot;&quot;&quot;
+
+    def __init__(self):
+        super().__init__(IDN)
+        self.sent = []
+
+    def write(self, cmd):
+        self.sent.append(cmd)
+        u = cmd.strip().upper()
+        if u.startswith(&quot;OUTP&quot;) and &quot;:STAT &quot; in u:
+            self.state[&quot;out&quot;][int(u[4])] = u.endswith(&quot; ON&quot;)
+            return
+        super().write(cmd)
+
+    def query(self, cmd):
+        u = cmd.strip().upper()
+        if u.startswith(&quot;OUTP&quot;) and u.endswith(&quot;:STAT?&quot;):
+            return &quot;1\n&quot; if self.state[&quot;out&quot;][int(u[4])] else &quot;0\n&quot;
+        if u in (&quot;SOUR:VOLT?&quot;, &quot;SOUR:CURR?&quot;):  # the setpoint read back after a setting
+            return f&quot;{self.state['v' if 'VOLT' in u else 'i'][self.state['ch']]}\n&quot;
+        return super().query(cmd)
+
+
+@pytest.mark.parametrize(
+    (&quot;idn&quot;, &quot;adapter&quot;),
+    [
+        (IDN, psu_scpi.ExampleLabsPSX3Adapter),
+        (&quot;Example Labs, PSX-3, 000002, 1.1&quot;, psu_scpi.ExampleLabsPSX3Adapter),
+        (&quot;EXAMPLE LABS,PSX-30,000003,1.0&quot;, psu_scpi.ExampleLabsAdapter),
+    ],
+)
+def test_the_reply_picks_the_adapter(idn, adapter):
+    assert psu_scpi.pick_adapter(idn) is adapter
+
+
+def _supply():
+    fake = PSX3Resource()
+    dev = PowerSupply(&quot;TCPIP0::192.0.2.10::INSTR&quot;, rm=MockResourceManager(fake))
+    dev.connect()
+    dev.initialize()
+    return dev, fake
+
+
+def test_an_output_is_switched_with_the_models_own_command():
+    dev, fake = _supply()
+    dev.output(2, True)
+    assert &quot;OUTP2:STAT ON&quot; in fake.sent
+    dev.output_all(False)
+    assert {&quot;OUTP1:STAT OFF&quot;, &quot;OUTP2:STAT OFF&quot;} &lt;= set(fake.sent)
+    dev.close()
+
+
+def test_a_setting_reaches_the_selected_output():
+    dev, fake = _supply()
+    dev.set_voltage(2, 3.3)
+    assert &quot;SOUR:VOLT 3.3&quot; in fake.sent
+    assert fake.state[&quot;v&quot;] == {1: 0.0, 2: 3.3, 3: 0.0}
+    assert dev.measure_voltage(2) == 3.3
+    dev.close()
+
+
+def test_what_the_model_lacks_is_not_supported():
+    dev, _fake = _supply()
+    with pytest.raises(NotSupportedError):
+        dev.set_max_current(1)
+    dev.close()
+</code></pre>
+<p>Put the real <code>*IDN?</code> reply of your instrument in the test, as it answers it (the Self-Test's
+<strong>Quick test</strong> shows it), and one test per command you changed. Then run the tests in a Python
+environment of their own:</p>
+<pre><code>procedo-kit instrument env &quot;%TEMP%\labscpi_env&quot;
+cd /d &quot;%LOCALAPPDATA%\Procedo\packages\installed\labscpi-local\capabilities\labscpi_pack&quot;
+&quot;%TEMP%\labscpi_env\Scripts\python.exe&quot; -m pip install -e ./lib pytest
+&quot;%TEMP%\labscpi_env\Scripts\python.exe&quot; -m pytest -p no:cacheprovider lib/tests
+procedo-kit pack test &quot;%LOCALAPPDATA%\Procedo\packages\installed\labscpi-local\capabilities\labscpi_pack&quot;
+procedo-kit pack check &quot;%LOCALAPPDATA%\Procedo\packages\installed\labscpi-local\capabilities\labscpi_pack&quot;
+</code></pre>
+<ul>
+<li><code>instrument env</code> makes the environment and prints its Python; the folder must be new or empty.</li>
+<li>The <code>pytest</code> line runs all of LabSCPI's own tests and yours: every one must pass (it ends with
+<code>… passed</code>). A failure names the test and the line: fix the adapter, or your fake when it
+answers what the manual does not say.</li>
+<li><code>pack test</code> runs the pack's own tests (its <code>tests\</code> folder; not <code>lib\tests</code>, nor they it): it
+ends with <code>PACK TEST: GREEN</code>.</li>
+<li><code>pack check</code> checks each step's line and its calls to LabSCPI against a stand-in. It ends
+with <code>PACK CHECK: GREEN</code> and a line
+<code>NOTE      not compared with … (CLASH): this package replaces the same pack (its package.json &quot;replaces&quot;)</code>:
+that is expected.</li>
+<li>Keep <code>%TEMP%\labscpi_env</code> for point 4. When you are done, delete it and the folder
+<code>lib\src\labscpi.egg-info</code> that pip left.</li>
+</ul>
+<h3 id="4-try-it-on-the-instrument">4. Try it on the instrument</h3>
+<p>Optional: see <a href="#trying-it-on-the-instrument">Trying it on the instrument</a>, with a script using
+the family's class (<code>PowerSupply</code>, <code>ElectronicLoad</code>, <code>Oscilloscope</code> or <code>SignalGenerator</code>) and
+only the methods its contract lists; or build the bundle first and use the Equipment Self-Test
+(point 5 below).</p>
+<h3 id="5-build-the-bundle-and-check-it">5. Build the bundle and check it</h3>
+<ol>
+<li>Open <em>Packages › Library… › Package Sources…</em>: <em>LabSCPI (local)</em> is listed (the window reads
+the packages again).</li>
+<li>Build a bundle with the copy and import it into your project, as
+<a href="#using-it-in-a-project">Using it in a project</a> says: in <strong>Capabilities</strong>, <code>labscpi_pack</code>
+now has two rows. Tick the one whose package is <em>LabSCPI (local)</em>, leave the <em>LabSCPI</em> one
+unticked.</li>
+<li><em>Bench › Equipment Self-Test…</em>: <strong>Runs in</strong> your project's environment shows
+<code>✓ labscpi 0.1.0+local.1</code>. With nothing wired to the instrument, <strong>Run full self-test</strong>: the
+console and the report's <strong>Adapter</strong> name your adapter, and the report lists the commands
+that work, those that failed and those the model does not support. It gives no values: read
+them in the window's <strong>Custom SCPI commands</strong> (the line under the console: type a query such
+as <code>MEAS:VOLT?</code>, then <strong>Send</strong>; see <a href="help-equipment.html">Equipment and devices</a>; it opens the instrument with
+PyVISA's settings, so not a serial one needing others), or with the script of point 4, and
+compare them with the manual. The self-test leaves its last settings on the instrument.</li>
+</ol>
+<p>To try it with no project open, choose the bundle in the Library, <strong>⋯ › Set as self-test
+default</strong> (see <a href="help-packages.html">Packages and bundles</a>), then start Bench again and check the version beside
+<strong>Runs in</strong> (<em>Application environment</em>).</p>
+<p>To change the adapter later: edit the copy in place, raise the version in
+<code>lib\pyproject.toml</code>, run the tests again, build a new bundle version and import it.</p>
+<h2 id="a-new-pack-by-hand">A new pack, by hand</h2>
+<p>Two ways, both on the same example, the DemoLoad DL-1 electronic load:</p>
+<ul>
+<li><strong>From a draft</strong> (below): <code>procedo-kit</code> reads the driver and writes the pack's files; you
+fill in what it cannot guess. These are the AI's steps (the skill's
+<code>paths\separate_pack.md</code> in the AI kit, whose step numbers are given in brackets below).</li>
+<li><strong>Every file written by hand</strong>, one by one: the <a href="help-instrument_packs.html">Instrument packs</a> topic explains each file,
+and the AI kit's <em>pack format</em> reference has every key and the full text of every file
+(<code>procedo-kit help pack_format</code>, or <code>ai_kit\reference\pack_format.md</code> in Procedo's folder;
+its section <em>Writing a pack by hand, in order</em> is the order). The video
+<a href="lesson-26.html">Build an instrument pack by hand</a> types them all.</li>
+</ul>
+<p>Every key a step or a field may take (field kinds, units, readings, the forms' notation) is in
+the skill's <code>references\CANONICAL_RULES.md</code> and in <em>pack format</em>; the device declaration's keys
+in <a href="help-instrument_packs.html">Instrument packs</a>, <em>The device declaration</em>.</p>
+<h3 id="from-a-draft">From a draft</h3>
+<p>The commands, for the DemoLoad driver copied to <code>C:\Users\you\Documents\demoload.py</code> (the AI
+kit's <code>examples\demoload_driver\demoload.py</code>). A bigger example, a signal generator with two
+channels, is the AI kit's <code>examples\siggen_driver\</code> and its pack <code>examples\siggen_pack\</code> (its
+<code>spec.json</code> included).</p>
+<ol>
+<li>
+<p><strong>Read the driver</strong> [step 1]:</p>
+<pre><code>procedo-kit pack show-driver &quot;C:\Users\you\Documents\demoload.py&quot; DemoLoad --draft-spec
+</code></pre>
+<p>Give the driver as its full path: the project folder, the package folder, the one <code>.py</code> file,
+or the folder of <code>.py</code> files; then the class the instrument is (or the function that builds
+it). It lists the class's methods with the first line of each docstring, then prints a draft
+<strong>spec</strong>: the device declaration guessed from the constructor, one step per other method.
+Copy the draft (from its <code>{</code> to the last <code>}</code>) into a new file,
+<code>C:\Users\you\Documents\spec.json</code>. Read the driver's own documentation beside it: when it and
+the code disagree, the code wins.</p>
+</li>
+<li>
+<p><strong>The names</strong> [step 2]: <code>&quot;pack&quot;: &quot;demoload_pack&quot;</code> (always <code>&lt;etype&gt;_pack</code>),
+<code>&quot;etype&quot;: &quot;demoload&quot;</code> (the word a test writes after the instrument's name: one lower-case
+word, letters and digits, used by no other pack), <code>&quot;display_name&quot;: &quot;Electronic load&quot;</code>,
+<code>&quot;category&quot;: &quot;Loads&quot;</code> (the heading in Bench: the one of a pack of the same kind, else a short
+plural).</p>
+</li>
+<li>
+<p><strong>How it lives</strong> [step 3]: check each device key of the draft against the driver
+(<code>connection</code>, <code>drive_modes</code>, <code>settings</code>, <code>create</code>, <code>open</code>, <code>reset</code>, <code>close</code>, <code>safe_off</code>,
+<code>identify</code>, <code>raw</code>, <code>set_timeout</code>; each is explained in <a href="help-instrument_packs.html">Instrument packs</a>, <em>The device
+declaration</em>). <code>reset</code> stays <code>[]</code> unless you want the instrument reset at each test's start.
+<code>safe_off</code> switches it off at the end of every test: for the load
+<code>{&quot;order&quot;: 10, &quot;calls&quot;: [{&quot;call&quot;: &quot;output_off&quot;}]}</code>; <code>null</code> for an instrument that puts
+nothing into the board, such as a meter (order: loads 10, supplies, generators and anything
+driving the board 20, relays 30).</p>
+</li>
+<li>
+<p><strong>The steps</strong> [step 4]: one per method the tests use. Delete the steps of methods a line
+cannot write (taking an object, a callback). For each, check its <code>kind</code> (<code>action</code>,
+<code>measure</code> with its <code>unit</code>, <code>query</code>, <code>digital</code>, <code>artifact</code>, <code>text</code> (its code written by hand
+in the pack: the skill's <em>Support boundary</em>), <code>bytes</code>) and each field's
+kind (<code>quantity:A,mA</code>, <code>channel</code>, <code>onoff</code>, <code>choice:SINE|SQUARE</code>, <code>integer</code>, <code>number</code>, a
+<code>word</code>, <code>text</code>, <code>reading</code>). Limits only as the driver documents them:
+<code>&quot;limits&quot;: {&quot;amps&quot;: {&quot;min&quot;: &quot;0 A&quot;, &quot;max&quot;: &quot;30 A&quot;}}</code>. Setters of one target (a channel's scale,
+offset, coupling) also get one <code>Configure</code> step with <code>calls</code>.</p>
+</li>
+<li>
+<p><strong>The spec</strong> [step 5]: no <code>TODO</code> left. Every key the spec may take is in <em>pack format</em>,
+section <em><code>spec.json</code></em>.</p>
+</li>
+<li>
+<p><strong>Write the pack</strong> [step 6]:</p>
+<pre><code>procedo-kit pack scaffold &quot;C:\Users\you\Documents\spec.json&quot;
+</code></pre>
+<p>It writes the pack in <code>%LOCALAPPDATA%\Procedo\packages\local\capabilities\demoload_pack\</code> and
+copies the driver into its <code>lib\</code>. Move <code>spec.json</code> into that pack folder, beside its
+<code>pyproject.toml</code>: from now on it lives there. When it prints a <code>DRIVER:</code> line (a driver with
+no <code>pyproject.toml</code> of its own), open the pack's <code>lib\pyproject.toml</code> and write in
+<code>dependencies</code> the Python packages the driver imports (the DemoLoad:
+<code>&quot;pyvisa&gt;=1.13&quot;, &quot;pyvisa-py&gt;=0.7&quot;</code>; with a <code>requirements.txt</code> beside the driver the scaffold
+already took them), then set <code>&quot;driver_source&quot;: &quot;lib&quot;</code> in the pack's <code>spec.json</code>.</p>
+<p><strong>When <code>driver_source</code> becomes <code>&quot;lib&quot;</code>.</strong> <code>driver_source</code> is copied into the pack's <code>lib\</code> by
+the first scaffold and again by each <code>--update</code>; <code>&quot;lib&quot;</code> (the spec in the pack's folder) copies
+nothing: the pack's <code>lib\</code> is then the driver. Set <code>&quot;lib&quot;</code> once you change <code>lib\</code> yourself (the
+<code>lib\pyproject.toml</code> of a <code>DRIVER:</code> line, a driver written there, a LabSCPI copy's adapter) or
+move the pack to another PC; keep a path while the driver is still changed where it is, to take
+its new version at each <code>--update</code>.</p>
+<p><strong>After any change to the spec</strong>, write the pack again from it, then refresh the rule
+document:</p>
+<pre><code>cd /d &quot;%LOCALAPPDATA%\Procedo\packages\local\capabilities&quot;
+procedo-kit pack scaffold &quot;demoload_pack\spec.json&quot; --update
+procedo-kit pack rule-docs &quot;demoload_pack\src\demoload_pack\rules\2.0.1&quot;
+</code></pre>
+<p><code>--update</code> keeps what you wrote in the pack's files (forms, examples, the rule document's text,
+the worked test, the sentences, the tests). For a pack outside the Local package, add
+<code>--target &quot;&lt;the folder holding the pack&gt;&quot;</code>. Never edit the <code>devices</code> block of
+<code>rules_index.json</code> nor the parts of the rule document between <code>&lt;!-- generated: … --&gt;</code> and
+<code>&lt;!-- end --&gt;</code>: they are written from the spec.</p>
+</li>
+<li>
+<p><strong>First check</strong> [step 7]: <code>procedo-kit pack check &quot;demoload_pack&quot;</code>. On a new draft it lists
+the <code>TODO</code> lines, a <code>FORMS … has no form</code> line per step and <code>STOPPED</code>: the other checks wait
+for the forms (point 8); <code>EXAMPLES</code> lines come once the forms are there.</p>
+</li>
+<li>
+<p><strong>Each step's line and sentence</strong> [step 8]: in the spec, for each step, its <code>forms</code> and
+<code>hint</code>:
+<code>&quot;forms&quot;: [&quot;Set {device} current = {amps} {amps_unit}&quot;]</code>,
+<code>&quot;hint&quot;: &quot;Sets the current the load draws when its input is on.&quot;</code> (the forms' rules are in
+<a href="help-instrument_packs.html">Instrument packs</a>, <em>Steps and their forms</em>); then <code>--update</code> and <code>rule-docs</code> (point 6). The
+update also adds each step's sentence model to <code>wording.en.json</code>, marked <code>todo</code>: write it as a
+sentence, under <code>text</code> (see <a href="help-instrument_packs.html">Instrument packs</a>, <em>Sentences for exported procedures</em>;
+<code>procedo-kit pack wording &quot;demoload_pack&quot; fr</code> adds French).</p>
+</li>
+<li>
+<p><strong>The examples</strong> [step 9]: in the pack's <code>src\demoload_pack\rules\2.0.1\examples.json</code>, for each type,
+what a person asks and the line to write. <code>pack check</code> asks, for each type, one example row
+and one mistake row at least, and each step in a <code>write</code> line, a <code>right</code> line or a worked
+test; write one example row per step and two mistakes or more: Studio's assistant learns from
+them
+(<code>{&quot;wrote&quot;: &quot;load draws 5 amps&quot;, &quot;write&quot;: &quot;Set DEMOLOAD1 current = 5 A.&quot;}</code>), and two or more
+common mistakes that the pack refuses (<code>{&quot;wrong&quot;: &quot;Set DEMOLOAD1 current = 35 A.&quot;, &quot;right&quot;: &quot;Set DEMOLOAD1 current = 30 A.&quot;, &quot;why&quot;: &quot;The load goes from 0 to 30 A.&quot;}</code>).</p>
+</li>
+<li>
+<p><strong>The worked test</strong> [step 10]: <code>src\demoload_pack\rules\2.0.1\examples\demoload_demo.md</code>.
+Replace its three <code>TODO</code> lines: under the title, one sentence on what it checks; under
+<code>## Steps</code>, a short real test using the steps (<code>1. Set DEMOLOAD1 current = 1 A.</code>, …,
+<code>3. Measure DEMOLOAD1 current as {1}.</code>); under <code>## Expected</code>, one check per reading
+(<code>{1} in [0.95, 1.05] A</code>). Keep its <code>## Meta</code> and <code>## Equipment</code> as written. The finished
+files of the AI kit's <code>examples\demoload_pack\</code> show each one.</p>
+</li>
+<li>
+<p><strong>The rule document</strong> [step 11]: <code>src\demoload_pack\rules\2.0.1\DEMOLOAD_Text_Procedure_v2.md</code>,
+what Studio's assistant reads: replace its two <code>TODO</code> lines with two or three sentences on the instrument, and under
+<code>## Steps</code> only facts the driver or the manual state (a wait, an order). Then <code>rule-docs</code>.</p>
+</li>
+<li>
+<p><strong>Check until green, then test</strong> [step 12]: <code>procedo-kit pack check &quot;demoload_pack&quot;</code> until
+<code>PACK CHECK: GREEN (demoload_pack)</code> (a <code>NOTE</code> line is no problem), then
+<code>procedo-kit pack test &quot;demoload_pack&quot;</code> until <code>PACK TEST: GREEN (demoload_pack)</code>.</p>
+</li>
+<li>
+<p><strong>Read the driver calls</strong> [step 13]: <code>procedo-kit pack check &quot;demoload_pack&quot; --show-calls</code>
+prints each step of the worked test with the call the driver gets
+(<code>demoload1.set_current(amps=0.5)</code> for <code>500 mA</code>), then each line with its sentence. Check
+the method, each value and its unit (the driver gets the base unit), and that each sentence
+says what its line does.</p>
+</li>
+<li>
+<p><strong>Try it on the instrument</strong> [step 14]:
+<a href="#trying-it-on-the-instrument">Trying it on the instrument</a>.</p>
+</li>
+<li>
+<p><strong>Use it</strong>: <a href="#using-it-in-a-project">Using it in a project</a>.</p>
+</li>
+</ol>
+<p><strong>What a check line means.</strong> Each line starts with the name of its check (<code>TODO</code>, <code>FORMS</code>,
+<code>EXAMPLES</code>, <code>CLASH</code>, <code>CONTRACT …</code>, <code>SPEC PROBLEM …</code>). The <em>pack format</em> reference, section
+<em>Checking a pack</em>, says what each check looks at; the skill's <code>paths\separate_pack.md</code>, section
+<em>What a message means</em>, says for each line what to change (its step numbers are those in
+brackets above; &quot;<code>--update</code>&quot; is point 6's command). The usual ones are in
+<a href="#common-problems">Common problems</a>.</p>
+<h3 id="no-driver-yet-a-scpi-instrument-and-its-manual">No driver yet (a SCPI instrument and its manual)</h3>
+<p>Write a small driver yourself, then do the steps above with it [the skill's <em>Path C</em>]:</p>
+<ol>
+<li>
+<p>Start from the AI kit's <code>examples\demoload_driver\demoload.py</code>, a real PyVISA driver in one
+file: copy it into a new project folder (<code>C:\Users\you\Documents\my_driver\</code>, renamed after
+your instrument) beside a <code>pyproject.toml</code> copied from <code>examples\demoload_pack\lib\</code>
+(its <code>name</code>, <code>py-modules</code> and <code>description</code> changed to yours; it keeps
+<code>dependencies = [&quot;pyvisa&gt;=1.13&quot;, &quot;pyvisa-py&gt;=0.7&quot;]</code>).</p>
+</li>
+<li>
+<p>One class for the instrument: a constructor taking the address, <code>timeout_ms</code> and an optional
+<code>rm</code> (a resource manager; the DemoLoad has none: add it, for the tests below) that opens nothing; <code>connect()</code> opening it with
+<code>(rm or pyvisa.ResourceManager()).open_resource(address)</code>, setting its <code>timeout</code> and the line
+ends the manual gives (<code>write_termination</code>, <code>read_termination</code>); <code>close()</code> safe to call twice;
+<code>identify()</code>; an <code>output(channel, on)</code> or another switch-off; one method per command you
+need, its docstring naming the manual's command, unit and limits (<code>VOLT &lt;v&gt;: 0 to 20 V</code>).
+Every command from the manual, none invented.</p>
+</li>
+<li>
+<p>Its tests in its <code>tests\</code> folder, with a fake instrument recording what it is sent:</p>
+<pre><code class="language-python">class FakeInstrument:
+    def __init__(self, replies):  # {&quot;MEAS:TEMP? 1&quot;: &quot;23.45&quot;}: the reply to each query
+        self.replies, self.sent = replies, []
+    def write(self, text): self.sent.append(text)
+    def query(self, text): self.sent.append(text); return self.replies.get(text, &quot;0&quot;)
+    def close(self): pass
+
+class FakeResourceManager:
+    def __init__(self, instrument): self.instrument = instrument
+    def open_resource(self, address, **settings): return self.instrument
+</code></pre>
+<p>A test builds the driver with <code>rm=FakeResourceManager(fake)</code>, opens it, calls a method and
+checks its reply and <code>fake.sent</code>. Run them:</p>
+<pre><code>procedo-kit instrument env &quot;%TEMP%\driver_env&quot;
+&quot;%TEMP%\driver_env\Scripts\python.exe&quot; -m pip install &quot;C:\Users\you\Documents\my_driver&quot; pytest
+&quot;%TEMP%\driver_env\Scripts\python.exe&quot; -m pytest -p no:cacheprovider &quot;C:\Users\you\Documents\my_driver\tests&quot;
+</code></pre>
+</li>
+<li>
+<p>Then <em>From a draft</em> with this folder as the driver. Once the scaffold has copied it into the
+pack's <code>lib\</code>, set <code>&quot;driver_source&quot;: &quot;lib&quot;</code> and change the driver only there.</p>
+</li>
+</ol>
+<h3 id="a-new-type-in-an-existing-pack">A new type in an existing pack</h3>
+<p>One spec lists every type of a pack [the skill's <em>Path B</em>]: the pack's keys (<code>pack</code>,
+<code>driver_source</code>, <code>pin_order</code>) at the top, each type's own keys in <code>&quot;types&quot;</code>:
+<code>{&quot;pack&quot;: &quot;logger_pack&quot;, &quot;driver_source&quot;: &quot;lib&quot;, &quot;types&quot;: [{&quot;etype&quot;: &quot;logger&quot;, …}, {&quot;etype&quot;: &quot;thermo&quot;, …}]}</code>.
+Copy the pack somewhere safe first. Move the existing type into <code>&quot;types&quot;</code>, add the new one,
+written as for points 3 and 4 (its <code>etype</code>, <code>display_name</code>, <code>category</code>, <code>driver_call</code>,
+<code>open</code>, <code>close</code>, <code>safe_off</code>, <code>settings</code>, <code>steps</code>; its class must be in the pack's <code>lib\</code>; with
+<code>procedo-kit pack show-driver &quot;&lt;pack&gt;\lib&quot; &lt;its class&gt; --draft-spec</code> printing a draft of
+it, as in point 1), run <code>--update</code>, then the steps above, checking with
+<code>procedo-kit pack check &quot;&lt;pack&gt;&quot; --new-type thermo</code> (its <code>EXAMPLES</code>, <code>WORDING</code>, <code>PIN</code> and <code>STEPS</code> lines then count only that type).
+Never add a type to the built-in LabSCPI: way A is for that.</p>
+<h3 id="a-device-driven-by-hand-only">A device driven by hand only</h3>
+<p>Write the spec yourself (no draft: there is no driver), in a new folder, with <code>pack</code>, <code>etype</code>,
+<code>display_name</code>, <code>category</code>, <code>steps</code>, and <code>&quot;drive_modes&quot;: [&quot;manual&quot;]</code>, <code>&quot;settings&quot;: []</code>, <code>&quot;safe_off&quot;: null</code> (or
+<code>{&quot;order&quot;: 20, &quot;calls&quot;: []}</code> for a device putting power into the board: the operator is then
+asked to switch it off at the end), and no driver keys (<code>driver_source</code>, <code>driver_call</code>,
+<code>connection</code>, <code>create</code>, <code>open</code>, <code>reset</code>, <code>close</code>, <code>raw</code>, <code>identify</code>, <code>set_timeout</code>). Each step:
+<code>op</code>, <code>kind</code>, <code>fields</code> (a measure: its <code>unit</code>), no <code>method</code>. Then from point 6 on. In Bench the
+device needs no address, <strong>Apply</strong> or <strong>Test connection</strong>: run the test, Bench asks for each
+step.</p>
+<h3 id="a-driver-that-connects-when-it-is-built">A driver that connects when it is built</h3>
+<p>When the driver's constructor already opens the instrument, or a function builds it without
+saying what it returns, write a small <code>glue.py</code> class: see <a href="help-instrument_packs.html">Instrument packs</a>, end of <em>The
+device declaration</em>.</p>
+<h3 id="a-driver-that-comes-as-a-wheel">A driver that comes as a wheel</h3>
+<p>A wheel (<code>.whl</code>) is a zip of the driver's packages. Unzip it into a new folder:</p>
+<pre><code>mkdir &quot;C:\Users\you\Documents\maker_driver&quot;
+tar -xf &quot;C:\Users\you\Downloads\maker_driver-1.2-py3-none-any.whl&quot; -C &quot;C:\Users\you\Documents\maker_driver&quot;
+</code></pre>
+<p>It holds one folder per package and a <code>&lt;name&gt;.dist-info\</code> folder.</p>
+<ul>
+<li><strong>Give the package folder</strong> as the driver (point 1, <code>show-driver</code>, and <code>driver_source</code>). The
+scaffold copies it into the pack's <code>lib\src\</code> and prints a <code>DRIVER:</code> line: the driver's own
+Python packages are the <code>Requires-Dist:</code> lines of <code>&lt;name&gt;.dist-info\METADATA</code>; write them in
+<code>dependencies</code> of the pack's <code>lib\pyproject.toml</code>.</li>
+<li><strong>Several packages</strong> in the wheel: after the scaffold, copy the others beside the first, in
+<code>lib\src\</code>, and set <code>&quot;driver_source&quot;: &quot;lib&quot;</code>: the pack's driver wheel then holds them all.</li>
+<li><strong>Compiled parts and DLLs</strong> (<code>.pyd</code>, <code>.dll</code> in a package folder): list them in
+<code>lib\pyproject.toml</code>, <code>[tool.setuptools.package-data]</code>, <code>&lt;package&gt; = [&quot;*.pyd&quot;, &quot;*.dll&quot;]</code>, or the
+bundle leaves them out. They then travel in the bundle, with three limits:
+<ul>
+<li>The checks cannot read a compiled method: <code>pack check</code> says <code>NOTE … not statically verifiable</code> and does not check those calls; only a try on the instrument does.</li>
+<li>They run only on Windows 64-bit and the Python version in their file name (<code>cp312</code>: Python
+3.12): <code>&quot;&lt;env&gt;\Scripts\python.exe&quot; --version</code> says the environment's (one made by
+<code>procedo-kit instrument env</code> uses Procedo's Python).</li>
+<li>A runtime the maker installs on Windows (its own setup, a VISA library, a USB driver) is not
+in the bundle: install it on each PC that runs the tests. <code>ImportError: DLL load failed</code> when
+the driver is imported means it is missing there.</li>
+</ul>
+</li>
+<li><strong>A wheel on PyPI</strong> or on the package index your PC uses: the same, but a pack never names the
+driver itself in <code>dependencies</code> beside its copy in <code>lib\</code>.</li>
+</ul>
+<h3 id="only-the-makers-library-a-dll">Only the maker's library (a DLL)</h3>
+<p>Some makers give no Python driver, only a <strong>library</strong> their own software installs on the PC: a
+<strong>C library</strong> (a classic DLL, one that exports C functions, described by a header file <code>.h</code> and/or
+the manual) or a <strong>.NET library</strong> (a .NET DLL, of classes for C# or VB.NET). You then write the driver yourself: a small
+Python <strong>wrapper</strong> that loads the library and calls it, then the pack around the wrapper as in
+<em>From a draft</em>. The AI does the same [the skill's <code>paths\maker_library.md</code>]. An instrument that
+speaks SCPI is better driven by its SCPI commands (see <em>Which way</em>), unless you want functions only
+the library has. A test that only reads a value or two through the DLL, with no instrument steps,
+can call it without a pack: see <a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
+<p>The example, in Procedo's folder: the DemoMeter DM-10, a made-up voltmeter whose maker installs
+<code>C:\Program Files\DemoVendor\DemoMeter\demometer.dll</code>, described by its header
+<code>ai_kit\examples\demometer_driver\docs\demometer.h</code>; its wrapper is
+<code>ai_kit\examples\demometer_driver\</code>, its finished pack <code>ai_kit\examples\demometer_pack\</code>. For a
+.NET library: <code>ai_kit\examples\demorelay_driver\</code>, a made-up relay board whose classes are listed
+in its <code>docs\DemoVendor.Relay.txt</code>.</p>
+<p><strong>The maker's library stays where its software installed it.</strong> Never copy it into the wrapper or
+the pack: its licence often forbids it, and it may need other files of the maker's. Each PC that
+runs the tests has the maker's software installed; the pack has a <strong>Library</strong> setting saying where
+the DLL is on that PC.</p>
+<ol>
+<li>
+<p><strong>What you need.</strong> A C library: its header (<code>.h</code>) or a manual giving each function with its C
+types; a DLL alone cannot say how to call it: look in the maker's installed software (its
+<code>include</code> and <code>docs</code> folders) or on its SDK download page, else ask the maker. A .NET library:
+the DLL itself is enough to list its classes (point 3), the manual or the <code>.xml</code> file of the same
+name beside it says what each method does. Procedo's Python is 64-bit: it loads only a 64-bit
+DLL (a maker installing both: the one in its <code>x64</code> or <code>Win64</code> folder); a maker giving only a
+32-bit DLL must give a 64-bit one. A library the maker calls COM or ActiveX, or LabVIEW files
+only (<code>.vi</code>, <code>.llb</code>): this way does not apply, ask the maker for a Python or C library.</p>
+</li>
+<li>
+<p><strong>The wrapper's folder.</strong> Copy the example of its kind (<code>demometer_driver</code> for C,
+<code>demorelay_driver</code> for .NET) to <code>C:\Users\you\Documents\&lt;instrument&gt;_driver\</code>; rename its
+package folder <code>src\demometer_driver\</code> after your instrument, and in <code>pyproject.toml</code> its
+<code>name</code> and <code>description</code>. Put a copy of the header or the manual in its <code>docs\</code>, in place of the
+example's.</p>
+</li>
+<li>
+<p><strong>A .NET library's classes</strong>, read from the DLL on a PC where the maker's software is installed:</p>
+<pre><code>procedo-kit instrument env &quot;%TEMP%\dll_env&quot;
+&quot;%TEMP%\dll_env\Scripts\python.exe&quot; -m pip install pythonnet
+&quot;%TEMP%\dll_env\Scripts\python.exe&quot; &quot;&lt;Procedo's folder&gt;\ai_kit\examples\list_net_api.py&quot; &quot;C:\Program Files\DemoVendor\DemoRelay\DemoVendor.Relay.dll&quot; --coreclr
+</code></pre>
+<p>It prints each public class with its constructors, methods (<code>out</code> and <code>ref</code> parameters
+marked), properties, fields and events, and each enum with its members. <code>--coreclr</code> is for a
+library for .NET 5 or later (the manual says &quot;.NET 6&quot; or &quot;.NET 8&quot;); leave it out for one for
+&quot;.NET Framework&quot;. It loads the library (its own start-up code runs, as when the wrapper opens
+it) and sends nothing to the instrument. <code>BadImageFormatException</code>: it cannot be loaded here (a
+C library, or a .NET one for another bitness or runtime): read the classes from the manual or
+the <code>.xml</code> file instead.</p>
+</li>
+<li>
+<p><strong>The wrapper's code</strong>, <code>src\&lt;package&gt;\__init__.py</code>. One class: its constructor keeps the
+device's identity (here the serial number the library's open function takes) and <code>library</code>,
+the DLL's full path, and loads nothing; <code>open()</code> loads the library then opens the device, and
+when that fails closes what it opened (a close failing too: it keeps the device, so <code>close()</code>
+tries again and the failure shows); <code>close()</code> closes it, safe twice and after a failed
+<code>open()</code>; one method per function you need, its docstring naming the library's function, the
+unit and the limits; a function saying it failed raises, with the library's own words:</p>
+<pre><code class="language-python">    def open(self) -&gt; None:
+        &quot;&quot;&quot;Loads the maker's library, then dm_open(serial): opens the meter.&quot;&quot;&quot;
+        lib = _load(self.library)
+        handle = ctypes.c_int()
+        _check(lib, &quot;dm_open&quot;, lib.dm_open(self.serial.encode(&quot;ascii&quot;), ctypes.byref(handle)))
+        self._lib, self._handle = lib, handle.value
+</code></pre>
+<p><strong>A C library</strong> is called with <code>ctypes</code>, part of Python. Write each function's types as the
+header declares them, in <code>_PROTOTYPES</code>: wrong types crash Python, so copy them, never guess.
+The header's <code>int dm_read_voltage(int handle, double *volts);</code> gives the line of
+<code>dm_read_voltage</code> below:</p>
+<pre><code class="language-python">_PROTOTYPES = {
+    &quot;dm_open&quot;: ([ctypes.c_char_p, ctypes.POINTER(ctypes.c_int)], ctypes.c_int),
+    &quot;dm_close&quot;: ([ctypes.c_int], ctypes.c_int),
+    &quot;dm_get_identity&quot;: ([ctypes.c_int, ctypes.c_char_p, ctypes.c_int], ctypes.c_int),
+    &quot;dm_set_range&quot;: ([ctypes.c_int, ctypes.c_double], ctypes.c_int),
+    &quot;dm_read_voltage&quot;: ([ctypes.c_int, ctypes.POINTER(ctypes.c_double)], ctypes.c_int),
+    &quot;dm_error_text&quot;: ([ctypes.c_int], ctypes.c_char_p),
+}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>In the header</th>
+<th>In <code>_PROTOTYPES</code></th>
+<th>What the method passes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>unsigned int</code>, <code>long</code>, <code>short</code>, <code>int32_t</code>, <code>uint8_t</code>, <code>size_t</code></td>
+<td><code>ctypes.c_int</code>, <code>c_uint</code>, <code>c_long</code>, <code>c_short</code>, <code>c_int32</code>, <code>c_uint8</code>, <code>c_size_t</code></td>
+<td>A Python <code>int</code></td>
+</tr>
+<tr>
+<td>An <code>enum</code></td>
+<td><code>ctypes.c_int</code></td>
+<td>The member's number, from the header</td>
+</tr>
+<tr>
+<td><code>double</code>, <code>float</code>, <code>bool</code></td>
+<td><code>ctypes.c_double</code>, <code>c_float</code>, <code>c_bool</code></td>
+<td>A Python <code>float</code>, <code>bool</code></td>
+</tr>
+<tr>
+<td>Windows types: <code>BOOL</code> (4 bytes: not <code>bool</code>), <code>DWORD</code>, <code>WORD</code>, <code>BYTE</code>, <code>HANDLE</code></td>
+<td>The same name in <code>ctypes.wintypes</code> (<code>from ctypes import wintypes</code>, then <code>wintypes.DWORD</code>)</td>
+<td>A Python <code>int</code> (<code>BOOL</code>: 0 or 1)</td>
+</tr>
+<tr>
+<td><code>LPCSTR</code> (a text given)</td>
+<td><code>wintypes.LPCSTR</code></td>
+<td><code>text.encode(&quot;ascii&quot;)</code></td>
+</tr>
+<tr>
+<td><code>const char *</code> (a text given)</td>
+<td><code>ctypes.c_char_p</code></td>
+<td><code>text.encode(&quot;ascii&quot;)</code></td>
+</tr>
+<tr>
+<td><code>const wchar_t *</code> (a wide text given)</td>
+<td><code>ctypes.c_wchar_p</code></td>
+<td>The text itself</td>
+</tr>
+<tr>
+<td><code>char *buffer, int size</code> (a text it writes)</td>
+<td><code>ctypes.c_char_p, ctypes.c_int</code></td>
+<td><code>buffer = ctypes.create_string_buffer(256)</code>, <code>len(buffer)</code>; then <code>buffer.value.decode(&quot;ascii&quot;, &quot;replace&quot;)</code></td>
+</tr>
+<tr>
+<td><code>double *</code> (a value it writes)</td>
+<td><code>ctypes.POINTER(ctypes.c_double)</code></td>
+<td><code>value = ctypes.c_double()</code>, <code>ctypes.byref(value)</code>; then <code>value.value</code></td>
+</tr>
+<tr>
+<td><code>double *samples, int n</code> (values it writes)</td>
+<td><code>ctypes.POINTER(ctypes.c_double), ctypes.c_int</code></td>
+<td><code>samples = (ctypes.c_double * n)()</code>, <code>samples, n</code>; then <code>list(samples)</code></td>
+</tr>
+<tr>
+<td><code>void *</code>, a handle</td>
+<td><code>ctypes.c_void_p</code></td>
+<td>What the open function gave</td>
+</tr>
+<tr>
+<td>A <code>struct</code> given by value (<code>T</code>)</td>
+<td>A <code>ctypes.Structure</code>, the same fields in the same order (a <code>#pragma pack(n)</code> in the header: <code>_pack_ = n</code>)</td>
+<td>The structure itself, never <code>byref</code></td>
+</tr>
+<tr>
+<td>A pointer to a <code>struct</code> (<code>T *</code>)</td>
+<td><code>ctypes.POINTER(&lt;that Structure&gt;)</code></td>
+<td><code>ctypes.byref(the_struct)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A <code>struct</code>'s layout must match the header's, else Python crashes: <code>ctypes.sizeof(&lt;Structure&gt;)</code>
+is the size the header or manual gives, and <code>&lt;Structure&gt;.&lt;field&gt;.offset</code> each documented offset.</p>
+<p>The library is loaded in <code>_load</code>, only when <code>open()</code> runs; without it, <code>open()</code> says so in
+words; a library of another version, lacking a function, too. <code>ctypes.CDLL</code> also loads a
+library whose header says <code>__stdcall</code> or <code>WINAPI</code>: in 64-bit Windows they are the same:</p>
+<pre><code class="language-python">def _load(path: str) -&gt; ctypes.CDLL:
+    &quot;&quot;&quot;The maker's library at ``path``, its functions typed as demometer.h declares them.&quot;&quot;&quot;
+    if not Path(path).is_file():
+        raise LibraryNotInstalled(
+            f&quot;The DemoMeter library is not installed on this PC ({path} not found): install the &quot;
+            &quot;DemoMeter software from its maker, or give the library's full path in the Library &quot;
+            &quot;setting.&quot;
+        )
+    try:
+        lib = ctypes.CDLL(str(Path(path).resolve()))
+    except OSError as exc:  # another bitness than Python's (64-bit), a DLL it needs missing
+        raise LibraryNotInstalled(f&quot;The DemoMeter library {path} could not be loaded: {exc}&quot;) from exc
+    for name, (argtypes, restype) in _PROTOTYPES.items():
+        try:
+            function = getattr(lib, name)
+        except AttributeError:  # another version of the library than demometer.h's
+            raise LibraryNotInstalled(
+                f&quot;The DemoMeter library {path} has no function {name}: it is not the version &quot;
+                &quot;demometer.h describes.&quot;
+            ) from None
+        function.argtypes, function.restype = argtypes, restype
+    return lib
+</code></pre>
+<p><code>could not be loaded: Could not find module … (or one of its dependencies)</code> with the library
+there: it needs other DLLs of the maker's, from another folder (its manual names it): load it
+inside <code>with os.add_dll_directory(r&quot;&lt;that folder&gt;&quot;):</code> (that folder is searched for this load
+only).</p>
+<p><strong>A .NET library</strong> is called with <code>pythonnet</code> (in <code>pyproject.toml</code>:
+<code>dependencies = [&quot;pythonnet&gt;=3.0&quot;]</code>). Its <code>_load</code> starts .NET only there, then loads the library
+and its class; a method then is called as in C#, <code>board.SetRelay(int(relay), bool(closed))</code>:</p>
+<pre><code class="language-python">    try:
+        import pythonnet
+
+        pythonnet.load(&quot;coreclr&quot;)  # .NET 8; a .NET Framework library: &quot;netfx&quot;, and its kind below
+        import clr
+    except (ImportError, RuntimeError) as exc:  # pythonnet missing, or no .NET runtime it can start
+        raise LibraryNotInstalled(f&quot;pythonnet cannot load .NET libraries in this Python: {exc}&quot;) from exc
+</code></pre>
+<p>.NET starts once per Python: a test using two libraries needing two runtimes (.NET 8 and .NET
+Framework) cannot work, and the example's <code>_load</code> says so. An <code>out</code> parameter is given a value
+of its type and comes back with the result: <code>void ReadTemperature(out double celsius)</code> is
+<code>board.ReadTemperature(0.0)</code>, which gives the temperature; a method returning a value gives a
+tuple, that value first. An enum member is written <code>&lt;namespace&gt;.&lt;enum&gt;.&lt;member&gt;</code>. A .NET error's
+own words are its <code>.Message</code>. Two methods differing only by the <code>out</code> type (<code>Read(out float)</code>,
+<code>Read(out double)</code>): <code>0.0</code> may pick the wrong one; write the placeholder's .NET type,
+<code>from System import Double</code> then <code>board.Read(Double(0))</code>. The example's <code>_load</code> also checks that
+the class comes from the <strong>Library</strong> path given, not from another copy loaded before.</p>
+</li>
+<li>
+<p><strong>Its test</strong>, <code>tests\test_&lt;package&gt;.py</code>, as the example's: without the library, <code>open()</code> says
+it is not installed. Run it:</p>
+<pre><code>procedo-kit instrument env &quot;%TEMP%\driver_env&quot;
+&quot;%TEMP%\driver_env\Scripts\python.exe&quot; -m pip install &quot;C:\Users\you\Documents\demometer_driver&quot; pytest
+&quot;%TEMP%\driver_env\Scripts\python.exe&quot; -m pytest -p no:cacheprovider &quot;C:\Users\you\Documents\demometer_driver\tests&quot;
+</code></pre>
+</li>
+<li>
+<p><strong>The pack</strong>: <em>From a draft</em> with this folder as the driver (<code>procedo-kit pack show-driver &quot;C:\Users\you\Documents\demometer_driver&quot; DemoMeter --draft-spec</code>). At point 3, the
+connection is <code>custom</code>, and two settings kept on each PC: the device's identity and the
+library's path, its default where the maker's software installs it (each <code>\</code> written <code>\\</code>):</p>
+<pre><code class="language-json">  &quot;connection&quot;: {&quot;type&quot;: &quot;custom&quot;, &quot;label&quot;: &quot;USB, maker's library&quot;},
+  &quot;settings&quot;: [
+    {&quot;name&quot;: &quot;serial&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Serial number&quot;, &quot;keep&quot;: &quot;pc&quot;, &quot;required&quot;: &quot;remote&quot;, &quot;default&quot;: &quot;&quot;},
+    {&quot;name&quot;: &quot;library&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Library&quot;, &quot;keep&quot;: &quot;pc&quot;, &quot;default&quot;: &quot;C:\\Program Files\\DemoVendor\\DemoMeter\\demometer.dll&quot;}
+  ],
+  &quot;create&quot;: {&quot;args&quot;: [&quot;$serial&quot;], &quot;kwargs&quot;: {&quot;library&quot;: &quot;$library&quot;}},
+</code></pre>
+<p>The whole spec is the example pack's <code>spec.json</code>. Once the scaffold has copied the wrapper
+into the pack's <code>lib\</code>, set <code>&quot;driver_source&quot;: &quot;lib&quot;</code> and change the wrapper only there.</p>
+</li>
+<li>
+<p><strong>Try it</strong> on the PC where the maker's software is installed (<a href="#trying-it-on-the-instrument">Trying it on the
+instrument</a>): give the device's identity (the serial number) as
+the address, and in the script
+<code>DemoMeter(os.environ[&quot;PROCEDO_INSTRUMENT_ADDRESS&quot;], library=r&quot;&lt;the library's full path&gt;&quot;)</code>.
+In Bench, <em>Configure Equipment…</em> shows the <strong>Serial number</strong> and <strong>Library</strong> settings; on a PC
+without the maker's software, <strong>Test connection</strong> and a run say <code>The DemoMeter library is not installed on this PC</code>, and nothing else fails.</p>
+</li>
+</ol>
+<h2 id="trying-it-on-the-instrument">Trying it on the instrument</h2>
+<p>The checks never talk to the instrument. To try it, write a short Python script that creates the
+driver, opens it, calls each step's method with the values of your worked test (a step it does
+not use: the values of its example row), reads the replies
+back, and switches it off and closes it in a <code>finally</code>. For the DemoLoad:</p>
+<pre><code class="language-python">import os
+
+from demoload import DemoLoad
+
+dev = DemoLoad(os.environ[&quot;PROCEDO_INSTRUMENT_ADDRESS&quot;], timeout_ms=2000)   # create
+try:
+    dev.connect()                    # open
+    print(dev.identify())            # identify
+    dev.set_current(0.5)             # a step's call, as --show-calls printed it
+    dev.output_on()
+    print(dev.measure_current())     # a reading, compared with the driver's documentation
+finally:
+    try:
+        dev.output_off()             # safe_off (fails, and says so, when the open failed)
+    finally:
+        dev.close()                  # close
+</code></pre>
+<p>Save it as <code>C:\Users\you\Documents\try_load.py</code>. To try it with no instrument, start the
+DemoLoad simulator first (see <em>Trying it without the instrument</em> below) and use its address
+<code>TCPIP0::127.0.0.1::5025::SOCKET</code> in place of <code>TCPIP0::192.0.2.20::INSTR</code>, the example address
+of a real instrument (yours: as <em>Devices on this PC</em> shows it).</p>
+<p>For a LabSCPI copy, the same with the family's class:
+<code>from labscpi import PowerSupply</code>, <code>dev = PowerSupply(os.environ[&quot;PROCEDO_INSTRUMENT_ADDRESS&quot;])</code>,
+<code>dev.connect()</code> and <code>dev.initialize()</code> inside the <code>try</code> (a serial supply with another baud rate: <code>dev.configure_serial(baud=115200)</code> between them), <code>print(dev.identity)</code>, each method of the contract, and
+<code>dev.output_all(False)</code> then <code>dev.close()</code> in the <code>finally</code> (a load: <code>set_output(channel, False)</code>
+per input; a generator: <code>safe_off_all()</code>). With nothing wired,
+<code>dev.selftest_interface(channels=(1,))</code> (an oscilloscope: <code>selftest_interface(src=&quot;CHAN1&quot;)</code>)
+runs the main calls and returns each one's status; it switches outputs on with its own values,
+so never on a wired instrument.</p>
+<p>Run it with <code>procedo-kit</code>, after saying what is wired (the same <em>checkpoint</em> the AI asks for):</p>
+<pre><code>procedo-kit instrument env &quot;%TEMP%\try_env&quot;
+&quot;%TEMP%\try_env\Scripts\python.exe&quot; -m pip install &quot;%LOCALAPPDATA%\Procedo\packages\local\capabilities\demoload_pack\lib&quot;
+procedo-kit instrument checkpoint &quot;TCPIP0::192.0.2.20::INSTR&quot; --case nothing-wired
+procedo-kit instrument query &quot;TCPIP0::192.0.2.20::INSTR&quot; &quot;*IDN?&quot;
+procedo-kit instrument run &quot;TCPIP0::192.0.2.20::INSTR&quot; --python &quot;%TEMP%\try_env\Scripts\python.exe&quot; &quot;C:\Users\you\Documents\try_load.py&quot;
+procedo-kit instrument end &quot;TCPIP0::192.0.2.20::INSTR&quot;
+</code></pre>
+<ul>
+<li><code>checkpoint</code> records what you say for that address, until <code>end</code>, for 12 hours at most
+(under OpenCode, for that OpenCode session only): <code>--case nothing-wired</code>,
+<code>--case wired-allowed --limits &quot;5 V, 0.5 A, output 1 only&quot;</code> (the limits are recorded and shown,
+not enforced on each command: never set anything above them yourself), or <code>--case read-only</code> (then only <code>query</code> works). Outside OpenCode nothing asks you:
+you are responsible for what you send.</li>
+<li><code>query</code> sends one query (several joined by <code>;</code>, each one's command word ending with <code>?</code>; never <code>*TST?</code>, <code>*CAL?</code>)
+and prints the reply; <code>send &quot;&lt;address&gt;&quot; &quot;&lt;command&gt;&quot;</code> sends one setting: both talk VISA, with
+newline line ends. <code>run</code> runs your script with the address in <code>PROCEDO_INSTRUMENT_ADDRESS</code>,
+whatever the connection: for a serial, Bluetooth or custom instrument, give its port, name or
+IP address as <code>&lt;address&gt;</code> to <code>checkpoint</code>, <code>run</code> and <code>end</code>, and let the script read it.</li>
+<li><code>end</code> clears the checkpoint. With no checkpoint, <code>query</code>, <code>send</code> and <code>run</code> refuse:
+<code>No approved instrument checkpoint for &lt;address&gt; …</code>.</li>
+<li>For a LabSCPI copy, the environment of <a href="#3-test-it-without-the-instrument">step 3</a> already
+holds the copy's driver.</li>
+</ul>
+<p>Tell anyone sharing the bench which settings the try left on the instrument.</p>
+<h2 id="trying-it-without-the-instrument">Trying it without the instrument</h2>
+<ul>
+<li><strong>The checks</strong>: <code>procedo-kit pack check</code> writes a sample line of each step, and runs the
+worked test, against a stand-in of the driver (nothing connects): a call to a method the
+driver lacks, or with argument names or a number of arguments it does not take, is found;
+the method's own code does not run, so a value it refuses, or what the instrument answers, is
+not. <code>pack check --show-calls</code> prints each step of the worked test with the call the driver
+gets. A LabSCPI adapter is tested with its family's fake
+instrument (above).</li>
+<li><strong>Manual</strong>: in <em>Bench › Configure Equipment…</em>, set the instrument's <strong>Drive</strong> to <strong>Manual</strong>
+(shown when the pack declares both drive modes): a test runs with no instrument, Bench asks
+you to do each step and to type each reading.</li>
+<li><strong>A simulator</strong>: the AI kit's <code>examples\demoload_driver\demoload_simulator.cmd</code> plays the
+DemoLoad on this PC (see <a href="help-instrument_packs.html">Instrument packs</a>, <em>Trying it without the instrument</em>).</li>
+</ul>
+<h2 id="finishing-what-to-note">Finishing: what to note</h2>
+<p>What the AI reports at the end, for you to note yourself:</p>
+<ul>
+<li>Before changing a pack that works (a LabSCPI copy, a pack getting a new type): copy it outside
+the package library (<code>%TEMP%</code>); if you give up, put it back.</li>
+<li>For each step (each adapter method): how it was verified: on the instrument (what it did,
+against the manual), only by <code>pack check</code> and the tests (nothing sent), or not done.</li>
+<li>The operations you left out, and those the model does not support (their <code>NotSupportedError</code>
+tested).</li>
+<li><code>PACK CHECK: GREEN</code>, its <code>NOTE</code> lines, and <code>pack test</code> (way A: also <code>lib\tests</code>) passing.</li>
+<li>The fields with no limits, and what the manual or the driver leaves open.</li>
+<li>The settings the try left on the instrument: tell anyone sharing the bench.</li>
+<li><code>procedo-kit instrument end &quot;&lt;address&gt;&quot;</code>, then delete the temporary folders: the environments
+in <code>%TEMP%</code>, the drafts, <code>lib\src\*.egg-info</code>, the backup copy.</li>
+<li>The pack's connection, drive modes and what <code>safe_off</code> switches off; the files and folders
+you made, and where.</li>
+<li>The result, as the AI's verdict:
+<ul>
+<li><strong>Ready</strong> (SUCCESS): the checks and tests pass and what you tried on the instrument did what
+the manual or the driver's documentation says. With a maker's driver, an instrument you could
+not reach is no fault: note &quot;not tried on the instrument&quot;.</li>
+<li><strong>Partly</strong> (PARTIAL): the checks and tests pass, but commands you wrote from a manual were not
+tried on the instrument, or some operations were not done or do not do what the manual says:
+note which work and which do not.</li>
+<li><strong>Not ready</strong> (FAILED): checks still failing, or nothing works on the instrument: put the
+backup back, or delete a new pack from <code>%LOCALAPPDATA%\Procedo\packages\local\capabilities\</code>.</li>
+</ul>
+</li>
+</ul>
+<h2 id="using-it-in-a-project">Using it in a project</h2>
+<p>A project runs on its <strong>bundle</strong> only: a pack you add or change reaches a project once you
+build a bundle with it and import that bundle (see <a href="help-packages.html">Packages and bundles</a>).</p>
+<ol>
+<li><em>Packages › Library… › Build bundle…</em> (on <em>On this PC</em>, <em>Bundles</em> tab). In <strong>Capabilities</strong>,
+tick your pack (or your LabSCPI copy's <code>labscpi_pack</code> row) and the others your tests need.
+Keep the project's bundle id with a new <strong>Bundle Version</strong> (<code>baseline</code>, <code>0.2.0</code>), so the
+previous one stays in the library. <strong>Build Bundle</strong>, and wait for <strong>Build Complete</strong>: <strong>OK</strong>,
+then <strong>Close</strong> (the Library lists the new version once the builder is closed).</li>
+<li>Select the new version in the list, <strong>Import into this project</strong>, and say <strong>Yes</strong> to replace
+the project's bundle. The footer then shows <code>Bundle: baseline@0.2.0</code>.</li>
+<li><em>Project › Project Configuration… › Bundle › Check Bundle Conformance…</em>: every row of your pack
+green.</li>
+<li>In Studio, open the project and write a test with the instrument: the pack's worked test
+(<code>examples\…_demo.md</code> in its rules folder) is a whole one to start from; or a new test with,
+under <code>## Equipment</code>, <code>DEMOLOAD1 : demoload</code> and, under <code>## Steps</code>, <code>Set DEMOLOAD1</code> and a
+space: the list offers the pack's steps. Then <strong>Parse + Generate</strong>.</li>
+<li>In <em>Bench › Configure Equipment…</em>, give the instrument its address, <strong>Apply</strong>, then
+<strong>Test connection</strong> (see <a href="help-equipment.html">Equipment and devices</a>). Run the test.</li>
+</ol>
+<p><strong>To another PC</strong>: a pack of the Local package travels with <em>Packages › Create Package…</em> (tick it
+under <em>Local packages</em>); a LabSCPI copy as a zip of its folder (<code>installed\labscpi-local</code>),
+imported there with <em>Package Sources… › Import archive…</em>. A built bundle travels by
+<strong>⋯ › Export zip…</strong> in the Library, or by your server.</p>
+<h2 id="common-problems">Common problems</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Where</th>
+<th>What it means, what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generic adapter (maker '…' not known)</code>, or failed commands</td>
+<td>Equipment Self-Test</td>
+<td>LabSCPI does not know the model: way A or B</td>
+</tr>
+<tr>
+<td><code>Keep one labscpi_pack to build.</code>, <strong>Build Bundle</strong> greyed</td>
+<td>Build Bundle</td>
+<td>Both <code>labscpi_pack</code> rows are ticked: untick the built-in <em>LabSCPI</em> one</td>
+</tr>
+<tr>
+<td><code>Package id &quot;labscpi&quot; is used by … and …: only … is read.</code></td>
+<td>Package Sources</td>
+<td>The copy's <code>package.json</code> still says <code>&quot;id&quot;: &quot;labscpi&quot;</code>: give it its own id</td>
+</tr>
+<tr>
+<td><code>CLASH</code> lines naming <code>packages\builtin\labscpi</code></td>
+<td><code>pack check</code> on a LabSCPI copy</td>
+<td>The copy's <code>package.json</code> has no <code>replaces</code> line, or it is misspelled</td>
+</tr>
+<tr>
+<td><code>CLASH</code> lines on a new pack</td>
+<td><code>pack check</code></td>
+<td>Another installed pack claims the same thing, the line says what: the same type or step names (choose another <code>etype</code>), the same pack name (another <code>pack</code>), or an <code>id_pattern</code> reading the other's IDs</td>
+</tr>
+<tr>
+<td><code>SPEC PROBLEM: …</code></td>
+<td><code>pack scaffold</code></td>
+<td>The spec has a wrong, missing or unknown key, named in the line: fix it and run again. <code>no pack at … to update</code>: the pack is not in the Local package, add <code>--target</code></td>
+</tr>
+<tr>
+<td><code>DRIVER: the driver had no pyproject.toml …</code></td>
+<td><code>pack scaffold</code></td>
+<td>Write the driver's packages in <code>lib\pyproject.toml</code>, then <code>&quot;driver_source&quot;: &quot;lib&quot;</code> (point 6)</td>
+</tr>
+<tr>
+<td><code>TODO &lt;file&gt;:&lt;line&gt;</code></td>
+<td><code>pack check</code></td>
+<td>Write what the line asks in that file</td>
+</tr>
+<tr>
+<td><code>FORMS … has no form</code>, then <code>STOPPED</code></td>
+<td><code>pack check</code></td>
+<td>A step without its line: its <code>forms</code> in the spec, then <code>--update</code></td>
+</tr>
+<tr>
+<td><code>EXAMPLES …</code></td>
+<td><code>pack check</code></td>
+<td>A type has no example row or no mistake row, or a step is in no <code>write</code> line, <code>right</code> line or worked test (point 9)</td>
+</tr>
+<tr>
+<td><code>SHA … is stale</code>, <code>CONTRACT docs.regions</code></td>
+<td><code>pack check</code></td>
+<td>Run <code>pack rule-docs</code> again</td>
+</tr>
+<tr>
+<td><code>PIN &lt;file&gt;:&lt;line&gt;</code></td>
+<td><code>pack check</code></td>
+<td>In a rule doc or worked test: write the pin the line prints in its <code>## Meta</code>. On <code>__init__.py</code>: its <code>__rules_version__</code> must name the rules folder (<code>2.0.1</code>)</td>
+</tr>
+<tr>
+<td><code>CONTRACT driver.wiring: … has no method</code> / <code>… arguments refused</code></td>
+<td><code>pack check</code></td>
+<td>A step calls a method the driver lacks, or with arguments it refuses: fix its <code>method</code> or <code>args</code>, <code>--update</code></td>
+</tr>
+<tr>
+<td><code>CONTRACT devices.&lt;type&gt;.…</code></td>
+<td><code>pack check</code></td>
+<td>A device key is wrong (a <code>$name</code> naming no setting, a call the driver lacks): fix it in the spec, <code>--update</code></td>
+</tr>
+<tr>
+<td><code>PACKAGE   no pyproject.toml in lib/: …</code></td>
+<td><code>pack check</code></td>
+<td>The driver needs its own <code>pyproject.toml</code> in <code>lib\</code> (see <a href="help-instrument_packs.html">Instrument packs</a>)</td>
+</tr>
+<tr>
+<td><code>NOTE …</code></td>
+<td><code>pack check</code></td>
+<td>Not a problem: something it could not check, or a sentence to write</td>
+</tr>
+<tr>
+<td><code>PACK TEST: FAILED</code></td>
+<td><code>pack test</code></td>
+<td>A test of <code>tests\</code> fails: it names the test; fix the pack or the test</td>
+</tr>
+<tr>
+<td><code>The … library is not installed on this PC (… not found)</code></td>
+<td>Bench, Test connection or a run</td>
+<td>A pack around a maker's library: install the maker's software on this PC, or give the DLL's full path in the device's <strong>Library</strong> setting (<em>Configure Equipment…</em>)</td>
+</tr>
+<tr>
+<td><code>No approved instrument checkpoint for …</code></td>
+<td><code>procedo-kit instrument</code></td>
+<td>Run <code>procedo-kit instrument checkpoint</code> first</td>
+</tr>
+<tr>
+<td><code>… is not empty: give a new folder for the driver's environment.</code></td>
+<td><code>procedo-kit instrument env</code></td>
+<td>Give a new folder, or delete the old one</td>
+</tr>
+<tr>
+<td>A step <code>… not supported on this model</code> while a test runs</td>
+<td>Bench</td>
+<td>The adapter says the model has no such operation: expected for what its manual does not offer</td>
+</tr>
+<tr>
+<td><code>Output … could not be switched OFF … add the model and its number of outputs to the driver (channel_count)</code></td>
+<td>End of a test, supply</td>
+<td>The adapter has no <code>channel_count</code>: write the model's number of outputs</td>
+</tr>
+<tr>
+<td>Your change does not show in the project</td>
+<td>Bench, Studio</td>
+<td>The project still runs on its old bundle: build a new version and import it</td>
+</tr>
+<tr>
+<td><code>This project's bundle is older than this app needs…</code></td>
+<td>Opening a project</td>
+<td>Build the bundle again and import it (see <a href="help-packages.html">Packages and bundles</a>)</td>
+</tr>
+<tr>
+<td>A refusal naming a checkpoint, in Bench</td>
+<td>Bench started from OpenCode</td>
+<td>The AI's instrument lock: let the AI ask its checkpoint, or start Bench from its shortcut (see <a href="help-equipment.html">Equipment and devices</a>)</td>
+</tr>
+</tbody>
+</table></div>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

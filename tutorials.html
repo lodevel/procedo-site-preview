@@ -4,16 +4,16 @@
 <title>Video tutorials | Procedo</title>
 <meta name="description" content="Watch video tutorials on writing, running and documenting hardware tests with Procedo.">
 <link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=video-library"><script src="search.js?v=video-library" defer></script></head>
+<link rel="stylesheet" href="style.css?v=tutorial-text"><script defer src="tutorials-index.js"></script><script src="search.js?v=tutorial-text" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap inner tutorial-library">
   <h1>Video tutorials</h1>
   <div class="search"><label for="q">Find a tutorial</label>
-    <input type="search" id="q" placeholder="Search by title" autocomplete="off"></div>
+    <input type="search" id="q" placeholder="Try “bench session” or “Configure Equipment”" autocomplete="off"></div>
     <p id="count" role="status" hidden></p><div id="matches" hidden></div>
   <div class="filters" role="group" aria-label="Tutorial topics"><button type="button" aria-pressed="true" data-category="All">All</button><button type="button" aria-pressed="false" data-category="First steps">First steps</button><button type="button" aria-pressed="false" data-category="Running tests">Running tests</button><button type="button" aria-pressed="false" data-category="Authoring">Authoring</button><button type="button" aria-pressed="false" data-category="Projects">Projects</button><button type="button" aria-pressed="false" data-category="Integrations">Integrations</button><button type="button" aria-pressed="false" data-category="Sandbox">Sandbox</button></div>
-  <ul class="tutorial-grid"><li data-group="First steps">
+  <ul class="tutorial-grid"><li data-group="First steps" data-tutorial="1">
   <a class="tutorial-card" href="lesson-01.html">
     <span class="tutorial-cover">
       <img src="videos/01_create_a_project.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -22,7 +22,7 @@
     </span>
     <h2>Create a project</h2>
   </a>
-</li><li data-group="First steps">
+</li><li data-group="First steps" data-tutorial="2">
   <a class="tutorial-card" href="lesson-02.html">
     <span class="tutorial-cover">
       <img src="videos/02_write_your_first_test.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -31,7 +31,7 @@
     </span>
     <h2>Write your first test</h2>
   </a>
-</li><li data-group="First steps">
+</li><li data-group="First steps" data-tutorial="3">
   <a class="tutorial-card" href="lesson-03.html">
     <span class="tutorial-cover">
       <img src="videos/03_set_up_your_instruments.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -40,7 +40,7 @@
     </span>
     <h2>Set up your instruments</h2>
   </a>
-</li><li data-group="First steps">
+</li><li data-group="First steps" data-tutorial="4">
   <a class="tutorial-card" href="lesson-04.html">
     <span class="tutorial-cover">
       <img src="videos/04_run_your_tests.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -49,7 +49,7 @@
     </span>
     <h2>Run your tests</h2>
   </a>
-</li><li data-group="First steps">
+</li><li data-group="First steps" data-tutorial="5">
   <a class="tutorial-card" href="lesson-05.html">
     <span class="tutorial-cover">
       <img src="videos/05_check_your_results.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -58,7 +58,7 @@
     </span>
     <h2>Check your results</h2>
   </a>
-</li><li data-group="First steps">
+</li><li data-group="First steps" data-tutorial="6">
   <a class="tutorial-card" href="lesson-06.html">
     <span class="tutorial-cover">
       <img src="videos/06_generate_a_report.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -67,7 +67,7 @@
     </span>
     <h2>Generate a report</h2>
   </a>
-</li><li data-group="First steps">
+</li><li data-group="First steps" data-tutorial="7">
   <a class="tutorial-card" href="lesson-07.html">
     <span class="tutorial-cover">
       <img src="videos/07_export_your_procedures.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -76,7 +76,7 @@
     </span>
     <h2>Export procedures for review</h2>
   </a>
-</li><li data-group="Running tests">
+</li><li data-group="Running tests" data-tutorial="8">
   <a class="tutorial-card" href="lesson-08.html">
     <span class="tutorial-cover">
       <img src="videos/08_debug_a_test_step_by_step.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -85,7 +85,7 @@
     </span>
     <h2>Debug a test step by step</h2>
   </a>
-</li><li data-group="Running tests">
+</li><li data-group="Running tests" data-tutorial="9">
   <a class="tutorial-card" href="lesson-09.html">
     <span class="tutorial-cover">
       <img src="videos/09_check_an_instrument_and_talk_to_it.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -94,7 +94,7 @@
     </span>
     <h2>Check an instrument connection</h2>
   </a>
-</li><li data-group="Running tests">
+</li><li data-group="Running tests" data-tutorial="10">
   <a class="tutorial-card" href="lesson-10.html">
     <span class="tutorial-cover">
       <img src="videos/10_bench_sessions.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -103,7 +103,7 @@
     </span>
     <h2>Keep a bench session open</h2>
   </a>
-</li><li data-group="Authoring">
+</li><li data-group="Authoring" data-tutorial="11">
   <a class="tutorial-card" href="lesson-11.html">
     <span class="tutorial-cover">
       <img src="videos/11_the_assistant_writes_a_test.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -112,7 +112,7 @@
     </span>
     <h2>Write a test with the assistant</h2>
   </a>
-</li><li data-group="Authoring">
+</li><li data-group="Authoring" data-tutorial="12">
   <a class="tutorial-card" href="lesson-12.html">
     <span class="tutorial-cover">
       <img src="videos/12_advanced_test_writing.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -121,7 +121,7 @@
     </span>
     <h2>Write more advanced tests</h2>
   </a>
-</li><li data-group="Authoring">
+</li><li data-group="Authoring" data-tutorial="13">
   <a class="tutorial-card" href="lesson-13.html">
     <span class="tutorial-cover">
       <img src="videos/13_openhtf.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -130,7 +130,7 @@
     </span>
     <h2>Work with OpenHTF</h2>
   </a>
-</li><li data-group="Authoring">
+</li><li data-group="Authoring" data-tutorial="14">
   <a class="tutorial-card" href="lesson-14.html">
     <span class="tutorial-cover">
       <img src="videos/14_functions_and_phases.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -139,7 +139,7 @@
     </span>
     <h2>Reuse functions and phases</h2>
   </a>
-</li><li data-group="Authoring">
+</li><li data-group="Authoring" data-tutorial="15">
   <a class="tutorial-card" href="lesson-15.html">
     <span class="tutorial-cover">
       <img src="videos/15_wizards_and_skills.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -148,7 +148,7 @@
     </span>
     <h2>Use wizards and skills</h2>
   </a>
-</li><li data-group="Authoring">
+</li><li data-group="Authoring" data-tutorial="16">
   <a class="tutorial-card" href="lesson-16.html">
     <span class="tutorial-cover">
       <img src="videos/16_release_a_test_version.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -157,7 +157,7 @@
     </span>
     <h2>Release a test version</h2>
   </a>
-</li><li data-group="Projects">
+</li><li data-group="Projects" data-tutorial="17">
   <a class="tutorial-card" href="lesson-17.html">
     <span class="tutorial-cover">
       <img src="videos/17_project_configuration.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -166,7 +166,7 @@
     </span>
     <h2>Configure a project</h2>
   </a>
-</li><li data-group="Projects">
+</li><li data-group="Projects" data-tutorial="18">
   <a class="tutorial-card" href="lesson-18.html">
     <span class="tutorial-cover">
       <img src="videos/18_project_templates.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -175,7 +175,7 @@
     </span>
     <h2>Reuse project settings</h2>
   </a>
-</li><li data-group="Projects">
+</li><li data-group="Projects" data-tutorial="19">
   <a class="tutorial-card" href="lesson-19.html">
     <span class="tutorial-cover">
       <img src="videos/19_move_or_copy_a_project.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -184,7 +184,7 @@
     </span>
     <h2>Move or copy a project</h2>
   </a>
-</li><li data-group="Projects">
+</li><li data-group="Projects" data-tutorial="20">
   <a class="tutorial-card" href="lesson-20.html">
     <span class="tutorial-cover">
       <img src="videos/20_where_results_are_stored.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -193,7 +193,7 @@
     </span>
     <h2>Choose where results are stored</h2>
   </a>
-</li><li data-group="Integrations">
+</li><li data-group="Integrations" data-tutorial="21">
   <a class="tutorial-card" href="lesson-21.html">
     <span class="tutorial-cover">
       <img src="videos/21_add_an_instrument.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -202,7 +202,7 @@
     </span>
     <h2>Add an instrument with the AI Kit</h2>
   </a>
-</li><li data-group="Integrations">
+</li><li data-group="Integrations" data-tutorial="22">
   <a class="tutorial-card" href="lesson-22.html">
     <span class="tutorial-cover">
       <img src="videos/22_add_an_instrument_case_by_case.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -211,7 +211,7 @@
     </span>
     <h2>Choose an integration method</h2>
   </a>
-</li><li data-group="Integrations">
+</li><li data-group="Integrations" data-tutorial="23">
   <a class="tutorial-card" href="lesson-23.html">
     <span class="tutorial-cover">
       <img src="videos/23_add_a_package_you_received.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -220,7 +220,7 @@
     </span>
     <h2>Install a package from a colleague</h2>
   </a>
-</li><li data-group="Integrations">
+</li><li data-group="Integrations" data-tutorial="24">
   <a class="tutorial-card" href="lesson-24.html">
     <span class="tutorial-cover">
       <img src="videos/24_your_own_report_or_export_template.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -229,7 +229,7 @@
     </span>
     <h2>Use your own document templates</h2>
   </a>
-</li><li data-group="Integrations">
+</li><li data-group="Integrations" data-tutorial="25">
   <a class="tutorial-card" href="lesson-25.html">
     <span class="tutorial-cover">
       <img src="videos/25_your_own_server.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -238,7 +238,7 @@
     </span>
     <h2>Connect to a project server</h2>
   </a>
-</li><li data-group="Integrations">
+</li><li data-group="Integrations" data-tutorial="26">
   <a class="tutorial-card" href="lesson-26.html">
     <span class="tutorial-cover">
       <img src="videos/26_write_an_instrument_pack_by_hand.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -247,7 +247,7 @@
     </span>
     <h2>Build an instrument pack by hand</h2>
   </a>
-</li><li data-group="Sandbox">
+</li><li data-group="Sandbox" data-tutorial="27">
   <a class="tutorial-card" href="lesson-27.html">
     <span class="tutorial-cover">
       <img src="videos/27_try_steps_in_the_sandbox.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
@@ -255,6 +255,15 @@
       <span class="tutorial-duration">3:26</span>
     </span>
     <h2>Try steps in the Sandbox</h2>
+  </a>
+</li><li data-group="Integrations" data-tutorial="28">
+  <a class="tutorial-card" href="lesson-28.html">
+    <span class="tutorial-cover">
+      <img src="videos/28_export_a_report_and_your_own_report_tool.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
+      <span class="tutorial-play"><span class="play-icon" aria-hidden="true"></span></span>
+      <span class="tutorial-duration">3:26</span>
+    </span>
+    <h2>Export a report, and your own report tool</h2>
   </a>
 </li></ul>
 </div></main>

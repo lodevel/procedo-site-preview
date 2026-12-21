@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#configuration-templates">Configuration templates</a><a href="#the-configuration-templates-window">The Configuration templates window</a><a href="#export-and-import">Export and import</a><a href="#applying-a-template-to-a-project">Applying a template to a project</a><a href="#the-default-template">The default template</a><a href="#per-project-template-defaults">Per-project template defaults</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#configuration-templates">Configuration templates</a><a href="#the-configuration-templates-window">The Configuration templates window</a><a href="#export-and-import">Export and import</a><a href="#applying-a-template-to-a-project">Applying a template to a project</a><a href="#what-a-template-gives-a-project">What a template gives a project</a><a href="#the-default-template">The default template</a><a href="#per-project-template-defaults">Per-project template defaults</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Advanced configuration</h1><p>This page covers configuration templates: the window that manages them, sharing
 them, the default template, and how a project is filled in from one. For what a
 configuration holds, see the <a href="help-config_structure.html">Configuration system</a> topic.</p>
@@ -18,11 +18,14 @@ configuration. Templates come from packages: your own are in Local
 (<code>packages/local/configs/&lt;name&gt;/</code>), others come with builtin, imported or git
 packages (see the <a href="help-packages.html">Packages and bundles</a> topic). Each is a folder:</p>
 <pre><code>&lt;name&gt;/
-  config.json    ← manifest + profiles + patterns + workflows + bundle ref
-  project_rules/ ← rule documents for Procedo Studio (optional)
+  config.json             ← manifest + profiles + patterns + workflows + bundle ref
+  section_ownership.json  ← what Studio's AI may rewrite (optional)
+  project_rules/          ← rule documents for Procedo Studio (optional)
   templates/
-    reports/     ← HTML report templates (folder + schema.json)
-    exports/     ← export templates (folder + schema.json)
+    reports/              ← HTML report templates (folder + schema.json)
+    exports/              ← export templates (folder + schema.json)
+    wording/              ← wording sets (optional)
+    report_tools/         ← report tools (folder + schema.json + its program, optional)
 </code></pre>
 <h2 id="the-configuration-templates-window">The Configuration templates window</h2>
 <p><em>Project › Configuration Templates…</em> opens it. On the left:</p>
@@ -62,14 +65,24 @@ copy in Local, asking for another name when Local already has that one. <em>Copy
 does the same under a name you choose; on <em>App base</em> it starts a new Local
 template from the base's profiles, patterns and templates.</p>
 <h2 id="export-and-import">Export and import</h2>
-<p><strong>⋯ › Export zip…</strong> saves the template's folder as a <code>.zip</code>. When the template
-names a bundle that is in your bundle library, the bundle goes into the zip
-too, so the other PC gets everything it needs; when the bundle is not in your
-library, it is left out and the other PC must already have it.</p>
-<p><strong>Import zip…</strong> reads a zip that holds a <code>config.json</code> and adds the template
-to Local under the name in its manifest.
-A bundle inside the zip is installed into your bundle library first. A template
-with the same name already in Local is not replaced: the import fails.</p>
+<p><strong>⋯ › Export zip…</strong> saves the template's folder as a <code>.zip</code>, its <code>config.json</code> at the
+zip's top. When the template names a bundle that is in your bundle library, the bundle
+goes into the zip too, under <code>__bundle__/&lt;id&gt;/&lt;version&gt;/</code>, so the other PC gets
+everything it needs; when the bundle is not in your library, it is left out and the
+other PC must already have it.</p>
+<p><strong>Import zip…</strong> reads a zip that holds a <code>config.json</code> at its top and adds the template
+to Local under the name in its manifest (<code>manifest.name</code>: a safe folder name, not
+starting with <code>.</code>). A bundle inside the zip (<code>__bundle__/</code>) is installed into your
+bundle library first. When Local already has a template of that name, the app asks
+before replacing it with the zip's: nothing of the old one is kept, and when it is the one
+open with unsaved changes, you choose first to save or discard them. A zip that cannot be imported says why (no
+<code>config.json</code> at its top, no name in its manifest, a damaged zip, a bundle that does not
+install…).
+The same zip also imports through <em>Packages › Library… › Package Sources… › Import
+archive…</em>, its bundle going to the bundle library and the template named as here.</p>
+<p>When Local is switched off in the Packages window, its templates are not listed, new
+ones included (New, Copy and Import still put them in Local): a line under the list says
+so.</p>
 <p>To carry a template together with skills, wizards, tools or capabilities, use
 <em>Packages › Create Package…</em> instead.</p>
 <h2 id="applying-a-template-to-a-project">Applying a template to a project</h2>
@@ -90,6 +103,102 @@ applied and nothing is staged (<em>Bundle Not Available</em>): install it with
 server), then apply again. This keeps a project from getting a configuration its
 bundle cannot read. On <strong>Apply</strong>, the bundle is imported into the project and
 this PC's Python environment for it is made sure of.</p>
+<h2 id="what-a-template-gives-a-project">What a template gives a project</h2>
+<p>A template's <code>config.json</code> has the same layout as a project's, but not every section goes
+from one to the other. <strong>New Project</strong> (with a template picked) and <em>Project › Project
+Configuration… › Apply a configuration template…</em> give a project the template's parts; <em>Save
+the open project as a template…</em> goes the other way. The keys of each section: <em>Section
+reference</em> in the <a href="help-config_structure.html">Configuration system</a> topic.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>New Project</th>
+<th><em>Apply a configuration template…</em></th>
+<th><em>Save the open project as a template…</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>profiles</code>, <code>patterns</code>, <code>workflows</code>, <code>image_generator</code>, <code>net_explorer</code></td>
+<td>Copied.</td>
+<td>Copied. A section the template does not have is removed from the project: the bundle's (or the built-in) defaults apply again (<code>profiles</code> and <code>patterns</code> are filled in from the default template at the next open, as below).</td>
+<td>Copied when the project has them.</td>
+</tr>
+<tr>
+<td><code>origin</code>: <code>default_report_package</code>, <code>default_report_package_source</code>, <code>default_export_package</code>, <code>default_export_package_source</code>, <code>default_wording_package</code></td>
+<td>Copied.</td>
+<td>Copied; one the template does not name is removed from the project.</td>
+<td>Copied.</td>
+</tr>
+<tr>
+<td><code>origin</code>: <code>config_name</code></td>
+<td>The <em>Configuration name</em> typed in New Project (else the project's name).</td>
+<td>The template's name.</td>
+<td>Not copied.</td>
+</tr>
+<tr>
+<td><code>evidence_store</code></td>
+<td>The place chosen in the <em>Where results are kept</em> step, which starts on the template's place when it has one (without <code>project_id</code> and <code>files</code>). A <code>postgres</code> entry's <code>files</code> (the place for the runs' files) starts the <strong>Files</strong> box unticked on that place; <em>Create project</em> records the place chosen there in the database, never in <code>config.json</code>.</td>
+<td>The template's entry, without <code>project_id</code> and <code>files</code>, only while the project keeps its results in its own folder and none are there yet; otherwise the project keeps its own. A template without one leaves the project's. When the template's entry is a <code>postgres</code> entry with <code>files</code> and names the same database as the entry staged on the <em>Evidence</em> page, its <strong>Files</strong> rows show that place, unticked: <strong>Apply</strong> records it in the database as where the project's runs' files go from then on (<code>config.json</code> still holds no <code>files</code>).</td>
+<td>Copied without <code>project_id</code>, <code>files</code> and any key its backend does not take, unless it keeps the results in the project's own folder (here, on its share or on its server): that folder is this project's alone, and a project made from the template gets its own.</td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td><code>attachments</code> is set to <code>separate</code> when the project's results go to the evidence database; otherwise none is written.</td>
+<td>Not copied: the project keeps its own.</td>
+<td>Not copied.</td>
+</tr>
+<tr>
+<td><code>bundle</code></td>
+<td>Not written into the project: the bundle picked in the <em>Bundle</em> list is imported.</td>
+<td>Not written into the project: the template's bundle is imported into it.</td>
+<td>Not copied: set one on the new template's <em>Bundle</em> page.</td>
+</tr>
+<tr>
+<td><code>manifest</code></td>
+<td>Not copied.</td>
+<td>Not copied.</td>
+<td>A new one: the template's name, <em>Imported from project …</em>, no author, version <code>1.0.0</code>.</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>The part numbers typed in the <em>Board</em> step, if any.</td>
+<td>Not copied: the project keeps its own.</td>
+<td>Not copied.</td>
+</tr>
+<tr>
+<td><code>project_id</code>, <code>runs</code>, <code>run_fields</code>, <code>board_view</code>, <code>odb_archive</code>, <code>validator_loop</code>, <code>validation</code></td>
+<td>Not copied. One written in a template by hand reaches no project.</td>
+<td>Not copied: the project keeps its own.</td>
+<td>Not copied.</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>Copied.</td>
+<td>Replaces the project's <code>config/templates/</code>; a template without the folder leaves the project's.</td>
+<td>Copied.</td>
+</tr>
+<tr>
+<td><code>project_rules/</code></td>
+<td>Copied when the template has at least one rule document.</td>
+<td>Replaces the project's <code>config/project_rules/</code> only when the template has at least one rule document.</td>
+<td>Copied.</td>
+</tr>
+<tr>
+<td><code>section_ownership.json</code></td>
+<td>Copied when the template has one.</td>
+<td>Copied into the project's <code>config/</code> when the template has one; otherwise the project keeps its own.</td>
+<td>Copied when the project has one.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Opening a project</strong> fills in only what is missing: <code>profiles</code> and <code>patterns</code> from the
+default template (see below), <code>project_id</code>, and an <code>evidence_store</code> entry for the
+<code>evidence</code> folder in the project. One more change: when the project folder was moved or
+renamed outside Bench with its <code>evidence</code> folder in it (the entry's old folder is gone and the
+<code>evidence</code> folder here holds this project's results), the entry is pointed at the <code>evidence</code>
+folder where it is now.</p>
 <h2 id="the-default-template">The default template</h2>
 <p><strong>⋯ › Set as default</strong> makes a template the default. It is stored in the app's
 settings, for every project on this PC:</p>
@@ -103,10 +212,14 @@ found. Nothing that exists is ever overwritten. Report and export templates
 are not copied this way: the app's builtin ones serve every project directly.</li>
 </ul>
 <h2 id="per-project-template-defaults">Per-project template defaults</h2>
-<p>On <em>Project › Project Configuration… › Reports and exports</em>, select a report or
-export template and press <strong>Set as default</strong>, then <strong>Apply</strong>. The default is stored in the
+<p>On <em>Project › Project Configuration… › Reports and exports</em>, select an HTML report template
+and press <strong>Set as presentation</strong> (the Report card), or an export template and press <strong>Set as
+default</strong> (the Exports card), then <strong>Apply</strong>. The default is stored in the
 project's <code>config/config.json</code> under <code>origin</code> (<code>default_report_package</code> /
-<code>default_export_package</code>). It is used when generating reports or exporting
+<code>default_export_package</code>), with where the template comes from beside it
+(<code>default_report_package_source</code> / <code>default_export_package_source</code>: the project's own
+or the package it is in, never a folder, so the project moved or copied keeps it). It is
+used when generating reports or exporting
 procedures, unless you pick another one there. The template in effect is shown
 in <strong>bold</strong> with a ★: the project's default, else the one used without it (the
 builtin HTML report for reports, the builtin Word report for exports; see <em>Default

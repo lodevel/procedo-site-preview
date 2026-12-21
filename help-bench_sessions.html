@@ -40,6 +40,9 @@ it again at once with the same checked instruments (re-reading the tests,
 so a regenerated test is picked up). It is available only while a session
 is live.</li>
 </ul>
+<p>A test that is not in sync runs no more during a session than outside one: the tests
+run in the session leave it out, and the terminal says <em>&quot;not started: not in sync: …&quot;</em>
+(see <em>A test not in sync</em> in the <em>Test Execution</em> topic).</p>
 <p>Every way a session ends — End Session, Restart, closing the project,
 quitting, a failed start, a failure during a run — shows one <strong>Manual SAFE
 STATE</strong> dialog listing the manual equipment Bench cannot switch off: put it
@@ -132,7 +135,10 @@ starting</em>); a conflict on an unchecked row is a warning that never blocks
 Start. It is also disabled when the bench plan could not be read (the
 engine could not start, or answered an error): the line beside the buttons
 says why, and a session is never started without the plan. Tick or untick
-a Hold box to read it again, or close the screen and open it again.</p>
+a Hold box to read it again, or close the screen and open it again.
+A test whose <code>test.py</code> could not be read is left out of the table, and that
+line names it (<em>Not offered: the test.py of … could not be read.</em>), beside what else it
+says (the plan error); it goes when the screen reads the tests again and they read.</p>
 <p>Ticking or unticking a <strong>Hold</strong> box turns <strong>Start session</strong> off at once and
 reads the plan again (usually too quickly for the wait to show), then the
 table is drawn again from it and Start comes back.</p>

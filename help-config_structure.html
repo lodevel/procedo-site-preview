@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#a-templates-folder">A template&#x27;s folder</a><a href="#configjson">config.json</a><a href="#project-configuration">Project Configuration</a><a href="#templates">templates/</a><a href="#configuration-priority">Configuration priority</a><a href="#what-each-pc-keeps-for-itself">What each PC keeps for itself</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#a-templates-folder">A template&#x27;s folder</a><a href="#configjson">config.json</a><a href="#section_ownershipjson">section_ownership.json</a><a href="#project-configuration">Project Configuration</a><a href="#templates">templates/</a><a href="#configuration-priority">Configuration priority</a><a href="#evidence-storage-and-servers-key-by-key">Evidence storage and servers, key by key</a><a href="#what-each-pc-keeps-for-itself">What each PC keeps for itself</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Configuration system</h1><p>A project's configuration is its <code>config/</code> folder: <code>config.json</code>, the rule
 documents in <code>project_rules/</code> that Procedo Studio's assistant reads, and the
 project's own report and export templates in <code>templates/</code>. You edit it in
@@ -52,7 +52,7 @@ like this:</p>
 <pre><code class="language-json">{
     &quot;manifest&quot;: {
         &quot;name&quot;: &quot;My Config&quot;,
-        &quot;description&quot;: &quot;Configuration for XYZ customer&quot;,
+        &quot;description&quot;: &quot;Configuration for the Demo Board bench&quot;,
         &quot;author&quot;: &quot;Your Name&quot;,
         &quot;version&quot;: &quot;1.0.0&quot;
     },
@@ -74,8 +74,8 @@ like this:</p>
     },
     &quot;patterns&quot;: {
         &quot;baud&quot;: {
-            &quot;regex&quot;: &quot;...&quot;,
-            &quot;description&quot;: &quot;Detects serial baud rate assignment variables.&quot;,
+            &quot;regex&quot;: &quot;^([A-Z][A-Z0-9_]*_BAUD)\\s*=\\s*(\\d+)&quot;,
+            &quot;description&quot;: &quot;Serial baud rate assignment (e.g. UART1_BAUD = 115200).&quot;,
             &quot;flags&quot;: [&quot;MULTILINE&quot;]
         }
     },
@@ -88,104 +88,574 @@ like this:</p>
             &quot;tasks&quot;: [
                 {
                     &quot;id&quot;: &quot;review_text_procedure&quot;,
-                    &quot;name&quot;: &quot;Review Text Procedure&quot;,
-                    &quot;button_label&quot;: &quot;Review Text&quot;,
-                    &quot;enabled&quot;: true,
-                    &quot;max_validator_attempts&quot;: null,
+                    &quot;button_label&quot;: &quot;Review&quot;,
+                    &quot;max_validator_attempts&quot;: 5,
                     &quot;selected_rules&quot;: &quot;all&quot;
                 }
             ],
-            &quot;chat_config&quot;: {&quot;enabled&quot;: true, &quot;system_prompt&quot;: null}
+            &quot;chat_config&quot;: {&quot;enabled&quot;: true}
         }
     }
 }
 </code></pre>
+<p>The task above changes three fields of the bundle's <em>Review Text</em> task and keeps its other
+fields, its prompt included (see <a href="#workflows-section">Workflows section</a>).</p>
 <h3 id="section-reference">Section reference</h3>
+<p>Every section <code>config.json</code> can hold. <strong>In</strong> says whose file holds it: a project's
+(<code>&lt;project&gt;/config/config.json</code>), a template's (<code>configs/&lt;name&gt;/config.json</code>) or the
+app's own base, <code>app_config/config.json</code> in the app's folder (<em>App base</em> in the
+Configuration templates window): its <code>profiles</code> and <code>patterns</code> are the lowest layer, under
+the bundle's, for every project (as shipped, <code>{&quot;profiles&quot;: {&quot;equipment&quot;: []}}</code>).
+What a template gives a project is in <em>What a template gives a project</em> in the
+<a href="help-config_advanced.html">Advanced configuration</a> topic. A section left out reads as the defaults given below;
+a section or a key the app does not know is kept as it is and ignored.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Section</th>
-<th>Purpose</th>
+<th>In</th>
+<th>Edited on</th>
+<th>What it holds</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>manifest</code></td>
-<td>A template's name, description, author and version (<em>Info</em> page).</td>
-</tr>
-<tr>
-<td><code>info</code></td>
-<td>In a project: its part numbers, version, author and description, set on the <em>Info</em> page: <code>{&quot;part_numbers&quot;: [&quot;AX-2210&quot;], &quot;version&quot;: &quot;1.0&quot;, &quot;author&quot;: &quot;&quot;, &quot;description&quot;: &quot;&quot;}</code>. Bench's header proposes the part numbers before a run, the first one selected.</td>
-</tr>
-<tr>
-<td><code>profiles</code></td>
-<td>Equipment-profile <strong>overrides</strong> (<code>equipment</code> list). The bundle ships the working profiles; an entry here replaces the bundle's profile with the same <code>(equipment_type, subtype)</code>.</td>
-</tr>
-<tr>
-<td><code>patterns</code></td>
-<td>Regex-pattern <strong>overrides</strong> for finding equipment variables in a test. An entry here replaces the bundle's pattern of the same name.</td>
+<td>template</td>
+<td>the template's <em>Info</em> page</td>
+<td>The template's name, description, author and version: see <a href="#manifest-fields">Manifest fields</a>.</td>
 </tr>
 <tr>
 <td><code>bundle</code></td>
-<td>In a template only: the bundle <code>{id, version}</code> the template goes with (see above). Set with <em>Change…</em> on the template's <em>Bundle</em> page.</td>
+<td>template</td>
+<td>the template's <em>Bundle</em> page (<em>Change…</em>)</td>
+<td>The bundle the template goes with, <code>{&quot;id&quot;: &quot;baseline&quot;, &quot;version&quot;: &quot;1.0.0&quot;}</code>, both texts (see above). Any other shape names no bundle.</td>
 </tr>
 <tr>
-<td><code>workflows</code></td>
-<td>Procedo Studio's assistant tasks and chat, per editor tab, over the bundle's defaults. Edited on the <em>AI assistant</em> page.</td>
+<td><code>info</code></td>
+<td>project</td>
+<td><em>Info</em></td>
+<td>The project's part numbers, version, author and description: see <a href="#info">info</a>.</td>
 </tr>
 <tr>
-<td><code>runs</code></td>
-<td>What Run runs, and what a run does when a limit fails and when a test fails, set on the <em>Runs</em> page: <code>{&quot;what_runs&quot;: &quot;files&quot;, &quot;stop_at_first_fail&quot;: false, &quot;switch_off_on_stop&quot;: true, &quot;skip_on_fail&quot;: &quot;none&quot;}</code>. <code>skip_on_fail</code> says what a test that fails skips: <code>none</code> (the run goes on with the next test), <code>group</code> (the rest of its group, sub-groups included; a test in no group: the rest of the run) or <code>all</code> (every test left). <code>what_runs</code> is <code>files</code> (the test's files: a draft, or the release they equal) or <code>latest_release</code> (each test's latest release; a test never released runs its draft; a draft runs otherwise only when picked in <em>Run version…</em>). A missing key reads the value shown.</td>
-</tr>
-<tr>
-<td><code>image_generator</code>, <code>net_explorer</code></td>
-<td>Board image and net-name settings of the <em>Imaging</em> page. Absent: the app-wide settings apply.</td>
-</tr>
-<tr>
-<td><code>evidence_store</code></td>
-<td>Where the project's results are kept (<em>Evidence</em> page; see the <a href="help-reports.html">Reports and evidence</a> topic): <code>{&quot;backend&quot;: ..., &quot;params&quot;: {...}}</code>. <code>backend</code> is <code>filesystem</code> (<code>root</code>), <code>ftps</code> or <code>sftp</code> (the server's address and <code>base_path</code>), <code>http</code> (<code>base_url</code>), or <code>postgres</code>, the evidence database: <code>host</code>, <code>port</code> (5432), <code>dbname</code>, <code>ca_bundle</code> (empty: Windows' own authorities) and <code>insecure</code> (<code>off</code>, or <code>on</code> for plain TCP). In a template only, a <code>postgres</code> entry may also name where the runs' files go: <code>&quot;files&quot;: {&quot;backend&quot;: &quot;sftp&quot;, &quot;params&quot;: {&quot;host&quot;: &quot;sftp.example.com&quot;, &quot;base_path&quot;: &quot;/power-supply/files&quot;}}</code> (<code>filesystem</code>, <code>ftps</code> or <code>sftp</code>); New Project then starts with its <strong>Files</strong> box unticked on that place. A project's own entry never holds it: the database keeps a project's place. No password, token or key is ever in it: a sign-in stays on the PC.</td>
+<td><code>project_id</code></td>
+<td>project</td>
+<td>never by hand</td>
+<td>The project's id, a text made when the project is created (or first opened, when it has none). It ties the project to its evidence folder and its per-PC folder; a copy made with <em>Move or Copy Project… › Copy as a new project</em> gets a new one.</td>
 </tr>
 <tr>
 <td><code>origin</code></td>
-<td>The default report and export templates and the default wording set (see <em>Default templates</em> below). In a project, also the template it came from.</td>
+<td>project, template</td>
+<td><em>Reports and exports</em> (<em>Set as presentation</em>, <em>Set as default</em>)</td>
+<td>The default report and export templates and wording set, and in a project the template it came from: see <a href="#origin">origin</a>.</td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td>project, template, app base</td>
+<td><em>Bundle</em> (a profile's <em>Edit</em>)</td>
+<td><code>{&quot;equipment&quot;: [ … ]}</code>, the equipment-profile overrides: see <a href="#equipment-profile-fields">Equipment profile fields</a>. The bundle ships the working profiles; an entry here replaces the bundle's profile with the same <code>(equipment_type, subtype)</code>.</td>
+</tr>
+<tr>
+<td><code>patterns</code></td>
+<td>project, template, app base</td>
+<td><em>Bundle</em> (a pattern's <em>Edit</em>)</td>
+<td>The regex-pattern overrides for finding equipment variables in a test, by pattern name: see <a href="#pattern-fields">Pattern fields</a>. An entry here replaces the bundle's pattern of the same name.</td>
+</tr>
+<tr>
+<td><code>workflows</code></td>
+<td>project, template</td>
+<td><em>AI assistant</em></td>
+<td>Procedo Studio's assistant tasks and chat, per editor tab, over the bundle's defaults: see <a href="#workflows-section">Workflows section</a>.</td>
+</tr>
+<tr>
+<td><code>runs</code></td>
+<td>project</td>
+<td><em>Runs</em></td>
+<td>What Run runs, and what a run does when a limit fails and when a test fails: see <a href="#runs">runs</a>.</td>
+</tr>
+<tr>
+<td><code>run_fields</code></td>
+<td>project</td>
+<td><em>Run fields</em></td>
+<td>What is recorded of a board, its runs and its reports besides the part number and the serial: see <a href="#run_fields">run_fields</a>.</td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td>project</td>
+<td><em>Evidence</em> (<em>Pictures and files of a run</em>)</td>
+<td>How a run keeps its pictures and files: see <a href="#results">results</a>.</td>
+</tr>
+<tr>
+<td><code>image_generator</code></td>
+<td>project, template</td>
+<td><em>Imaging</em></td>
+<td>How the board pictures are drawn: see <a href="#image_generator">image_generator</a>.</td>
+</tr>
+<tr>
+<td><code>net_explorer</code></td>
+<td>project, template</td>
+<td><em>Imaging</em> (<em>Hidden net prefixes</em>), Studio's <em>File › Settings…</em></td>
+<td><code>{&quot;hide_prefixes&quot;: [&quot;Net&quot;]}</code>: see <a href="#net_explorer">net_explorer</a>.</td>
+</tr>
+<tr>
+<td><code>board_view</code></td>
+<td>project</td>
+<td>the rotate buttons of the board pictures</td>
+<td>How the board pictures are turned: see <a href="#board_view">board_view</a>.</td>
+</tr>
+<tr>
+<td><code>odb_archive</code></td>
+<td>project</td>
+<td><em>Imaging</em> (<em>ODB++ archive</em>)</td>
+<td>The board's ODB++ archive, a path relative to the project folder or absolute (<em>Browse…</em> writes an absolute one). Left out or <code>&quot;&quot;</code>: the first <code>.tgz</code> in the project folder. What happens when it is not there: <code>*.tgz</code> in the <a href="help-project_structure.html">Project structure</a> topic.</td>
+</tr>
+<tr>
+<td><code>evidence_store</code></td>
+<td>project, template</td>
+<td><em>Evidence</em></td>
+<td>Where the project's results are kept: <code>{&quot;backend&quot;: ..., &quot;params&quot;: {...}}</code>. Every backend and every key, for a project and for a template: <a href="#evidence-storage-and-servers-key-by-key">Evidence storage and servers, key by key</a>.</td>
+</tr>
+<tr>
+<td><code>validator_loop</code></td>
+<td>project</td>
+<td>Studio's <em>File › Settings… › Validator</em>, and the <em>Auto-correct</em> box under Studio's chat</td>
+<td>The deterministic validator of Studio's AI answers: see <a href="#validator_loop">validator_loop</a>.</td>
+</tr>
+<tr>
+<td><code>validation</code></td>
+<td>project</td>
+<td>by hand only</td>
+<td><code>{&quot;name_fidelity&quot;: true}</code>: see <a href="#validation">validation</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each section below lists every key it reads. <strong>Type</strong> is the JSON type: a switch is a JSON
+<code>true</code> or <code>false</code>, never the text <code>&quot;false&quot;</code>.</p>
+<h4 id="info">info</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>part_numbers</code></td>
+<td>list of texts</td>
+<td><code>[]</code></td>
+<td>The boards the project tests, in order. Bench's header proposes them before a run, the first one selected. An empty text, or an entry that is not a text, is skipped.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>text</td>
+<td><code>&quot;&quot;</code></td>
+<td>The project's version, as typed on the <em>Info</em> page.</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>text</td>
+<td><code>&quot;&quot;</code></td>
+<td>The project's author.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>text</td>
+<td><code>&quot;&quot;</code></td>
+<td>The project's description.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A value of another type reads as its default. Example:
+<code>{&quot;part_numbers&quot;: [&quot;AX-2210&quot;], &quot;version&quot;: &quot;1.0&quot;, &quot;author&quot;: &quot;&quot;, &quot;description&quot;: &quot;&quot;}</code>.</p>
+<h4 id="origin">origin</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config_name</code></td>
+<td>text</td>
+<td>set by New Project</td>
+<td>The template the project was made from (with none, the project's name). Shown at the top of <em>Project Configuration</em> (<em>from template …</em>); information only. A template has none.</td>
+</tr>
+<tr>
+<td><code>default_report_package</code></td>
+<td>text: a report template's id</td>
+<td>none</td>
+<td>The project's presentation template: the HTML report template the Generate report preview and the report's own page use (see <em>Default templates</em> below).</td>
+</tr>
+<tr>
+<td><code>default_report_package_source</code></td>
+<td>text: <code>project</code>, or a package's id (<code>procedo</code>: the built-in one)</td>
+<td>none</td>
+<td>Where the default report template comes from: the project's own, or that package's. Set with it by <em>Set as presentation</em>. With none, or when that package no longer has the template (removed, switched off), the first template with the id is used.</td>
+</tr>
+<tr>
+<td><code>default_export_package</code></td>
+<td>text: an export template's id</td>
+<td>none</td>
+<td>The project's default export template.</td>
+</tr>
+<tr>
+<td><code>default_export_package_source</code></td>
+<td>text: <code>project</code>, or a package's id (<code>procedo</code>: the built-in one)</td>
+<td>none</td>
+<td>Where the default export template comes from, as <code>default_report_package_source</code>.</td>
+</tr>
+<tr>
+<td><code>default_wording_package</code></td>
+<td>text: a wording set's id</td>
+<td>none</td>
+<td>The project's wording set (see <a href="help-wording.html">Sentences in exports</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>A default left out, or <code>&quot;&quot;</code>, is not set: the next choice of <em>Default templates</em> applies.</p>
+<h4 id="runs">runs</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what_runs</code></td>
+<td>text</td>
+<td><code>files</code> (default) or <code>latest_release</code></td>
+<td>What Run runs: the test's files (a draft, or the release they equal), or each test's latest release (a test never released runs its draft; a draft runs otherwise only when picked in <em>Run version…</em>).</td>
+</tr>
+<tr>
+<td><code>stop_at_first_fail</code></td>
+<td>switch</td>
+<td><code>false</code></td>
+<td>Stop a test at its first failed limit.</td>
+</tr>
+<tr>
+<td><code>switch_off_on_stop</code></td>
+<td>switch</td>
+<td><code>true</code></td>
+<td>Switch the outputs off when a test stops.</td>
+</tr>
+<tr>
+<td><code>skip_on_fail</code></td>
+<td>text</td>
+<td><code>none</code> (default), <code>group</code> or <code>all</code></td>
+<td>What a test that fails skips: nothing, the run goes on with the next test (<code>none</code>); the rest of its group, sub-groups included, or for a test in no group the rest of the run (<code>group</code>); every test left (<code>all</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>A key left out, or a value not listed, reads as the default. A switch reads any JSON value as
+true or false the way Python does: <code>&quot;false&quot;</code> (a text) and <code>1</code> are true, <code>0</code>, <code>&quot;&quot;</code> and <code>null</code> are
+false; write <code>true</code> or <code>false</code>.</p>
+<h4 id="run_fields">run_fields</h4>
+<p><code>{&quot;fields&quot;: [ … ]}</code>, one object per field, in the order the app shows them:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>text</td>
+<td>required, not empty</td>
+<td>The field's name. <code>Revision</code>, <code>Lot</code>, <code>Firmware version</code> and <code>Work order</code> are the fixed fields; any other name is a field the project adds. Two entries with the same name: the first counts.</td>
+</tr>
+<tr>
+<td><code>asked</code></td>
+<td>switch</td>
+<td><code>true</code></td>
+<td>Whether the field is asked at all. A field not asked is asked nowhere, nothing records it, and it is never required.</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>switch</td>
+<td><code>false</code></td>
+<td>Whether a run (or a report, for a field entered there) waits for it. Only <code>true</code> makes it required.</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>text</td>
+<td><code>run</code> (default), <code>board</code> or <code>report</code></td>
+<td>When it is entered: at each run (Bench's header, recorded with the run), once per board (Bench's header, kept with the board) or in the report (<em>Generate Report</em>, kept with the report). The fixed fields have their own, whatever is written: <code>Revision</code> and <code>Firmware version</code> at each run, <code>Lot</code> per board, <code>Work order</code> in the report.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Left out or listed.</strong> With no <code>run_fields</code> section (or no <code>fields</code> list), only Revision is
+asked, and it is required. With a <code>fields</code> list, a fixed field the list does not name is not
+asked: <code>{&quot;fields&quot;: []}</code> asks nothing. The app always shows the four fixed fields first, then the
+project's own in the list's order.</p>
+<h4 id="results">results</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attachments</code></td>
+<td>text</td>
+<td><code>separate</code> (default) or <code>single</code></td>
+<td>A run keeps its pictures and files as separate files beside its results (<code>separate</code>, fastest to open on a share), or inside its results file (<code>single</code>, OpenHTF's own way). A project kept in the evidence database always keeps them apart. Any other value reads as <code>separate</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="image_generator">image_generator</h4>
+<p>How the board pictures of the project are drawn (the <em>Imaging</em> page). Each key left out takes
+the default below: a project with no <code>image_generator</code> section uses these defaults, never
+another project's or this PC's. The ranges are the <em>Imaging</em> page's; a value written by hand is
+used as it is.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>img_size</code></td>
+<td>whole number</td>
+<td><code>1024</code> (256 to 8192)</td>
+<td>Size of each saved picture, in pixels.</td>
+</tr>
+<tr>
+<td><code>render_size</code></td>
+<td>whole number</td>
+<td><code>4096</code> (1024 to 16384)</td>
+<td>Size the whole board is drawn at before a picture is cut from it, in pixels.</td>
+</tr>
+<tr>
+<td><code>window_mm_zoomed</code></td>
+<td>number</td>
+<td><code>40.0</code> (5 to 500)</td>
+<td>Width of the board the zoomed view shows, in mm.</td>
+</tr>
+<tr>
+<td><code>window_mm_wide</code></td>
+<td>number</td>
+<td><code>200.0</code> (50 to 2000)</td>
+<td>Width of the board the wide view shows, in mm.</td>
+</tr>
+<tr>
+<td><code>cross_arm_mm_zoomed</code></td>
+<td>number</td>
+<td><code>3.0</code> (0.5 to 20)</td>
+<td>Length of the crosshair's arms in the zoomed view, in mm.</td>
+</tr>
+<tr>
+<td><code>cross_thickness_px_zoomed</code></td>
+<td>whole number</td>
+<td><code>6</code> (1 to 20)</td>
+<td>Thickness of the crosshair in the zoomed view, in pixels.</td>
+</tr>
+<tr>
+<td><code>cross_arm_mm_wide</code></td>
+<td>number</td>
+<td><code>6.0</code> (0.5 to 40)</td>
+<td>Length of the crosshair's arms in the wide view, in mm.</td>
+</tr>
+<tr>
+<td><code>cross_thickness_px_wide</code></td>
+<td>whole number</td>
+<td><code>12</code> (1 to 40)</td>
+<td>Thickness of the crosshair in the wide view, in pixels.</td>
+</tr>
+<tr>
+<td><code>parallel_render</code></td>
+<td>switch</td>
+<td><code>false</code></td>
+<td>Draw the board's two faces at the same time (faster, about twice the memory).</td>
+</tr>
+<tr>
+<td><code>parallel_export</code></td>
+<td>switch</td>
+<td><code>true</code></td>
+<td>Cut the parts' pictures on several threads at once.</td>
+</tr>
+<tr>
+<td><code>max_workers</code></td>
+<td>whole number</td>
+<td><code>0</code> (0 to 32)</td>
+<td>How many threads cut pictures at once; <code>0</code>: as many as the PC has cores, at most 4.</td>
+</tr>
+<tr>
+<td><code>batch_size</code></td>
+<td>whole number</td>
+<td><code>50</code> (1 to 500)</td>
+<td>How many parts each thread takes at a time.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="board_view">board_view</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rotation</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>The angle every viewer of the board pictures turns them by, clockwise, in degrees: a multiple of 90, taken modulo 360 (<code>450</code> is <code>90</code>); any other value reads as <code>0</code>. The Word report ignores it.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="net_explorer">net_explorer</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hide_prefixes</code></td>
+<td>list of texts</td>
+<td><code>[&quot;Net&quot;]</code></td>
+<td>Net-name prefixes that Bench's net explorer and Studio's netlist panel hide by default (<code>Net</code> hides the names a CAD tool makes up, such as <code>Net42</code>). <code>[]</code> hides none; a value that is not a list reads as <code>[&quot;Net&quot;]</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="validator_loop">validator_loop</h4>
+<p>Procedo Studio checks the AI's proposed text with the engine and sends it back to the AI with
+the findings, up to a number of times.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>switch</td>
+<td><code>true</code></td>
+<td>The deterministic validator for this project (<em>Enable deterministic validator</em>). Off (JSON <code>false</code>; any other value reads as <code>true</code>): no check and no warning that it is unavailable.</td>
+</tr>
+<tr>
+<td><code>max_attempts</code></td>
+<td>whole number</td>
+<td><code>3</code> (<em>Validator</em> page: 1 to 10)</td>
+<td>How many times an answer may be sent back. A task's own <code>max_validator_attempts</code> wins over it. Read as a whole number of at least 1; a value that is not a number reads as <code>3</code>.</td>
+</tr>
+<tr>
+<td><code>auto_correct</code></td>
+<td>switch</td>
+<td><code>true</code></td>
+<td>The <em>Auto-correct</em> box under Studio's chat: whether a proposal that fails the check goes back to the AI by itself.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="validation">validation</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name_fidelity</code></td>
+<td>switch, or the text <code>&quot;disabled&quot;</code></td>
+<td><code>true</code></td>
+<td>Whether Studio warns when the AI changed a name of the text (for example <code>+HIGH_28V</code> written <code>HIGH_28V</code>). <code>false</code> or <code>&quot;disabled&quot;</code> (any case) turns it off; any other text leaves it on.</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="manifest-fields">Manifest fields</h3>
+<p>A template's <code>manifest</code>. A template is listed in a library (this PC's or a server's) by its
+<code>name</code> and <code>version</code>: one without both, as non-empty texts, cannot be published.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Field</th>
-<th>Required</th>
+<th>Type</th>
+<th>Values and default</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>name</code></td>
-<td>yes</td>
-<td>Display name shown in the UI</td>
+<td>text</td>
+<td>required, not empty</td>
+<td>Display name shown in the UI, and the folder's name in Local. <em>Import zip…</em> refuses a name that is not a safe folder name or starts with <code>.</code>.</td>
 </tr>
 <tr>
 <td><code>description</code></td>
-<td>no</td>
+<td>text</td>
+<td><code>&quot;&quot;</code></td>
 <td>Free-text description</td>
 </tr>
 <tr>
 <td><code>author</code></td>
-<td>no</td>
+<td>text</td>
+<td><code>&quot;&quot;</code></td>
 <td>Author / maintainer</td>
 </tr>
 <tr>
 <td><code>version</code></td>
-<td>no</td>
-<td>Version string</td>
+<td>text</td>
+<td><code>1.0.0</code> (written by <em>New…</em> and <em>Save the open project as a template…</em>)</td>
+<td>Version text; a template without one is no library entry: it cannot be published to a server's library.</td>
+</tr>
+<tr>
+<td><code>content_sha256</code></td>
+<td>text: 64 lower-case hexadecimal digits</td>
+<td>written when published</td>
+<td>The hash of the template's contents, written by the app when it publishes the template to a server's library. Do not write it by hand.</td>
+</tr>
+<tr>
+<td><code>content_bytes</code></td>
+<td>whole number, 0 or more</td>
+<td>written when published</td>
+<td>The size of the template's contents, in bytes, written with <code>content_sha256</code>.</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="workflows-section">Workflows section</h3>
-<p>The <code>workflows</code> block is keyed by Procedo Studio's editor tab (<code>text_only</code>,
-<code>text_json</code>, <code>json_code</code>). Each tab carries up to three keys:</p>
+<p>The <code>workflows</code> block is keyed by Procedo Studio's editor tab: <code>text_only</code> (<strong>Text</strong>),
+<code>text_json</code> (<strong>Text–JSON</strong>), <code>json_code</code> (<strong>JSON–Code</strong>) and <code>traceability</code>
+(<strong>Traceability</strong>, whose chat is off by default). Each tab carries two keys; any other key of
+a tab is kept as written and ignored:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -196,23 +666,186 @@ like this:</p>
 <tbody>
 <tr>
 <td><code>tasks</code></td>
-<td>The assistant tasks of that tab. Each has <code>id</code>, <code>name</code>, <code>button_label</code>, <code>enabled</code>, <code>prompt_template</code> (edited with <em>Edit…</em> in the <em>Prompt</em> column), <code>max_validator_attempts</code> (how many times the validators may send the answer back) and <code>selected_rules</code>. <code>selected_rules</code> is either <code>&quot;all&quot;</code> (every rule document of the bundle plus every document in the project's <code>config/project_rules/</code>) or a list: a bundle rule's exact file name, or <code>project/&lt;name&gt;</code> for a project document. An empty list sends no rules; a name that matches nothing is skipped, so <code>&quot;all&quot;</code> is the safer choice.</td>
+<td>The assistant tasks of that tab, a list (see the table below).</td>
 </tr>
 <tr>
 <td><code>chat_config</code></td>
-<td><code>{enabled, system_prompt}</code> — the tab's chat panel.</td>
+<td>The tab's chat panel: <code>{&quot;enabled&quot;: true, &quot;system_prompt&quot;: &quot;…&quot;}</code> (see the table below).</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Layered defaults.</strong> The bundle's defaults apply first, then the project's
-<code>workflows</code> section, key by key. A project that leaves a tab out gets the
-bundle's whole default; one that sets a single field (for example a task's
-<code>button_label</code>) keeps everything else from the bundle.</p>
+<p>Each task:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>text</td>
+<td>required</td>
+<td>Which task it is. A project entry with a bundle task's <code>id</code> changes that task; a new <code>id</code> adds one.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>text</td>
+<td>from the bundle's task; required for a new one</td>
+<td>The task's name. A task that has no <code>name</code> or no <code>button_label</code> in any layer is not listed.</td>
+</tr>
+<tr>
+<td><code>button_label</code></td>
+<td>text</td>
+<td>from the bundle's task; required for a new one</td>
+<td>The text of its button.</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>switch</td>
+<td><code>true</code></td>
+<td>Whether the task is offered.</td>
+</tr>
+<tr>
+<td><code>prompt_template</code></td>
+<td>text or <code>null</code></td>
+<td><code>null</code> (the bundle's)</td>
+<td>The task's instructions to the AI (<em>Edit…</em> in the <em>Prompt</em> column). A task with no prompt (empty, or none in the bundle either) does not run and has no button.</td>
+</tr>
+<tr>
+<td><code>max_validator_attempts</code></td>
+<td>whole number or <code>null</code></td>
+<td><code>null</code>: the project's <code>validator_loop.max_attempts</code></td>
+<td>How many times the validators may send this task's answer back.</td>
+</tr>
+<tr>
+<td><code>selected_rules</code></td>
+<td><code>&quot;all&quot;</code>, a list of texts, or <code>null</code></td>
+<td><code>null</code> (every rule)</td>
+<td>Which rule documents are sent: <code>&quot;all&quot;</code> (every rule document of the bundle plus every document in the project's <code>config/project_rules/</code>) or a list: a bundle rule's exact file name, or <code>project/&lt;name&gt;</code> for a project document. An empty list sends no rules; a name that matches nothing is skipped, so <code>&quot;all&quot;</code> is the safer choice.</td>
+</tr>
+<tr>
+<td><code>llm_owned_sections</code></td>
+<td>list of section names, or <code>null</code></td>
+<td><code>null</code></td>
+<td>The sections of the procedure this task's AI may write (<code>equipment</code>, <code>steps</code>…, see <a href="#section_ownershipjson">section_ownership.json</a>); every other section is kept as written. <code>null</code>: the project's section ownership decides. <code>[]</code>: the AI writes no section. A name the bundle does not have is ignored.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tab's <code>chat_config</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>switch</td>
+<td><code>true</code> (<code>false</code> for <code>traceability</code>)</td>
+<td>Whether the tab has a chat.</td>
+</tr>
+<tr>
+<td><code>system_prompt</code></td>
+<td>text or <code>null</code></td>
+<td>the bundle's</td>
+<td>The chat's standing instructions to the AI. <code>null</code> written here means none: the bundle's is not used.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Layered defaults.</strong> The app's defaults apply first, then the bundle's, then the
+project's <code>workflows</code> section, key by key. A project that leaves a tab out gets the bundle's
+whole default; one that sets a single field (for example a task's <code>button_label</code>) keeps
+everything else from the bundle.</p>
+<ul>
+<li><strong>Tasks</strong> merge by <code>id</code>, field by field. A task field set to <code>null</code> is no change: the
+bundle's value stays.</li>
+<li><strong><code>chat_config</code></strong> merges key by key, and a key written wins whatever its value: <code>null</code>
+included. A bundle that has a <code>chat_config</code> for a tab replaces the app's whole one for that
+tab.</li>
+</ul>
 <p><strong>Where to edit.</strong> <em>Project › Project Configuration… › AI assistant</em> page:
 pick the <em>Editor tab</em>, then edit tasks and chat. Rows in grey italic
 come from the bundle; editing one makes it a project override. <em>Reset this tab</em>
 removes the tab's overrides. Edits go into the dialog's staged copy; <em>Apply</em>
 writes them to the project.</p>
+<h2 id="section_ownershipjson">section_ownership.json</h2>
+<p>Which sections of a text procedure Procedo Studio's AI may rewrite, and which it must keep as
+written. Three files can say it, each over the one before:</p>
+<ol>
+<li>the engine's default: the AI keeps <code>test_id</code>, <code>title</code>, <code>description</code> and <code>meta</code>, and may
+rewrite <code>equipment</code>, <code>steps</code> and <code>expected</code>; <code>## Meta</code> is required and must hold
+<code>format_version</code> and <code>rules_pack</code>;</li>
+<li>the bundle's, <code>&lt;project&gt;/bundle/rules/section_ownership.json</code> (the bundle build writes
+it from the engine's rules; read-only in a project);</li>
+<li>the project's, <code>&lt;project&gt;/config/section_ownership.json</code>. A template's
+<code>section_ownership.json</code>, beside its <code>config.json</code>, is copied into the project by New
+Project and <em>Apply a configuration template…</em>; a template without one leaves the project's
+as it is.</li>
+</ol>
+<p>A task's own <code>llm_owned_sections</code> (see <a href="#workflows-section">Workflows section</a>) wins over all
+three for that task. The <em>What Studio's AI may change</em> card of the <em>Bundle</em> page shows the
+result.</p>
+<p>The file is a JSON object keyed by section name. Each section is either an owner alone, or an
+object:</p>
+<pre><code class="language-json">{
+    &quot;description&quot;: &quot;llm&quot;,
+    &quot;meta&quot;: {&quot;owner&quot;: &quot;parser&quot;, &quot;required&quot;: true, &quot;required_keys&quot;: [&quot;format_version&quot;, &quot;rules_pack&quot;, &quot;board&quot;]}
+}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Values and default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>(a section name)</em></td>
+<td>text or object</td>
+<td><code>test_id</code>, <code>title</code>, <code>description</code>, <code>meta</code>, <code>equipment</code>, <code>steps</code>, <code>expected</code></td>
+<td>The section it sets, named as the bundle's file names it (with the standard rules, these seven).</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>text</td>
+<td><code>parser</code> or <code>llm</code></td>
+<td><code>parser</code>: <strong>Kept as you wrote it</strong>; <code>llm</code>: <strong>The AI may rewrite it</strong>. Another value reads as <code>parser</code>. The short form <code>&quot;meta&quot;: &quot;parser&quot;</code> sets only this.</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>switch</td>
+<td><code>meta</code>: <code>true</code></td>
+<td>Whether the section must be there: a text without it gets <em>Missing '## Meta' section</em>. Only <code>meta</code> uses it.</td>
+</tr>
+<tr>
+<td><code>required_keys</code></td>
+<td>list of texts</td>
+<td><code>meta</code>: <code>[&quot;format_version&quot;, &quot;rules_pack&quot;]</code></td>
+<td>The keys <code>## Meta</code> must hold, each missing one a finding. Only <code>meta</code> uses it. A capability's pin is required on top when its equipment is declared.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Short form or object.</strong> In the project's file, the short form over a bundle's object changes
+only the owner: the bundle's <code>required</code> and <code>required_keys</code> stay. An object replaces the
+bundle's object for that section; a key it leaves out takes the engine's default (for <code>meta</code>,
+<code>required: true</code> and <code>[&quot;format_version&quot;, &quot;rules_pack&quot;]</code>).</p>
+<p><strong>A wrong entry.</strong> An entry that is neither a text nor an object with an <code>owner</code> text is not
+read the same way everywhere. The owner side (what the AI may rewrite, the <em>Bundle</em> page's card)
+skips it, and a file with no valid entry, or that cannot be read, counts as absent there. The
+engine's checks of <code>## Meta</code>, in the project's file, take it in place of the bundle's entry for
+that section: the bundle's <code>required</code> and <code>required_keys</code> for it are lost and the engine's
+defaults apply. Write each entry as one of the two forms above.</p>
 <h2 id="project-configuration">Project Configuration</h2>
 <p><em>Project › Project Configuration…</em> edits a staged copy of the project's
 <code>config/</code> folder. Its pages: <em>Info</em>, <em>Runs</em> and <em>Run fields</em> (Project); <em>Bundle</em>
@@ -244,7 +877,9 @@ applied (<em>Bundle Not Available</em>: install it in <em>Packages › Library�
 first). On <em>Apply</em>, that bundle is imported into the project and its Python
 environment made sure of, before the configuration is written. If that import
 fails (<em>Bundle Import Failed</em> says why) or you stop it, the configuration is not
-written and the dialog stays open: <em>Apply</em> again retries it. A bundle you then pick with
+written and the dialog stays open: <em>Apply</em> again retries it. If the bundle went in but
+writing the configuration is then refused, the bundle stays in the project: closing the
+dialog with <em>Cancel</em> still shows its tests in Bench's list. A bundle you then pick with
 the <em>Bundle</em> page's <em>Change…</em> replaces the template's: Apply imports no other.</li>
 <li>The <strong>Info</strong> page shows the project's <strong>Name</strong> and <strong>Folder</strong> (read-only) and edits
 its <strong>Part number(s)</strong> (separated by commas), <strong>Version</strong>, <strong>Author</strong> and
@@ -294,12 +929,15 @@ not have that bundle and version, the block says so and <strong>Restore original
 is greyed: import it in <em>Packages › Library…</em> first. A run records
 whether its bundle was modified (see the <a href="help-reports.html">Reports and evidence</a> topic).</li>
 <li>The <strong>Reports and exports</strong> page lists the report and export templates the
-project can use, each with its version and package: <em>Add…</em> copies a template
-folder into the project, <em>Remove</em> deletes a project copy, <em>Set as default</em>
-makes the selected one the project's default. The template in effect is shown
-bold with ★: the project's default, else the one used without it (see <em>Default
-templates</em> below). In the Template Manager the page lists the template's own
-report and export folders: <em>Add…</em> copies one in, <em>Remove</em> deletes it.</li>
+project can use, each with its version and package; its <strong>Report</strong> card lists the
+report tools with the HTML templates, each row ending with its kind (<code>· HTML</code>,
+<code>· tool</code>). <em>Add…</em> copies a template or report tool folder into the project, <em>Remove</em>
+deletes a project copy, <em>Set as presentation</em> (Report card: an HTML template only) and
+<em>Set as default</em> (Exports card) make the selected one the project's choice. The
+template in effect is shown bold with ★ (<code>★ presentation</code> in the Report card): the
+project's choice, else the one used without it (see <em>Default templates</em> below). In
+<em>Configuration Templates</em> the page lists the template's own report, report tool and
+export folders: <em>Add…</em> copies one in, <em>Remove</em> deletes it.</li>
 </ul>
 <h3 id="equipment-profile-fields">Equipment profile fields</h3>
 <p>Equipment profiles come with the capability that supports the equipment, so you
@@ -309,40 +947,65 @@ or from a <code>profiles.equipment</code> override.</p>
 <thead>
 <tr>
 <th>Field</th>
+<th>Type</th>
+<th>Values and default</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>equipment_type</code></td>
+<td>text</td>
+<td>required, not empty</td>
 <td>Declared type (<code>psu</code>, <code>eload</code>, <code>scope</code>, <code>dmm</code>, or a type a pack adds)</td>
 </tr>
 <tr>
 <td><code>subtype</code></td>
-<td>Variant within the type (<code>&quot;&quot;</code> for single-variant types). In the Equipment block it appears as <code>&lt;ID&gt; : &lt;type&gt; subtype=&lt;subtype&gt;</code>.</td>
+<td>text</td>
+<td><code>&quot;&quot;</code></td>
+<td>Variant selector (e.g. <code>uart-board</code>; <code>&quot;&quot;</code> for single-variant types). In the Equipment block it appears as <code>&lt;ID&gt; : &lt;type&gt; subtype=&lt;subtype&gt;</code>.</td>
 </tr>
 <tr>
 <td><code>display_name</code></td>
-<td>Human-readable name shown in the UI</td>
+<td>text</td>
+<td>none</td>
+<td>Name of the type or variant (a group of Boxes in Procedo Studio)</td>
 </tr>
 <tr>
 <td><code>category</code></td>
-<td>Group label in the equipment editor</td>
+<td>text</td>
+<td>none</td>
+<td>Heading in the Configure Equipment list (e.g. <code>Power Supplies</code>)</td>
 </tr>
 <tr>
 <td><code>id_pattern</code></td>
-<td>Regex on an instrument's ID, from its start, case ignored: how Procedo Studio and the Sandbox tell the type of an instrument the steps name, for its line of <strong>Equipment</strong></td>
+<td>text: a regex</td>
+<td>none</td>
+<td>Regex on an instrument's ID, from its start, case ignored: how Procedo Studio and the Sandbox tell the type of an instrument the steps name, for its line of <strong>Equipment</strong>. A regex that does not compile makes the profile invalid: it is skipped.</td>
 </tr>
 <tr>
 <td><code>aliases</code></td>
+<td>list of texts</td>
+<td><code>[]</code></td>
 <td>Other names of the type (information only)</td>
 </tr>
 <tr>
 <td><code>defaults</code></td>
+<td>object</td>
+<td><code>{}</code></td>
 <td>Information only: a test's settings come from the pack's device declaration</td>
+</tr>
+<tr>
+<td><code>driver</code></td>
+<td>text</td>
+<td>none</td>
+<td>The driver of the type, shown in the <em>Driver</em> column of the <em>Bundle</em> page (information only)</td>
 </tr>
 </tbody>
 </table></div>
+<p>A project's entry replaces the bundle's whole profile: copy every field you keep. Which
+profile an instrument takes, and the layers (app, bundle, project): <em>Equipment profiles</em> in the
+<a href="help-equipment.html">Equipment and devices</a> topic.</p>
 <p>How a device of the type lives — its connection, drive modes, settings, connection policy
 and switch-off — is its pack's device declaration, not a profile field.</p>
 <h3 id="pattern-fields">Pattern fields</h3>
@@ -351,30 +1014,36 @@ and switch-off — is its pack's device declaration, not a profile field.</p>
 <thead>
 <tr>
 <th>Field</th>
+<th>Type</th>
+<th>Values and default</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>regex</code></td>
-<td>Python regex. Backslashes are doubled in JSON (<code>\\s</code> → <code>\s</code>)</td>
+<td>text</td>
+<td><code>&quot;&quot;</code></td>
+<td>Python regex. Backslashes are doubled in JSON (<code>\\s</code> → <code>\s</code>). One that does not compile is not used. It must hold two groups: the first matches the constant's name, the second its value (<code>^([A-Z][A-Z0-9_]*_BAUD)\s*=\s*(\d+)</code> finds <code>UART1_BAUD</code> and <code>115200</code> in <code>UART1_BAUD = 115200</code>).</td>
 </tr>
 <tr>
 <td><code>description</code></td>
+<td>text</td>
+<td>none</td>
 <td>Human-readable description (shown in <em>View full content…</em>)</td>
 </tr>
 <tr>
 <td><code>flags</code></td>
-<td>Python <code>re</code> flag names, such as <code>MULTILINE</code>, <code>IGNORECASE</code>, <code>DOTALL</code></td>
+<td>list of texts</td>
+<td><code>[]</code></td>
+<td>Python's <code>re</code> flag names, long or short: <code>IGNORECASE</code> (<code>I</code>), <code>MULTILINE</code> (<code>M</code>), <code>DOTALL</code> (<code>S</code>), <code>VERBOSE</code> (<code>X</code>), <code>ASCII</code> (<code>A</code>), <code>UNICODE</code> (<code>U</code>), <code>NOFLAG</code>, <code>DEBUG</code> (prints the compiled regex), <code>TEMPLATE</code> (<code>T</code>). Any other name, <code>LOCALE</code> (<code>L</code>) included (Python refuses it for a text regex), refuses the pattern: the log names the pattern and the flag, and the scans go on without that pattern.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The bundle's patterns named <code>baud</code>, <code>channel</code>, <code>channels</code> and <code>timeout</code> are the ones the
-equipment scanner looks for (a declared device's constants are read by the names of the
-settings its pack declares). A <code>patterns</code> entry with one of these names replaces the
-bundle's regex.</p>
+<p>The names the equipment scanner looks for are in <em>Pattern categories</em> in the <em>Equipment and
+devices</em> topic. A <code>patterns</code> entry with one of these names replaces the bundle's regex.</p>
 <h2 id="templates">templates/</h2>
-<p>A configuration's <code>templates/</code> folder has three sub-folders. The first two hold template
+<p>A configuration's <code>templates/</code> folder has four sub-folders. The first two hold template
 folders: a <code>schema.json</code> beside the template file it names.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -400,6 +1069,11 @@ folders: a <code>schema.json</code> beside the template file it names.</p>
 <td>Wording sets, no template file (their files: <a href="help-wording.html">Sentences in exports</a>, <em>The folder of a set</em>)</td>
 <td>The sentences an export writes instead of the test's own lines</td>
 </tr>
+<tr>
+<td><code>report_tools/</code></td>
+<td>Report tools: a <code>schema.json</code> of kind <code>&quot;tool&quot;</code> beside the program it names (its <code>entry</code>)</td>
+<td>Writing a report in a format of its own, such as a PDF</td>
+</tr>
 </tbody>
 </table></div>
 <p>The project's own templates come first, then those of the switched-on packages;
@@ -407,13 +1081,15 @@ the app's builtin ones are always there, so a project with no template of its
 own still renders reports and exports.</p>
 <h3 id="default-templates">Default templates</h3>
 <p>The project's defaults are stored in the <code>origin</code> section of
-<code>config/config.json</code>, set with <em>Set as default</em> on the <em>Reports and exports</em>
-page:</p>
+<code>config/config.json</code>, set with <em>Set as presentation</em> (the report template) and <em>Set as
+default</em> (the export template) on the <em>Reports and exports</em> page:</p>
 <pre><code class="language-json">{
     &quot;origin&quot;: {
         &quot;config_name&quot;: &quot;my_config&quot;,
         &quot;default_report_package&quot;: &quot;builtin_html_report&quot;,
-        &quot;default_export_package&quot;: &quot;builtin_word_export&quot;
+        &quot;default_report_package_source&quot;: &quot;procedo&quot;,
+        &quot;default_export_package&quot;: &quot;builtin_word_export&quot;,
+        &quot;default_export_package_source&quot;: &quot;procedo&quot;
     }
 }
 </code></pre>
@@ -426,7 +1102,7 @@ neither the project nor this PC's packages have is kept, and that next choice is
 used.</p>
 <ul>
 <li><strong>HTML report</strong>: a template picked with <em>Browse…</em> on the <em>Template</em> line of
-<em>Reports › Generate Report…</em> wins; else the project's default; else the
+<em>Reports › Generate Report…</em> wins; else the project's presentation template; else the
 builtin HTML report; else the first HTML report template found.</li>
 <li><strong>Procedure exports</strong>: <em>Project › Export Procedures…</em> uses the template you
 pick there, preselecting the project's default, else the builtin Word report,
@@ -437,8 +1113,10 @@ project's own first (<code>project_wording</code> is its copy made by <em>For th
 only</em>); with no name, this PC's own set, <code>my_wording</code> in Local, which
 serves all your projects; else none.</li>
 <li>When two templates share an id (a project's copy of a packaged one), the
-project's own is used; between two packages, the first package listed in
-<em>Packages</em>.</li>
+default's source (<code>default_report_package_source</code>, <code>default_export_package_source</code>)
+says which: the project's own or that package's. With no source, or when that
+package no longer has it (removed, switched off), the project's own is used;
+between two packages, the first package listed in <em>Packages</em>.</li>
 </ul>
 <h2 id="configuration-priority">Configuration priority</h2>
 <p>All of a project's sections are layered over its bundle (lowest → highest: app
@@ -451,6 +1129,440 @@ still apply.</li>
 <li>Studio's AI tasks are layered key by key.</li>
 <li>The project's templates come before the packages' templates.</li>
 </ul>
+<h2 id="evidence-storage-and-servers-key-by-key">Evidence storage and servers, key by key</h2>
+<p>One shape names a place for results, for a database's files or for a library: a
+<strong>storage entry</strong>, <code>{&quot;backend&quot;: &quot;&lt;type&gt;&quot;, &quot;params&quot;: {...}}</code>. It is written in four places:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>File and key</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A project</td>
+<td><code>config/config.json</code> › <code>evidence_store</code></td>
+<td>Where the project's results go (<em>Evidence</em> page). With no entry, the project's own <code>evidence</code> folder, written in as a full path when the project opens. A key that is this PC's (<code>any_certificate</code>) is left out when the entry is read or written. Bench never writes <code>files</code> here (the database keeps a project's place); one written by hand stays in the file and is not used.</td>
+</tr>
+<tr>
+<td>A configuration template</td>
+<td><code>configs/&lt;name&gt;/config.json</code> › <code>evidence_store</code></td>
+<td>The team's usual place. A project made from the template takes it only while the project is still free to choose (its own <code>evidence</code> folder, nothing filed in it yet). A <code>postgres</code> entry may add <code>files</code>, a storage entry naming where the runs' files go: New Project then starts with its <strong>Files</strong> box unticked on that place. A project made from the template does not take <code>files</code> into its own entry.</td>
+</tr>
+<tr>
+<td>This PC's servers</td>
+<td><code>app_settings.json</code> › <code>servers</code></td>
+<td>A list of storage entries, each with a <code>name</code> (see <em>This PC's settings file</em> below).</td>
+</tr>
+<tr>
+<td>This PC's database</td>
+<td><code>app_settings.json</code> › <code>evidence_database</code></td>
+<td>Not a storage entry: its own keys (see <em>This PC's database</em> below). Its <code>attachment</code> is a storage entry.</td>
+</tr>
+</tbody>
+</table></div>
+<p>No password, token, key file or passphrase is ever in an entry. A sign-in is saved on
+each PC by <em>File › Settings… › Server</em> or <em>› Database</em>, in <code>app_settings.json</code>: encrypted
+for your account on Windows, only base64-encoded on Linux (see <code>evidence_credentials</code> below).
+Once saved, the
+connection settings saved with it (TLS, the plain switches, the CA bundle, the proxy)
+are the ones this PC uses for that server, whatever an entry says.</p>
+<h3 id="backends">Backends</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Backend</th>
+<th>Storage type</th>
+<th>Project entry</th>
+<th>Template <code>files</code>, database <code>attachment</code></th>
+<th><em>Settings › Server</em> list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filesystem</code></td>
+<td>Folder (this PC or a share)</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>ftps</code></td>
+<td>FTPS server</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>sftp</code></td>
+<td>SFTP server</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>Web server</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>postgres</code></td>
+<td>Database (PostgreSQL)</td>
+<td>yes</td>
+<td>no</td>
+<td>no: <em>Settings › Database</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-keys-of-each-backend">The keys of each backend</h3>
+<p>In <code>params</code>, every value is <strong>text</strong>. A switch is <code>&quot;on&quot;</code> or <code>&quot;off&quot;</code>, never JSON
+<code>true</code> or <code>false</code>: the <em>Evidence</em> page refuses <code>true</code> (<em>TLS must be one of on, off</em>), and
+so does the connection. A port may also be written as a number. An empty value counts as
+missing: its default applies. A key a backend does not list below is refused (<em>… is not a
+setting of …</em>), by the <em>Evidence</em> page and when the results are opened.</p>
+<h4 id="filesystem"><code>filesystem</code></h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Default</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>root</code></td>
+<td>full path of a folder</td>
+<td>none</td>
+<td>yes</td>
+<td>The evidence folder, as typed: Bench adds no folder of its own under it. It must be a full path, not the project folder itself and not inside the project's <code>serial_numbers</code> or <code>exports</code> folder; another folder inside the project is allowed (the default one is). A folder on a mapped drive is saved in its share's spelling (<code>\\server\share\…</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="ftps"><code>ftps</code></h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Default</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>host</code></td>
+<td>server name or address</td>
+<td>none</td>
+<td>yes</td>
+<td>The FTPS server.</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td>1 to 65535</td>
+<td><code>&quot;21&quot;</code></td>
+<td>no</td>
+<td>The server's port.</td>
+</tr>
+<tr>
+<td><code>base_path</code></td>
+<td>folder on the server</td>
+<td>none</td>
+<td>yes</td>
+<td>The folder the results go in, e.g. <code>/evidence/power-supply</code>.</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>user name</td>
+<td>none</td>
+<td>yes</td>
+<td>The sign-in's user. It travels with the project so another bench knows whose sign-in to ask for; the password stays on each PC.</td>
+</tr>
+<tr>
+<td><code>tls</code></td>
+<td><code>&quot;on&quot;</code> or <code>&quot;off&quot;</code></td>
+<td><code>&quot;on&quot;</code></td>
+<td>no</td>
+<td>Encrypts the connection (explicit TLS).</td>
+</tr>
+<tr>
+<td><code>passive</code></td>
+<td><code>&quot;on&quot;</code> or <code>&quot;off&quot;</code></td>
+<td><code>&quot;on&quot;</code></td>
+<td>no</td>
+<td>Passive mode.</td>
+</tr>
+<tr>
+<td><code>insecure</code></td>
+<td><code>&quot;off&quot;</code> or <code>&quot;on&quot;</code></td>
+<td><code>&quot;off&quot;</code></td>
+<td>no</td>
+<td>Plain FTP: <code>&quot;on&quot;</code> sends the password and all evidence in clear. Exactly one of <code>tls</code> and <code>insecure</code> is <code>&quot;on&quot;</code>: both on, or both off, is refused.</td>
+</tr>
+<tr>
+<td><code>ca_bundle</code></td>
+<td>full path of a certificate file</td>
+<td><code>&quot;&quot;</code></td>
+<td>no</td>
+<td>The authorities the server's certificate is checked against; empty: those Windows trusts.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="sftp"><code>sftp</code></h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Default</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>host</code></td>
+<td>server name or address</td>
+<td>none</td>
+<td>yes</td>
+<td>The SFTP server.</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td>1 to 65535</td>
+<td><code>&quot;22&quot;</code></td>
+<td>no</td>
+<td>The server's port.</td>
+</tr>
+<tr>
+<td><code>base_path</code></td>
+<td>folder on the server</td>
+<td>none</td>
+<td>yes</td>
+<td>The folder the results go in.</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>user name</td>
+<td>none</td>
+<td>yes</td>
+<td>The sign-in's user, as for FTPS. The password or key file, and the server's confirmed key (<em>Host key</em>), stay on each PC.</td>
+</tr>
+<tr>
+<td><code>timeout_s</code></td>
+<td>seconds above 0, text or number</td>
+<td><code>30</code></td>
+<td>no</td>
+<td>How long each step of a connection may wait. No field shows it; Bench writes it in the records it keeps to reconnect (a project opened from the server, the libraries) and reads it in a project's entry, a saved server and a database's <code>attachment</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="http"><code>http</code></h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Default</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_url</code></td>
+<td><code>https://…</code> address</td>
+<td>none</td>
+<td>yes</td>
+<td>The web server. Without <code>://</code>, <code>https://</code> is assumed. Bench adds <code>/api/v1</code> itself: an address that already ends with it is refused, and so is one holding a user, a password or a token (an <code>@</code>, a <code>?</code> or a <code>#</code>). It must be <code>https</code> unless <code>insecure</code> is <code>&quot;on&quot;</code>, then <code>http</code>.</td>
+</tr>
+<tr>
+<td><code>tls</code></td>
+<td><code>&quot;on&quot;</code> or <code>&quot;off&quot;</code></td>
+<td><code>&quot;on&quot;</code></td>
+<td>no</td>
+<td>Encrypts the connection.</td>
+</tr>
+<tr>
+<td><code>insecure</code></td>
+<td><code>&quot;off&quot;</code> or <code>&quot;on&quot;</code></td>
+<td><code>&quot;off&quot;</code></td>
+<td>no</td>
+<td>Plain HTTP: <code>&quot;on&quot;</code> sends the token and all evidence in clear. Exactly one of <code>tls</code> and <code>insecure</code> is <code>&quot;on&quot;</code>, as for FTPS.</td>
+</tr>
+<tr>
+<td><code>ca_bundle</code></td>
+<td>full path of a certificate file</td>
+<td><code>&quot;&quot;</code></td>
+<td>no</td>
+<td>As for FTPS.</td>
+</tr>
+<tr>
+<td><code>any_certificate</code></td>
+<td><code>&quot;off&quot;</code> or <code>&quot;on&quot;</code></td>
+<td><code>&quot;off&quot;</code></td>
+<td>no</td>
+<td><strong>This PC's only</strong>: kept in the server's entry of <em>Settings › Server</em>, never in a project's (left out when one is read or written). <code>&quot;on&quot;</code>, with <code>tls</code> on, keeps the connection encrypted without checking the server's certificate. Only exactly <code>&quot;on&quot;</code> counts.</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>seconds, above 0</td>
+<td><code>&quot;30&quot;</code></td>
+<td>no</td>
+<td>How long one request may wait for the server.</td>
+</tr>
+<tr>
+<td><code>proxy</code></td>
+<td>proxy address, or <code>direct</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>no</td>
+<td>Empty: the system's proxy; <code>direct</code>: no proxy; else this proxy, with no user or password in it.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="postgres"><code>postgres</code></h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Default</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>host</code></td>
+<td>server name or address</td>
+<td>none</td>
+<td>yes</td>
+<td>The database server.</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td>1 to 65535</td>
+<td><code>&quot;5432&quot;</code></td>
+<td>no</td>
+<td>The server's port.</td>
+</tr>
+<tr>
+<td><code>dbname</code></td>
+<td>database name</td>
+<td><code>&quot;procedo&quot;</code></td>
+<td>no</td>
+<td>The database on the server.</td>
+</tr>
+<tr>
+<td><code>ca_bundle</code></td>
+<td>full path of a certificate file</td>
+<td><code>&quot;&quot;</code></td>
+<td>no</td>
+<td>As for FTPS.</td>
+</tr>
+<tr>
+<td><code>insecure</code></td>
+<td><code>&quot;off&quot;</code> or <code>&quot;on&quot;</code></td>
+<td><code>&quot;off&quot;</code></td>
+<td>no</td>
+<td>Plain TCP: <code>&quot;on&quot;</code> sends the password and all evidence in clear. The connection is otherwise always TLS.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The login is never in the entry: it is this PC's, on <em>Settings › Database</em>.</p>
+<h3 id="examples">Examples</h3>
+<p>A project's results on an FTPS server (switches as text):</p>
+<pre><code class="language-json">{
+    &quot;evidence_store&quot;: {
+        &quot;backend&quot;: &quot;ftps&quot;,
+        &quot;params&quot;: {
+            &quot;host&quot;: &quot;ftps.example.com&quot;,
+            &quot;port&quot;: &quot;21&quot;,
+            &quot;base_path&quot;: &quot;/evidence/demo-board&quot;,
+            &quot;user&quot;: &quot;bench&quot;,
+            &quot;tls&quot;: &quot;on&quot;,
+            &quot;passive&quot;: &quot;on&quot;,
+            &quot;insecure&quot;: &quot;off&quot;,
+            &quot;ca_bundle&quot;: &quot;&quot;
+        }
+    }
+}
+</code></pre>
+<p>A template whose projects keep their results in the evidence database and their
+files on an SFTP server:</p>
+<pre><code class="language-json">{
+    &quot;evidence_store&quot;: {
+        &quot;backend&quot;: &quot;postgres&quot;,
+        &quot;params&quot;: {&quot;host&quot;: &quot;db.example.com&quot;, &quot;port&quot;: &quot;5432&quot;, &quot;dbname&quot;: &quot;procedo&quot;, &quot;insecure&quot;: &quot;off&quot;},
+        &quot;files&quot;: {
+            &quot;backend&quot;: &quot;sftp&quot;,
+            &quot;params&quot;: {&quot;host&quot;: &quot;sftp.example.com&quot;, &quot;user&quot;: &quot;bench&quot;, &quot;base_path&quot;: &quot;/demo-board/files&quot;}
+        }
+    }
+}
+</code></pre>
+<h3 id="this-pcs-database-evidence_database">This PC's database: <code>evidence_database</code></h3>
+<p><em>File › Settings… › Database</em>, in <code>app_settings.json</code>. Unlike a project's <code>postgres</code>
+entry, <code>insecure</code> is a JSON <strong>boolean</strong> here, and the attachments' place is <code>attachment</code>,
+not <code>files</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>host</code></td>
+<td>server name or address</td>
+<td><code>&quot;&quot;</code></td>
+<td>The database server: a name only, without <code>postgresql://</code>, a port, a space, a <code>/</code> or an <code>@</code>.</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td>text, 1 to 65535</td>
+<td><code>&quot;&quot;</code></td>
+<td>Empty: 5432.</td>
+</tr>
+<tr>
+<td><code>dbname</code></td>
+<td>database name</td>
+<td><code>&quot;&quot;</code></td>
+<td>At most 63 bytes. <code>host</code> and <code>dbname</code> are given together, or both left empty.</td>
+</tr>
+<tr>
+<td><code>ca_bundle</code></td>
+<td>full path of a certificate file</td>
+<td><code>&quot;&quot;</code></td>
+<td>Read only while <code>insecure</code> is <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>insecure</code></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>false</code></td>
+<td>Plain TCP. Only JSON <code>true</code> turns it on: <code>&quot;on&quot;</code> reads as <code>false</code> here.</td>
+</tr>
+<tr>
+<td><code>attachment</code></td>
+<td>storage entry, or <code>{}</code></td>
+<td><code>{}</code></td>
+<td>Where an empty database set up on this PC puts its attachments: <code>filesystem</code>, <code>ftps</code> or <code>sftp</code>, with only that backend's keys (another key is refused).</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>host</code>, <code>port</code>, <code>dbname</code> and <code>ca_bundle</code> all empty: this PC offers no database. New
+Project and the <em>Evidence</em> page fill a project's <code>postgres</code> entry from these values,
+turning <code>insecure</code> into <code>&quot;on&quot;</code> or <code>&quot;off&quot;</code>.</p>
 <h2 id="what-each-pc-keeps-for-itself">What each PC keeps for itself</h2>
 <p>A bench's own values are never in the project: each test's instrument
 <strong>addresses</strong> (VISA address, serial port, baud rate, and every other setting
@@ -463,6 +1575,270 @@ the one the test's <code>test.py</code> holds. The project keeps what is the sam
 everyone: equipment profiles and patterns, connection policies, timeouts and
 channels. Each instrument's pack says which of its settings is which;
 Configure Equipment marks each field <strong>this PC</strong> or <strong>project</strong>.</p>
+<p>The format of <code>bench_values.json</code> is in the <a href="help-equipment.html">Equipment and devices</a> topic (<em>Each PC keeps
+its own addresses</em>).</p>
+<h3 id="this-pcs-settings-file-app_settingsjson">This PC's settings file: <code>app_settings.json</code></h3>
+<p>Bench and Studio keep this account's settings in one file,
+<code>%APPDATA%\Procedo\app_settings.json</code> (on Linux <code>~/.config/Procedo/app_settings.json</code>), a
+JSON object. <em>File › Settings…</em> and the windows named below write it; a missing key, or
+one holding another type of value (<code>&quot;operators&quot;: null</code>), reads as its default, and a list's
+items of another type are left out. Write it by hand only while Bench and Studio are closed.</p>
+<p><strong>Your preferences.</strong> What you chose, and what a hand edit may change:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Default</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operators</code></td>
+<td>list of names</td>
+<td><code>[]</code></td>
+<td>The operators the header offers (<em>Operators</em>).</td>
+</tr>
+<tr>
+<td><code>current</code></td>
+<td>one of <code>operators</code>, or <code>null</code></td>
+<td><code>null</code></td>
+<td>The operator selected.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>original</code>, <code>dark</code>, <code>pride</code>, <code>pride_dark</code></td>
+<td><code>original</code></td>
+<td><em>Settings › Appearance › Theme</em>: Light, Dark, Pride (light), Pride (dark). Another value: Light.</td>
+</tr>
+<tr>
+<td><code>indicators</code></td>
+<td><code>classic</code> or <code>badges</code></td>
+<td><code>classic</code></td>
+<td><em>Settings › Appearance › Indicators</em>. Another value: classic.</td>
+</tr>
+<tr>
+<td><code>alert_sound</code></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>true</code></td>
+<td><strong>Sound alert</strong> of a guided run's auto-run.</td>
+</tr>
+<tr>
+<td><code>break_on_fail</code></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>true</code></td>
+<td><strong>Break on fail</strong> of a guided run's auto-run.</td>
+</tr>
+<tr>
+<td><code>max_venvs</code></td>
+<td>whole number, 1 or more</td>
+<td><code>5</code></td>
+<td><em>Settings › Storage › Keep on this PC</em>: Python environments kept. The window offers 1 to 50; less than 1 in the file reads as 1.</td>
+</tr>
+<tr>
+<td><code>default_evidence_root</code></td>
+<td>full path, or <code>&quot;&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><em>Settings › Storage › Default evidence folder</em>.</td>
+</tr>
+<tr>
+<td><code>default_config</code></td>
+<td>template name (a package's: <code>&lt;package id&gt;/&lt;name&gt;</code>), or <code>null</code></td>
+<td><code>null</code></td>
+<td>The configuration template set as default in <em>Configuration Templates</em>; New Project selects it.</td>
+</tr>
+<tr>
+<td><code>servers</code></td>
+<td>list of servers</td>
+<td><code>[]</code></td>
+<td><em>Settings › Server</em>: each <code>{&quot;name&quot;: ..., &quot;backend&quot;: ..., &quot;params&quot;: {...}}</code>, <code>backend</code> being <code>ftps</code>, <code>sftp</code> or <code>http</code> with the keys of <a href="#evidence-storage-and-servers-key-by-key">Evidence storage and servers, key by key</a>. Every server has a name of its own (compared without case), never <code>Database (PostgreSQL)</code>; two web servers on one address are refused.</td>
+</tr>
+<tr>
+<td><code>library_server</code></td>
+<td>a server's <code>name</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>The server the Library window picked last: every library uses it. Not one of <code>servers</code>: the first of them.</td>
+</tr>
+<tr>
+<td><code>evidence_database</code></td>
+<td>object</td>
+<td>none</td>
+<td><em>Settings › Database</em> (see <em>This PC's database</em> above).</td>
+</tr>
+<tr>
+<td><code>packages_off</code></td>
+<td>list of package ids</td>
+<td><code>[]</code></td>
+<td>The packages switched off in the Packages window.</td>
+</tr>
+<tr>
+<td><code>self_test_bundle</code></td>
+<td><code>{&quot;id&quot;, &quot;version&quot;, &quot;labscpi_version&quot;}</code></td>
+<td>none</td>
+<td>The bundle set with <em>Set as Self-Test Default</em>, which the Equipment Self-Test window uses.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What Bench remembers.</strong> History kept beside the preferences; editing it changes only
+what is offered next:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Default</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recent_projects</code></td>
+<td>list of project folders</td>
+<td><code>[]</code></td>
+<td><em>File › Recent</em>, the last 10.</td>
+</tr>
+<tr>
+<td><code>serial_history</code></td>
+<td>list of boards</td>
+<td><code>[]</code></td>
+<td>The last 20 boards entered.</td>
+</tr>
+<tr>
+<td><code>last_export_folder</code></td>
+<td>folder, or <code>null</code></td>
+<td><code>null</code></td>
+<td>The last folder an export went to.</td>
+</tr>
+<tr>
+<td><code>last_used_config</code></td>
+<td>template name (a package's: <code>&lt;package id&gt;/&lt;name&gt;</code>), or <code>null</code></td>
+<td><code>null</code></td>
+<td>New Project's last template, selected when no <code>default_config</code> is set.</td>
+</tr>
+<tr>
+<td><code>search_last_part_number</code>, <code>search_last_board</code>, <code>search_last_test</code></td>
+<td>text</td>
+<td><code>&quot;&quot;</code></td>
+<td><em>Search Results</em>' last part number, board and test filters.</td>
+</tr>
+<tr>
+<td><code>bundle_capability_subset</code>, <code>bundle_skill_subset</code></td>
+<td>list of ids</td>
+<td>none</td>
+<td><em>Build bundle…</em>'s last choice of capabilities and skills; none: all ticked, <code>[]</code>: none.</td>
+</tr>
+<tr>
+<td><code>side_pane_collapsed</code></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>false</code></td>
+<td>A guided run's side pane folded.</td>
+</tr>
+<tr>
+<td><code>studio_side_pane_collapsed</code></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>true</code></td>
+<td>Studio's side pane folded.</td>
+</tr>
+<tr>
+<td><code>export_preview_collapsed</code></td>
+<td><code>true</code> or <code>false</code></td>
+<td><code>false</code></td>
+<td><em>Export Procedures</em>' preview folded.</td>
+</tr>
+<tr>
+<td><code>shared_wording_sets</code>, <code>published_wording_sets</code></td>
+<td>list of wording set ids</td>
+<td><code>[]</code></td>
+<td>The wording sets shared, and published, from this PC: their next copies get their next versions.</td>
+</tr>
+<tr>
+<td><code>report_export</code></td>
+<td><code>{&quot;last&quot;: [kind, source, id, version], &quot;formats&quot;: {&quot;&lt;kind&gt;:&lt;source&gt;:&lt;id&gt;&quot;: {&quot;folder&quot;, &quot;values&quot;}}}</code></td>
+<td>none</td>
+<td><em>Export report…</em>, once an export starts (after the trust question for a tool): the format last used (its kind, <code>html</code> or <code>tool</code>, where it comes from, its id and version: preselected while it is that one), and for each format the folder its last file went to and, for a tool, the values last given (checked against what the tool declares now).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kept by Bench, never by hand.</strong> Written and checked by the app; a hand edit is refused
+or breaks a sign-in:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>evidence_credentials</code></td>
+<td>The saved sign-ins, by server, with the connection settings saved with each: the password, token or key passphrase encrypted for this Windows account on Windows; on Linux only base64-encoded, so readable by whoever can read the file (Bench makes it readable by your account alone).</td>
+</tr>
+<tr>
+<td><code>evidence_known_hosts</code></td>
+<td>The SFTP servers' keys confirmed on this PC (<em>Host key</em>), by host and port, with the day.</td>
+</tr>
+<tr>
+<td><code>licence</code></td>
+<td><em>Settings › Licence</em>: the use chosen (<code>personal</code> or <code>professional</code>), the licence file's content, and the days the first window and the reminder were shown.</td>
+</tr>
+<tr>
+<td><code>packages_changed</code></td>
+<td>A mark telling the other app that the package folders changed.</td>
+</tr>
+<tr>
+<td><code>package_trust</code></td>
+<td>The package programs you allowed to run on this PC (<em>Run a program from a package?</em>), each as <code>kind:id@version:fingerprint</code>: another version or any changed file asks again (<em>Programs a package runs</em> in the <em>Packages</em> topic).</td>
+</tr>
+<tr>
+<td><code>_written</code></td>
+<td>The writer's stamp.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example (preferences only):</p>
+<pre><code class="language-json">{
+    &quot;operators&quot;: [&quot;Alice&quot;, &quot;Bob&quot;],
+    &quot;current&quot;: &quot;Alice&quot;,
+    &quot;theme&quot;: &quot;dark&quot;,
+    &quot;indicators&quot;: &quot;badges&quot;,
+    &quot;max_venvs&quot;: 5,
+    &quot;servers&quot;: [
+        {
+            &quot;name&quot;: &quot;Lab server&quot;,
+            &quot;backend&quot;: &quot;http&quot;,
+            &quot;params&quot;: {&quot;base_url&quot;: &quot;https://evidence.example.com&quot;, &quot;tls&quot;: &quot;on&quot;, &quot;insecure&quot;: &quot;off&quot;}
+        },
+        {
+            &quot;name&quot;: &quot;Files&quot;,
+            &quot;backend&quot;: &quot;sftp&quot;,
+            &quot;params&quot;: {&quot;host&quot;: &quot;sftp.example.com&quot;, &quot;port&quot;: &quot;22&quot;, &quot;base_path&quot;: &quot;/procedo&quot;, &quot;user&quot;: &quot;bench&quot;}
+        }
+    ],
+    &quot;library_server&quot;: &quot;Files&quot;,
+    &quot;evidence_database&quot;: {
+        &quot;host&quot;: &quot;db.example.com&quot;,
+        &quot;port&quot;: &quot;&quot;,
+        &quot;dbname&quot;: &quot;procedo&quot;,
+        &quot;ca_bundle&quot;: &quot;&quot;,
+        &quot;insecure&quot;: false,
+        &quot;attachment&quot;: {
+            &quot;backend&quot;: &quot;sftp&quot;,
+            &quot;params&quot;: {&quot;host&quot;: &quot;sftp.example.com&quot;, &quot;user&quot;: &quot;bench&quot;, &quot;base_path&quot;: &quot;/procedo/files&quot;}
+        }
+    }
+}
+</code></pre>
+<h3 id="station-name-and-this-pcs-identity">Station name and this PC's identity</h3>
+<p>Two small text files in <code>%LOCALAPPDATA%\Procedo</code> (on Linux <code>~/.cache/Procedo</code>), not in
+<code>app_settings.json</code>: that one follows a roaming Windows account, and two PCs sharing an
+account are still two stations.</p>
+<ul>
+<li><code>station_name</code>: <em>Settings › Storage › Station name</em>, written in every result made on this
+PC. UTF-8 text; spaces around it are dropped. Missing or empty: the computer's name.</li>
+<li><code>machine_id</code>: the identity this PC writes results with (<em>This computer</em>, read-only), made
+once. Never edit or copy it: a PC whose local data was copied from another gets a new one.</li>
+</ul>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

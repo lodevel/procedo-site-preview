@@ -57,7 +57,21 @@ equipment profiles and the profile chosen for an instrument, connection
 policies, detection patterns and the procedure itself. A <strong>Timeout</strong> you
 change in Configure Equipment is the project's, so it changes for every bench.
 For a text test, its shared per-test overrides are saved in
-<code>tests/&lt;test&gt;/equipment.json</code> and captured when you release the test.</p>
+<code>tests/&lt;test&gt;/equipment.json</code> and captured when you release the test. The file is an
+object keyed by the instrument's name in the test (its <code>## Equipment</code> name), each an object of
+setting name and value:</p>
+<pre><code class="language-json">{
+    &quot;PSU1&quot;: {&quot;timeout_ms&quot;: 5000, &quot;channels&quot;: [1, 2]},
+    &quot;SCOPE1&quot;: {&quot;timeout_ms&quot;: 10000}
+}
+</code></pre>
+<p>A value is a text, a number (not <code>NaN</code> or infinite), <code>true</code> or <code>false</code>, <code>null</code>, or a list of
+whole numbers. The instrument's pack declares its settings, their types and which are the
+project's: only those are written here (this PC's go to <code>bench_values.json</code>), and a setting
+left out takes the pack's default. Studio writes the file with the test's generated files
+(<code>{}</code> when nothing is changed). A file of another shape stops the test with <em>equipment.json
+is invalid</em>; a generated text test without the file stops with <em>equipment.json is missing.
+Restore it or regenerate the test.</em></p>
 <p>This PC's values are kept in <code>bench_values.json</code>, in the project's folder on
 this PC (<code>%LOCALAPPDATA%\Procedo\projects\&lt;project name&gt;__&lt;id&gt;</code>, described in
 the <a href="help-project_structure.html">Project structure</a> topic). The project's sync never carries that file.</p>
@@ -73,6 +87,55 @@ with the project's values, and a change of address or Manual / Remote is
 refused with a message asking you to make the project folder writable and
 open it again.</li>
 </ul>
+<h3 id="the-bench_valuesjson-file">The bench_values.json file</h3>
+<p>One JSON object for the project, on this PC only. Each key is a test's folder name
+(<code>tests/&lt;test&gt;</code>); each test holds its constants, named as in its <code>test.py</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key in a test</th>
+<th>Value</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;DEVICE&gt;_&lt;SETTING&gt;</code></td>
+<td>text or <code>null</code>, a number, or a list</td>
+<td>A setting the instrument's pack keeps on this PC (<code>&quot;keep&quot;: &quot;pc&quot;</code> in its devices block), such as <code>visa</code> or <code>port</code>.</td>
+</tr>
+<tr>
+<td><code>&lt;DEVICE&gt;_REMOTE</code></td>
+<td><code>true</code> or <code>false</code></td>
+<td><strong>Remote</strong> (<code>true</code>) or <strong>Manual</strong> (<code>false</code>) for an instrument that has the switch.</td>
+</tr>
+<tr>
+<td><code>__equipment_bindings__</code></td>
+<td><code>{&quot;&lt;constant&gt;&quot;: [&quot;&lt;pack&gt;&quot;, &quot;&lt;type&gt;&quot;, &quot;&lt;subtype&gt;&quot;]}</code></td>
+<td>Written by Bench, never by hand: for each constant set on a text test's instrument, the instrument it was set for.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>&lt;DEVICE&gt;</code> is the instrument's id in the test in capitals, each character other than a
+letter, a digit or <code>_</code> turned into <code>_</code> (<code>io-box</code> gives <code>IO_BOX</code>); <code>&lt;SETTING&gt;</code> is the
+setting's name in capitals (<code>PSU1_VISA</code>). Bench writes no other name; one written by hand
+(a <code>PSU1_TIMEOUT_MS</code>) is still put into the <code>test.py</code> that runs on this PC, so keep to these
+two. A value is put into the <code>test.py</code> only when it has the form of that constant's value
+there: text or <code>null</code> for a quoted text or <code>None</code>, a number for a number, <code>true</code> or <code>false</code>
+for <code>True</code> or <code>False</code>, a list for a list written on one line. Otherwise the project's value
+stays: <code>&quot;9600&quot;</code> (text) changes nothing for <code>DMM1_BAUD = 9600</code>; write <code>9600</code>. A constant the
+test's <code>test.py</code> no longer has is left out. A constant
+recorded under <code>__equipment_bindings__</code> is used only while the test's instrument of that id
+is still of that pack, type and subtype: when the test's instrument changes kind, the
+project's value applies again.</p>
+<pre><code class="language-json">{
+    &quot;power_on&quot;: {
+        &quot;PSU1_VISA&quot;: &quot;TCPIP0::10.0.0.2::INSTR&quot;,
+        &quot;PSU1_REMOTE&quot;: true,
+        &quot;__equipment_bindings__&quot;: {&quot;PSU1_VISA&quot;: [&quot;labscpi_pack&quot;, &quot;psu&quot;, &quot;&quot;]}
+    }
+}
+</code></pre>
 <h2 id="while-a-test-runs">While a test runs</h2>
 <p>Nothing touches the equipment during a run: <strong>Bench › Configure Equipment…</strong>,
 <strong>Bench › Equipment Self-Test…</strong>, <strong>Test › Details…</strong> and <strong>Test › Rename…</strong>
@@ -84,9 +147,13 @@ and results</em> topic.</p>
 <p><em>Bench › Configure Equipment…</em> (also <strong>Addresses &amp; settings…</strong> on the main
 window's Equipment card) opens the <strong>Equipment Configuration</strong> window: every
 instrument used by the project's tests. The header has <strong>🔄 Scan devices</strong>,
-and a banner when a procedure has findings (<strong>Details…</strong> lists them). Choosing it
+and a banner when a procedure has findings (<strong>Details…</strong> lists them; a test the project's
+engine could not check, because it failed or is not there, has one saying so with its error,
+never shown clean). Choosing it
 again while the window is open brings that window to the front instead of opening a
-second one.</p>
+second one.
+When the project's equipment could not be read, the header says why after
+<em>could not be read</em>, and a <strong>Read again</strong> button (shown only then) reads it again.</p>
 <h3 id="instrument-list">Instrument list</h3>
 <p>The left list groups the instruments under a heading per category (from the
 instrument's profile, for example <em>Power Supplies</em>, <em>Loads</em>, <em>Scopes</em>). Each
@@ -176,6 +243,16 @@ operation.</li>
 the project (it is the project's, not this PC's). <em>Per session</em> also locks
 the instrument's row checked on the Start Bench Session screen — see the
 <a href="help-bench_sessions.html">Bench sessions</a> topic.</p>
+<p>It is kept in the project's <code>config/session_policies.json</code>, one entry per test and instrument
+name, <code>&quot;&lt;test folder&gt;::&lt;instrument name&gt;&quot;</code>, with <code>per_session</code> or <code>per_step</code>:</p>
+<pre><code class="language-json">{
+    &quot;power_on::PSU1&quot;: &quot;per_session&quot;,
+    &quot;power_on::DMM1&quot;: &quot;per_step&quot;
+}
+</code></pre>
+<p>A test and instrument with no entry (or an entry with another value) take the default of the
+instrument's type, the <code>hold</code> its pack declares, else <code>per_session</code>. <em>Auto</em> removes the
+entries. A file that cannot be read counts as empty.</p>
 <h3 id="per-test">Per test</h3>
 <p>One row per test that uses the instrument: the test, its address, <code>● own</code>
 when it has an address and it is not the one most tests with one use (a test
@@ -226,8 +303,9 @@ address: it has no <strong>Use for</strong> button.</p>
 <h3 id="checking-the-connection">Checking the connection</h3>
 <p>Under the fields, <strong>Test connection</strong> opens the instrument the way its pack
 opens it, with the values shown, asks its identity when the pack says how,
-then closes it. It changes nothing on the instrument (no reset, nothing
-switched on or off) and runs behind a short wait. It says what answered
+then closes it. It sends no reset and switches nothing on or off; only what
+the pack's open and close do runs (some LabSCPI adapters lock the front panel
+while it is open and unlock it when closing). It runs behind a short wait. It says what answered
 (<code>✅ SIGGEN1 answered: …</code>), or that the instrument opened and closed when its
 pack declares no identity, or the instrument, its address and the step that
 failed (<code>❌ PSU1 at … could not be opened: step 2 of 2, initialize(): …</code>).
@@ -291,7 +369,9 @@ read yet (the project's engine has not answered), its row has no field, no
 says so too); the fields appear when the tab reads the test again once the
 engine answers (<strong>Revert</strong>, or open Details… again). One no procedure.json
 declares says <em>This device is not declared in procedure.json.</em> instead.</p>
-<p><strong>🔄 Scan devices</strong> fills the address dropdowns; <strong>Test connection</strong> tests the
+<p><strong>🔄 Scan devices</strong> fills the address dropdowns; its start, its result and
+what failed (a missing VISA library, for example), or why it was refused, show on the
+line beside the buttons, <em>Scan: …</em>, which <strong>Test connection</strong>'s result shares. <strong>Test connection</strong> tests the
 row you last clicked as Configure Equipment does (see <em>Checking the
 connection</em>), with this test's values; during a bench session it goes
 through the session's connection.
@@ -376,7 +456,8 @@ vs. total counts</li>
 <p>When it starts, the console shows which adapter the driver picked, e.g.
 <code>oscilloscope: adapter RigolDS1000Z (RIGOL TECHNOLOGIES, DS1054Z)</code>, or
 <code>oscilloscope: generic adapter (maker 'X' not known)</code> for a maker it does
-not know.</p>
+not know. To add a model LabSCPI does not know, see the <a href="help-add_instrument.html">Adding an instrument</a>
+topic.</p>
 <p><strong>■ Stop</strong> stops listening to the running self-test: the self-test itself is
 never killed midway (it switches outputs on and off), so it runs to its end,
 and <strong>Run full self-test</strong>, <strong>Quick test</strong> and <strong>Send</strong> stay off until it has
@@ -399,44 +480,8 @@ type and subtype. The bundle's packs ship them. How a device lives (its
 connection, drive modes, settings, connection policy and switch-off) is its
 pack's device declaration.</p>
 <h3 id="profile-fields">Profile fields</h3>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>equipment_type</code></td>
-<td>Declared type (<code>psu</code>, <code>eload</code>, <code>scope</code>, <code>dmm</code>, or a type a pack adds)</td>
-</tr>
-<tr>
-<td><code>subtype</code></td>
-<td>Variant selector (e.g. <code>uart-board</code>; <code>&quot;&quot;</code> for single-variant types)</td>
-</tr>
-<tr>
-<td><code>display_name</code></td>
-<td>Name of the type or variant (a group of Boxes in Procedo Studio)</td>
-</tr>
-<tr>
-<td><code>category</code></td>
-<td>Heading in the Configure Equipment list (e.g. <code>Power Supplies</code>)</td>
-</tr>
-<tr>
-<td><code>id_pattern</code></td>
-<td>Regex on an instrument's ID, from its start, case ignored: how Procedo Studio and the Sandbox tell the type of an instrument the steps name, for its line of <strong>Equipment</strong></td>
-</tr>
-<tr>
-<td><code>aliases</code></td>
-<td>Other names of the type (information only)</td>
-</tr>
-<tr>
-<td><code>defaults</code></td>
-<td>Information only: a test's settings come from the pack's device declaration</td>
-</tr>
-</tbody>
-</table></div>
+<p>Each field of a profile, its type and its default: <em>Equipment profile fields</em> in the
+<a href="help-config_structure.html">Configuration system</a> topic.</p>
 <h3 id="resolution">Resolution</h3>
 <p>An instrument takes the profile of its exact type and subtype, as its line of
 <strong>Equipment</strong> declares them — never by its name.</p>

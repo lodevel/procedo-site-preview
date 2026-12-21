@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extending Procedo | Procedo</title>
+<meta name="description" content="See what you can add to Procedo without changing the app.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#the-ai-kit">The AI kit</a><a href="#what-you-can-add">What you can add</a><a href="#getting-it-into-procedo">Getting it into Procedo</a><a href="#video-tutorials">Video tutorials</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Extending Procedo</h1><p>This page lists what you can add to Procedo without changing the app, where each piece goes,
+and which page describes it in full.</p>
+<p>You can write each addition by hand, or let an AI write it with one of the AI kit's skills. Both
+ways give the same files, and both are checked the same way. Most additions have a <code>procedo-kit</code>
+command that checks them. HTML report templates and procedure exports have none: you check them in
+Bench, by adding them to a project and using them. The table below says which check goes with
+which addition.</p>
+<h2 id="the-ai-kit">The AI kit</h2>
+<p>The AI kit comes with Procedo. It is in the folder of the installed version, under Procedo's
+installation folder: <code>versions\&lt;version&gt;-&lt;build&gt;\ai_kit</code> in <code>%LOCALAPPDATA%\Programs\Procedo</code> when
+Procedo was installed for you only, in <code>%ProgramFiles%\Procedo</code> for all users. The simplest way
+to find it is <code>procedo-kit help</code> (below): its last line, <code>Examples:</code>, gives the full path of the
+kit's <code>examples</code> folder. The kit holds:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reference/</code></td>
+<td>The author references: every file, every key and every command, one page per kind of addition. Read one in a Command Prompt with <code>procedo-kit help &lt;name&gt;</code> (<code>procedo-kit help wizards</code>)</td>
+</tr>
+<tr>
+<td><code>skills/</code></td>
+<td>The skills an AI follows to write an addition with you: <code>add-instrument</code>, <code>new-studio-wizard</code>, <code>new-procedure-export</code>, <code>new-report-tool</code></td>
+</tr>
+<tr>
+<td><code>examples/</code></td>
+<td>Finished examples to copy: <code>hello_package</code> (a chat skill, a tool and a wizard), <code>pdf_summary_tool</code> (a report tool), <code>sample_report.json</code> (a report's record to try a report tool or an HTML report template on), <code>sample_export.json</code> (what an export gives a template, which <code>procedo-kit export check</code> draws), <code>siggen_pack</code>, <code>demoload_pack</code> and <code>demometer_pack</code> (instrument packs; <code>demometer_pack</code> around a maker's classic DLL, through its wrapper <code>demometer_driver</code>), <code>demorelay_driver</code> (the wrapper of a maker's .NET DLL), <code>external_code</code> (a test calling a program, a classic DLL or a .NET DLL)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>procedo-kit</code> is the command that checks what you write. It has no window: type it in a Command
+Prompt, after telling that Command Prompt where it is (<em>Starting procedo-kit</em> in the <em>Instrument
+packs</em> topic):</p>
+<pre><code>set &quot;PATH=%LOCALAPPDATA%\Programs\Procedo;%PATH%&quot;
+procedo-kit help
+</code></pre>
+<p><code>procedo-kit help</code> lists the references and ends with <code>Examples: &lt;path&gt;\ai_kit\examples</code>. Each command
+below is described, with its messages, in the reference it belongs to.</p>
+<p><strong>With an AI.</strong> Find the folder that holds the <code>ai_kit</code> folder: it is two levels above the
+<code>Examples:</code> path, and it also holds <code>AGENTS.md</code> and <code>opencode.json</code>. Open a Command Prompt there
+(<code>cd /d</code> followed by that path) and start OpenCode with <code>opencode</code>. OpenCode is the AI program
+Studio also uses; install it as <em>Studio's AI backend</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic says. Started
+in a Command Prompt, it uses the model set in OpenCode itself (see OpenCode's documentation).
+Procedo needs no other setting for it: the folder's <code>AGENTS.md</code> sends OpenCode to the kit, and
+OpenCode reads a skill's <code>SKILL.md</code> when you name the skill.</p>
+<p>Then ask for what you want and name the skill, for example: <em>&quot;With the new-report-tool skill,
+write a tool that exports the report as a CSV file.&quot;</em> Always start OpenCode from that folder:
+that is how it finds the kit's skills, and the rule that it must ask before touching an
+instrument.</p>
+<p>The skill first asks what it needs and shows you its plan. Then it writes the files, runs the
+same <code>procedo-kit</code> checks as below, and ends with a verdict: <strong>SUCCESS</strong>, <strong>PARTIAL</strong> (what
+works, what was not tried and why) or <strong>FAILED</strong> (why). When it cannot do something itself, such
+as looking at a window of Bench, it asks you to do it and to tell it what you see.</p>
+<h2 id="what-you-can-add">What you can add</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>What it is</th>
+<th>Where its files go</th>
+<th>By hand</th>
+<th>With an AI</th>
+<th>Check it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An instrument</td>
+<td>An instrument pack (a capability): the steps a test writes for the instrument, and the calls to its driver</td>
+<td><code>packages\local\capabilities\&lt;pack&gt;\</code></td>
+<td><a href="help-instrument_packs.html">Instrument packs</a>; reference <code>pack_format</code></td>
+<td>skill <code>add-instrument</code></td>
+<td><code>procedo-kit pack check</code>, <code>pack test</code></td>
+</tr>
+<tr>
+<td>A chat skill for Studio</td>
+<td>A prompt Studio's <em>Skills › Skill chat…</em> runs: what the AI does, step by step, and the tools it may use</td>
+<td><code>packages\local\skills\&lt;id&gt;\SKILL.md</code></td>
+<td>references <code>wizards</code> (section 1) and <code>authoring-a-skill</code></td>
+<td>skill <code>new-studio-wizard</code></td>
+<td><code>procedo-kit wizard check</code></td>
+</tr>
+<tr>
+<td>A tool the AI calls</td>
+<td>Python functions the AI of a skill or a wizard calls for an exact answer (a calculation, a generator)</td>
+<td><code>packages\local\tools\&lt;id&gt;\tools.json</code> + <code>tools.py</code></td>
+<td>reference <code>wizards</code> (section 2)</td>
+<td>skill <code>new-studio-wizard</code></td>
+<td><code>procedo-kit wizard check</code>, <code>wizard test</code> (a test of its handlers)</td>
+</tr>
+<tr>
+<td>A Studio wizard</td>
+<td>A window in <em>Wizards › Choose a wizard…</em> that leads the AI through a whole job, using Studio only through its authoring API</td>
+<td><code>packages\local\wizards\&lt;id&gt;\SKILL.md</code> + its Python module</td>
+<td>reference <code>wizards</code> (section 3)</td>
+<td>skill <code>new-studio-wizard</code></td>
+<td><code>procedo-kit wizard check</code>, <code>wizard test</code></td>
+</tr>
+<tr>
+<td>Your own report page</td>
+<td>An HTML report template: the page <em>Generate Report</em> shows and saves</td>
+<td><code>packages\local\reports\&lt;id&gt;\&lt;version&gt;\</code> or the project's <code>config\templates\reports\&lt;folder&gt;\</code></td>
+<td><em>HTML report keywords</em></td>
+<td>ask the AI to follow <code>report_keywords</code></td>
+<td><code>procedo-kit report-template draw</code>, then <strong>Add…</strong> on the <strong>Report</strong> card and <em>Generate Report</em></td>
+</tr>
+<tr>
+<td>A report in a format of its own</td>
+<td>A report tool: a program <em>Export report…</em> runs on a report's data (a PDF, a CSV…)</td>
+<td><code>packages\local\report_tools\&lt;id&gt;\&lt;version&gt;\</code> or the project's <code>config\templates\report_tools\&lt;folder&gt;\</code></td>
+<td><a href="help-report_tools.html">Report tools</a></td>
+<td>skill <code>new-report-tool</code></td>
+<td><code>procedo-kit report-tool check</code>, <code>report-tool run</code></td>
+</tr>
+<tr>
+<td>Your own procedure document</td>
+<td>A procedure export: a Word or Markdown template with the fields its form asks for, and optionally a program reading them back from a Word document</td>
+<td><code>packages\local\exports\&lt;id&gt;\&lt;version&gt;\</code> or the project's <code>config\templates\exports\&lt;folder&gt;\</code></td>
+<td><em>Word export keywords</em></td>
+<td>skill <code>new-procedure-export</code></td>
+<td><code>procedo-kit export check --draw</code>, then <strong>Add…</strong> on the <strong>Exports</strong> card and <em>Export Procedures</em></td>
+</tr>
+<tr>
+<td>Your own sentences in exports</td>
+<td>A wording set: how each step reads in an exported procedure</td>
+<td><code>packages\local\wording\&lt;id&gt;\&lt;version&gt;\</code></td>
+<td><a href="help-wording.html">Sentences in exports</a></td>
+<td>none</td>
+<td><strong>Add…</strong> on the <strong>Wording</strong> card, <strong>Set as default</strong>, <strong>Apply</strong>, then an export with <strong>Readable text</strong></td>
+</tr>
+<tr>
+<td>A test calling a program or a DLL</td>
+<td>A Python function that runs the program, or calls the classic or .NET DLL, installed on the bench; a <code>Call</code> step runs it</td>
+<td>the project's <code>functions\</code></td>
+<td><a href="help-external_code.html">Programs and DLLs in a test</a>; examples <code>external_code</code></td>
+<td>ask the AI to follow <code>external_code</code></td>
+<td>the <code>Call</code> line run in <em>Bench › Sandbox…</em></td>
+</tr>
+<tr>
+<td>A starting point for projects</td>
+<td>A configuration template</td>
+<td>made in <em>Project › Configuration Templates…</em> (<strong>Save the open project as a template…</strong>)</td>
+<td><a href="help-config_structure.html">Configuration system</a>, <a href="help-config_advanced.html">Advanced configuration</a></td>
+<td>none</td>
+<td><em>File › New Project…</em> with the template chosen in <strong>Template</strong></td>
+</tr>
+<tr>
+<td>A server for your projects</td>
+<td>A web server keeping projects, results and the library, on Procedo's contract</td>
+<td>your own server</td>
+<td>reference <code>servers</code>, then the server kit in <code>ai_kit\server\</code></td>
+<td>the reference's guide</td>
+<td>the server kit's test suite</td>
+</tr>
+<tr>
+<td>To share all of it</td>
+<td>A package: one folder holding any of the above, and optionally a <code>package.json</code> naming it</td>
+<td><code>packages\installed\&lt;id&gt;\</code> once imported</td>
+<td><a href="help-packages.html">Packages and bundles</a>; reference <code>packages</code></td>
+<td>none</td>
+<td><em>Package Sources</em> lists it; <code>procedo-kit wizard check</code> for its Studio items</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>packages\</code> is the package library of this PC: <code>%LOCALAPPDATA%\Procedo\packages</code> in an
+installed Procedo. <em>Local</em> is its <code>local\</code> folder, one sub-folder per kind; a new installation
+makes these sub-folders the first time the Packages window opens. A folder you drop there by hand
+is read again when you open <em>Packages › Library… › Package Sources…</em>, or at the next start.</p>
+<h2 id="getting-it-into-procedo">Getting it into Procedo</h2>
+<ul>
+<li><strong>An instrument pack</strong> reaches a project through a bundle: in <em>Packages › Library…</em>, <strong>Build
+bundle…</strong>, tick the pack in its <strong>Capabilities</strong>, build; then select the new bundle in the
+Library and click <strong>Import into this project</strong> (<em>Building a bundle</em> in <em>Packages and
+bundles</em>).</li>
+<li><strong>A chat skill, a tool or a wizard</strong> in a switched-on package (Local included) is offered in
+every project at once, in <em>Skills › Skill chat…</em> and <em>Wizards › Choose a wizard…</em>: Studio
+reads the folders again each time you open its <strong>Skills</strong> or <strong>Wizards</strong> menu. A bundle built with the package carries a copy of them for its
+projects.</li>
+<li><strong>A report template, a report tool or an export</strong> in a switched-on package (Local included)
+is offered in every project of this PC as it is. To make it travel with one project (its sync,
+its zip, other PCs), give the project its own copy with <strong>Add…</strong> on the
+<strong>Report</strong> or <strong>Exports</strong> card of <em>Project › Project Configuration… › Reports and exports</em>,
+choosing the folder that holds its <code>schema.json</code>, then <strong>Apply</strong>. An HTML report template is
+used once you select it and click <strong>Set as presentation</strong>, an export once you click <strong>Set as
+default</strong> (or pick it in <em>Export Procedures</em>); a report tool has no default: pick it as the
+<strong>Format</strong> of <em>Export report…</em>.</li>
+<li><strong>A package you received</strong> goes in through <em>Packages › Library… › Package Sources… › Import
+archive…</em>, <em>Import folder…</em> or <em>Clone from git…</em> (<a href="help-packages.html">Packages and bundles</a>).</li>
+</ul>
+<p>A program an addition brings (a report tool, an export's <code>extract.py</code>, a tool) runs with your
+rights. Procedo asks before the first run of a report tool and shows the exact command; a
+package's tools run because you switched the package on (<em>Programs a package runs</em> in
+<a href="help-packages.html">Packages and bundles</a>).</p>
+<h2 id="video-tutorials">Video tutorials</h2>
+<p>The video tutorials on the website show these at work; the reference pages above remain the full
+description (a video does not show every file):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Video tutorial</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Use wizards and skills</em></td>
+<td>a wizard and a skill writing tests in Studio; the AI kit's skill that builds your own</td>
+</tr>
+<tr>
+<td><em>Add an instrument with the AI Kit</em></td>
+<td>the <code>add-instrument</code> skill writing a pack around a driver, then the bundle built in Bench</td>
+</tr>
+<tr>
+<td><em>Choose an integration method</em></td>
+<td>the instrument skill's choices, case by case</td>
+</tr>
+<tr>
+<td><em>Build an instrument pack by hand</em></td>
+<td>a pack written by hand, file by file, with <code>procedo-kit pack check</code></td>
+</tr>
+<tr>
+<td><em>Install a package from a colleague</em></td>
+<td>a package, a single item and a bundle received, imported through the Library</td>
+</tr>
+<tr>
+<td><em>Use your own document templates</em></td>
+<td>an AI writing a Word export and an HTML report template, then both added to a project</td>
+</tr>
+<tr>
+<td><em>Export a report, and your own report tool</em></td>
+<td>a report tool added to a project and run from <em>Export report…</em></td>
+</tr>
+<tr>
+<td><em>Export procedures for review</em></td>
+<td>the <em>Export Procedures</em> window and its form</td>
+</tr>
+<tr>
+<td><em>Configure a project</em>, <em>Reuse project settings</em></td>
+<td><em>Reports and exports</em> and configuration templates</td>
+</tr>
+<tr>
+<td><em>Connect to a project server</em></td>
+<td>a project kept on a server</td>
+</tr>
+</tbody>
+</table></div>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

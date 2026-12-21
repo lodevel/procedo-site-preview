@@ -8,15 +8,18 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#packages">Packages</a><a href="#the-packages-window">The Packages window</a><a href="#create-package">Create Package…</a><a href="#bundles">Bundles</a><a href="#building-a-bundle">Building a bundle</a><a href="#the-library-window">The Library window</a><a href="#a-projects-bundle">A project&#x27;s bundle</a><a href="#bundle-conformance">Bundle Conformance…</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#packages">Packages</a><a href="#the-packages-window">The Packages window</a><a href="#create-package">Create Package…</a><a href="#make-a-package-and-share-it">Make a package and share it</a><a href="#bundles">Bundles</a><a href="#building-a-bundle">Building a bundle</a><a href="#the-library-window">The Library window</a><a href="#a-projects-bundle">A project&#x27;s bundle</a><a href="#bundle-conformance">Bundle Conformance…</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Packages and bundles</h1><p>Two things decide what the app offers and what a project runs on:</p>
 <ul>
 <li><strong>Packages</strong> hold everything the app offers for authoring: instrument
 support (capabilities), configuration templates, report and export templates,
 and the skills, wizards and tools of Procedo Studio.</li>
-<li>A <strong>bundle</strong> is a frozen set built from the packages. A project runs on its
-bundle only, so switching a package on or off, or changing it, never changes
-a project until you build a new bundle and import it into the project.</li>
+<li>A <strong>bundle</strong> is a frozen set built from the packages. A project's tests run on
+its bundle only (its instrument support, rules and Python packages), so switching a
+package on or off, or changing it, never changes what the tests run with until you
+build a new bundle and import it into the project. The templates, skills and wizards
+of the switched-on packages are offered at once, beside the bundle's (see <em>How each
+item reaches a project</em> under <em>Make a package and share it</em>).</li>
 </ul>
 <h2 id="packages">Packages</h2>
 <p>A package is a folder with one sub-folder per kind of item:</p>
@@ -45,6 +48,10 @@ a project until you build a new bundle and import it into the project.</li>
 <td>HTML report templates</td>
 </tr>
 <tr>
+<td><code>report_tools/</code></td>
+<td>Report tools: programs that write a report in a format of their own, such as a PDF (a <code>schema.json</code> of kind <code>&quot;tool&quot;</code> beside the program)</td>
+</tr>
+<tr>
 <td><code>wording/</code></td>
 <td>Wording sets: the sentences an export writes instead of the test's own lines; see <a href="help-wording.html">Sentences in exports</a></td>
 </tr>
@@ -54,11 +61,49 @@ a project until you build a new bundle and import it into the project.</li>
 </tr>
 </tbody>
 </table></div>
-<p>Leave out any folder you do not need. An optional <code>package.json</code> gives the
-package its <code>id</code>, <code>name</code> and <code>version</code>; without it, the folder name is used.
-With an <code>id</code> and no <code>name</code>, the package is named by its <code>id</code>. A copy of a built-in
-package may add <code>&quot;replaces&quot;: {&quot;package&quot;: &quot;labscpi&quot;, &quot;capability&quot;: &quot;labscpi_pack&quot;}</code>;
-only <code>procedo-kit pack check</code> reads it (see Instrument packs).</p>
+<p>Leave out any folder you do not need. Any other folder of the package is not
+read. An optional <code>package.json</code> at the package's top says who it is:</p>
+<pre><code class="language-json">{&quot;id&quot;: &quot;demo_lab&quot;, &quot;name&quot;: &quot;Demo lab&quot;, &quot;version&quot;: &quot;1.2.0&quot;}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>text</td>
+<td>the folder's name</td>
+<td>the package's id: what <em>Package Sources</em> switches on and off, and what two packages must not share</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>text</td>
+<td>the <code>id</code></td>
+<td>the name the windows show beside its items</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>text</td>
+<td>none</td>
+<td>shown in <em>Package Sources</em>; a git package shows its tag or commit instead</td>
+</tr>
+<tr>
+<td><code>replaces</code></td>
+<td><code>{&quot;package&quot;: &quot;&lt;built-in id&gt;&quot;, &quot;capability&quot;: &quot;&lt;its capability&gt;&quot;}</code></td>
+<td>none</td>
+<td>in a copy of a built-in package (a local LabSCPI): <code>procedo-kit pack check</code> then does not compare the copy with that built-in capability, nor with another copy saying the same (see <a href="help-instrument_packs.html">Instrument packs</a>). Nothing else reads it</td>
+</tr>
+</tbody>
+</table></div>
+<p>A key that is not text, or empty, takes its default; a <code>package.json</code> that does not
+read is ignored (the log says so). The Local package is always <em>Local</em>: a
+<code>package.json</code> in <code>packages/local/</code> is not read.</p>
 <p>An item folder that holds its file directly (<code>schema.json</code>, <code>config.json</code>,
 <code>SKILL.md</code>, …) is one version. An item folder whose sub-folders each hold one
 is several versions, and the newest is used.</p>
@@ -106,7 +151,9 @@ shows what the selected package contains, kind by kind, and <em>Open folder</em>
 Problems (see below) show under the list.</p>
 <ul>
 <li><strong>On</strong> — switch a package off and its items leave the menus and the Build
-Bundle window. It stays listed, greyed.</li>
+Bundle window. It stays listed, greyed, and a line under the window says so.
+Items imported while Local is off still go into Local: the import says to
+switch it on to use them.</li>
 <li><strong>Import folder…</strong> — what you pick is a <em>package</em> when it holds a
 <code>package.json</code>, or one of the kind folders above, and is not itself a single
 item. A package is copied whole (git information included) into
@@ -114,13 +161,19 @@ item. A package is copied whole (git information included) into
 asks before replacing it, naming both versions (and says <em>older</em> for a
 downgrade). A folder that is a <em>single item</em> — a skill or wizard (<code>SKILL.md</code>),
 a tool (<code>tools.json</code>), a capability, a configuration template (<code>config.json</code>
-with a manifest), a report/export template or a wording set (<code>schema.json</code>) — goes into
+with a manifest), a report/export template, a report tool or a wording set (<code>schema.json</code>) — goes into
 Local, in its kind's folder; a built bundle goes into the bundle library. If
 Local already has it, the app asks before replacing it.</li>
 <li><strong>Import archive…</strong> — takes a <code>.zip</code> or <code>.tpkg</code> and imports what it unpacks
 to, exactly as <em>Import folder…</em> does. An archive made by <em>Create Package…</em> is
 the exception: its items are spread into Local one by one (and its bundle
-into the bundle library).</li>
+into the bundle library); one that is not what its folder says (a
+<code>capabilities/</code> folder without <code>src/&lt;pack&gt;/rules/&lt;version&gt;/rules_index.json</code>,
+a <code>configs/</code> folder without a <code>config.json</code> manifest) is refused, saying which.
+A template zip from the Configuration templates window's <em>Export zip…</em> goes
+into Local's configurations, the bundle it carries into the bundle library.
+An archive that cannot be opened (damaged, password-protected) or a bundle
+that fails its check is refused with the reason.</li>
 <li><strong>Clone from git…</strong> — give a repository address; the package is cloned into
 <code>packages/installed/</code> at its latest release tag (the default branch when it
 has no tags), submodules included. Access is your git's own: a repository git
@@ -132,22 +185,81 @@ last fetch is shown and said so); <em>Fetch again</em> refreshes it. Picking ano
 version checks it out, submodules included. It is refused while files in the
 package's folder are changed.</li>
 <li><strong>Remove</strong> — deletes an installed package's folder after asking. Builtin
-packages and Local cannot be removed.</li>
+packages and Local cannot be removed. When some of its files cannot be
+deleted (a file in use), the package still leaves the list and a message
+names the hidden folder that holds the rest, to delete by hand.</li>
 </ul>
+<h4 id="checked-as-it-comes-in">Checked as it comes in</h4>
+<p>What <em>Import folder…</em>, <em>Import archive…</em>, <em>Clone from git…</em> or a new <strong>Version</strong> brings is
+checked first, with the same check <code>procedo-kit</code> gives its kind (<em>Check it before you share it</em>
+below). For an import a window says which item it is on (<em>Checking lab_extras: 2 of 4,
+capabilities/lab_load (capability)…</em>); a clone and a version switch keep their own wait
+(<em>Cloning …</em>, <em>Switching …</em>). A folder that is no package and no item, or one inside the app's
+packages folder, is refused at once, before anything is copied. When the package replaces one
+already there, <em>Replace …?</em> is asked first, before the check: the check loads the package's
+code. Only what would fail anyway when used refuses it:</p>
+<ul>
+<li>a capability that does not load or cannot be bundled: a JSON file of it that does not read
+(<code>rules_index.json</code>, <code>schema_fragment.json</code>), a module that is not Python, a parser that
+cannot be imported, what the bundle build stops on (no <code>pyproject.toml</code> in <code>lib/</code>, a
+<code>lib/pyproject.toml</code> that does not read, rules files the wheel would not carry, defaults
+only the engine ships, a schema name outside the pack's own, an equipment type no op
+namespace of the pack serves);</li>
+<li>a skill or wizard that does not load, a wizard that does not launch (its entry cannot be
+imported, is no dialog class, is a dialog class Studio cannot open with the authoring API, or
+is a function that does not take it) or that lacks a stage neither it nor this PC has, a tool
+folder that cannot be served (checked on its own: another package serving a tool of the same
+name is no refusal);</li>
+<li>a report or export template that does not draw (its template missing, a tag left open, a file
+it includes missing, a filter that does not exist), a Word importer (<code>extract.py</code>) that is not
+Python, a report tool whose command cannot be built or whose <code>.py</code> program is not Python, a
+wording set whose languages do not read; the templates, report tools and wording sets a
+configuration carries in its <code>templates/</code> too.</li>
+</ul>
+<p>A refused package is not imported: nothing is copied, and a cloned repository is deleted. A
+refused <strong>Version</strong> is checked in a copy of its own: the package stays on the version it had.
+A version that passes but cannot be put in place (its submodules not reachable) goes back to
+the version it had; when even that is not possible (a file saved meanwhile is never thrown
+away), the message says so: look at the package's folder before using it.
+The window <em>Not imported</em> lists each item that failed, each error with its file and line, then
+the items that passed; <strong>Close</strong> closes it. Fix what it names, then import again. A <code>WARN</code>
+line, a <code>NOTE</code>, a variable the sample report does not give (or a field of one, or a sum, a
+comparison, a loop or a filter on it: every field is optional, and it writes nothing), a leftover
+<em>TODO</em> in a rule doc or a stale checksum in <code>rules_index.json</code> are not errors: the package is
+imported, and nothing is said. What passes is imported exactly as before. The same check guards
+<strong>Add…</strong> in <em>Reports and exports</em> and in the Library (<em>Not added</em>), <strong>Download</strong> from the
+Library (<em>Not downloaded</em>; a configuration, by the templates it carries), and <strong>Import…</strong> of a
+configuration template zip (<em>Not imported</em>).</p>
 <p>While the list is read, or a package is copied in, unpacked, cloned, switched or removed, the
 window takes no click; when that lasts, a small window says what it does after a moment
 (<em>Importing the package…</em>, <em>Removing Acme…</em>).</p>
 <p>An import refused for what it holds (an archive that does not unpack, a folder that
 is neither a package nor an item) says why and writes nothing. Imports also refuse
 what would break the list, with a one-line reason and nothing written: a package
-whose id is <code>local</code> or a builtin package's id, a folder already inside the app's
+whose id is <code>local</code>, <code>project</code> (it names a project's own templates where a default or a
+report says where its template comes from) or a builtin package's id, a folder already inside the app's
 <code>packages/</code> folder, a package holding folder links.</p>
 <h3 id="same-id-in-two-packages">Same id in two packages</h3>
 <ul>
-<li>Two packages with the same id: only the first is read, and the window says
-so (<em>Package id &quot;…&quot; is used by … and …: only … is read.</em>).</li>
+<li>Two packages with the same id, in any mix of upper and lower case: only the
+first is read (Local before any, then the builtin packages, then the installed packages
+in the order of their folders' names),
+and the window says so (<em>Package id &quot;…&quot; is used by … and …: only … is read.</em>).
+So a package whose id is <code>local</code> or a builtin package's id is never read, however
+it got there (a git version switched to, say).</li>
+<li>A package whose id is <code>project</code>, in any case, is never read either: that id names
+a project's own templates. The window says so (<em>Package id &quot;project&quot; names a
+project's own templates: … is not read.</em>).</li>
 <li>Configuration, report and export templates are listed with their package's
 name, so two with the same name are both offered and you can tell them apart.</li>
+<li>A project's presentation template (its report template) and its default export template
+are remembered with where they come from: the project's own, or the package each is in.
+So when the project keeps its own copy of a template under the same id, you can still
+make the packaged one (the built-in, say) the one used: select its row on <em>Reports and
+exports</em> and press <strong>Set as presentation</strong> (Report card) or <strong>Set as default</strong> (Exports
+card). If that package is later removed or switched off, the first template with that id
+is used (the project's own first). The ★ on <em>Reports and exports</em> always marks the one in
+effect (<code>★ presentation</code> in the Report card).</li>
 <li>Capabilities, skills, wizards and tools are referred to by id. When two
 switched-on packages offer the same id, the window lists it as a problem
 (<em>… is in … and …: switch one off.</em>) and neither copy is offered until you
@@ -170,20 +282,449 @@ package's name.</li>
 Configuration Templates…</em>, a template from any other package shows
 <em>&quot;&lt;package&gt; package, read-only&quot;</em>, and <strong>Copy to Local</strong> makes an editable copy
 in Local (asking for another name when Local already has one by that name).</p>
+<h3 id="programs-a-package-runs">Programs a package runs</h3>
+<p>Some packages bring a program: a report tool (run by <strong>Export report…</strong>, see <em>Export
+a report</em> in the <a href="help-reports.html">Reports and evidence</a> topic), or an export format's document importer (its
+<code>extract.py</code>, run by <strong>Fill from ▾ › Import from document…</strong> in the Word form).
+Procedo never runs such a program inside itself: it runs as a separate program,
+from a copy of the package made for that run, with your rights on this PC.</p>
+<ul>
+<li><strong>Asked once.</strong> The first time a package's program is about to run on this
+PC, <strong>Run a program from a package?</strong> names the package, its version and where
+it comes from (<em>project &lt;name&gt;</em>, <em>Local</em>, or the package it is in), says that it
+can read, change or send your files, and shows the exact command that will run.
+<strong>Run it</strong> runs it and keeps your yes; <strong>Cancel</strong> (the default: Enter and Esc
+choose it too) runs nothing, not even its first line, and keeps nothing.
+The window reads, for a report tool, <em>&lt;title&gt; &lt;version&gt; (from: &lt;where&gt;) is a program.</em>,
+and for a document importer <em>&lt;title&gt; &lt;version&gt; (from: &lt;where&gt;) brings a program that
+reads the document: extract.py.</em>, then <em>It runs with your rights on this PC: it can read,
+change or send your files. Run it only if you trust where it comes from.</em>, the command, and
+under it <em>Asked once for this version; asked again if its files change.</em> Answer <strong>Run it</strong>
+for a package you got from someone you trust and whose version is the one they sent.
+Procedo does not sign packages: check with the sender, by another way than the one that
+brought the file, which package and version they sent; for a git package, the tag they
+released.</li>
+<li><strong>Asked again when it changes.</strong> The yes is for exactly what runs: the
+package's id, its version, and every file in its folder, <code>schema.json</code>
+included. Another version, or a file changed, added or removed (by a project
+sync, a download, an edit by hand) asks again. A yes is never taken back.</li>
+<li><strong>Kept on this PC.</strong> Your yeses are in this PC's Procedo settings (the
+<code>package_trust</code> list of <code>app_settings.json</code>), never in the project: a package
+that comes with a shared project is asked about on each PC that runs it.</li>
+<li><strong>Built-in packages are never asked about.</strong> That is decided by where Procedo
+found the package (the app's own built-in packages folder), never by its name: a
+Local package called &quot;Procedo&quot; is asked about. A package whose folder holds a link
+to a file or folder outside it does not run (&quot;… is a link to …, outside it&quot;), and
+neither does one whose folder now holds another id or version than the format
+you selected (&quot;… changed on disk … Choose the format again.&quot;).</li>
+<li><strong>While it runs</strong>, a wait counts the time and has <strong>Stop</strong>, which ends the
+program and everything it started (on Windows too). There is no time limit. A
+program Windows starts on its behalf (Word through COM) is not one it started:
+Stop may leave it running. A program that fails shows its exit code and the last
+30 lines it wrote (at most its last 16 KB). The copy it ran from is deleted after
+each run, whatever happened.</li>
+<li><strong>Studio's author tools</strong> (a package's <code>tools/</code>, started by Studio for its
+assistant) keep their own rule, said above: switching the package on trusts
+its tools to run.</li>
+</ul>
 <h2 id="create-package">Create Package…</h2>
 <p><em>Packages › Create Package…</em> writes a <code>.tpkg</code> file that carries your own items
 to another PC, where <em>Package Sources… › Import archive…</em> puts them
 into its Local.</p>
 <ul>
-<li><strong>Seed from config:</strong> — pick a configuration template. It is included, with
+<li><strong>Seed from config:</strong> — pick a configuration template, Local's or another
+package's (it goes in under its own name). It is included, with
 the bundle it names when that bundle is in your bundle library (ticked;
 untick it to leave it out — a note then says the other PC must already have
 that bundle).</li>
 <li><strong>Local packages (à la carte)</strong> — tick any of Local's skills, wizards,
-capabilities and tools, and any version of a report or export template or of a
-wording set on this PC (not your own sentences: they need a name first). Builtin items are not offered: every PC has them.</li>
+capabilities and tools, and any version of a report or export template, of a
+report tool or of a wording set on this PC (not your own sentences: they need a name first). Builtin items are not offered: every PC has them.</li>
 <li><strong>Output:</strong> — the file to write (<em>Browse…</em>); <strong>Create</strong> writes it.</li>
 </ul>
+<h2 id="make-a-package-and-share-it">Make a package and share it</h2>
+<p>A package of your own is a folder you write by hand, check with <code>procedo-kit</code>, then send as a
+zip or keep in a git repository. The video tutorial <em>Install a package from a colleague</em> shows
+the other side: a package, a single item and a bundle received and imported. <em>Reuse project
+settings</em> shows a configuration template shared with <strong>Export zip…</strong>.</p>
+<h3 id="a-package-file-by-file">A package, file by file</h3>
+<p>This package, <code>lab_extras</code>, holds a chat skill for Studio and an HTML report template:</p>
+<pre><code class="language-text">lab_extras/
+  package.json
+  skills/
+    test_reviewer/
+      SKILL.md
+  reports/
+    lab_summary_report/
+      1.0.0/
+        schema.json
+        report.html
+</code></pre>
+<p><code>lab_extras/package.json</code>:</p>
+<pre><code class="language-json">{&quot;id&quot;: &quot;lab_extras&quot;, &quot;name&quot;: &quot;Lab extras&quot;, &quot;version&quot;: &quot;1.0.0&quot;}
+</code></pre>
+<p><code>lab_extras/skills/test_reviewer/SKILL.md</code>:</p>
+<pre><code class="language-markdown">---
+name: Test reviewer
+when-to-use: Read the open test and list what a reviewer would ask about.
+version: 1.0.0
+---
+You review a test procedure. Read the procedure text in the context and list, one per line,
+each step a reviewer would question (a missing limit, an unclear instruction), and why.
+</code></pre>
+<p><code>lab_extras/reports/lab_summary_report/1.0.0/schema.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;package_id&quot;: &quot;lab_summary_report&quot;,
+  &quot;package_version&quot;: &quot;1.0.0&quot;,
+  &quot;title&quot;: &quot;Lab summary report&quot;,
+  &quot;kind&quot;: &quot;html&quot;,
+  &quot;template&quot;: &quot;report.html&quot;,
+  &quot;fields&quot;: []
+}
+</code></pre>
+<p><code>lab_extras/reports/lab_summary_report/1.0.0/report.html</code>:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;{{ board_name }} {{ serial_number }}&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;{{ board_name }}, S/N {{ serial_number }}: {{ overall_text }}&lt;/h1&gt;
+  &lt;p&gt;{{ timestamp }}, {{ operator_name }}&lt;/p&gt;
+  &lt;ul&gt;
+  {% for test in tests %}
+    &lt;li class=&quot;{{ test.verdict_class }}&quot;&gt;{{ test.name }}: {{ test.verdict }}&lt;/li&gt;
+  {% endfor %}
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<ul>
+<li>Each item is a folder in its kind's folder (table under <em>Packages</em>). The item's folder
+name is its id for skills, wizards, tools and capabilities. A template, report tool or
+wording set is known by the <code>package_id</code> of its <code>schema.json</code>, whatever its folder is called.</li>
+<li>An item folder may hold its files directly (one version) or one sub-folder per version
+(<code>1.0.0/</code>, <code>1.1.0/</code>): the newest is used.</li>
+<li>What each item's own files hold, key by key: a chat skill, a wizard or a tool in the AI kit's
+<code>wizards.md</code> and <code>authoring-a-skill.md</code>; an HTML report template in <em>HTML report keywords</em>;
+a Word or Markdown export template in <em>Word export keywords</em>; a report tool in <em>Report
+tools</em>; a wording set in <a href="help-wording.html">Sentences in exports</a>; a capability in <a href="help-instrument_packs.html">Instrument packs</a>; a
+configuration template in <a href="help-config_structure.html">Configuration system</a> (<em>Project › Configuration Templates…
+› Export zip…</em> writes one).</li>
+</ul>
+<p>To try it on your own PC, import its folder with <strong>Import folder…</strong> (it then shows in the
+Packages window, switched on) and use it as below. Edit the copy you wrote, then import it
+again: the app asks before replacing the installed copy.</p>
+<h3 id="check-it-before-you-share-it">Check it before you share it</h3>
+<p><code>procedo-kit</code> checks the items that run code or that Studio loads (<em>Starting procedo-kit</em> in
+the <a href="help-instrument_packs.html">Instrument packs</a> topic says where the command is):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Items</th>
+<th>Command</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skills, wizards and tools</td>
+<td><code>procedo-kit wizard check &quot;&lt;package folder&gt;&quot;</code></td>
+<td>Each skill and wizard loads as Studio loads it, each wizard launches, each tool folder is served, no id is also another package's on this PC. Each line says <code>OK</code>, <code>WARN</code> or <code>ERROR</code>; it ends <code>N error(s)</code></td>
+</tr>
+<tr>
+<td>The package's own tests of its wizards</td>
+<td><code>procedo-kit wizard test &quot;&lt;package folder&gt;&quot;</code></td>
+<td>Runs the pytest tests in the package's <code>tests/</code> folder</td>
+</tr>
+<tr>
+<td>A capability</td>
+<td><code>procedo-kit pack check &quot;&lt;capability folder&gt;&quot;</code></td>
+<td>See <a href="help-instrument_packs.html">Instrument packs</a></td>
+</tr>
+<tr>
+<td>A report tool</td>
+<td><code>procedo-kit report-tool check &quot;&lt;tool folder&gt;&quot;</code></td>
+<td>See <a href="help-report_tools.html">Report tools</a></td>
+</tr>
+<tr>
+<td>An HTML report template</td>
+<td><code>procedo-kit report-template draw &quot;&lt;template folder&gt;&quot; &quot;&lt;report.json&gt;&quot;</code></td>
+<td>Draws a report's page with it as Bench does, naming each template error; see <em>HTML report keywords</em></td>
+</tr>
+<tr>
+<td>A Word or Markdown export template</td>
+<td><code>procedo-kit export check --draw &quot;&lt;out folder&gt;&quot; &quot;&lt;template folder&gt;&quot;</code></td>
+<td>Draws a sample document with it as Bench does, naming the same errors, and reads it back with its <code>extract.py</code>; see <em>Word export keywords</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>wizard check --entry</code> and <code>pack check --entry</code> give only what refuses an import (<em>Checked as it
+comes in</em>): the <code>ERROR</code> lines that would fail anyway, no window built. They are what the app
+runs at import. <code>wizard check --entry --result &lt;file&gt;</code> also writes those errors to a JSON file,
+a list of <code>{&quot;item&quot;: &quot;wizards/&lt;id&gt;&quot;, &quot;where&quot;: &quot;&lt;file, line&gt;&quot;, &quot;what&quot;: &quot;&lt;why&gt;&quot;}</code>. With <code>--entry</code>,
+an item is checked as it will be once imported: an item of another package with its id is
+left out (the incoming one replaces Local's own), and the tools are checked on their own.</p>
+<p><code>wizard check</code> checks every skill, wizard and tool of the package at once, wherever its
+folder is, beside the other packages of this PC; it writes nothing. On the package above:</p>
+<pre><code class="language-text">&gt; procedo-kit wizard check lab_extras
+Package 'Lab extras' (id lab_extras) at C:\Users\me\Documents\lab_extras
+Contents: {'reports': ['lab_summary_report'], 'skills': ['test_reviewer']}
+OK     skill 'Test reviewer · v1.0.0 — Lab extras' is in the Skill chat picker
+0 error(s)
+</code></pre>
+<p>It ends with exit code 0, or 1 when a line says <code>ERROR</code>. Each <code>ERROR</code> line names the item
+and the reason; fix what it names and run the check again. The errors are of three sorts:</p>
+<ul>
+<li>An item that does not load, <em>… does not load (Studio skips it): …</em>, for example
+<code>ERROR  skills/test_reviewer does not load (Studio skips it): tools-on: unknown tool box webb (the boxes are web, project_tools, save_docs)</code>.
+Studio leaves this skill out.</li>
+<li>A tool server the skill names that nothing serves, for example
+<code>ERROR  skills/test_reviewer names tool server 'lab_tools': none serves it</code>. Studio still
+offers the skill, but its chat has no such tool: add the tool folder to the package, or take
+the name out of <code>mcp_tools</code>.</li>
+<li>An id another package of this PC also has, said as in the Packages window
+(<em>Skill test_reviewer is in Local and Lab extras: switch one off.</em>). The check counts
+switched-off packages as on: switching the other package off makes Studio offer your copy,
+but only another id (the item's folder renamed) makes the check pass.</li>
+</ul>
+<p>A <code>WARN</code> line does not stop the item. The rules these lines check (a <code>SKILL.md</code>'s keys, a tool folder's files, a
+wizard's code) are in the AI kit's <code>authoring-a-skill.md</code> and <code>wizards.md</code>. <code>wizard test</code> on a
+package without a <code>tests/</code> folder says <code>No tests folder at …</code> and ends with exit code 2: a
+package of skills and templates needs no tests.</p>
+<p>Report and export templates and wording sets have no command: a template whose <code>schema.json</code>
+does not load is left out of every list, and only the log says why. Try it in a test project
+first: <em>Project › Project Configuration… › Reports and exports ›</em> <strong>Add…</strong> on the card of its
+kind, then pick the folder that holds its <code>schema.json</code> (here <code>1.0.0</code>). A folder that does not
+load is refused, <em>The folder is not a valid … package:</em> followed by the reason (a key missing
+or of the wrong type, the template file missing); one of another kind says <em>Wrong Package
+Kind</em>. Once it is listed, make a report or an export with it and look at what the template
+writes: for <code>lab_summary_report</code>, the board, its serial number and overall verdict, the date
+and operator, and one line per test with its verdict. This template has no comment boxes and
+no verdict lists (<em>HTML report keywords</em> says how to add them), so there is nothing to type
+in its preview. Then <strong>Remove</strong> the project's copy.</p>
+<h3 id="share-it-as-a-zip">Share it as a zip</h3>
+<p>Zip the package's folder: in Windows' Explorer, right-click <code>lab_extras</code>, then <em>Send to ›
+Compressed (zipped) folder</em>. The zip may hold the package's files at its top
+(<code>package.json</code>, <code>skills/</code>, <code>reports/</code>) or inside one folder (<code>lab_extras/package.json</code>…):
+both import the same. The receiver takes it with <strong>Import archive…</strong> (<code>.zip</code> or <code>.tpkg</code>).</p>
+<ul>
+<li>The package's id is the <code>id</code> of its <code>package.json</code>. Without one, it is the name of the
+folder the zip holds, or the zip's own name when the files are at its top.</li>
+<li>A new version: raise <code>version</code> in <code>package.json</code> (and the template's <code>package_version</code>,
+for a template whose content changed), zip it again and send it. The import asks before it
+replaces the installed copy, naming both versions.</li>
+<li>Keep the zip free of folder links and of files outside the package: an archive that
+holds a link, or a path leading out of it (<code>../</code>), is refused. When the package is also a
+git repository, leave its <code>.git</code> folder out of the zip: with it, the import keeps it and
+the package is listed as a git package.</li>
+<li>An import checks the package's id and folder, not each item: an item that does not load
+(a <code>SKILL.md</code> with an unknown <code>tools-on</code> box, a template whose <code>schema.json</code> does not
+read) is imported all the same and then left out of the lists. Run the checks above first.</li>
+</ul>
+<h3 id="share-it-as-a-git-repository">Share it as a git repository</h3>
+<p>Put the package's folder at the top of the repository: <code>package.json</code> and the kind folders
+at its root. A release is a git tag. With git, in the package's folder, the first time (the
+repository already made, empty, on your git server or in a shared folder):</p>
+<pre><code class="language-text">git init
+git add .
+git commit -m &quot;Lab extras 1.0.0&quot;
+git remote add origin &lt;the repository's address&gt;
+git push -u origin HEAD
+git tag 1.0.0
+git push --tags
+</code></pre>
+<p>Each later version: change the files and <code>package.json</code>'s <code>version</code>, then <code>git add .</code>
+(it takes new files too, a new <code>1.1.0/</code> folder for example), <code>git commit -m &quot;Lab extras 1.1.0&quot;</code>, <code>git push</code>, <code>git tag 1.1.0</code>, <code>git push --tags</code>.</p>
+<ul>
+<li><strong>Clone from git…</strong> in the receiver's Packages window takes the repository's address
+(whatever address their git can reach: <code>https://…</code> or a path to a shared folder). It
+clones it into <code>packages/installed/&lt;id&gt;/</code>, with its submodules, at its latest release: the
+highest tag that is a plain version (<code>1.1.0</code>, <code>v2</code>: digits and dots, after an optional
+<code>v</code>). Any other tag (<code>1.2.0-rc1</code>, <code>beta</code>) is never taken while a plain version tag exists;
+with none, the highest tag in version order is. With no tag at all, the default branch.</li>
+<li>The id is the <code>id</code> of <code>package.json</code>; without one, the repository's name (its address
+without <code>.git</code>).</li>
+<li>A new version: push a new tag. The receiver clicks the package's <strong>Version</strong>, then
+<strong>Fetch again</strong>, and picks the new tag. Cloning the same repository again is refused
+(<em>A package with the id '…' already exists.</em>).</li>
+<li>A package cloned and then imported again from a zip of the same id is replaced by the zip's
+copy, after the question: it is then a copied folder, with no git version to pick.</li>
+<li>Picking another version is refused while files of the clone were changed on this PC
+(<em>N files changed in …: commit or discard them first.</em>): undo your edits there, or
+<strong>Remove</strong> the package and clone it again.</li>
+<li>Git must be installed on the receiver's PC (<em>Clone from git…</em> is greyed without it), and
+their git must have access to the repository: a repository it cannot reach gives git's
+own reason.</li>
+</ul>
+<h3 id="install-it-on-another-pc">Install it on another PC</h3>
+<ol>
+<li><em>Packages › Library… › Package Sources…</em> (in Bench or Studio), then <strong>Import archive…</strong>
+for a zip, <strong>Import folder…</strong> for a folder, or <strong>Clone from git…</strong> for a repository.</li>
+<li>The package is listed with its version, switched on; the panel beside the list shows what
+it holds.</li>
+<li>Its items are offered at once, in both apps: there is nothing to build for them, except a
+capability (below).</li>
+<li>When one of its items runs a program (a report tool, an export's <code>extract.py</code>), the first
+run asks the question of <em>Programs a package runs</em>.</li>
+</ol>
+<p>How each item reaches a project:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where it is offered</th>
+<th>How it goes with the project to other PCs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capability</td>
+<td>Only through a bundle: <strong>Build bundle…</strong> (it is in the <em>Capabilities</em> list), then <strong>Import into this project</strong></td>
+<td>In the project's bundle</td>
+</tr>
+<tr>
+<td>Chat skill, wizard</td>
+<td>Studio, at once (<em>Skills › Skill chat…</em>, <em>Wizards › Choose a wizard…</em>), labelled with the package's name</td>
+<td>Ticked in <strong>Build bundle…</strong>'s <em>Skills</em> or <em>Wizards</em>, it is in the bundle</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>Studio, for the skills that name its server</td>
+<td>Every tool of the switched-on packages goes into a bundle built on this PC</td>
+</tr>
+<tr>
+<td>HTML report template, report tool</td>
+<td><em>Project › Project Configuration… › Reports and exports</em>, Report card, with its version and package: <strong>Set as presentation</strong> (an HTML template)</td>
+<td><strong>Add…</strong> copies the folder you pick (the one holding <code>schema.json</code>), under its own name, into the project's <code>config/templates/reports/</code> (<code>report_tools/</code> for a tool): the copy goes with the project. A template used from the package is used only on a PC that has the package; elsewhere the first template with its id is used (see <em>Same id in two packages</em>)</td>
+</tr>
+<tr>
+<td>Word or Markdown export template</td>
+<td>The Exports card of the same page, and <em>Export Procedures</em></td>
+<td>The same as a report template</td>
+</tr>
+<tr>
+<td>Wording set</td>
+<td>The same page, and the Wording window (see <a href="help-wording.html">Sentences in exports</a>)</td>
+<td>The same as a report template</td>
+</tr>
+<tr>
+<td>Configuration template</td>
+<td><em>File › New Project…</em>, <em>Project › Configuration Templates…</em>, labelled <em>name · package</em></td>
+<td>The project keeps the configuration it was made with</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="when-an-import-is-refused">When an import is refused</h3>
+<p>A refused import writes nothing and says why in a message. The sentences, and what to do:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>The message says</th>
+<th>Why</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>The archive cannot be read: …</em></td>
+<td>The file is not a zip, is damaged, or is password-protected</td>
+<td>Zip it again, without a password</td>
+</tr>
+<tr>
+<td><em>Zip entry escapes target dir: …</em>, <em>Symlink entries are not supported: …</em>, <em>Special archive entry: …</em></td>
+<td>An entry leads out of the archive (<code>../</code>), is a link, or is not a plain file or folder</td>
+<td>Zip only the package's own files</td>
+</tr>
+<tr>
+<td><em>Unsafe archive path: …</em></td>
+<td>A name in the archive is <code>.</code> or <code>..</code>, holds a character a Windows file name cannot have (<code>&lt;&gt;:&quot;|?*</code>, a control character), ends with a dot or a space, or is a Windows device name (<code>CON</code>, <code>NUL</code>, <code>COM1</code>…)</td>
+<td>Rename that file or folder</td>
+</tr>
+<tr>
+<td><em>Duplicate archive path: …</em>, <em>Conflicting archive path: …</em></td>
+<td>Two entries have the same name in another case (Windows does not tell them apart), or one name is both a file and a folder</td>
+<td>Rename one of them</td>
+</tr>
+<tr>
+<td><em>… is not a package: it has no package.json and no …</em> (then every kind folder)</td>
+<td>The folder holds neither a <code>package.json</code> nor a kind folder</td>
+<td>Pick the package's own folder, the one holding <code>package.json</code></td>
+</tr>
+<tr>
+<td><em>Could not determine what this is. …</em></td>
+<td>It is neither a package nor a single item</td>
+<td>The same</td>
+</tr>
+<tr>
+<td><em>&quot;…&quot; is the id of the Local package</em>, <em>&quot;…&quot; is the id of a builtin package</em>, <em>&quot;…&quot; names a project's own templates</em></td>
+<td>The id is <code>local</code>, <code>project</code> or a builtin package's (<code>procedo</code>, <code>labscpi</code>), in any case</td>
+<td>Give the package another <code>id</code> in <code>package.json</code></td>
+</tr>
+<tr>
+<td><em>&quot;…&quot; cannot be a folder name: give … another id.</em></td>
+<td>The id holds a character a folder name cannot have (<code>&lt;&gt;:&quot;/|?*</code>), starts with a dot, ends with a dot or a space, or is a Windows device name</td>
+<td>The same</td>
+</tr>
+<tr>
+<td><em>&quot;…&quot; is already the id of the installed package in ….</em></td>
+<td>An installed package has this id in a folder of another name (a folder renamed by hand). An installed package in the folder of its own id is replaced instead, after the question</td>
+<td>Remove that package first, or give this one another id</td>
+</tr>
+<tr>
+<td><em>A package with the id '…' already exists.</em></td>
+<td>A clone of an id already listed</td>
+<td>Pick its new version with <strong>Version</strong>, or <strong>Remove</strong> it, then clone</td>
+</tr>
+<tr>
+<td><em>… is already in the app's packages folder.</em></td>
+<td>The folder picked is inside <code>packages/</code> already</td>
+<td>It is listed already: nothing to import</td>
+</tr>
+<tr>
+<td><em>… holds a folder link, …: remove it first.</em>, <em>… holds a link pointing outside it, …: remove it first.</em></td>
+<td>The package holds a folder link, or a file link to something outside it</td>
+<td>Replace the link by the folder or file itself</td>
+</tr>
+<tr>
+<td><em>'…' is missing a valid SKILL.md frontmatter (no 'name'/'id' found). …</em></td>
+<td>A single skill or wizard folder imported (or one in a <em>Create Package…</em> archive) whose <code>SKILL.md</code> does not start with <code>---</code> and a <code>name:</code> or <code>id:</code> line. Studio loads a <code>SKILL.md</code> without frontmatter that you drop into a folder by hand (its folder's name is its title); importing one needs the frontmatter</td>
+<td>Add the frontmatter (see <code>authoring-a-skill.md</code>)</td>
+</tr>
+<tr>
+<td><em>Refused to install: unsafe name '…' (use letters, digits, . _ -).</em></td>
+<td>A single item whose folder name has other characters</td>
+<td>Rename the item's folder</td>
+</tr>
+<tr>
+<td><em>This package has no installable content …</em></td>
+<td>An archive written by <em>Create Package…</em> whose kind folders are empty</td>
+<td>Make the file again with <em>Create Package…</em>, ticking items</td>
+</tr>
+<tr>
+<td><em>configs/: '…' has no config.json with a manifest — not a config.</em>, <em>capabilities/: '…' has no src/&lt;pack&gt;/rules/&lt;version&gt;/rules_index.json — not a capability.</em></td>
+<td>An archive written by <em>Create Package…</em> holds a folder that is not what its kind folder says</td>
+<td>The same</td>
+</tr>
+<tr>
+<td><em>Bundle import failed: …</em>, <em>'…': no readable bundle.json — not a built bundle.</em></td>
+<td>The bundle a file carries does not pass its check</td>
+<td>Ask for the bundle again: <em>⋯ › Export zip…</em> on the sender's <em>Bundles</em> tab writes it</td>
+</tr>
+<tr>
+<td><em>… is not a version of this package.</em></td>
+<td>The version picked is no tag, branch or commit of the repository any more</td>
+<td><strong>Fetch again</strong>, then pick a listed version</td>
+</tr>
+<tr>
+<td>The window <em>Not imported</em> (<em>Not cloned</em>, <em>Not switched</em>): <em>… was not imported</em>, then each item with its errors</td>
+<td>An item fails its check: it would fail anyway when used (<em>Checked as it comes in</em>). <em>Not switched</em> says the package stays on the version it had</td>
+<td>Fix each error it names, at the file and line given, then import again</td>
+</tr>
+</tbody>
+</table></div>
+<p>A single item (a skill folder, a template folder…) goes into Local. When Local already has it
+with other content, <strong>Already there</strong> asks before replacing it; with the same content the
+footer says <em>Already there: nothing changed.</em> When Local is switched off, the footer adds
+that Local is switched off: switch it on to use what was imported.</p>
 <h2 id="bundles">Bundles</h2>
 <p>A bundle is identified by <code>id@version</code> and is sealed once built: changing
 anything means building a new version. It holds:</p>
@@ -200,8 +741,10 @@ equipment configuration fields, and Procedo Studio's workflows;</li>
 <li>the chosen <strong>skills and wizards</strong>, and every tool of the switched-on packages;</li>
 <li>a manifest with a SHA-256 of every file, which <em>Verify</em> checks.</li>
 </ul>
-<p>The bundle library is the <code>bundle/</code> folder of the app's installation, one
-<code>&lt;id&gt;/&lt;version&gt;/</code> folder per bundle. A project keeps its own copy in
+<p>The bundle library is the <code>bundle/</code> folder beside the package library (in an installed
+app <code>%LOCALAPPDATA%\Procedo\bundle</code>), one <code>&lt;id&gt;/&lt;version&gt;/</code> folder per bundle; the bundles
+that come with the installed app (its default baseline) are read from its installation
+folder too. A project keeps its own copy in
 <code>&lt;project&gt;/bundle/</code>: that copy <em>is</em> the project's bundle choice, and it stays
 usable whatever happens to the library.</p>
 <h3 id="a-bundle-older-than-the-app">A bundle older than the app</h3>
@@ -213,10 +756,9 @@ procedures are not run: <strong>▶ Run</strong>, <strong>Run Interactively</str
 equipment self-test say the same sentence and start nothing. Procedo Studio says
 it in its footer when it opens the project, and its checks answer the same sentence
 instead of running. <em>Bundle Conformance</em> says it above its rows. Build the bundle
-again (see below), then <strong>Import into this project</strong>. This version of the app needs
-more of the engine than every bundle built before it has: build each project's bundle
-again with <strong>Build bundle…</strong> and import it. A bundle that is still too old
-says so at the end of the message its change ends with: <em>Bundle Imported</em> (an import,
+again (see below), then <strong>Import into this project</strong>. Only a bundle whose engine
+offers less than this app needs is stopped this way: every other bundle is used as it
+is, with no rebuild. A bundle that is still too old says so at the end of the message its change ends with: <em>Bundle Imported</em> (an import,
 or Apply of a template that names it), <em>Restore Complete</em>, <em>Reinstall Complete</em>.</p>
 <p>A change of bundle also says how many of your sentences for exports need a look,
 with <strong>Review now</strong> and <strong>Later</strong> (see <a href="help-wording.html">Sentences in exports</a>).</p>
@@ -228,7 +770,7 @@ with <strong>Review now</strong> and <strong>Later</strong> (see <a href="help-w
 <em>Overwrite if a bundle with the same id+version already exists</em> must be ticked
 to rebuild a version you already have.</li>
 <li><strong>Self-sufficient: installs with no internet</strong> starts unticked. A regular bundle
-ships OpenHTF and its dependencies, and downloads the other pinned Python
+ships OpenHTF, pythonnet and their dependencies, and downloads the other pinned Python
 packages when a project installs it. Tick this option for a bench without
 internet. The build downloads and includes all pinned wheels and their licences,
 and checks that they install without internet. The larger bundle works on the
@@ -246,10 +788,14 @@ greyed out. A red note next to the buttons says <code>Keep one &lt;id&gt; to bui
 Your choice applies only to this bundle. Both packages stay switched on in
 <em>Package Sources…</em>. The rest of the app uses neither package's item until you
 switch one package off there.</li>
-<li><strong>Python packages</strong> — extra packages the project's own code imports, one pip
-requirement per line (for example <code>scipy&gt;=1.13</code>). Filled in from the newest
-bundle with the same id. You never write OpenHTF there: every bundle ships
-OpenHTF 1.6.3 and everything it needs, for phases and code tests.</li>
+<li><strong>Python packages</strong> — extra packages the project's own code imports, one per
+line: a package name, then optionally its extras in <code>[ ]</code> and a version
+(<code>scipy&gt;=1.13</code>, <code>pandas[excel]==2.2.3</code>, <code>numpy</code>). Blank lines and text after <code>#</code> are
+left out. An environment marker (<code>; python_version…</code>), a URL (<code>@ https://…</code>) or a
+pip option (<code>--index-url</code>) is refused: the build stops and names the line. Filled
+in from the newest bundle with the same id. You never write OpenHTF or pythonnet there:
+every bundle ships OpenHTF 1.6.3, for phases and code tests, and pythonnet 3.0.5, for a
+function calling a .NET DLL (<a href="help-external_code.html">Programs and DLLs in a test</a>), with everything they need.</li>
 </ul>
 <p><strong>Build Bundle</strong> runs the build and shows its log; <strong>Cancel</strong> stops it, pip and every
 process the build started with it, then says <em>Build stopped</em> (a failed build says <em>Build
@@ -263,7 +809,11 @@ PC. Select a version in the Library to see how it installs.</p>
 <p><em>Packages › Library…</em> opens on <em>On this PC</em>. The switch in its header
 also opens <em>On the server</em>. <em>Package Sources…</em> on this PC opens the Packages window.
 The Library has one tab per kind: <em>Bundles</em>,
-<em>Configuration templates</em>, <em>Report templates</em>, <em>Export templates</em>, <em>Wording sets</em>.</p>
+<em>Configuration templates</em>, <em>Reports</em>, <em>Export templates</em>, <em>Wording sets</em>. <em>Reports</em> lists the
+HTML report templates and the report tools together, its <strong>KIND</strong> column saying which
+(<em>HTML</em> or <em>tool</em>). The Library opened from <em>Export Procedures</em> (<em>More formats: Server
+Library…</em>) has the <em>Export templates</em> (Word, Markdown) and <em>Reports</em> tabs only, and its
+<em>Reports</em> tab lists the HTML templates alone: procedure exports never use a report tool.</p>
 <h3 id="comparing-with-the-server">Comparing with the server</h3>
 <p>Every tab on the server side, and the template tabs on this PC, list one row per
 <code>id@version</code> with <strong>WHERE</strong>, <strong>ID</strong>, <strong>VERSION</strong>, <strong>SIZE</strong> and <strong>HASH</strong>. Only the
@@ -317,17 +867,32 @@ delete the copy you do not want, or publish a new version. An upload that stops 
 way leaves nothing in the server's library, and the same version can be published
 again.</p>
 <p>On a web server, publishing an item that holds code (a bundle's wheels, a
-template's <code>extract.py</code>, any Python file) needs a login with the <em>publisher</em>
+template's <code>extract.py</code>, any Python file, a report tool, which always counts as code, a
+configuration carrying a report tool) needs a login with the <em>publisher</em>
 role. For a login without it, <strong>Publish</strong> is greyed on such an item, its
 tooltip saying &quot;Publishing code needs a login with the publisher role.&quot;;
-items without code stay publishable. The login's roles are read with the tab.
+items without code stay publishable, an HTML template too when a report tool has its id and
+version. The login's roles are read with the tab. With a server set, the <em>Reports</em> tab says
+under its rows: &quot;A report tool is a program: on a web server, Publish needs a login with the
+publisher role.&quot;, adding &quot;(greyed here; the tooltip says why)&quot; when it is greyed.
 An FTPS or SFTP server has no roles: nothing is greyed. While this PC lacks the SFTP module,
 the window shows a band under its header with <strong>Install the module…</strong>, and only this PC's
 items are listed.</p>
+<p>A web server made before report tools existed refuses their kind. Its <em>Reports</em> tab then
+lists the server's HTML templates and says under them: &quot;This server does not offer report
+tools: only its HTML templates are listed. Report tools on this PC are still listed.&quot;
+<strong>Publish</strong> is greyed on this PC's report tools, its tooltip saying &quot;This server does not
+offer report tools.&quot;, whatever the login's roles. <strong>To library…</strong> on a report tool then does
+not offer to publish it: it says the tool is in this PC's library and that the server does not
+offer report tools. The other tabs, and everything on this PC, work as before.</p>
+<p><strong>Download</strong> or <strong>Publish</strong> pressed while another server call is still running (a slow listing,
+or a check you cancelled that the server has not answered yet) waits for it, up to ten seconds,
+then runs; if it is still running then, it says &quot;A server call is still running — try again
+when it ends.&quot;</p>
 <p>A web server may not offer a library at all. Once Bench or Studio knows it (the first time the
 server side is read), every way to that server's library is greyed, never hidden, its tooltip
 saying &quot;This server does not offer a library.&quot;: the Library's <em>On the server</em> switch, <strong>Download</strong>, <strong>Publish</strong> and the bundle pane's <em>Publish to server</em>, the
-<strong>Server Library…</strong> buttons of <em>Project Configuration › Reports and exports</em>, the Template Manager and the
+<strong>Server Library…</strong> buttons of <em>Project Configuration › Reports and exports</em>, <em>Configuration Templates</em> and the
 bundle chooser, and <em>More formats: Server Library…</em> in <em>Export Procedures</em>. <em>To library…</em> still
 takes a template into this PC's library, without offering to publish it. It is the library's
 server that counts (the one the window's <strong>Server</strong> list picks), which may not be the project's.
@@ -342,48 +907,120 @@ folder each holding a <code>schema.json</code> and its template:
 <code>config/templates/reports/&lt;folder&gt;/</code> (HTML) and
 <code>config/templates/wording/&lt;folder&gt;/</code> (wording sets, with languages instead of the
 template: <a href="help-wording.html">Sentences in exports</a>, <em>The folder of a set</em>). <em>Project › Project Configuration… ›
-Reports and exports ›</em> <strong>Add…</strong> copies one in. The project's sync takes it to
+Reports and exports ›</em> <strong>Add…</strong> copies one in. A project's report tools are files of the project
+too, in <code>config/templates/report_tools/&lt;folder&gt;/</code>. The project's sync takes them to
 the server with the rest of the project, and every PC that opens the project
-gets it.</p>
+gets them.</p>
 <p><strong>In the library</strong>, to share it between projects. On an FTPS or SFTP server the
 library is these folders under the server's folder; a web server keeps the same
-items, reached by kind, id and version, with the same files:</p>
+items, reached by kind, id and version, with the same files. Each item is named by
+the id and version its manifest gives; a published copy's manifest also declares its
+content hash (64 lower-case hexadecimal characters) and its size in bytes, which the
+publish writes:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>What</th>
+<th>Kind</th>
+<th>Manifest</th>
+<th>Id</th>
+<th>Version</th>
+<th>Hash</th>
+<th>Size</th>
 <th>On the server</th>
 <th>On this PC</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Export template (Word, Markdown)</td>
+<td><code>export</code>: export template (Word, Markdown)</td>
+<td><code>schema.json</code></td>
+<td><code>package_id</code></td>
+<td><code>package_version</code></td>
+<td><code>content_sha256</code></td>
+<td><code>content_bytes</code></td>
 <td><code>packages/exports/&lt;id&gt;/&lt;version&gt;/</code></td>
 <td><code>packages/local/exports/&lt;id&gt;/&lt;version&gt;/</code></td>
 </tr>
 <tr>
-<td>Report template (HTML)</td>
+<td><code>report</code>: report template (HTML)</td>
+<td><code>schema.json</code></td>
+<td><code>package_id</code></td>
+<td><code>package_version</code></td>
+<td><code>content_sha256</code></td>
+<td><code>content_bytes</code></td>
 <td><code>packages/reports/&lt;id&gt;/&lt;version&gt;/</code></td>
 <td><code>packages/local/reports/&lt;id&gt;/&lt;version&gt;/</code></td>
 </tr>
 <tr>
-<td>Wording set</td>
+<td><code>wording</code>: wording set</td>
+<td><code>schema.json</code></td>
+<td><code>package_id</code></td>
+<td><code>package_version</code></td>
+<td><code>content_sha256</code></td>
+<td><code>content_bytes</code></td>
 <td><code>packages/wording/&lt;id&gt;/&lt;version&gt;/</code></td>
 <td><code>packages/local/wording/&lt;id&gt;/&lt;version&gt;/</code></td>
 </tr>
 <tr>
-<td>Bundle</td>
+<td><code>report_tool</code>: report tool</td>
+<td><code>schema.json</code></td>
+<td><code>package_id</code></td>
+<td><code>package_version</code></td>
+<td><code>content_sha256</code></td>
+<td><code>content_bytes</code></td>
+<td><code>packages/report_tools/&lt;id&gt;/&lt;version&gt;/</code></td>
+<td><code>packages/local/report_tools/&lt;id&gt;/&lt;version&gt;/</code></td>
+</tr>
+<tr>
+<td><code>bundle</code>: bundle</td>
+<td><code>bundle.json</code></td>
+<td><code>id</code></td>
+<td><code>version</code></td>
+<td><code>bundle_sha256</code></td>
+<td><code>content_bytes</code></td>
 <td><code>packages/bundles/&lt;id&gt;/&lt;version&gt;/</code></td>
 <td>the bundle library (see <em>Bundles</em>)</td>
 </tr>
 <tr>
-<td>Configuration</td>
+<td><code>config</code>: configuration</td>
+<td><code>config.json</code></td>
+<td><code>manifest.name</code></td>
+<td><code>manifest.version</code></td>
+<td><code>manifest.content_sha256</code></td>
+<td><code>manifest.content_bytes</code></td>
 <td><code>configs/&lt;name&gt;/&lt;version&gt;/</code></td>
 <td><code>packages/local/configs/&lt;name&gt;/</code></td>
 </tr>
 </tbody>
 </table></div>
+<p>The hash is the digest of the item's files, its manifest left out (a bundle's counts every
+value of its <code>bundle.json</code> but <code>bundle_sha256</code>, <code>content_bytes</code> and <code>created_at</code>, whatever its
+indentation or key order; a report tool's every value of its <code>schema.json</code> but <code>content_sha256</code>
+and <code>content_bytes</code>, since it names the program that runs); the size is what those files weigh. This PC always computes both from its own copy's files: the
+declared ones describe the copy that was published, so a server's copy is compared without
+downloading it. A template copied under a new name (<em>Copy to Local…</em>, a wording set's named
+copy) loses them.</p>
+<p>What each key accepts:</p>
+<ul>
+<li><strong>Id and version</strong>: text, not empty; a folder whose manifest lacks either is not listed as
+a library item, nor is a <code>schema.json</code> whose <code>kind</code> is another kind's (a report tool in the
+report templates' folder, a template in the report tools'). A template or wording set added to this PC's library (<strong>Add…</strong>, <strong>To
+library…</strong>) needs both made of letters, digits, <code>.</code>, <code>_</code> and <code>-</code> only, at most 64
+characters, not starting or ending with a dot, and not a Windows device name (<code>CON</code>, <code>PRN</code>,
+<code>AUX</code>, <code>NUL</code>, <code>COM1</code> to <code>COM9</code>, <code>LPT1</code> to <code>LPT9</code>, in any case, with or without an
+extension): they become folder names.</li>
+<li><strong>Hash</strong>: 64 lower-case hexadecimal characters, written by the publish.</li>
+<li><strong>Size</strong>: a whole number of bytes, 0 or more; anything else reads as 0 (not known).</li>
+</ul>
+<p>A published report template's <code>schema.json</code> carries, beside its template's keys:</p>
+<pre><code class="language-json">{
+    &quot;package_id&quot;: &quot;demo_report&quot;,
+    &quot;package_version&quot;: &quot;1.2.0&quot;,
+    &quot;kind&quot;: &quot;html&quot;,
+    &quot;content_sha256&quot;: &quot;3f5a0c2e9b1d4f6a8c7e5b3a1d9f0e2c4b6a8d0f1e3c5a7b9d2f4e6a8c0b1d3e&quot;,
+    &quot;content_bytes&quot;: 18432
+}
+</code></pre>
 <p>This PC keeps one version of a configuration per name: its folder is the name, and
 its <code>manifest.version</code> says which version you have, so downloading another version of
 a configuration this PC has is refused until you rename or delete the copy here.
@@ -392,11 +1029,13 @@ Templates and bundles keep every version side by side.</p>
 <ul>
 <li><strong>Download</strong> from the server.</li>
 <li><em>Copy to Local…</em> of a template a package brings.</li>
-<li><strong>Add…</strong> on the <em>Export templates</em>, <em>Report templates</em> or <em>Wording sets</em> tab, on
+<li><strong>Add…</strong> on the <em>Export templates</em>, <em>Reports</em> or <em>Wording sets</em> tab, on
 this PC: pick a folder of your own, holding its <code>schema.json</code> and its
-template (<code>.docx</code>, <code>.md</code> or <code>.html</code>) or languages. The row appears as <em>This PC</em>, selected.</li>
+template (<code>.docx</code>, <code>.md</code> or <code>.html</code>) or languages, or, on <em>Reports</em>, a report tool's
+folder (its <code>schema.json</code> says which of the two it is). The row appears as <em>This PC</em>,
+selected.</li>
 <li><strong>To library…</strong> on a card of <em>Project › Project Configuration… › Reports and
-exports</em>: the selected template of the project (a <code>[project]</code> row; the ones
+exports</em>: the selected template or report tool of the project (a <code>[Project]</code> row; the ones
 Procedo or a package brings are already shared). It then asks once whether
 to publish it to the server picked in the Library window too: <strong>Publish</strong>
 sends it, <strong>Not now</strong> leaves it on this PC, to publish later from the
@@ -408,13 +1047,18 @@ and gets its next version by itself.</li>
 already here with the same content: nothing to do. With other content: refused,
 &quot;<em>id version</em> is already in this PC's library with other content: raise
 package_version in schema.json&quot;. A folder that is not a template (no
-<code>schema.json</code>, or its template file missing) is refused, saying which.</p>
+<code>schema.json</code>, or its template file missing) is refused, saying which. <strong>Add…</strong> and
+<strong>Download</strong> first check the template as <code>procedo-kit</code> does (<em>Checked as it comes in</em>): one that
+does not draw is not added (<em>Not added</em>, <em>Not downloaded</em>), each error with its file and line.
+Every key a <code>schema.json</code> can hold, the form fields it makes and the optional
+<code>extract.py</code> beside the template are described in the <em>Word export keywords</em>
+topic.</p>
 <p>Your own sentences, <code>my_wording</code>, have the same id on every PC, and a project's copy,
 <code>project_wording</code>, the same in every project. So they cannot be published, added, imported
 or put in a package file as they are: <strong>To library…</strong> in the Wording window makes a copy
 with a name, and that copy travels.
 <strong>Publish</strong> then sends it to the server.</p>
-<h3 id="on-this-pc--bundles">On this PC › Bundles</h3>
+<h3 id="on-this-pc-bundles">On this PC › Bundles</h3>
 <p>The list shows each bundle id with its three newest versions under it (<em>Show
 every version</em> for the rest); the version the open project uses is marked
 <strong>this project</strong>. <em>Search…</em> keeps the bundles whose id contains what you type.

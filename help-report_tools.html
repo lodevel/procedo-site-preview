@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report tools | Procedo</title>
+<meta name="description" content="Add a program that writes reports in a format of its own.">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="search.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
+<main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-a-tools-folder-goes">Where a tool&#x27;s folder goes</a><a href="#schemajson-key-by-key">schema.json, key by key</a><a href="#how-a-tool-runs">How a tool runs</a><a href="#what-the-tool-reads">What the tool reads</a><a href="#trying-a-tool-with-procedo-kit">Trying a tool with procedo-kit</a><a href="#examples">Examples</a></nav></details></aside>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Report tools</h1><p>A <strong>report tool</strong> is a program that writes a report in a format of its own: a PDF summary, a
+spreadsheet, a customer's form. It is a package folder, like a template: a <code>schema.json</code> of kind
+<code>&quot;tool&quot;</code>, the program it names (its <strong>entry</strong>), and any files of its own. The <code>schema.json</code> also
+says which file the tool writes (its <strong>output</strong> extension) and the <strong>arguments</strong> the user fills in
+before it runs.</p>
+<p>The user picks a tool in <strong>Export report…</strong> (<em>Reports › View Reports</em>, or the right-click menu of
+<em>Search Results</em>; see <em>Export a report</em> in the <a href="help-reports.html">Reports and evidence</a> topic), fills in its
+arguments and chooses where its file goes. Procedo then runs the tool on the report's data and
+saves the file it writes. To write a tool with an AI, the AI kit's <code>new-report-tool</code> skill asks
+what the tool should write, drafts its <code>schema.json</code>, writes it and tries it (<em>Trying a tool with
+procedo-kit</em>). The AI kit's <code>examples/pdf_summary_tool/</code> is a finished tool (<em>The PDF summary
+example</em>).</p>
+<p>Watch the video tutorial <em>Export a report, and your own report tool</em>: a tool added to a project,
+exported with, asked about, stopped, and one that fails.</p>
+<h2 id="where-a-tools-folder-goes">Where a tool's folder goes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A project (synced with it)</td>
+<td><code>config/templates/report_tools/&lt;folder&gt;/</code></td>
+</tr>
+<tr>
+<td>This PC, for every project (Local)</td>
+<td><code>packages/local/report_tools/&lt;id&gt;/&lt;version&gt;/</code></td>
+</tr>
+<tr>
+<td>A package</td>
+<td><code>&lt;package&gt;/report_tools/&lt;folder&gt;/</code>, or <code>&lt;package&gt;/report_tools/&lt;folder&gt;/&lt;version&gt;/</code> (the newest is used)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The folder holds the <code>schema.json</code>, the entry, and whatever else the tool reads: a module of its
+own, a picture, a font. The tool finds them beside its entry (in Python,
+<code>Path(__file__).parent</code>): it runs from a copy of this folder (<em>How a tool runs</em>).</p>
+<h3 id="sharing-a-tool">Sharing a tool</h3>
+<ul>
+<li><strong>With a project:</strong> <em>Project › Project Configuration… › Reports and exports ›</em> <strong>Add…</strong> in the
+<strong>Report</strong> card copies a tool's folder into the project, where it is listed with the HTML
+templates (<code>· tool</code>). The project's sync takes it to every PC that opens the project, and a
+project zip carries it.</li>
+<li><strong>On this PC, for every project:</strong> <em>Packages › Library… › Package Sources… › Import folder…</em> on
+a tool's folder, or <strong>Add…</strong> on the Library's <em>Reports</em> tab, puts it into Local, under the id
+and the version its <code>schema.json</code> gives.</li>
+<li><strong>To another PC:</strong> <em>Packages › Create Package…</em> lists every version of the tools in Local; the
+<code>.tpkg</code> it writes is imported there with <em>Package Sources… › Import archive…</em>. A configuration
+template carries its project's tools in its own <code>templates/report_tools/</code>.</li>
+<li><strong>Through a server's library:</strong> <strong>To library…</strong> on the tool's row of the Report card puts it
+into this PC's library and asks whether to publish it to the server too (<strong>Publish</strong>), or
+<strong>Publish</strong> it later from the Library's <em>Reports</em> tab. A tool is a program that runs with
+your rights: on a web server, publishing a tool, or a configuration that carries one, needs a
+login with the <em>publisher</em> role, whatever the program's files are named.</li>
+</ul>
+<p>A changed tool gets a new <code>package_version</code>: the library keeps each version, and every PC that
+runs the changed files is asked again (<em>Asked once: approving a tool</em>).</p>
+<h2 id="schemajson-key-by-key">schema.json, key by key</h2>
+<p>A key that is not in these tables is refused, saying which, and so is a key given to an argument
+type that does not use it. A note of your own is a key that starts with <code>$</code> (<code>&quot;$comment&quot;</code>): it is
+never read. A key given as <code>null</code> is refused: leave it out.</p>
+<h3 id="top-level-keys">Top-level keys</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Value</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$schema</code></td>
+<td>no</td>
+<td><code>&quot;report-schema-v1&quot;</code></td>
+<td>The manifest's format. Any other value is refused.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>yes</td>
+<td><code>&quot;tool&quot;</code></td>
+<td>That the folder is a report tool.</td>
+</tr>
+<tr>
+<td><code>package_id</code></td>
+<td>yes</td>
+<td>text: letters, digits, <code>.</code>, <code>_</code>, <code>-</code></td>
+<td>The tool's id. With its version, it names the tool's folder in Local and in a library.</td>
+</tr>
+<tr>
+<td><code>package_version</code></td>
+<td>yes</td>
+<td>text, such as <code>&quot;1.0.0&quot;</code></td>
+<td>The tool's version. A changed tool gets a new version.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>no</td>
+<td>text</td>
+<td>The name the lists show. Without it, the id.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>text, line breaks kept</td>
+<td>What the tool writes, shown under its name.</td>
+</tr>
+<tr>
+<td><code>entry</code></td>
+<td>yes</td>
+<td>a path inside the folder, such as <code>&quot;pdf_summary.py&quot;</code></td>
+<td>The program that runs. It must be a file of the folder; a <code>.bat</code>, <code>.cmd</code> or <code>.ps1</code> is refused, because cmd and PowerShell read the arguments again: use a <code>.py</code> (run with the app's own Python) or an <code>.exe</code>.</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>yes</td>
+<td>a dot and an extension, such as <code>&quot;.pdf&quot;</code> or <code>&quot;.csv&quot;</code></td>
+<td>The kind of file the tool writes. No folder, no name: only the extension.</td>
+</tr>
+<tr>
+<td><code>arguments</code></td>
+<td>yes</td>
+<td>a list of arguments, <code>[]</code> for none</td>
+<td>What the user fills in before the tool runs, in this order (see <em>Argument keys</em>).</td>
+</tr>
+<tr>
+<td><code>content_sha256</code></td>
+<td>no</td>
+<td>64 lower-case hexadecimal digits</td>
+<td>Written by publishing to a library: the content's hash. Never write it yourself.</td>
+</tr>
+<tr>
+<td><code>content_bytes</code></td>
+<td>no</td>
+<td>a whole number, <code>0</code> or more</td>
+<td>Written by publishing to a library: the content's size. Never write it yourself.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tool's content, as the library compares it, counts its files and every value of its
+<code>schema.json</code> but the last two: changing only <code>entry</code> is another content.</p>
+<h3 id="argument-keys">Argument keys</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Types</th>
+<th>Value</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>every type</td>
+<td>letters, digits, <code>_</code> and <code>-</code>, starting with a letter; unique in the tool</td>
+<td>The argument's name: the tool reads it after <code>--</code>.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>every type</td>
+<td>text</td>
+<td>The name the form shows.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>every type</td>
+<td><code>&quot;text&quot;</code>, <code>&quot;number&quot;</code>, <code>&quot;choice&quot;</code>, <code>&quot;yes_no&quot;</code> or <code>&quot;file&quot;</code></td>
+<td>What the user fills in (see <em>Argument types</em>).</td>
+</tr>
+<tr>
+<td><code>help</code></td>
+<td>every type</td>
+<td>text</td>
+<td>A line the form shows under the box.</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td><code>text</code>, <code>number</code>, <code>choice</code>, <code>yes_no</code></td>
+<td>a text; a number; one of the choices' values; <code>true</code> or <code>false</code></td>
+<td>The value the form starts with. A text's may hold line breaks. A number's lies between <code>min</code> and <code>max</code> and has no more decimals than <code>decimals</code> allows.</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td><code>text</code>, <code>file</code></td>
+<td><code>true</code> or <code>false</code> (the default)</td>
+<td>The user must fill it in before the tool runs. The other types always have a value.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>text</code></td>
+<td>text</td>
+<td>A hint shown in the empty box.</td>
+</tr>
+<tr>
+<td><code>min</code></td>
+<td><code>number</code></td>
+<td>a finite number</td>
+<td>The smallest value.</td>
+</tr>
+<tr>
+<td><code>max</code></td>
+<td><code>number</code></td>
+<td>a finite number, not below <code>min</code></td>
+<td>The largest value.</td>
+</tr>
+<tr>
+<td><code>decimals</code></td>
+<td><code>number</code></td>
+<td>a whole number, <code>0</code> (the default) or more</td>
+<td>How many decimals the box takes: <code>0</code> for whole numbers.</td>
+</tr>
+<tr>
+<td><code>choices</code></td>
+<td><code>choice</code></td>
+<td>a non-empty list: texts, or <code>{&quot;value&quot;: …, &quot;label&quot;: …}</code> of two texts</td>
+<td>What the user picks from. The tool gets the value; the list shows the label (a plain text is both). The values are unique.</td>
+</tr>
+<tr>
+<td><code>filter</code></td>
+<td><code>file</code></td>
+<td>text, such as <code>&quot;Pictures (*.png *.jpg)&quot;</code></td>
+<td>Which files the file picker shows.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="argument-types">Argument types</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What the user fills in</th>
+<th>Keys besides <code>key</code>, <code>label</code>, <code>type</code>, <code>help</code></th>
+<th>What the tool gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>A text box. Enter starts a new line and the box grows; the line breaks reach the tool.</td>
+<td><code>default</code>, <code>required</code>, <code>placeholder</code></td>
+<td>The text as typed, line breaks included. Left empty, nothing is sent.</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>A number box.</td>
+<td><code>default</code>, <code>min</code>, <code>max</code>, <code>decimals</code></td>
+<td>The number with a dot and <code>decimals</code> decimals, whatever the PC's language: <code>12</code>, <code>0.25</code>.</td>
+</tr>
+<tr>
+<td><code>choice</code></td>
+<td>A drop-down list.</td>
+<td><code>default</code>, <code>choices</code></td>
+<td>The chosen value (never its label).</td>
+</tr>
+<tr>
+<td><code>yes_no</code></td>
+<td>A check box.</td>
+<td><code>default</code></td>
+<td><code>yes</code> or <code>no</code>, always sent, so a default of yes can be switched off.</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>A file's path, with <strong>Browse…</strong> and <strong>Clear</strong>. It has no default: a path on one PC means nothing on another.</td>
+<td><code>required</code>, <code>filter</code></td>
+<td>The file's full path. Left empty, nothing is sent.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-a-tool-runs">How a tool runs</h2>
+<p>When a report is exported with a tool, Procedo copies the tool's folder into a private work
+folder of its own and runs the copy there, as a separate program: the tool never runs inside
+Procedo. The work folder also holds a copy of the report's record and its pictures, and the
+file the tool writes. It is deleted after the run, however the run ends.</p>
+<h3 id="the-command">The command</h3>
+<p>The command is a list of items, each reaching the program as one argument exactly as it is
+written: no shell reads them, so a space, a quote, <code>&amp;</code>, <code>%</code>, a leading <code>-</code> or a line break in a
+value arrives unchanged.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The program</td>
+<td>A <code>.py</code> entry runs with the app's own Python (<code>python -B -X utf8 &lt;entry&gt;</code>): its standard library and what the app ships (PySide6, Jinja2, Pillow, python-docx, docxtpl). A module of the tool's own beside the entry imports from there. Any other entry runs as it is (an <code>.exe</code>); on Linux it must be executable.</td>
+</tr>
+<tr>
+<td>1st argument</td>
+<td>The path of the record copy, <code>&lt;report&gt;.json</code> (see <em>What the tool reads</em>).</td>
+</tr>
+<tr>
+<td>2nd argument</td>
+<td>The path of the file to write, <code>out/&lt;report&gt;&lt;output&gt;</code>.</td>
+</tr>
+<tr>
+<td>Then, for each argument</td>
+<td><code>--&lt;key&gt;</code> and its value, two items, in the order of <code>arguments</code>. An empty text or file is left out; a <code>yes_no</code> is always there (see <em>Argument types</em>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>The program runs in the work folder (its current folder), with the PC's environment and
+<code>PYTHONIOENCODING=utf-8</code>. There is no time limit: the user stops it with <strong>Stop</strong>, which ends it
+and every program it started. A program Windows starts on the tool's behalf (Word through COM) is
+not one it started: <strong>Stop</strong> may leave it running.</p>
+<h3 id="reading-the-arguments">Reading the arguments</h3>
+<p>This reader takes the items in the order Procedo sends them. Use it rather than <code>argparse</code>, which
+would take a text value such as <code>--other</code> for an option of its own:</p>
+<pre><code class="language-python">import sys
+
+
+def read_arguments(argv):
+    &quot;&quot;&quot;Procedo passes: report.json, output, then --key value pairs (two items each).&quot;&quot;&quot;
+    report, output, rest = argv[0], argv[1], argv[2:]
+    values = {rest[i][2:]: rest[i + 1] for i in range(0, len(rest), 2)}
+    return report, output, values
+
+
+report_path, output_path, args = read_arguments(sys.argv[1:])
+</code></pre>
+<p><code>args</code> holds a text for each argument sent: <code>args.get(&quot;comments&quot;) == &quot;yes&quot;</code>,
+<code>float(args[&quot;font_size&quot;])</code>.</p>
+<h3 id="how-a-run-ends">How a run ends</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>The tool…</th>
+<th>What the user gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ends with exit code 0, a file written at the output path</td>
+<td>The file is saved where the user chose. A file already there is replaced only then.</td>
+</tr>
+<tr>
+<td>ends with another exit code</td>
+<td>&quot;&lt;tool&gt; failed (exit code N). Nothing was saved.&quot;, with the last 30 lines it wrote (its output and its errors together).</td>
+</tr>
+<tr>
+<td>ends with exit code 0 and no file at the output path (or a folder there)</td>
+<td>&quot;&lt;tool&gt; ended without writing a file. Nothing was saved.&quot;, with its last lines.</td>
+</tr>
+<tr>
+<td>cannot start (the system refuses the program)</td>
+<td>&quot;&lt;tool&gt; could not start&quot;, with the system's reason.</td>
+</tr>
+<tr>
+<td>is stopped with <strong>Stop</strong></td>
+<td>Nothing is saved.</td>
+</tr>
+<tr>
+<td>worked, but its file cannot be saved (the destination is locked, the disk is full)</td>
+<td>&quot;The file could not be saved to &lt;destination&gt;: &lt;reason&gt;. Nothing was replaced.&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whatever happens, a file already at the destination stays as it was until a new one replaces it
+whole. Write only the output path: the rest of the work folder (the record copy, the pictures,
+anything else written there) is deleted with it.</p>
+<h3 id="the-python-a-tool-runs-with">The Python a tool runs with</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it runs with</th>
+<th>What it can use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <code>.py</code></td>
+<td>The app's own Python, the one Procedo itself runs with: nothing to install on the PC.</td>
+<td>Python's standard library, and what the app ships: PySide6 (<code>QPdfWriter</code> and <code>QTextDocument</code> write a PDF, <code>QImage</code> reads and draws pictures), Jinja2, Pillow, python-docx, docxtpl.</td>
+</tr>
+<tr>
+<td>A <code>.py</code> with modules of its own</td>
+<td>The same Python. The entry's folder is the first place Python looks for a module, so <code>import mymodule</code> finds <code>mymodule.py</code> (or a <code>mymodule/</code> package) beside the entry.</td>
+<td>A pure-Python library copied into the tool's folder (&quot;vendored&quot;: its <code>.py</code> files, with its licence file), such as an Excel or a barcode library written in Python only.</td>
+</tr>
+<tr>
+<td>An <code>.exe</code> (Windows)</td>
+<td>Itself: it runs as it is.</td>
+<td>Anything it was built with: a library with compiled parts, another Python version, another language (a PyInstaller build, a C# program).</td>
+</tr>
+<tr>
+<td>A file with no extension (Linux)</td>
+<td>Itself, when it is executable.</td>
+<td>The same. A library download stores files without the executable mark: there, prefer a <code>.py</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A library with compiled parts (a <code>.pyd</code> or <code>.so</code> file, such as numpy or lxml) cannot be vendored
+into a <code>.py</code> tool: it is built for one Python version and one system. Use the app's own libraries,
+a pure-Python one, or an <code>.exe</code>. The app's Python changes with an app update (a newer Python or
+PySide6): a <code>.py</code> tool may then need a fix. A tool that must never change ships as an <code>.exe</code>.</p>
+<h3 id="asked-once-approving-a-tool">Asked once: approving a tool</h3>
+<p>A tool runs with the user's rights on this PC: it can read, change or send their files. So the
+first time a tool is about to run on a PC, Procedo asks <strong>Run a program from a package?</strong>,
+naming the tool, its version and where it comes from, and showing the exact command, the user's
+arguments in it. <strong>Run it</strong> runs it and keeps the yes on this PC; <strong>Cancel</strong> runs nothing.</p>
+<p>The yes is for exactly what runs: the tool's id, its version, and every file of its folder,
+<code>schema.json</code> included. Another version, or a file changed, added or removed, asks again. A tool
+of the app's own built-in packages is never asked about; a Local one named like a built-in one
+is. A folder holding a link to a file or folder outside it does not run. The whole rule, for
+every program a package brings, is <em>Programs a package runs</em> in the <a href="help-packages.html">Packages and bundles</a>
+topic.</p>
+<h2 id="what-the-tool-reads">What the tool reads</h2>
+<h3 id="the-record-copy">The record copy</h3>
+<p>The tool reads the report's <strong>record</strong>: the data the report's page is drawn from, as the report
+keeps it, on every storage. It is a copy: the tool may change it, the report stays as it is.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>The record's format: <code>&quot;1.0&quot;</code>.</td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>The report's header (see <em>metadata</em>).</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>The HTML template the report's page was drawn with: <code>package_id</code>, <code>version</code>, <code>title</code>, and <code>source</code> (<code>project</code>, or the id of the package it came from).</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td>One row per test, in the report's order (see <em>A test's row</em>).</td>
+</tr>
+<tr>
+<td><code>groups</code></td>
+<td>The project's groups the tests sat in, in tree order: <code>{&quot;path&quot;: [...], &quot;tests&quot;: [...]}</code>, the tests in no group last under <code>&quot;path&quot;: []</code>; <code>[]</code> when no test sat in a group.</td>
+</tr>
+<tr>
+<td><code>comments</code></td>
+<td>The comments typed in the report, by key: <code>report</code>, <code>test:&lt;name&gt;</code>, <code>crit:&lt;test&gt;:&lt;id&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>verdict_overrides</code></td>
+<td>The verdicts the operator changed, by key: <code>overall</code>, <code>test:&lt;name&gt;</code>, <code>crit:&lt;test&gt;:&lt;id&gt;</code>. A tool showing a test's verdict shows the changed one when there is one: it is the report's verdict.</td>
+</tr>
+<tr>
+<td><code>marks</code></td>
+<td>Who set each comment and changed verdict, and when, by the same keys.</td>
+</tr>
+<tr>
+<td><code>terminal_output</code></td>
+<td>The console text of the report.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="metadata">metadata</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generated</code></td>
+<td>When the report was made, in UTC (<code>2026-03-14T09:20:00Z</code>).</td>
+</tr>
+<tr>
+<td><code>utc_offset</code></td>
+<td>The offset of the PC that made it (<code>+02:00</code>): its local time is <code>generated</code> plus this.</td>
+</tr>
+<tr>
+<td><code>scenario</code></td>
+<td>The scenario's name.</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td>The operator as the runs record them.</td>
+</tr>
+<tr>
+<td><code>operator_shown</code></td>
+<td>The operator as the page names them.</td>
+</tr>
+<tr>
+<td><code>board_name</code></td>
+<td>The board's name.</td>
+</tr>
+<tr>
+<td><code>serial_number</code></td>
+<td>The board's serial number.</td>
+</tr>
+<tr>
+<td><code>test_count</code></td>
+<td>How many tests the report holds.</td>
+</tr>
+<tr>
+<td><code>overall_verdict</code></td>
+<td>The report's overall verdict, an operator's change included.</td>
+</tr>
+<tr>
+<td><code>part_number</code></td>
+<td>The board's part number, when set.</td>
+</tr>
+<tr>
+<td><code>board_revision</code></td>
+<td>The board's revision, when set.</td>
+</tr>
+<tr>
+<td><code>lot</code></td>
+<td>The board's lot when the report was made, when set.</td>
+</tr>
+<tr>
+<td><code>work_order</code></td>
+<td>The work order, when set.</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>The project's own header fields, by name, when any is filled in.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-tests-row">A test's row</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The test's name.</td>
+</tr>
+<tr>
+<td><code>verdict</code></td>
+<td>The verdict of its run (<code>PASS</code>, <code>FAIL</code>…); <code>SKIP</code> for a test with no run. An operator's change is in <code>verdict_overrides</code>.</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>Its run's record, as the run keeps it (OpenHTF's form: <code>phases</code>, each with its <code>measurements</code> and <code>attachments</code>); <code>null</code> for a test with no run.</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>The steps of its procedure.</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>Its run's console log, when it has one.</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>Which run it is: <code>{&quot;test_id&quot;, &quot;run_id&quot;}</code>.</td>
+</tr>
+<tr>
+<td><code>current_version</code></td>
+<td>The test's latest release when the report was made.</td>
+</tr>
+<tr>
+<td><code>as_ran</code></td>
+<td><code>true</code> when <code>steps</code> are the ones the run ran.</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>The run's files that were not there when the report was made, by name, with why.</td>
+</tr>
+<tr>
+<td><code>unreadable</code></td>
+<td>Why its run could not be read (the row is then a <code>SKIP</code>).</td>
+</tr>
+<tr>
+<td><code>ran_unread</code></td>
+<td>Why the steps the run ran could not be read (<code>steps</code> are then the test's as it is now).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-runs-measurements">A run's measurements</h3>
+<p>A test's readings and checks are the measurements of its run's record:
+<code>tests[].result.phases[]</code>, each phase with its <code>name</code>, its <code>outcome</code> and its <code>measurements</code>, an
+object keyed by the measurement's name, in the order they were taken. A reading is named by its
+key (<code>f_clk</code>); a check, one line of the procedure's <code>## Expected</code>, by its line
+(<code>{f_clk} in [24.95, 25.05] MHz</code>). Each measurement holds:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The measurement's name: a reading's key, or a check's line.</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td><code>PASS</code> or <code>FAIL</code> (a reading with no limit is <code>PASS</code> once taken); <code>UNSET</code>, <code>SKIPPED</code> or <code>PARTIALLY_SET</code> when it was not judged.</td>
+</tr>
+<tr>
+<td><code>measured_value</code></td>
+<td>The value, in the unit <code>units</code> gives: a test written as a Procedures test stores it <strong>in its SI base unit</strong> whatever unit the procedure wrote it in (a reading written in MHz holds hertz, <code>24900000.0</code>; one in mA holds amperes, <code>0.042</code>); an OpenHTF code test keeps the unit its code declares (<code>42</code> with the suffix <code>mV</code>). Always show the value with the suffix that comes with it. A number, a text, a truth, or a list (a check on several readings, a table of values); absent or <code>null</code> when it was not taken. Numbers are JSON numbers (a dot), whatever the PC's language. A reading that is not a finite number (an instrument's invalid sample) is <code>{&quot;$numberDouble&quot;: &quot;NaN&quot;}</code>, <code>&quot;Infinity&quot;</code> or <code>&quot;-Infinity&quot;</code>, never a bare number.</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>Its unit as an object, <code>{&quot;name&quot;: &quot;hertz&quot;, &quot;code&quot;: &quot;HTZ&quot;, &quot;suffix&quot;: &quot;Hz&quot;}</code>: the unit <code>measured_value</code> is in. A Procedures test's is the SI base's (<code>V</code>, <code>A</code>, <code>Hz</code>, <code>s</code>, <code>W</code>, <code>Ω</code>, <code>°C</code>…); an OpenHTF code test's is the one its code declares (<code>mV</code>…). <code>pct</code> is a percent, which a person reads as <code>%</code>. Absent when it has none.</td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td>A check's limits, as its line writes them, in the line's unit (<code>in [24.95, 25.05] MHz</code>, <code>&lt;= 50 mA</code>); absent for a reading.</td>
+</tr>
+<tr>
+<td><code>docstring</code></td>
+<td>What the procedure says of it: a check's line, a reading's description.</td>
+</tr>
+<tr>
+<td><code>procedo</code></td>
+<td>Procedo's own: a check's <code>key</code>, <code>type</code>, the readings it judges (<code>refs</code>), its <code>order</code> in <code>## Expected</code>, its limits in SI (<code>lower</code>, <code>upper</code>, <code>target</code>), why it was not computed (<code>reason</code>); a reading's <code>name</code> in its step's line, <code>timestamp</code> (a clock reading), <code>hex</code> (shown in hexadecimal).</td>
+</tr>
+<tr>
+<td><code>dimensions</code></td>
+<td>For a table of values (a sweep): its axes, each an object with its <code>name</code> (or <code>description</code>) and its unit's <code>uom_suffix</code>; <code>measured_value</code> is then a list of rows, one value per axis then the measured value.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read each with <code>.get</code>: a measurement may leave any of them out but <code>name</code>.</p>
+<p><strong>Showing a value.</strong> The report's page writes a value in an SI base unit with the SI prefix that
+fits it: <code>24900000.0</code> Hz is <code>24.9 MHz</code>, <code>0.042</code> A is <code>42 mA</code>, <code>1.89e-06</code> s is <code>1.89 µs</code>; a
+value in another unit (<code>mV</code>, <code>°C</code>) as it is, with its suffix; a percent's <code>pct</code> is <code>%</code>. It keeps
+7 significant digits and every digit of a whole number: <code>10000053.0</code> Hz stays <code>10000053 Hz</code>, as
+a prefix would cut its digits. Bench's run view follows
+Procedo's number display rule: a check's goal as its line writes it, the reading in the goal's
+unit, written plainly from 10⁻³ to 10⁴ and in engineering notation outside. A tool picks one of
+the two, or its own; the PDF summary example's <code>value_text</code> does the page's.</p>
+<h3 id="pictures">Pictures</h3>
+<p>Each picture of a run is an attachment of its record, in <code>tests[].result.phases[].attachments</code>,
+by name (<code>&quot;scope_1.png&quot;: {&quot;file&quot;: &quot;scope_1.png&quot;, &quot;mimetype&quot;: &quot;image/png&quot;, &quot;label&quot;: &quot;Scope&quot;}</code>).
+Procedo reads it from where the report's page reads it, copies it into the work folder's
+<code>pictures/</code>, and adds one key to its attachment in the copy:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>When</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>The picture was read.</td>
+<td>The full path of its copy. A picture held inside the record (<code>data</code>) is written there too.</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>It could not be read.</td>
+<td>Why, in the words the report's page shows in its place: <code>File missing: scope_1.png (not found)</code>, <code>… (damaged, not shown)</code>, <code>… (storage not reachable, will retry)</code>, or <code>Picture not available: its run was deleted.</code> A picture saved empty, or one the disk will not open, is <code>not found</code>: the export goes on without it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A file of a run that is not a picture (a CSV a test wrote) gets neither.</p>
+<h2 id="trying-a-tool-with-procedo-kit">Trying a tool with procedo-kit</h2>
+<p><code>procedo-kit</code> (see the AI kit's <code>README.md</code>, <em>Starting procedo-kit</em>) checks a tool's folder and
+runs it outside Procedo Bench, as Bench does:</p>
+<pre><code class="language-text">procedo-kit report-tool check &lt;folder&gt;
+procedo-kit report-tool run [--out &lt;file&gt;] &lt;folder&gt; &lt;report.json&gt; [--&lt;key&gt; &lt;value&gt; ...]
+</code></pre>
+<ul>
+<li><strong><code>check</code></strong> reads the folder as Bench does when it lists and prepares the tool: the same
+validation of <code>schema.json</code> (<em>schema.json, key by key</em>), the entry inside the folder, no link
+out of it, the entry executable, a <code>.py</code> entry compiled as Python (a syntax error is named
+with its file and line: <code>procedo-kit: run.py, line 3: '(' was never closed</code>). It runs none of
+the tool's code. <strong>Add…</strong> and an import run the same check. It prints the tool as the
+lists show it, its arguments, and the command Bench would run with nothing typed in the form
+(a required argument still empty shown as <code>&lt;its label&gt;</code>, and named after it).</li>
+<li><strong><code>run</code></strong> runs the tool through the same runner as Bench, on a copy of <code>&lt;report.json&gt;</code>, and
+saves its file as <code>--out</code> (by default <code>&lt;report&gt;&lt;output&gt;</code> in the current folder, replaced if it
+is there). It prints the command, then <code>Saved: &lt;file&gt;</code>; when the tool fails, what Bench would
+say and the tool's last lines, with exit code 1. The values after <code>&lt;report.json&gt;</code> are the
+tool's arguments, <code>--&lt;key&gt; &lt;value&gt;</code> each, taken as the Export report form takes them (a
+number within its bounds, a choice among its values, <code>yes</code> or <code>no</code>, a file that exists, <code>&quot;&quot;</code>
+for no file). An argument not given holds what the form starts with: its <code>default</code>, else a
+number's 0 (its <code>min</code> or <code>max</code> when 0 lies outside them), a choice's first value, <code>no</code>, an
+empty text or file. A required one still empty, or only spaces, is refused, as the form keeps
+<strong>Export</strong> greyed. So the command is the one Bench runs for the same values. <code>run</code> never
+writes over <code>&lt;report.json&gt;</code>: an output that is the record itself is refused. <code>--out</code> goes before the folder, since everything after
+<code>&lt;report.json&gt;</code> is the tool's. Nothing is asked: typing the command is the yes.</li>
+<li><strong>The record:</strong> <code>&lt;report.json&gt;</code> is a report's record, such as the AI kit's
+<code>examples/sample_report.json</code> (a made-up board with three tests issued as Bench issues them:
+readings and checks as the engine writes them, a percent, one reading that is not a number, an
+operator's changed verdict, comments and two pictures), or the <code>.json</code> beside a report's page
+in a project's evidence folder. The kit reads no evidence storage: a picture held inside the record
+(<code>data</code>) reaches the tool with its <code>path</code>, and one that is a file of a run arrives <code>missing</code>
+(<code>File missing: &lt;file&gt; (not found)</code>), as in Bench when that file is lost.</li>
+</ul>
+<p><code>procedo-kit help report_tools</code> prints this page.</p>
+<h3 id="what-check-and-run-print">What <code>check</code> and <code>run</code> print</h3>
+<p>On the AI kit's example, <code>check</code> prints the tool as the <em>Format</em> list shows it (<code>[kit]</code> stands
+for the place it comes from), the file it writes, one line per argument (its flag, its type,
+its label), the command with the declared defaults, and the Python a <code>.py</code> entry runs with:</p>
+<pre><code class="language-text">OK: PDF summary — v1.0.0  [kit] · tool
+  Writes a .pdf file.
+  --title  text  Title
+  --font_size  number  Font size
+  --paper  choice  Paper
+  --comments  yes_no  Show comments
+  --readings  yes_no  Show readings
+  --pictures  yes_no  Show pictures
+  --logo  file  Logo
+  Runs as: &lt;the app's Python&gt; -B -X utf8 &lt;work folder&gt;\package\pdf_summary.py &lt;work folder&gt;\report.json &lt;work folder&gt;\out\report.pdf --title &quot;Test summary&quot; --font_size 10 --paper A4 --comments yes --readings yes --pictures yes
+  The app's Python (a .py entry runs with it): &lt;the app's Python&gt;
+</code></pre>
+<p>A required argument with no default adds <code>Before it runs: &lt;label&gt; must be filled in (--&lt;key&gt;).</code>. <code>run</code> prints <code>Running: &lt;the command&gt;</code>, then <code>Saved: &lt;file&gt;</code> and ends with exit code
+0. A folder, a record or a value the kit refuses is one line, <code>procedo-kit: &lt;what is wrong&gt;</code>,
+with exit code 1, and nothing runs:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>Why, and the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;folder&gt; holds no schema.json: a report tool's folder holds one.</code></td>
+<td>The folder given is not the tool's: give the one holding <code>schema.json</code></td>
+</tr>
+<tr>
+<td><code>&lt;folder&gt;\schema.json: schema.&lt;key&gt; must be a non-empty string</code> (or another rule of <em>schema.json, key by key</em>: <code>schema: &lt;key&gt; is not a key of a report tool (a note starts with $)</code>, <code>schema: a report tool runs its entry, it has no template</code>, <code>schema.output 'pdf' must be the extension of the file the tool writes: a dot, then letters or digits, such as &quot;.pdf&quot;</code>, <code>argument font_size: default 20 is outside min..max</code>…)</td>
+<td>The <code>schema.json</code> breaks the rule it names, in the words Bench uses: fix that key</td>
+</tr>
+<tr>
+<td><code>&lt;folder&gt;\schema.json: schema.template must be a non-empty string</code>, or <code>&lt;folder&gt;\schema.json: it is not a report tool (kind &quot;tool&quot;)</code></td>
+<td><code>&quot;kind&quot;: &quot;tool&quot;</code> is missing (the folder is then read as a template, which needs a <code>template</code>), or the folder is an HTML or export template, which Procedo draws and never runs (<em>HTML report keywords</em>): add <code>&quot;kind&quot;: &quot;tool&quot;</code>, or check the template in Bench</td>
+</tr>
+<tr>
+<td><code>&lt;folder&gt;\schema.json: entry file 'x.py' missing from the package</code></td>
+<td>The <code>entry</code> names no file of the folder: fix its name, or add the file</td>
+</tr>
+<tr>
+<td><code>&lt;folder&gt;\schema.json: entry '..\x.py' resolves outside the package folder</code></td>
+<td>The <code>entry</code> points out of the folder: put the program in the folder</td>
+</tr>
+<tr>
+<td><code>&lt;link&gt; in the package folder is a link to &lt;target&gt;, outside it.</code></td>
+<td>A shortcut-like link inside the folder: copy the file it points to into the folder instead</td>
+</tr>
+<tr>
+<td><code>&lt;entry&gt; of &lt;title&gt; cannot run: it is not executable. Make it executable, or use a .py.</code></td>
+<td>Linux: an entry other than <code>.py</code> lacks the executable mark: <code>chmod +x &lt;entry&gt;</code></td>
+</tr>
+<tr>
+<td><code>--x is not an argument of &lt;title&gt;: its arguments: --title, --paper.</code> (<code>run</code>)</td>
+<td>A value given for an argument the tool does not declare: use one of those listed. The kit's own <code>--out</code> goes before the folder</td>
+</tr>
+<tr>
+<td><code>--title has no value: give it after --title.</code> (<code>run</code>)</td>
+<td>Every <code>--&lt;key&gt;</code> takes one value; <code>&quot;&quot;</code> gives an empty one</td>
+</tr>
+<tr>
+<td><code>--comments takes yes or no, not 'true'.</code>, <code>--font_size takes a number from 7 to 14 with at most 0 decimals, not '20'.</code>, <code>--paper takes one of A4, Letter, not 'A3'.</code>, <code>--logo: &lt;path&gt; is not a file (&quot;&quot; leaves it out).</code> (<code>run</code>)</td>
+<td>The value does not fit the argument's type: give one the <em>Export report</em> form would take</td>
+</tr>
+<tr>
+<td><code>Title must be filled in: give it as --title &lt;value&gt;.</code> (<code>run</code>)</td>
+<td>A required argument is empty (or only spaces), and has no default</td>
+</tr>
+<tr>
+<td><code>&lt;file&gt; is the report's record the tool reads: give another file with --out.</code> (<code>run</code>)</td>
+<td><code>--out</code> names the record itself</td>
+</tr>
+<tr>
+<td><code>&lt;file&gt; is no JSON: …</code> or <code>&lt;file&gt; is not a report's record: it has no tests list.</code> (<code>run</code>)</td>
+<td>The record given is not a report's <code>.json</code>: use <code>examples/sample_report.json</code> or the <code>.json</code> beside a report</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the tool itself ran and failed, <code>run</code> prints <code>FAILED: &lt;what Bench would say&gt;</code>, then,
+when it wrote any, <code>Its last lines:</code> and the last lines the tool wrote (its output and its errors together), with
+exit code 1:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>Why, and the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FAILED: &lt;title&gt; failed (exit code 1). Nothing was saved.</code></td>
+<td>The program ended with an error: its last lines (a Python traceback) say where. Fix the program and run again</td>
+</tr>
+<tr>
+<td><code>FAILED: &lt;title&gt; ended without writing a file. Nothing was saved.</code></td>
+<td>The program ended with exit code 0 but wrote nothing at the 2nd argument's path: write the file there, not elsewhere</td>
+</tr>
+<tr>
+<td><code>FAILED: &lt;title&gt; could not start: …</code></td>
+<td>The system refused the program (an <code>.exe</code> for another system, a damaged file)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="by-hand-step-by-step">By hand, step by step</h3>
+<p>These are the steps the <code>new-report-tool</code> skill follows, with the same commands.</p>
+<ol>
+<li>
+<p><strong>Decide</strong> the file the tool writes (its extension), what it shows from the record (<em>What
+the tool reads</em>) and the arguments the user fills in (<em>Argument types</em>).</p>
+</li>
+<li>
+<p><strong>Check the libraries</strong> a <code>.py</code> will import. The app's own (PySide6, Jinja2, Pillow,
+python-docx, docxtpl, the standard library) are always there. For any other, run
+<code>procedo-kit report-tool check</code> on any tool (the AI kit's example) to learn the app's
+Python, then try it: <code>&quot;&lt;the app's Python&gt;&quot; -c &quot;import openpyxl&quot;</code>. One that imports is the
+app's own: use it. One that does not is copied into the tool's folder if it is pure Python
+(<em>The Python a tool runs with</em>); else write the file with what the app has, or build an
+<code>.exe</code>.</p>
+</li>
+<li>
+<p><strong>Make the folder</strong> (anywhere, for example <code>Documents\csv_summary</code>) and write its
+<code>schema.json</code> (<em>schema.json, key by key</em>) and its program, starting from <em>The smallest
+tool</em> below (any file) or the PDF summary example (a PDF). Read the arguments with the
+reader of <em>Reading the arguments</em>; show a test's verdict as <code>verdict_overrides[&quot;test:&lt;name&gt;&quot;]</code>
+when there is one, else its <code>verdict</code>; read every optional key with <code>.get</code>; write only the
+2nd argument's path; let an error end the program.</p>
+</li>
+<li>
+<p><strong>Check the folder</strong>: <code>procedo-kit report-tool check &quot;&lt;folder&gt;&quot;</code>, until it prints <code>OK:</code>.
+Put your own path in place of each <code>&lt;…&gt;</code>, in quotes, for example
+<code>procedo-kit report-tool check &quot;%USERPROFILE%\Documents\csv_readings&quot;</code>. <code>&lt;AI kit&gt;</code> below is
+the AI kit's folder: <code>procedo-kit help</code> prints its <code>examples</code> folder on its last line
+(<code>Examples: …</code>), which holds <code>sample_report.json</code>.</p>
+</li>
+<li>
+<p><strong>Run it on the sample</strong>, with the defaults, then once with each argument changed:</p>
+<pre><code class="language-text">procedo-kit report-tool run --out &quot;%TEMP%\out.csv&quot; &quot;&lt;folder&gt;&quot; &quot;&lt;AI kit&gt;\examples\sample_report.json&quot;
+procedo-kit report-tool run --out &quot;%TEMP%\out2.csv&quot; &quot;&lt;folder&gt;&quot; &quot;&lt;AI kit&gt;\examples\sample_report.json&quot; --checks no
+</code></pre>
+<p>(<code>--checks no</code> is the CSV example's argument below: give each of your tool's arguments its
+<code>--&lt;key&gt; &lt;value&gt;</code>.) Open each file and check what it shows. A PDF's text can be printed with the app's Python:</p>
+<pre><code class="language-text">&quot;&lt;the app's Python&gt;&quot; -c &quot;import sys; from PySide6.QtGui import QGuiApplication; from PySide6.QtPdf import QPdfDocument; a = QGuiApplication(['x', '-platform', 'offscreen']); d = QPdfDocument(); d.load(sys.argv[1]); print(d.pageCount(), 'pages'); [print(d.getAllText(i).text()) for i in range(d.pageCount())]&quot; &quot;%TEMP%\out.pdf&quot;
+</code></pre>
+<p>On the sample, a tool showing them shows: the board <em>Power supply board</em> (part number
+<code>AX-2210</code>, serial number <code>SN-0001</code>); <em>Clock check</em> run <code>FAIL</code>, set to <code>PASS</code> by the
+operator; its reading <code>f_clk</code> (stored <code>24900000.0</code> Hz, shown <code>24.9 MHz</code>) and its check
+<code>in [24.95, 25.05] MHz</code> (<code>FAIL</code>); <em>Current draw</em>'s <code>i_in</code> (<code>42 mA</code>) and <code>duty</code>
+(<code>48.5 %</code>); <em>Power rails</em>' <code>ripple</code>, which is not a number (<code>NaN</code>); the comments; the
+picture <em>Ripple on 3V3</em> and, for the <em>Clock</em> picture, <code>File missing: … (not found)</code>. The
+sample has no test without a run and no changed overall verdict: try those on a copy of it
+you change. Run it on a report of your own too: the <code>.json</code> beside a report's page.</p>
+</li>
+<li>
+<p><strong>Give it to a project</strong>: <em>Project › Project Configuration… › Reports and exports</em>, <strong>Add…</strong>
+on the <strong>Report</strong> card, the tool's folder, then <strong>Apply</strong> (or to every project: <strong>Add…</strong> on
+the <em>Reports</em> tab of <em>Packages › Library…</em>).</p>
+</li>
+<li>
+<p><strong>Export a report with it</strong>: <em>Reports › View Reports…</em>, a report, <strong>Export report…</strong>, the
+tool as the <strong>Format</strong>. The first run asks <strong>Run a program from a package?</strong>: <strong>Run it</strong>.</p>
+</li>
+</ol>
+<p>A tool is not part of a bundle: nothing is built for it.
+A changed tool is given a new <code>package_version</code>, then added again: the project's copy is a
+copy (<strong>Remove</strong> it on the <strong>Report</strong> card, then <strong>Add…</strong>).</p>
+<h2 id="examples">Examples</h2>
+<p><strong>The smallest tool</strong>, with one argument, and its program:</p>
+<pre><code class="language-json">{&quot;kind&quot;: &quot;tool&quot;, &quot;package_id&quot;: &quot;my_tool&quot;, &quot;package_version&quot;: &quot;1.0.0&quot;, &quot;title&quot;: &quot;My tool&quot;,
+ &quot;entry&quot;: &quot;my_tool.py&quot;, &quot;output&quot;: &quot;.txt&quot;,
+ &quot;arguments&quot;: [{&quot;key&quot;: &quot;title&quot;, &quot;label&quot;: &quot;Title&quot;, &quot;type&quot;: &quot;text&quot;}]}
+</code></pre>
+<pre><code class="language-python">import json
+import sys
+
+report_path, output_path, rest = sys.argv[1], sys.argv[2], sys.argv[3:]
+args = {rest[i][2:]: rest[i + 1] for i in range(0, len(rest), 2)}
+with open(report_path, encoding=&quot;utf-8&quot;) as f:
+    report = json.load(f)
+overrides = report[&quot;verdict_overrides&quot;]
+with open(output_path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as out:
+    out.write(args.get(&quot;title&quot;, &quot;Report&quot;) + &quot;\n&quot;)
+    for test in report[&quot;tests&quot;]:
+        out.write(f&quot;{test['name']}: {overrides.get('test:' + test['name'], test['verdict'])}\n&quot;)
+</code></pre>
+<p><strong>A CSV of the readings</strong>: one row per reading or check of each test, a <code>yes_no</code> argument
+choosing whether the checks are in it. In a folder <code>csv_readings/</code>, its <code>schema.json</code>:</p>
+<pre><code class="language-json">{&quot;kind&quot;: &quot;tool&quot;, &quot;package_id&quot;: &quot;csv_readings&quot;, &quot;package_version&quot;: &quot;1.0.0&quot;,
+ &quot;title&quot;: &quot;CSV of the readings&quot;, &quot;entry&quot;: &quot;csv_readings.py&quot;, &quot;output&quot;: &quot;.csv&quot;,
+ &quot;arguments&quot;: [{&quot;key&quot;: &quot;checks&quot;, &quot;label&quot;: &quot;Include the checks&quot;, &quot;type&quot;: &quot;yes_no&quot;,
+                &quot;default&quot;: true}]}
+</code></pre>
+<p>and its <code>csv_readings.py</code>:</p>
+<pre><code class="language-python">import csv
+import json
+import sys
+
+report_path, output_path, rest = sys.argv[1], sys.argv[2], sys.argv[3:]
+args = {rest[i][2:]: rest[i + 1] for i in range(0, len(rest), 2)}
+with open(report_path, encoding=&quot;utf-8&quot;) as f:
+    report = json.load(f)
+overrides = report[&quot;verdict_overrides&quot;]
+with open(output_path, &quot;w&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as out:  # -sig: Excel reads UTF-8
+    rows = csv.writer(out)
+    rows.writerow([&quot;Test&quot;, &quot;Verdict&quot;, &quot;Measurement&quot;, &quot;Value&quot;, &quot;Unit&quot;, &quot;Limits&quot;, &quot;Outcome&quot;])
+    for test in report[&quot;tests&quot;]:
+        verdict = overrides.get(&quot;test:&quot; + test[&quot;name&quot;], test[&quot;verdict&quot;])
+        for phase in (test.get(&quot;result&quot;) or {}).get(&quot;phases&quot;, []):
+            for m in phase.get(&quot;measurements&quot;, {}).values():
+                if m.get(&quot;validators&quot;) and args.get(&quot;checks&quot;) != &quot;yes&quot;:
+                    continue
+                value = m.get(&quot;measured_value&quot;)
+                if isinstance(value, dict):  # not a finite number: {&quot;$numberDouble&quot;: &quot;NaN&quot;}
+                    value = value.get(&quot;$numberDouble&quot;)
+                unit = (m.get(&quot;units&quot;) or {}).get(&quot;suffix&quot;, &quot;&quot;)
+                unit = &quot;%&quot; if unit == &quot;pct&quot; else unit
+                rows.writerow([test[&quot;name&quot;], verdict, m[&quot;name&quot;], value, unit,
+                               &quot;; &quot;.join(m.get(&quot;validators&quot;) or []), m.get(&quot;outcome&quot;, &quot;&quot;)])
+</code></pre>
+<p>It writes the values as the record holds them, in the unit <code>Unit</code> names (<code>24900000.0</code>, <code>Hz</code>).
+Its <code>Verdict</code> is the test's, the operator's change included; <code>Outcome</code> is the measurement's as the
+run judged it (an operator's change of a check's verdict is in <code>verdict_overrides</code> under
+<code>crit:&lt;test&gt;:&lt;key&gt;</code>, the check's <code>procedo</code> <code>key</code>; a code check's: its name).
+A check is a measurement with <code>validators</code> (the limits of its <code>## Expected</code> line); a reading has
+none. A test written as a Procedures test keeps its readings and its checks apart; an OpenHTF
+code test's measurement with limits is both at once, and <code>--checks no</code> leaves it out.</p>
+<h3 id="the-pdf-summary-example">The PDF summary example</h3>
+<p>The AI kit's <code>examples/pdf_summary_tool/</code> writes a PDF with the board, the overall verdict, each
+test's verdict (an operator's change marked <code>*</code>), the comments, an optional logo, each test's
+readings and checks (values shown as the report's page shows them, a reading that is not a
+number by its name: <code>NaN V</code>), and the report's pictures (a missing one gets a line saying why).
+It uses only the app's Python: PySide6 draws the page with <code>QTextDocument</code> and writes it
+with <code>QPdfWriter</code>, on as many pages as it needs. Every argument has a visible effect. Its
+<code>schema.json</code>, with an argument of each type:</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;report-schema-v1&quot;,
+  &quot;kind&quot;: &quot;tool&quot;,
+  &quot;package_id&quot;: &quot;pdf_summary&quot;,
+  &quot;package_version&quot;: &quot;1.0.0&quot;,
+  &quot;title&quot;: &quot;PDF summary&quot;,
+  &quot;description&quot;: &quot;The board, the overall verdict, each test's verdict and readings, and the report's pictures.&quot;,
+  &quot;entry&quot;: &quot;pdf_summary.py&quot;,
+  &quot;output&quot;: &quot;.pdf&quot;,
+  &quot;arguments&quot;: [
+    {&quot;key&quot;: &quot;title&quot;, &quot;label&quot;: &quot;Title&quot;, &quot;type&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Test summary&quot;,
+     &quot;required&quot;: true, &quot;help&quot;: &quot;The heading of the first page.&quot;},
+    {&quot;key&quot;: &quot;font_size&quot;, &quot;label&quot;: &quot;Font size&quot;, &quot;type&quot;: &quot;number&quot;,
+     &quot;default&quot;: 10, &quot;min&quot;: 7, &quot;max&quot;: 14, &quot;decimals&quot;: 0},
+    {&quot;key&quot;: &quot;paper&quot;, &quot;label&quot;: &quot;Paper&quot;, &quot;type&quot;: &quot;choice&quot;,
+     &quot;choices&quot;: [&quot;A4&quot;, {&quot;value&quot;: &quot;Letter&quot;, &quot;label&quot;: &quot;US Letter&quot;}], &quot;default&quot;: &quot;A4&quot;},
+    {&quot;key&quot;: &quot;comments&quot;, &quot;label&quot;: &quot;Show comments&quot;, &quot;type&quot;: &quot;yes_no&quot;, &quot;default&quot;: true},
+    {&quot;key&quot;: &quot;readings&quot;, &quot;label&quot;: &quot;Show readings&quot;, &quot;type&quot;: &quot;yes_no&quot;, &quot;default&quot;: true},
+    {&quot;key&quot;: &quot;pictures&quot;, &quot;label&quot;: &quot;Show pictures&quot;, &quot;type&quot;: &quot;yes_no&quot;, &quot;default&quot;: true},
+    {&quot;key&quot;: &quot;logo&quot;, &quot;label&quot;: &quot;Logo&quot;, &quot;type&quot;: &quot;file&quot;,
+     &quot;filter&quot;: &quot;Pictures (*.png *.jpg)&quot;, &quot;required&quot;: false,
+     &quot;help&quot;: &quot;Shown at the top right of the first page.&quot;}
+  ]
+}
+</code></pre>
+<p>Its <code>pdf_summary.py</code>:</p>
+<pre><code class="language-python">&quot;&quot;&quot;PDF summary: the board, the overall verdict, each test's verdict, its readings and the
+report's pictures. Runs with Procedo's own Python (PySide6 is there): no other library.&quot;&quot;&quot;
+
+import json
+import sys
+from decimal import Decimal
+from html import escape
+
+from PySide6.QtCore import QMarginsF, QUrl
+from PySide6.QtGui import QGuiApplication, QImage, QPageLayout, QPageSize, QPdfWriter, QTextDocument
+
+PICTURE_WIDTH = 400  # the widest a picture is drawn, in the page's pixels
+DIGITS = 7  # significant digits a value keeps, as on the report's page
+# A value in an SI base unit is shown with the prefix that fits it (24900000 Hz: 24.9 MHz).
+BASE_UNITS = {&quot;V&quot;, &quot;A&quot;, &quot;s&quot;, &quot;Hz&quot;, &quot;W&quot;, &quot;J&quot;, &quot;C&quot;, &quot;F&quot;, &quot;H&quot;, &quot;T&quot;, &quot;\u2126&quot;, &quot;\u03a9&quot;, &quot;Ohm&quot;}
+PREFIXES = [(1e9, &quot;G&quot;), (1e6, &quot;M&quot;), (1e3, &quot;k&quot;), (1.0, &quot;&quot;), (1e-3, &quot;m&quot;), (1e-6, &quot;µ&quot;), (1e-9, &quot;n&quot;)]
+
+
+def read_arguments(argv):
+    &quot;&quot;&quot;Procedo passes: report.json, output, then --key value pairs (two items each).&quot;&quot;&quot;
+    report, output, rest = argv[0], argv[1], argv[2:]
+    values = {rest[i][2:]: rest[i + 1] for i in range(0, len(rest), 2)}
+    return report, output, values
+
+
+def picture(attachment, name):
+    &quot;&quot;&quot;One picture of a run: drawn from its copy (``path``), or a line saying why it is missing.&quot;&quot;&quot;
+    label = escape(attachment.get(&quot;label&quot;) or name)
+    if &quot;path&quot; not in attachment:
+        return f&quot;&lt;p&gt;&lt;i&gt;{label}: {escape(attachment['missing'])}&lt;/i&gt;&lt;/p&gt;&quot;
+    width = min(QImage(attachment[&quot;path&quot;]).width(), PICTURE_WIDTH) or PICTURE_WIDTH
+    source = QUrl.fromLocalFile(attachment[&quot;path&quot;]).toString()
+    return f'&lt;p&gt;{label}&lt;br&gt;&lt;img src=&quot;{source}&quot; width=&quot;{width}&quot;&gt;&lt;/p&gt;'
+
+
+def number_text(value):
+    &quot;&quot;&quot;A number as the report's page writes it: a whole one with every digit, any other to
+    DIGITS significant digits, without an exponent.&quot;&quot;&quot;
+    if isinstance(value, float) and value.is_integer() and abs(value) &lt; 2**53:
+        value = int(value)
+    if isinstance(value, int):
+        return str(value)
+    return format(Decimal(f&quot;{value:.{DIGITS}g}&quot;), &quot;f&quot;)
+
+
+def value_text(measurement):
+    &quot;&quot;&quot;A measurement's value as a person reads it, with the unit it comes with.&quot;&quot;&quot;
+    value = measurement.get(&quot;measured_value&quot;)
+    unit = (measurement.get(&quot;units&quot;) or {}).get(&quot;suffix&quot;, &quot;&quot;)
+    unit = &quot;%&quot; if unit == &quot;pct&quot; else unit
+    if value is None:
+        return &quot;not taken&quot;
+    if isinstance(value, dict):  # not a finite number: {&quot;$numberDouble&quot;: &quot;NaN&quot;}
+        return f&quot;{value.get('$numberDouble', '?')} {unit}&quot;.strip()
+    if isinstance(value, bool) or not isinstance(value, float | int):
+        return f&quot;{value} {unit}&quot;.strip()
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    # a prefix only for a base unit, and never one that would cut a whole number's digits
+    cut = isinstance(value, int) and len(str(abs(value)).rstrip(&quot;0&quot;)) &gt; DIGITS
+    if value and unit in BASE_UNITS and not cut:
+        scale, prefix = next((p for p in PREFIXES if abs(value) &gt;= p[0] * 0.9999), PREFIXES[-1])
+        return f&quot;{number_text(value / scale)} {prefix}{unit}&quot;
+    return f&quot;{number_text(value)} {unit}&quot;.strip()
+
+
+def readings_of(test):
+    &quot;&quot;&quot;A table of the test's readings and checks: name, value, limits, outcome.&quot;&quot;&quot;
+    rows = []
+    for phase in (test.get(&quot;result&quot;) or {}).get(&quot;phases&quot;, []):
+        for measurement in phase.get(&quot;measurements&quot;, {}).values():
+            limits = &quot;; &quot;.join(measurement.get(&quot;validators&quot;) or [])
+            rows.append(
+                f&quot;&lt;tr&gt;&lt;td&gt;{escape(measurement['name'])}&lt;/td&gt;&quot;
+                f&quot;&lt;td&gt;{escape(value_text(measurement))}&lt;/td&gt;&lt;td&gt;{escape(limits)}&lt;/td&gt;&quot;
+                f&quot;&lt;td&gt;{escape(measurement.get('outcome', ''))}&lt;/td&gt;&lt;/tr&gt;&quot;
+            )
+    if not rows:
+        return []
+    return [
+        &quot;&lt;table border='1' cellpadding='3' cellspacing='0' width='100%'&gt;&quot;
+        &quot;&lt;tr&gt;&lt;th&gt;Reading&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;th&gt;Limits&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&quot;
+        + &quot;&quot;.join(rows)
+        + &quot;&lt;/table&gt;&quot;
+    ]
+
+
+def pictures_of(test):
+    &quot;&quot;&quot;Every picture of the test's run, in the order of its phases.&quot;&quot;&quot;
+    shown = []
+    for phase in (test.get(&quot;result&quot;) or {}).get(&quot;phases&quot;, []):
+        for name, attachment in phase.get(&quot;attachments&quot;, {}).items():
+            if &quot;path&quot; in attachment or &quot;missing&quot; in attachment:  # a picture: Procedo marked it
+                shown.append(picture(attachment, name))
+    return shown
+
+
+report_path, output_path, args = read_arguments(sys.argv[1:])
+app = QGuiApplication([&quot;pdf_summary&quot;, &quot;-platform&quot;, &quot;offscreen&quot;])  # fonts and pictures need it
+with open(report_path, encoding=&quot;utf-8&quot;) as f:
+    report = json.load(f)
+meta = report[&quot;metadata&quot;]
+overrides = report.get(&quot;verdict_overrides&quot;, {})
+comments = report.get(&quot;comments&quot;, {}) if args.get(&quot;comments&quot;) == &quot;yes&quot; else {}
+
+rows, pages = [], []
+for test in report[&quot;tests&quot;]:
+    own = test[&quot;verdict&quot;]
+    key = f&quot;test:{test['name']}&quot;
+    verdict = overrides.get(key, own)  # the operator's change counts
+    shown = escape(verdict) + (&quot;*&quot; if key in overrides else &quot;&quot;)
+    note = escape(comments.get(key, &quot;&quot;))
+    rows.append(f&quot;&lt;tr&gt;&lt;td&gt;{escape(test['name'])}&lt;/td&gt;&lt;td&gt;{shown}&lt;/td&gt;&lt;td&gt;{note}&lt;/td&gt;&lt;/tr&gt;&quot;)
+    drawn = readings_of(test) if args.get(&quot;readings&quot;) == &quot;yes&quot; else []
+    drawn += pictures_of(test) if args.get(&quot;pictures&quot;) == &quot;yes&quot; else []
+    if drawn:
+        pages.append(f&quot;&lt;h3&gt;{escape(test['name'])}&lt;/h3&gt;&quot; + &quot;&quot;.join(drawn))
+
+overall = escape(meta[&quot;overall_verdict&quot;]) + (&quot;*&quot; if &quot;overall&quot; in overrides else &quot;&quot;)
+logo = args.get(&quot;logo&quot;)
+html = (
+    (f'&lt;img src=&quot;{QUrl.fromLocalFile(logo).toString()}&quot; height=&quot;40&quot; align=&quot;right&quot;&gt;' if logo else &quot;&quot;)
+    + f&quot;&lt;h2&gt;{escape(args['title'])}&lt;/h2&gt;&quot;
+    + f&quot;&lt;p&gt;{escape(meta['board_name'])} · {escape(meta['serial_number'])} · &quot;
+    + f&quot;{escape(meta['generated'])}&lt;br&gt;Overall: &lt;b&gt;{overall}&lt;/b&gt;&lt;/p&gt;&quot;
+    + (f&quot;&lt;p&gt;{escape(comments['report'])}&lt;/p&gt;&quot; if comments.get(&quot;report&quot;) else &quot;&quot;)
+    + &quot;&lt;table border='1' cellpadding='4' cellspacing='0' width='100%'&gt;&quot;
+    + &quot;&lt;tr&gt;&lt;th&gt;Test&lt;/th&gt;&lt;th&gt;Verdict&lt;/th&gt;&lt;th&gt;Comment&lt;/th&gt;&lt;/tr&gt;&quot;
+    + &quot;&quot;.join(rows)
+    + &quot;&lt;/table&gt;&quot;
+    + &quot;&lt;p&gt;&lt;small&gt;* changed by the operator&lt;/small&gt;&lt;/p&gt;&quot;
+    + &quot;&quot;.join(pages)
+)
+
+doc = QTextDocument()
+font = doc.defaultFont()
+font.setPointSize(int(args.get(&quot;font_size&quot;, &quot;10&quot;)))
+doc.setDefaultFont(font)
+doc.setHtml(html)
+pdf = QPdfWriter(output_path)
+size = QPageSize.PageSizeId.Letter if args.get(&quot;paper&quot;) == &quot;Letter&quot; else QPageSize.PageSizeId.A4
+pdf.setPageLayout(
+    QPageLayout(
+        QPageSize(size),
+        QPageLayout.Orientation.Portrait,
+        QMarginsF(15, 15, 15, 15),
+        QPageLayout.Unit.Millimeter,
+    )
+)
+doc.print_(pdf)
+</code></pre>
+
+        <a class="return" href="#main">Back to top</a></article></div></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
+</body></html>

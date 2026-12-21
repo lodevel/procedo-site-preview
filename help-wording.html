@@ -158,7 +158,7 @@ meanwhile, choose another.</p>
 to each PC's own sentences, as <strong>Set as default</strong> on <em>My sentences</em> does.</li>
 <li><strong>Add…</strong> copies the set picked in the list into the project, so that it travels with
 it. With none picked, it asks for the folder of a set (below).</li>
-<li><strong>Remove</strong> deletes a set of the project (a <code>[project]</code> row).</li>
+<li><strong>Remove</strong> deletes a set of the project (a <code>[Project]</code> row).</li>
 <li><strong>To library…</strong> shares a set of the project, as in step 2.</li>
 <li><strong>Server Library…</strong> under the lists shows the sets on the server: <strong>Download</strong>
 brings one here.</li>
@@ -166,7 +166,10 @@ brings one here.</li>
 <h3 id="the-folder-of-a-set">The folder of a set</h3>
 <p><strong>To library…</strong> makes it; you never have to write one by hand. It holds a
 <code>schema.json</code> and one <code>wording.&lt;language&gt;.json</code> per language, with only the sentences
-you wrote. For example <code>schema.json</code>:</p>
+you wrote. A set is found in a project's <code>config/templates/wording/&lt;folder&gt;/</code>, in
+this PC's library <code>packages/local/wording/&lt;id&gt;/&lt;version&gt;/</code>, and in the <code>wording/</code>
+folder of every switched-on package.</p>
+<p><code>schema.json</code>, for example:</p>
 <pre><code class="language-json">{
   &quot;package_id&quot;: &quot;lab_sentences&quot;,
   &quot;package_version&quot;: &quot;1.0.0&quot;,
@@ -174,12 +177,203 @@ you wrote. For example <code>schema.json</code>:</p>
   &quot;kind&quot;: &quot;wording&quot;
 }
 </code></pre>
-<p>and <code>wording.en.json</code>, a step of the pack a line:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td>text</td>
+<td>yes</td>
+<td>always <code>&quot;wording&quot;</code>: what makes the folder a set and not an export template</td>
+</tr>
+<tr>
+<td><code>package_id</code></td>
+<td>text, not empty</td>
+<td>yes</td>
+<td>the set's name: what a project names to use it, and the folder under the library. <code>my_wording</code> (<em>My sentences</em>) and <code>project_wording</code> (<em>This project's sentences</em>) are the ones every PC and every project has</td>
+</tr>
+<tr>
+<td><code>package_version</code></td>
+<td>text, not empty</td>
+<td>yes</td>
+<td>its version (<code>1.0.0</code>); a new copy under the same name is the next one</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>text</td>
+<td>no</td>
+<td>the name shown in the lists; default: <code>package_id</code></td>
+</tr>
+<tr>
+<td><code>content_sha256</code></td>
+<td>text</td>
+<td>no</td>
+<td>written when the set is published: the digest of the published copy. Never write it</td>
+</tr>
+<tr>
+<td><code>content_bytes</code></td>
+<td>number</td>
+<td>no</td>
+<td>written when the set is published: its size. Never write it</td>
+</tr>
+</tbody>
+</table></div>
+<p>A folder whose <code>schema.json</code> does not read, has another <code>kind</code>, or an empty
+<code>package_id</code> or <code>package_version</code>, is not a set: it is left out of the lists.</p>
+<p>The language files are named <code>wording.</code> + the language's code, two or three lower case
+letters, + <code>.json</code> (<code>wording.en.json</code>, <code>wording.fra.json</code>). Any other file of the folder
+is not read. A language with no file has no sentence yet; a file that does not read, or
+is not in the shape below, is refused with its name, and the window saves nothing over
+it. A key written twice anywhere in a file (a step, a word, an option) is refused too,
+so that no sentence is lost in silence.</p>
+<p><code>wording.en.json</code>, a step of the pack a line:</p>
 <pre><code class="language-json">{
   &quot;Op_wait&quot;: {&quot;text&quot;: [&quot;Let it settle for {duration}&quot;]},
-  &quot;Op_connect&quot;: {&quot;text&quot;: [&quot;Plug in {text}&quot;]}
+  &quot;Op_connect&quot;: {&quot;text&quot;: [&quot;Plug in {text}&quot;]},
+  &quot;Op_demosig_output&quot;: {
+    &quot;text&quot;: [&quot;{on} the output of {device}, channel {channel}&quot;],
+    &quot;words&quot;: {&quot;on&quot;: {&quot;ON&quot;: &quot;Turn on&quot;, &quot;OFF&quot;: &quot;&quot;}}
+  },
+  &quot;Op_demosig_configure&quot;: {
+    &quot;text&quot;: [&quot;Configure {device}, channel {channel}: {options}&quot;],
+    &quot;options&quot;: {&quot;frequency&quot;: &quot;a frequency of {value}&quot;}
+  }
 }
 </code></pre>
+<p>With the signal generator's pack, its lines become (what the set leaves out, or leaves
+blank, is the pack's):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Line of the test</th>
+<th>Line of the document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Set DEMOSIG1 CH1 output = ON.</code></td>
+<td>Turn on the output of DEMOSIG1, channel 1</td>
+</tr>
+<tr>
+<td><code>Set DEMOSIG1 CH1 output = OFF.</code></td>
+<td>Switch off the output of DEMOSIG1, channel 1</td>
+</tr>
+<tr>
+<td><code>Configure DEMOSIG1 CH1: frequency = 1 kHz, amplitude = 500 mV.</code></td>
+<td>Configure DEMOSIG1, channel 1: a frequency of 1 kHz, peak-to-peak amplitude 500 mV</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each key of the file is a step's name, as the pack writes it (<code>Op_&lt;pack&gt;_&lt;step&gt;</code>;
+Procedo's own steps <code>Op_wait</code>, <code>Op_connect</code>…). Its value holds:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>list of sentences</td>
+<td>the sentences of the step, one per form of the step. A sentence is a text, or <code>{&quot;text&quot;: &quot;…&quot;, &quot;set&quot;: {…}}</code> for the form of the step that sets these values (the step's <em>variants</em>: <code>{&quot;on&quot;: true}</code>)</td>
+</tr>
+<tr>
+<td><code>words</code></td>
+<td><code>{value: {word: text}}</code></td>
+<td>for a value of the step, what the document says for each word the test writes (<code>ON</code>, <code>OFF</code>). A word left out, <code>null</code> or blank takes the pack's</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td><code>{option: text}</code></td>
+<td>the phrase of each option, with <code>{value}</code> where its value goes. An option left out, <code>null</code> or blank takes the pack's</td>
+</tr>
+<tr>
+<td><code>todo</code></td>
+<td>as <code>text</code></td>
+<td>a model still to write (the packs' tools write these). Never used in a document</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each of these keys is optional. A sentence object holds only these:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>text, required</td>
+<td>the sentence: the values in braces, a value not every step has in <code>[ … ]</code> with its words</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>object, optional</td>
+<td>the variant of the step it is for, as the pack's form says it; none: the step's only form</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file is read in two steps. Reading it checks only that each step's value is an object
+whose <code>text</code> is a list and whose <code>words</code> and <code>options</code> are objects. Then the steps with no
+<code>text</code> are left out: such a step says nothing, whatever else it holds, and the document uses
+the pack's sentence. The others are checked against the shape above, any other key refused
+(the export and the window name the file), then each sentence against its step.
+Write one sentence per variant: the first one that fits is used. A step name the pack does
+not have is kept but used nowhere; the window lists it with <strong>Delete</strong>.</p>
+<h3 id="what-an-assistants-answer-may-hold">What an assistant's answer may hold</h3>
+<p><strong>Paste the answer</strong> reads the same shape, with these differences:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>In an answer</th>
+<th>In a language file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>words before and after the <code>{ … }</code> are left out</td>
+<td>only the JSON</td>
+</tr>
+<tr>
+<td><code>text</code> may be one sentence, without the list</td>
+<td><code>text</code> is always a list</td>
+</tr>
+<tr>
+<td>a sentence object's <code>set</code> may be left out or <code>null</code></td>
+<td><code>set</code>, when written, is an object</td>
+</tr>
+<tr>
+<td>a step with no <code>text</code> is refused, even with words or options</td>
+<td>it is kept, and says nothing</td>
+</tr>
+<tr>
+<td>a word or option must be a text: <code>null</code> is refused</td>
+<td><code>null</code> takes the pack's</td>
+</tr>
+<tr>
+<td><code>todo</code> and any other key are left out</td>
+<td><code>todo</code> is kept; any other key is refused</td>
+</tr>
+<tr>
+<td>a step written twice: the last one counts</td>
+<td>refused, with its name</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the answer gives is saved in the language file's shape, after the check.</p>
 <h2 id="languages">Languages</h2>
 <p><strong>Add a language…</strong> adds an empty language; its steps are then <em>To write</em>.
 <strong>Remove language…</strong> takes out your sentences in the language shown. It first says
