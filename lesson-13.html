@@ -24,7 +24,131 @@
       <a href="lesson-11.html">Write a test with the assistant</a><a href="lesson-12.html">Write more advanced tests</a><a href="lesson-13.html" aria-current="page">Work with OpenHTF</a><a href="lesson-14.html">Reuse functions and phases</a><a href="lesson-15.html">Use wizards and skills</a><a href="lesson-16.html">Release a test version</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Procedo has two ways to write a test. So far the tutorials wrote <strong>text tests</strong>: steps in plain
+sentences, which Studio turns into a script. The second way is <strong>OpenHTF</strong>, a free Python library
+widely used to write hardware tests: the test is Python code, split into <strong>phases</strong>. Choose it when
+you prefer writing Python, or when you already have OpenHTF tests to bring into Procedo. Bench
+runs both kinds the same way, and they end up in the same report.</p>
+<p>You need the demo project open in Procedo Studio, and to know Python a little. The video makes a
+code test, <em>power rail</em>, that measures the board's 5 V output and its input current with the
+supply <code>PSU1</code>.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Tell the two kinds of test apart in the Tests list.</li>
+<li>Make a new test written as <strong>Python (OpenHTF)</strong>.</li>
+<li>Read the starter file and make it measure.</li>
+<li>Add a second phase, then <strong>Save</strong> and <strong>Check</strong>.</li>
+<li>In Bench, give the test's instrument its address.</li>
+<li>Run it and put it in a report with a text test.</li>
+</ol>
+<h2>1. TXT and HTF</h2>
+<p>In Studio's Tests list, a text test shows the letters of its files (<code>[T/J/C]</code>: text, JSON, code)
+and the badge <strong>TXT</strong>. A code test shows the badge <strong>HTF</strong> only. Bench's list uses the same two
+badges.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/studio-list-htf.webp" alt="Studio's Tests list: the text tests with [T/J/C] and TXT, and power_rail with the HTF badge ringed" /></p>
+<h2>2. Make an OpenHTF test</h2>
+<p>Click <strong>+ New test…</strong> at the bottom of the Tests list. In <strong>New test</strong>, type the <strong>Test folder
+name</strong> (<code>power_rail</code>) and, under <strong>Written as</strong>, choose <strong>Python (OpenHTF)</strong>. Click <strong>Create</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/new-test-openhtf.webp" alt="The New test window: Test folder name power_rail, Written as Python (OpenHTF) ringed (openhtf/test.py from a starter: one phase, one measurement, one instrument, one sub-step), Create" /></p>
+<h2>3. The starter file</h2>
+<p>Studio writes the test from an example and opens it: one Python file, <code>openhtf/test.py</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/starter-code.webp" alt="The code view of power_rail: openhtf/test.py as Studio starts it, with the plug imports, one phase output_voltage and its measurement Vout, and the line raise NotImplementedError(&quot;Read Vout here …&quot;)" /></p>
+<p>Read it from the top:</p>
+<ul>
+<li><strong>The instruments, as OpenHTF plugs.</strong> The lines <code>from labscpi_pack.htf import Psu, Eload, Scope, Siggen</code> (and one line per other pack of the project's bundle) bring in the project's
+instrument types. <code>Psu</code> is the power supply.</li>
+<li><strong>A phase</strong>: a Python function, one part of the test, with its own verdict. Its options give it
+a name: <code>@htf.PhaseOptions(name=&quot;Output voltage&quot;)</code>.</li>
+<li><strong>Its measurement with its limits</strong>:
+<code>@htf.measures(htf.Measurement(&quot;Vout&quot;).in_range(4.9, 5.1).with_units(units.VOLT)…)</code>: <code>Vout</code>
+must be between 4.9 and 5.1 V.</li>
+<li><strong>The instrument it uses</strong>: <code>@htf.plug(psu=Psu)</code>. Inside the phase, the supply is the argument
+<code>psu</code>, and <code>psu.device</code> is its driver. There is <strong>no address</strong> in the code: Bench gives the
+plug its instrument (here <code>PSU1</code>) from its own settings.</li>
+<li><strong>A sub-step</strong>: <code>substep(&quot;Connect PSU1 to the 5 V rail&quot;)</code> shows as a numbered line of the phase
+in the run.</li>
+<li><strong>The last line</strong> lists the phases, in the order they run:
+<code>test = htf.Test(output_voltage, test_name=&quot;power_rail&quot;)</code>.</li>
+</ul>
+<p>The example reads nothing yet: its line <code>raise NotImplementedError(&quot;Read Vout here with psu.device, PSU1's driver&quot;)</code> says so. Replace that line with the reading:</p>
+<pre><code class="language-python">    psu.device.set_voltage(channel=1, volts=5.0)
+    psu.device.output(channel=1, on=True)
+    test.measurements.Vout = psu.device.measure_voltage(channel=1)
+</code></pre>
+<p>The supply gives 5 V, then <code>Vout</code> takes the voltage it reads.</p>
+<h2>4. A second phase, Save and Check</h2>
+<p>Paste a second phase under the first: the board's input current, at most half an amp, with the
+same supply.</p>
+<pre><code class="language-python">@htf.PhaseOptions(name=&quot;Input current&quot;)
+@htf.measures(htf.Measurement(&quot;Iin&quot;).in_range(maximum=0.5).with_units(units.AMPERE).doc(&quot;Board current&quot;))
+@htf.plug(psu=Psu)
+def input_current(test, psu):
+    &quot;&quot;&quot;The board's current, at most half an amp.&quot;&quot;&quot;
+    test.measurements.Iin = psu.device.measure_current(channel=1)
+</code></pre>
+<p>Then add it to the test's last line, after the first one:</p>
+<pre><code class="language-python">test = htf.Test(output_voltage, input_current, test_name=&quot;power_rail&quot;)
+</code></pre>
+<p>On the right, the <strong>Phases</strong> tab lists the phases in order, each with its measurements and limits
+(<code>Vout 4.9 … 5.1 V</code>, <code>Iin ≤ 0.5 A</code>). Click a phase to go to it in the code.</p>
+<p>Click <strong>Save</strong> (above the code), then <strong>Check</strong> (under it). Check loads the file and says what is
+wrong. Here: <em>✓ Syntax OK</em>, <em>✓ Loads in the bundle's environment</em>, <em>✓ 2 phases · 2 measurements ·
+1 instrument</em>. Under the phases, <em>Equipment (last Check): Psu (PSU1)</em> names each plug Check found
+and the instrument Bench gives it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/code-phases-check.webp" alt="The code view after Check: the two phases in openhtf/test.py, the Check button ringed with its result ✓ Syntax OK ✓ Loads in the bundle's environment ✓ 2 phases · 2 measurements · 1 instrument, and the Phases tab (ringed) with 1 Output voltage and 2 Input current, and Equipment (last Check): Psu (PSU1)" /></p>
+<p><strong>Save</strong> also declares the test in sync, so Bench can run it.</p>
+<p>To bring in an OpenHTF test you already have, make an HTF test the same way and paste its code into
+<code>openhtf/test.py</code>. <strong>Check</strong> says what to change.</p>
+<h2>5. In Bench: give the instrument its address</h2>
+<p>Bench's Tests list holds both kinds: the text tests, <strong>TXT</strong>, and <em>power_rail</em>, <strong>HTF</strong>. Tick
+<em>power_rail</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/bench-list-htf.webp" alt="Bench's Tests list: the text tests marked TXT and power_rail marked HTF, ticked" /></p>
+<p>Its instrument shows in the <strong>Equipment</strong> card, like a text test's: <code>PSU1</code>, the supply. Its dot is
+red: it has no address yet on this PC. It is also in <strong>Needed by the tests</strong>, with the other
+tests' instruments.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/bench-equipment.webp" alt="The details of power_rail: Not run yet, the Equipment card with PSU1 (red dot, remote · no manual mode), and Needed by the tests listing PSU1" /></p>
+<p>The address is not in the code: Bench sets it. Click <strong>Bench</strong>, then <strong>Configure Equipment…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/bench-menu-configure.webp" alt="The Bench menu open with Configure Equipment… ringed" /></p>
+<p>In <strong>Equipment Configuration</strong>, choose <code>PSU1</code> on the left (the supply, used by 12 tests). One test
+differs: <em>power rail</em>, with no address yet. Type the address in <strong>VISA address</strong> under <em>For every
+test</em> (here <code>TCPIP0::192.168.1.10::5025::SOCKET</code>), then click <strong>Apply to 12 tests</strong>. Bench saves
+the address for every test that uses <code>PSU1</code>, on this PC. Click <strong>Close</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/configure-equipment.webp" alt="Equipment Configuration with PSU1 selected: the VISA address field (ringed) filled in, the Apply to 12 tests button (ringed), and the Per test table below" /></p>
+<p><code>PSU1</code> now has its address: <em>power_rail</em> can run. See
+<a href="lesson-03.html">Set up your instruments</a> for this window.</p>
+<h2>6. Run it, then report it</h2>
+<p>Run it like any test. Each phase runs in turn, with its reading against its limits: <code>Vout = 5 V (4.9 … 5.1 V) OK</code>, then <code>Iin = 0.213 A (≤ 0.5 A) OK</code>. Every limit is met: <strong>PASS</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/run-pass.webp" alt="The terminal of power_rail: STEP 1 - Output voltage, its sub-step 1.1 Connect PSU1 to the 5 V rail, Vout = 5 V (4.9 … 5.1 V) OK, Step 1 PASS, STEP 2 - Input current, Iin = 0.213 A (≤ 0.5 A) OK, Step 2 PASS, outcome: PASS" /></p>
+<p>To make the board's report, tick <em>Supply current</em> too (a text test run before on the same board),
+then click <strong>Generate report</strong> in the header.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/generate-report-button.webp" alt="The Bench header with 2 of 12 tests selected and the Generate report button ringed" /></p>
+<p>The OpenHTF test is in the report like the others: its result, its readings and their limits.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/report-preview.webp" alt="The Generate Report window: the report's Board, Serial, File name and Folder, and the preview Test Report with Overall PASS and the test power_rail PASS" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/13/report-details.webp" alt="The Details of power_rail in the report: Vout 4.9 &lt;= x &lt;= 5.1, 5 V, PASS; Iin x &lt;= 0.5, 213 mA, PASS" /></p>
+<p>See <a href="lesson-06.html">Generate a report</a> for the rest of this window.</p>
+<h2>The two formats together</h2>
+<p>A text test can call an OpenHTF phase with a <code>Call</code> line: that is the subject of
+<a href="lesson-14.html">Reuse functions and phases</a>. To learn OpenHTF itself, its official documentation
+is at <a href="https://github.com/google/openhtf">github.com/google/openhtf</a>.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Bench does not run the HTF test.</strong> A code test runs only while it is in sync: <strong>Save</strong> it in
+Studio (a file changed outside Studio is declared again with <strong>Mark Procedure In Sync</strong>, by a
+right-click on the test in the Tests list).</li>
+<li><strong>Check lists an error.</strong> Fix the line it names and click <strong>Check</strong> again. While you edit, the
+results line says <em>Not checked since the last edit</em>.</li>
+<li><strong>The instrument's dot stays red in Bench.</strong> It has no address on this PC: set it in <em>Bench ›
+Configure Equipment…</em> and click <strong>Apply to N tests</strong>.</li>
+<li><strong>No step-by-step run.</strong> A code test runs automatically only: <em>Run interactively</em> is for text
+tests.</li>
+<li><strong>The Assistant does not help with the code.</strong> Studio's Assistant works on text tests only; a
+code test is written in the code view or in your own editor (<strong>Open in my editor</strong>).</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-14.html">Reuse functions and phases</a> writes code once in the project and calls it from text
+tests. The help topic <a href="help-procedo_studio.html">Procedo Studio</a> describes the code view, and
+<a href="help-test_execution.html">Test Execution &amp; Results</a> how Bench runs code tests.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

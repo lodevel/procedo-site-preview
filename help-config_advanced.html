@@ -28,18 +28,32 @@ packages (see the <a href="help-packages.html">Packages and bundles</a> topic). 
     report_tools/         ← report tools (folder + schema.json + its program, optional)
 </code></pre>
 <h2 id="the-configuration-templates-window">The Configuration templates window</h2>
-<p><em>Project › Configuration Templates…</em> opens it. On the left:</p>
+<p><em>Project › Configuration Templates…</em> opens it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/project-menu.webp" alt="The Project menu: Project Configuration…, Configuration Templates…, Export Procedures…, Refresh, Move or Copy Project…, Re-point Project…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/templates-window.webp" alt="The Configuration templates window: New… and Import zip… on top of the list App base, Lab_setup (Local, default) and Team_bench (Team kit), Save the open project as a template… under it; on the right the Info page of Lab_setup; Server Library… at the top right, Close and Save at the bottom" /></p>
+<p>On the left:</p>
 <ul>
-<li><strong>New…</strong> creates an empty template in Local (a name, then an optional
-description). <strong>Import zip…</strong> adds one from a zip (see below).</li>
-<li>The list: <strong>App base</strong> (the app's built-in base, read-only) first, then the
-templates of the switched-on packages, each with its package's name. The
+<li>
+<p><strong>New…</strong> creates an empty template in Local. A first box asks its name (<em>Configuration name
+(filesystem-safe)</em>), a second one an optional description. <strong>Import zip…</strong> adds one from a zip
+(see below).</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/new-template.webp" alt="The New Configuration box: Configuration name (filesystem-safe), OK and Cancel" /></p>
+</li>
+<li>
+<p>The list: <strong>App base</strong> (the app's built-in base, read-only) first, then the
+templates of the switched-on packages, each with its package's name (<em>Local</em> for your own). The
 default template carries a <em>default</em> pill. The <strong>⋯</strong> on a row holds <strong>Set as
-default</strong>, <strong>Copy…</strong>, <strong>Rename…</strong>, <strong>Export zip…</strong> and <strong>Delete</strong>.</li>
-<li><strong>Save the open project as a template…</strong> (with a project open) copies the
+default</strong>, <strong>Copy…</strong>, <strong>Rename…</strong>, <strong>Export zip…</strong> and <strong>Delete</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/row-menu.webp" alt="The ⋯ menu of the template Lab_setup: Set as default, Copy…, Rename…, Export zip…, Delete" /></p>
+</li>
+<li>
+<p><strong>Save the open project as a template…</strong> (with a project open) asks a name (<em>Name for the new
+customer configuration</em>, the project's name proposed), then copies the
 project's equipment profiles and patterns, workflows, imaging settings,
 templates, default report and export templates and rule documents into a new Local template. It names no bundle:
-set one on its <em>Bundle</em> page.</li>
+set one on its <em>Bundle</em> page.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/save-project-as-template.webp" alt="The Save Project as Template box: Name for the new customer configuration, Demo_Board proposed, OK and Cancel" /></p>
+</li>
 </ul>
 <p>The list is read when the window opens: until it is in, <em>Loading templates…</em> shows
 under it and New, Import zip, Server Library and Save the open project as a template
@@ -52,9 +66,21 @@ project on a share), a small window says what it is doing (<em>Opening the templ
 it waits, never frozen.</p>
 <p>On the right, the selected template's pages: <strong>Info</strong>, <strong>Bundle</strong>, <strong>AI
 assistant</strong>, <strong>Reports and exports</strong> and <strong>Imaging</strong> — pages also found in <em>Project ›
-Project Configuration…</em>. On a template's <em>Bundle</em> page, <strong>Change…</strong> picks the
-bundle the template goes with. Edits are staged: <strong>Save</strong> writes them (it lights up
-within about two seconds of an edit); closing with unsaved edits asks whether to save. <strong>Server Library…</strong> (top right) opens
+Project Configuration…</em> (each is described in the <a href="help-config_structure.html">Configuration system</a> topic). The template's
+<strong>Info</strong> page has its <strong>Name</strong> (read-only), <strong>Version</strong>, <strong>Author</strong> and <strong>Description</strong>.
+On a template's <em>Bundle</em> page, <strong>Change…</strong> picks the
+bundle the template goes with (<em>(not configured)</em> while it names none).</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/template-bundle.webp" alt="The Bundle page of the template Lab_setup: (not configured), Change… ringed, and the folded Equipment profiles, Equipment patterns and What Studio's AI may change cards" /></p>
+<p>Its <em>Reports and exports</em> page lists the template's own report templates and report tools
+(<strong>Report</strong> card), export templates (<strong>Exports</strong> card) and wording sets (<strong>Wording</strong> card): <strong>Add…</strong>
+copies one in, <strong>Remove</strong> deletes it, <strong>Set as presentation</strong> / <strong>Set as default</strong> makes it the
+template's default. <strong>Server Library…</strong> under the cards opens the server's library.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/template-reports.webp" alt="The Reports and exports page of the template Lab_setup: the Report, Exports and Wording cards, each with Set as presentation or Set as default, Remove and Add…, and Server Library… under them" /></p>
+<p>Edits are staged: <strong>Save</strong> writes them (it lights up
+within about two seconds of an edit, and the bottom of the window says <em>&lt;name&gt; has unsaved
+changes</em>); closing with unsaved edits asks whether to save.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/save-lit.webp" alt="The bottom of the window after an edit: Lab_setup has unsaved changes, Close, and Save ringed" /></p>
+<p><strong>Server Library…</strong> (top right) opens
 the Library window on the server's configuration templates (see the <em>Packages
 and bundles</em> topic); it is greyed when that web server offers no library (&quot;This server does
 not offer a library.&quot;).</p>
@@ -64,6 +90,7 @@ and Delete are greyed. <strong>Copy to Local</strong> (beside its name) makes an
 copy in Local, asking for another name when Local already has that one. <em>Copy…</em>
 does the same under a name you choose; on <em>App base</em> it starts a new Local
 template from the base's profiles, patterns and templates.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/read-only-template.webp" alt="The template Team_bench selected: Team kit package, read-only beside its name, its fields greyed, and Copy to Local ringed at the right" /></p>
 <h2 id="export-and-import">Export and import</h2>
 <p><strong>⋯ › Export zip…</strong> saves the template's folder as a <code>.zip</code>, its <code>config.json</code> at the
 zip's top. When the template names a bundle that is in your bundle library, the bundle
@@ -80,17 +107,25 @@ open with unsaved changes, you choose first to save or discard them. A zip that 
 install…).
 The same zip also imports through <em>Packages › Library… › Package Sources… › Import
 archive…</em>, its bundle going to the bundle library and the template named as here.</p>
-<p>When Local is switched off in the Packages window, its templates are not listed, new
-ones included (New, Copy and Import still put them in Local): a line under the list says
-so.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/package-sources.webp" alt="The Packages window opened by Package Sources…: the packages labscpi, Procedo and Local, each with its ON box, the contents of the one selected, and Import folder…, Import archive… (ringed) and Clone from git… under the list" /></p>
+<p>When Local is switched off in this Packages window (its <strong>ON</strong> box unticked), its templates are
+not listed, new ones included (New, Copy and Import still put them in Local): a line at the
+bottom of the Configuration templates window says so (<em>Local is switched off in Packages: your
+own templates, new ones too, are not listed until it is on.</em>).</p>
 <p>To carry a template together with skills, wizards, tools or capabilities, use
 <em>Packages › Create Package…</em> instead.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/packages-menu.webp" alt="The Packages menu: Library… and Create Package…" /></p>
 <h2 id="applying-a-template-to-a-project">Applying a template to a project</h2>
-<p><em>Project › Project Configuration… › Apply a configuration template…</em> lists the
-templates of the switched-on packages. After you confirm, the staged
-configuration is replaced by the template's: equipment profiles and patterns,
+<p><em>Project › Project Configuration… › Apply a configuration template…</em> (top right of the
+window) opens the <strong>Apply Template</strong> box: its list holds the templates of the switched-on
+packages.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/apply-template-pick.webp" alt="The Apply Template box: Select a customer template to apply, Lab_setup · Local chosen, OK and Cancel" /></p>
+<p>After <strong>OK</strong>, a question asks you to confirm; <strong>Yes</strong> replaces the staged
+configuration by the template's: equipment profiles and patterns,
 workflows, imaging settings, templates and default report and export templates (one the template does
-not name is cleared). Nothing is written until you press <strong>Apply</strong>.</p>
+not name is cleared). Nothing is written until you press <strong>Apply</strong> at the bottom of Project
+Configuration.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/apply-template-confirm.webp" alt="The Apply Template question: Replace the current staged config with 'Lab_setup · Local'?, the list of what is overwritten, Yes and No" /></p>
 <p>A template can carry rule documents (<code>project_rules/</code>). Applying it replaces the
 project's <code>config/project_rules/</code> only when the template has at least one
 document, and the confirmation warns first; otherwise the project keeps its own.
@@ -100,7 +135,9 @@ them.</p>
 must already be in your bundle library. If it is not, the template is not
 applied and nothing is staged (<em>Bundle Not Available</em>): install it with
 <em>Packages › Library… › Install from file…</em> (or download it from the
-server), then apply again. This keeps a project from getting a configuration its
+server), then apply again.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/install-from-file.webp" alt="The Library window, Bundles tab, with Install from file… ringed at the top and the Import Bundle file box open on a folder of bundle zips" />
+This keeps a project from getting a configuration its
 bundle cannot read. On <strong>Apply</strong>, the bundle is imported into the project and
 this PC's Python environment for it is made sure of.</p>
 <h2 id="what-a-template-gives-a-project">What a template gives a project</h2>
@@ -109,6 +146,10 @@ from one to the other. <strong>New Project</strong> (with a template picked) and
 Configuration… › Apply a configuration template…</em> give a project the template's parts; <em>Save
 the open project as a template…</em> goes the other way. The keys of each section: <em>Section
 reference</em> in the <a href="help-config_structure.html">Configuration system</a> topic.</p>
+<p>In <strong>New Project</strong>, the template is picked in the <strong>Template</strong> list of its <em>Starting point</em>
+step; the <strong>Bundle</strong> list, the <strong>Configuration name</strong>, the <em>Board</em> step's <strong>Part numbers</strong> and the
+<em>Where results are kept</em> step (its <strong>Same place as the project</strong> box) come after it:</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/new-project-template.webp" alt="The New project window: Name and place; Starting point with Template Lab_setup · Local ringed, Bundle and Configuration name; Board with Part numbers; Where results are kept with Same place as the project; Create project" /></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -200,7 +241,8 @@ renamed outside Bench with its <code>evidence</code> folder in it (the entry's o
 <code>evidence</code> folder here holds this project's results), the entry is pointed at the <code>evidence</code>
 folder where it is now.</p>
 <h2 id="the-default-template">The default template</h2>
-<p><strong>⋯ › Set as default</strong> makes a template the default. It is stored in the app's
+<p><strong>⋯ › Set as default</strong> makes a template the default (see the ⋯ menu above); its row then
+carries the <em>default</em> pill. It is stored in the app's
 settings, for every project on this PC:</p>
 <ul>
 <li><strong>New Project</strong> preselects it in its <em>Template</em> list (otherwise the last one
@@ -214,7 +256,9 @@ are not copied this way: the app's builtin ones serve every project directly.</l
 <h2 id="per-project-template-defaults">Per-project template defaults</h2>
 <p>On <em>Project › Project Configuration… › Reports and exports</em>, select an HTML report template
 and press <strong>Set as presentation</strong> (the Report card), or an export template and press <strong>Set as
-default</strong> (the Exports card), then <strong>Apply</strong>. The default is stored in the
+default</strong> (the Exports card), then <strong>Apply</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/reports-and-exports-page.webp" alt="The Reports and exports page of Project configuration: the Report card with HTML report ★ presentation, the Exports card with Markdown summary and Word report ★, the Wording card, each card with Set as presentation or Set as default, Remove, To library… and Add…" />
+The default is stored in the
 project's <code>config/config.json</code> under <code>origin</code> (<code>default_report_package</code> /
 <code>default_export_package</code>), with where the template comes from beside it
 (<code>default_report_package_source</code> / <code>default_export_package_source</code>: the project's own
@@ -222,7 +266,7 @@ or the package it is in, never a folder, so the project moved or copied keeps it
 used when generating reports or exporting
 procedures, unless you pick another one there. The template in effect is shown
 in <strong>bold</strong> with a ★: the project's default, else the one used without it (the
-builtin HTML report for reports, the builtin Word report for exports; see <em>Default
+built-in <em>HTML report</em> for reports, the built-in <em>Word report</em> export for exports; see <em>Default
 templates</em> in the <a href="help-config_structure.html">Configuration system</a> topic).</p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>

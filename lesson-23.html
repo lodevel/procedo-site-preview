@@ -24,7 +24,155 @@
       <a href="lesson-21.html">Add an instrument with the AI Kit</a><a href="lesson-22.html">Choose an integration method</a><a href="lesson-23.html" aria-current="page">Install a package from a colleague</a><a href="lesson-24.html">Use your own document templates</a><a href="lesson-25.html">Connect to a project server</a><a href="lesson-26.html">Build an instrument pack by hand</a><a href="lesson-28.html">Export a report, and your own report tool</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>A colleague can share what they made for Procedo as files. This tutorial adds three kinds of
+file a colleague sent, one after the other:</p>
+<ul>
+<li>a <strong>package</strong>: a folder or zip that can hold several items, here a report template and a skill
+for Studio's chat;</li>
+<li>a <strong>single item</strong> on its own, here an equipment pack (a <em>capability</em>) for a relay box;</li>
+<li>a <strong>bundle</strong>: a sealed set of equipment packs that a project runs on.</li>
+</ul>
+<p>Everything you receive goes in through one window, the <strong>Library</strong>, and Procedo always asks
+before it replaces something you already have.</p>
+<p>You need Procedo Bench, an open project (the tutorials use <em>Demo_Board</em>), and the files you
+received, saved in a folder on this PC.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open the Library and its <strong>Package Sources</strong> window.</li>
+<li>Import a package from a zip, then import its newer version.</li>
+<li>Import a single item.</li>
+<li>Find the package's report template in the Library.</li>
+<li>Install a bundle and make it the project's bundle.</li>
+<li>Find what you received in the project and in Procedo Studio.</li>
+</ol>
+<h2>1. Open the Library and Package Sources</h2>
+<p>In Bench, click <strong>Packages</strong>, then <strong>Library…</strong>. (Procedo Studio has the same menu.)</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/packages-menu.webp" alt="The Packages menu open, Library… ringed, Create Package… under it" /></p>
+<p>The Library window has a row of buttons at the top right: <strong>Install from file…</strong>,
+<strong>Build bundle…</strong> and <strong>Package Sources…</strong>. Click <strong>Package Sources…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/library-package-sources.webp" alt="The Library window, On this PC, the Bundles tab, and the buttons Install from file…, Build bundle… and Package Sources… (ringed)" /></p>
+<p>The <strong>Packages</strong> window lists the packages on this PC. Each row has its switch (<strong>On</strong>), its
+name, where it comes from (<strong>Source</strong>) and its <strong>Version</strong>. To start with there are the packages
+that <em>ship with the app</em> (here <em>labscpi</em> and <em>Procedo</em>) and <strong>Local</strong>, which holds your own loose
+items. The panel on the right says what the selected package contains, kind by kind:
+capabilities, configurations, export templates, report templates, report tools, wording sets,
+wizards, skills and tools.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/package-sources.webp" alt="The Packages window: labscpi, Procedo and Local, the contents of labscpi on the right, and the buttons Import folder…, Import archive… (ringed) and Clone from git…" /></p>
+<p>At the bottom are the three ways to bring something in:</p>
+<ul>
+<li><strong>Import folder…</strong>: from a folder;</li>
+<li><strong>Import archive…</strong>: from a <code>.zip</code> (or <code>.tpkg</code>) file;</li>
+<li><strong>Clone from git…</strong>: from a git repository address (greyed when git is not installed).</li>
+</ul>
+<h2>2. Import a package from a zip</h2>
+<p>Click <strong>Import archive…</strong>. A file window opens. Go to the folder with what you received and
+choose the package's zip, here <code>lab_extras_1.0.0.zip</code>, then <strong>Open</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/import-archive.webp" alt="The Import an archive window, in the Received folder: lab_bench_1.0.0.zip, lab_extras_1.0.0.zip, lab_extras_1.1.0.zip and relay_pack.zip" /></p>
+<p>Procedo checks the package before copying it (a package whose items would not work is refused,
+and a <em>Not imported</em> window says why). Then it is listed: <em>Lab extras</em>, source <em>Copied folder</em>,
+version <em>1.0.0</em>, switched on. The panel on the right says what it holds: one report template,
+<code>lab_summary_report</code>, and one skill, <code>test_reviewer</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/package-contents.webp" alt="The Packages window with Lab extras 1.0.0 added; the panel lists Report templates lab_summary_report and Skills test_reviewer" /></p>
+<h3>A newer version of the same package</h3>
+<p>A week later the colleague sends version 1.1.0. Click <strong>Import archive…</strong> again and choose
+<code>lab_extras_1.1.0.zip</code>. It is the same package, so Procedo asks before replacing it, and names
+both versions:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/replace-package.webp" alt="The question Replace Lab extras?: Lab extras 1.0.0 is installed. Replace it with 1.1.0? with Yes (ringed) and Cancel" /></p>
+<p>Click <strong>Yes</strong>. The list now shows <em>Lab extras</em> at version <em>1.1.0</em>. If the version you import is
+older than the one you have, the question says <em>older</em>.</p>
+<h2>3. Import a single item</h2>
+<p>The relay box pack came alone, in <code>relay_pack.zip</code>. Click <strong>Import archive…</strong> and choose it.</p>
+<p>A single item is not a package: it goes into <strong>Local</strong>, in the folder of its kind. Select
+<strong>Local</strong>: its panel now lists <code>relay_pack</code> under <strong>Capabilities</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/single-pack-local.webp" alt="The Packages window with Local selected: Capabilities relay_pack" /></p>
+<p><strong>Import folder…</strong> does the same as <strong>Import archive…</strong>, for a folder instead of a zip: a folder
+with a <code>package.json</code> is a package; a folder that is one item (a skill, a capability, a
+template…) goes into Local.</p>
+<p>Close the Packages window when you are done. The Library stays open.</p>
+<h2>4. The package's report template in the Library</h2>
+<p>In the Library, click the <strong>Reports</strong> tab. The report template of <em>Lab extras</em> is listed:
+<code>lab_summary_report</code>, from <em>Lab extras</em>, version <em>1.1.0</em>, beside the built-in
+<code>builtin_html_report</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/library-reports.webp" alt="The Library's Reports tab, ringed: builtin_html_report and lab_summary_report, from Lab extras, version 1.1.0" /></p>
+<p>The other tabs (<strong>Bundles</strong>, <strong>Configuration templates</strong>, <strong>Export templates</strong>,
+<strong>Wording sets</strong>) list the other kinds the same way.</p>
+<h2>5. Install a bundle and use it in the project</h2>
+<p>A bundle is installed differently: it goes into the bundle library, not into the package list.
+Click the <strong>Bundles</strong> tab, then <strong>Install from file…</strong> at the top. Choose the bundle's zip, here
+<code>lab_bench_1.0.0.zip</code>, and <strong>Open</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/install-from-file.webp" alt="The Library with Install from file… ringed, and the Import Bundle window with lab_bench_1.0.0.zip chosen" /></p>
+<p>Procedo checks the bundle's integrity before adding it (a bundle that fails the check is
+refused). It is then listed as <em>lab_bench</em>, version <em>1.0.0</em>. Select it: the right side shows
+its packs (here <code>base</code>, <code>ctrl_pack</code> for the board's controller, <code>labscpi_pack</code> and <code>relay_pack</code>
+for the relay box) and the <em>✓ Integrity</em> mark.</p>
+<p>The project does not use the new bundle yet. Click <strong>Import into this project</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/bundle-selected.webp" alt="The Library's Bundles tab with lab_bench 1.0.0 selected: its packs, Integrity, and Import into this project (ringed)" /></p>
+<p>The project already has a bundle, so Procedo asks before replacing it:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/replace-bundle.webp" alt="The Replace Project Bundle question: The project already has a bundle at /srv/Projects/Demo_Board/bundle. Replace it with lab_bench@1.0.0 from the library? Yes (ringed), No" /></p>
+<p>Click <strong>Yes</strong>. <em>Bundle Imported</em> confirms it and says the project's Python environment is set
+up. Click <strong>OK</strong>, then close the Library.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/bundle-imported.webp" alt="The Bundle Imported message: Imported lab_bench@1.0.0 into the project and set up its venv" /></p>
+<p>The footer of the Bench window shows the project's bundle: it now reads
+<code>Bundle: lab_bench@1.0.0</code>. The project runs on it, relay box included.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/footer-bundle.webp" alt="The Bench footer: Project Demo_Board, Configuration Demo_Board (project), ODB AX-2210.tgz, Bundle lab_bench@1.0.0" /></p>
+<h2>6. Where the project sees what you received</h2>
+<h3>The report template</h3>
+<p>Open <em>Project › Project Configuration…</em> and the page <strong>Reports and exports</strong>. In the <strong>Report</strong>
+card, the package's template is offered with its version and its package:
+<em>Lab summary report — v1.1.0 [Lab extras] · HTML</em>. Select it and click <strong>Set as presentation</strong>
+to make it the project's report (the ★ marks the one in use), then <strong>Apply</strong>. The tutorial
+<a href="lesson-24.html">Use your own document templates</a> does this step by step.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/reports-and-exports.webp" alt="Project Configuration, Reports and exports: the Report card with HTML report ★ presentation and Lab summary report v1.1.0 [Lab extras] highlighted; the Exports and Wording cards below" /></p>
+<h3>The relay box in Procedo Studio</h3>
+<p>Open the project in Procedo Studio and a test, then switch to the <strong>Boxes</strong> view. In the
+<strong>Add boxes</strong> panel on the right, the bundle's relay box has its own group, <strong>Relay box</strong>, with
+<strong>Close relay</strong>, <strong>Open relay</strong> and <strong>Open all</strong>, ready to drag into the test.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/add-boxes-relay.webp" alt="Procedo Studio in the Boxes view (Boxes ringed): the Add boxes panel with the Relay box group ringed: Close relay, Open relay, Open all" /></p>
+<p>An equipment pack reaches a test only through the project's bundle. The relay box pack
+imported alone in step 3 is not in the project until you build a bundle with it (see
+<a href="lesson-21.html">Add an instrument with the AI Kit</a>); here it came inside <em>lab_bench</em>.</p>
+<h3>The skill in Skill chat</h3>
+<p>Back in the <strong>Text</strong> view, click <strong>Skill chat…</strong> in the bar at the top (it is also in the
+<em>Skills</em> menu).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/skill-chat-button.webp" alt="Studio's top bar in the Text view: LLM off, Export, Skill chat… (ringed), Release…, Save all" /></p>
+<p>In the <strong>Skill</strong> list of the Skill chat window, the package's skill is offered, labelled with
+its package: <em>Test reviewer · v1.1.0 — Lab extras</em>. Choose it and click <strong>Run skill</strong>: it reads
+the open test and lists what a reviewer would ask about.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/23/skill-list.webp" alt="The Skill chat window with the Skill list open: Power Regulator test builder — Procedo, and Test reviewer v1.1.0 — Lab extras ringed; Conversation, Context to push, and Run skill at the bottom" /></p>
+<h2>What you see after</h2>
+<ul>
+<li><em>Packages › Library… › Package Sources…</em> lists <em>Lab extras 1.1.0</em>, switched on, and Local
+holds <code>relay_pack</code>.</li>
+<li>The Library's <strong>Reports</strong> tab lists <code>lab_summary_report</code>, and its <strong>Bundles</strong> tab lists
+<code>lab_bench 1.0.0</code>, marked <strong>this project</strong>.</li>
+<li>The Bench footer says <code>Bundle: lab_bench@1.0.0</code>.</li>
+<li>Studio offers the relay box's steps in <strong>Add boxes</strong> and the <em>Test reviewer</em> skill in
+<strong>Skill chat</strong>.</li>
+</ul>
+<p>Items from a package (skills, wizards, templates) are offered at once in both apps. A
+capability (an equipment pack) is offered only through a bundle.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>A <em>Not imported</em> window.</strong> The check found something in the package that would not work
+(a template that does not draw, a skill that does not load, a pack that cannot be bundled).
+It lists each failure with its file and line. Nothing was copied. Ask the sender to fix what
+it names, then import again.</li>
+<li><strong>The import is refused with a one-line reason.</strong> The archive cannot be opened (damaged or
+password-protected), or the package uses a name Procedo keeps for itself (<code>local</code>,
+<code>project</code>, or the id of a package that ships with the app).</li>
+<li><strong>A bundle is refused by Install from file…</strong> It has no signature or fails its integrity
+check: ask for the bundle again, exported from the Library with <strong>⋯ › Export zip…</strong>.</li>
+<li><strong>A package's items do not show.</strong> Check that its <strong>On</strong> switch is ticked in the Packages
+window. If two switched-on packages offer the same skill or capability, the window lists it as
+a problem and neither copy is offered until you switch one off.</li>
+<li><strong>The relay box's steps are not in Studio.</strong> The project still runs on its old bundle: check
+the footer, then import the bundle into the project (step 5).</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-24.html">Use your own document templates</a> makes a Word export and a report template and
+sets them for the project. The help topic <a href="help-packages.html">Packages and bundles</a> describes
+the Packages window, the Library and bundles in full.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

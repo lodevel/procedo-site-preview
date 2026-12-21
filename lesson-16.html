@@ -24,7 +24,111 @@
       <a href="lesson-11.html">Write a test with the assistant</a><a href="lesson-12.html">Write more advanced tests</a><a href="lesson-13.html">Work with OpenHTF</a><a href="lesson-14.html">Reuse functions and phases</a><a href="lesson-15.html">Use wizards and skills</a><a href="lesson-16.html" aria-current="page">Release a test version</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>While you write a test, its files change with every edit: it is a <strong>draft</strong>. When it is ready,
+you <strong>release</strong> it: Procedo keeps a <strong>version</strong> of it (v1, v2…) that never changes, and every
+result says which version made it. You can go on editing the draft; the released version
+stays as it was.</p>
+<p>This tutorial releases the test <em>Fan control</em> twice, sets the project so that Bench runs the
+latest release, runs it, and looks at what the run kept.</p>
+<p>You need the project open in Procedo Studio and in Procedo Bench, with a test in sync (its
+last <strong>Parse + Generate</strong> done).</p>
+<h2>What you will do</h2>
+<ol>
+<li>Release a draft: v1.</li>
+<li>Change the test, then release v2.</li>
+<li>List the releases with <strong>Versions…</strong>.</li>
+<li>In Bench, make Run run the latest release.</li>
+<li>Run the test and see which version ran.</li>
+</ol>
+<h2>1. Release a draft</h2>
+<p>Open <em>Fan control</em> (<code>fan_control</code>) in Studio. The chip beside the test's name says what its
+files are: <strong>Draft</strong> with <em>never released</em>. Its files change with every edit.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/draft.webp" alt="Procedo Studio with fan_control open: the Draft chip and never released ringed in the header, and the Release… button ringed at the top right" /></p>
+<p>Click <strong>Release…</strong> at the top right. The <strong>Release fan_control</strong> window says the number the
+release takes: <em>This becomes v1: the test's text, JSON and code as they are now, kept as they
+are for good.</em> A release is never changed afterwards.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/release-dialog.webp" alt="The Release fan_control window: This becomes v1, What changed (optional) with First version typed, Released by: demo on BENCH-01, Cancel and Release v1 (ringed)" /></p>
+<ul>
+<li><strong>What changed (optional)</strong>: a short note. The video types <em>First version</em>.</li>
+<li><strong>Released by</strong> records who releases, on which PC (this PC's login name), and the release
+records when.</li>
+</ul>
+<p>Click <strong>Release v1</strong>. The chip now reads <strong>v1</strong>: the test's text, its JSON and its code, kept
+as they are, for good. The release also keeps its own copy of the <code>functions/</code> files its
+<code>Call</code> steps name (here <code>functions/board.py</code>) and of the text sequences it calls: a later
+change to one of them does not change v1.</p>
+<p>A test that is not in sync cannot be released: Studio says so. Use <strong>Parse + Generate</strong> first.</p>
+<h2>2. Change it, then release v2</h2>
+<p>The video changes a limit: the fan, stopped, must now draw at most 80 mA (<code>{102} &lt;= 0.08 A</code>).
+Then <strong>Parse + Generate</strong> writes the test.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/edit-after-v1.webp" alt="fan_control after the edit: the v1 chip, Text modified, the changed Expected line {102} &lt;= 0.08 A, and Parse + Generate ringed" /></p>
+<p>The chip now reads <strong>Draft (from v1)</strong>: work in progress, made from v1. Version 1 itself has not
+changed.</p>
+<p>Click <strong>Release…</strong> again. The window now says <em>This becomes v2</em> and lists what changed since
+version 1 (<em>Changed since v1: …</em> and the files). Type a note (the video: <em>Fan off: 80 mA at
+most</em>), then <strong>Release v2</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/release-v2.webp" alt="Studio with the Draft (from v1) chip in the header, and the Release fan_control window: This becomes v2, the note Fan off: 80 mA at most, Changed since v1 with the changed files, and Release v2 ringed" /></p>
+<h2>3. List the releases</h2>
+<p><strong>Versions…</strong> (beside <strong>Release…</strong>) lists the test's releases, newest first, each with when,
+who, and its note. It is read only.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/versions.webp" alt="The Versions of fan_control window: v2 · latest release with its date, demo on BENCH-01 and Fan off: 80 mA at most; v1 with First version; the Versions… button ringed in the header" /></p>
+<p><strong>Release…</strong> is greyed while the files are exactly a release (the chip reads <strong>v2</strong>). The video
+goes on working: the fan, turning, must now draw 180 mA at least, then <strong>Parse + Generate</strong>.
+The chip reads <strong>Draft (from v2)</strong>. Version 2 stays as it was released.</p>
+<h2>4. Make Bench run the latest release</h2>
+<p>In Bench, each test shows its version in the Tests list. <em>Fan control</em> shows <strong>Draft (from v2)</strong>:
+our draft.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/bench-draft.webp" alt="Procedo Bench's Tests list with Fan control (fan_control) ringed and its chip Draft (from v2); the selected test's line says Test version: Draft (from v2)" /></p>
+<p>By default, <strong>Run</strong> runs each test's files: here, the draft. On the bench you want the released
+version. This is a project setting: click <strong>Project</strong>, then <strong>Project Configuration…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/project-menu.webp" alt="Bench's Project menu open, Project Configuration… ringed" /></p>
+<p>Open the <strong>Runs</strong> page. <strong>What Run runs</strong> has two choices:</p>
+<ul>
+<li><strong>The test's files</strong> (default): a draft if it was changed, the release if not.</li>
+<li><strong>The latest release</strong>: a draft runs only when picked in the <strong>Run version…</strong> window. A test
+never released runs its draft, marked as such.</li>
+</ul>
+<p>Choose <strong>The latest release</strong>, then <strong>Apply</strong>. Nothing is written to the project before
+<strong>Apply</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/runs-page.webp" alt="The Project configuration window on its Runs page: What Run runs with The latest release chosen and ringed, When a limit fails, When a test fails, and Apply ringed" /></p>
+<p><em>Fan control</em> now reads <strong>runs v2</strong>, and <strong>a newer draft exists</strong>, so the draft is not forgotten.
+The other tests, never released, read <strong>runs Draft</strong>.</p>
+<p>A release is in sync by construction: it keeps its own files, so it always runs. With <strong>The
+latest release</strong> chosen, a test whose draft is <em>Not in sync</em> (its text changed and was not
+generated again) still runs its latest release; with <strong>The test's files</strong>, such a test does not
+run until it is generated again in Studio.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/bench-release.webp" alt="Bench's Tests list: Fan control ringed with runs v2 and a newer draft exists; the other tests read runs Draft" /></p>
+<h2>5. Run it, and see which version ran</h2>
+<p>Run <em>Fan control</em> as usual (the video uses board <code>SN-0008</code>). Back in the test's details, its
+run under <strong>Last runs</strong> is kept with the version it ran: <strong>v2</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/last-run.webp" alt="The test's details in Bench: PASS, Last runs with the run on SN-0008 · AX-2210 rev A and its v2 chip ringed" /></p>
+<p>Click <strong>v2</strong> to see what ran. The <strong>What ran</strong> window lists the documents of release v2, as its
+file holds them, read only: <code>equipment.json</code>, <code>functions/board.py</code>, <code>procedure.json</code>,
+<code>procedure_text.md</code> and <code>test.py</code>. Version 2's own text has its 80 mA limit, whatever the draft
+holds today.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/16/what-ran.webp" alt="The What ran · fan_control · v2 window: the release's files on the left, procedure_text.md selected, its text on the right with {102} &lt;= 0.08 A" /></p>
+<h2>What you see after</h2>
+<ul>
+<li><em>Fan control</em> has two releases, v1 and v2, listed in <strong>Versions…</strong>, and a draft made from v2.</li>
+<li>Bench runs v2 for it, and every result names the version that made it.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Release… says the test is not in sync.</strong> Open it and use <strong>Parse + Generate</strong> (or
+acknowledge the sync), then release it.</li>
+<li><strong>Release… is greyed.</strong> The test's files are exactly its latest release: there is nothing new
+to release.</li>
+<li><strong>A test reads <em>runs Draft</em> although Run runs the latest release.</strong> It was never released.
+Release it in Studio.</li>
+<li><strong>On a server, Release says the test changed on the server since your last sync.</strong> Sync
+first, then release again.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-17.html">Configure a project</a> goes through every page of <strong>Project Configuration</strong>. The
+help topic <a href="help-procedo_studio.html#release-a-test">Procedo Studio › Release a test</a> has the
+details of a release; the topic <a href="help-test_execution.html#a-test-not-in-sync">Test execution</a>
+says what Bench runs and when.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

@@ -24,7 +24,114 @@
       <a href="lesson-11.html">Write a test with the assistant</a><a href="lesson-12.html">Write more advanced tests</a><a href="lesson-13.html">Work with OpenHTF</a><a href="lesson-14.html">Reuse functions and phases</a><a href="lesson-15.html" aria-current="page">Use wizards and skills</a><a href="lesson-16.html">Release a test version</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Procedo Studio can let its AI write tests from the board's own data, in two ways:</p>
+<ul>
+<li>a <strong>wizard</strong> leads the AI through a whole job, page by page. Procedo ships the <strong>Power
+Regulator test wizard</strong>: it writes a scope test for each power regulator (LDO or DC-DC) on
+the board;</li>
+<li>a <strong>skill</strong> does one precise task in a chat, such as writing one test. A skill is a prompt,
+its <code>SKILL.md</code> file: what the AI does, step by step, and which tools it may use. The wizard
+above runs skills too.</li>
+</ul>
+<p>This tutorial runs the wizard on the demo board, then runs a skill on its own in a new test.</p>
+<p>You need the project open in Procedo Studio with Studio's AI set up (see the help topic
+<a href="help-procedo_studio.html">Procedo Studio</a>), and the board's data in the project: its parts
+list and its netlist come from the board's ODB++ file.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Start the Power Regulator test wizard.</li>
+<li>Page 1: let the AI find the power ICs.</li>
+<li>Page 2: check each IC's rail and probe point.</li>
+<li>Page 3: say how the board is powered, build the tests, validate them.</li>
+<li>Page 4: name the tests and finish.</li>
+<li>Run a skill on its own in a new test.</li>
+</ol>
+<h2>1. Start the wizard</h2>
+<p>In Studio's menu bar, click <strong>Wizards</strong>, then <strong>Choose a wizard…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/wizards-menu.webp" alt="Studio's Wizards menu open, Choose a wizard… ringed" /></p>
+<p>The <strong>Wizards</strong> window asks which wizard to run. Keep <strong>Power Regulator test wizard… —
+Procedo</strong> and click <strong>OK</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/choose-wizard.webp" alt="The Wizards window: Choose a wizard to run, Power Regulator test wizard… — Procedo, OK and Cancel" /></p>
+<h2>2. Page 1: Classify power ICs</h2>
+<p>Click <strong>Classify ICs</strong>. The AI reads the board's parts list and finds its power ICs. Its
+reasons are in its <strong>Conversation</strong>. On the demo board it finds three: U1 and U4, two DC-DC
+converters, and U3, a linear regulator (LDO). Each is ticked in <strong>Power ICs (tick the ones to
+build)</strong>: untick any you do not want, then <strong>Next</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/page1.webp" alt="Page 1, Classify power ICs: the three ICs U1, U3 and U4 ticked, the Conversation with the AI's reasons, Context to push, and the Classify ICs button ringed" /></p>
+<h2>3. Page 2: Identify the rails</h2>
+<p>Click <strong>Read checked rails</strong>. For each IC, the AI gives the rail it makes and its probe point,
+where the scope probe goes. On the demo board: U1 makes the 5 V (<code>VOUT</code>), U3 the 3.3 V
+(<code>TP_3V3</code>), U4 the 12 V (<code>TP_12V</code>). Under each IC's conversation, <strong>Rail</strong> and <strong>Probe</strong> show
+the AI's choice: correct either one here, by typing or by picking from its list. <strong>Next</strong> stays
+greyed until every ticked IC has a rail and a probe point.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/page2.webp" alt="Page 2, Identify the rails: the ICs with their rails, the selected IC's conversation, and the Rail and Probe fields under it; Read checked rails ringed" /></p>
+<h2>4. Page 3: Build the tests</h2>
+<p>U1 already has its tests in this project, so the video unticks it and builds the other two.</p>
+<p>What the AI cannot know, you say once for every test, in <strong>Common instructions for all
+builds</strong>: how the board is powered. The video types <em>The PSU feeds J1 at 24 V, 1 A limit. All
+regulators are always on.</em> Then click <strong>Build checked</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/page3.webp" alt="Page 3, Build the tests: Common instructions for all builds filled in and ringed, Build checked ringed, the two ICs U3 and U4 ticked" /></p>
+<p>The AI builds each test on the rail and probe point you confirmed. The test it built for U3
+shows in the middle: supply on, the rail's rise, its level and ripple on the scope, each with
+its limit. Read it, then click <strong>Validate</strong> (or <strong>Abandon</strong>). Do the same for U4. To change a
+test instead, type in its chat.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/built-test.webp" alt="Page 3 after the build: U3 accepted and U4 ready, U4's test text in the middle, its conversation on the right, and the Validate button ringed" /></p>
+<h2>5. Page 4: Add to the project</h2>
+<p>Page 4 lists each accepted test with the name it will get: <strong>New test</strong> <code>PSU_3V3</code> and
+<code>PSU_12V</code>, named after their rail. You can rename them, or choose an existing test to update.
+<strong>Finish</strong> writes them to the project.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/page4.webp" alt="Page 4, Add to the project: Accepted tests U3 → 3V3 as New test PSU_3V3 and U4 → 12V as New test PSU_12V, with the Finish button ringed" /></p>
+<p>The two new tests are in the Tests list. Open one: it is a text test written by the wizard,
+ready to <strong>Parse + Generate</strong> like any other.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/new-tests.webp" alt="Studio's Tests list with the two new tests PSU_12V and PSU_3V3 ringed at the top" /></p>
+<h2>6. A skill on its own</h2>
+<p>A skill also works without a wizard. Make a new, empty test for it: click <strong>+ New test…</strong>
+under the Tests list. Give it a <strong>Test folder name</strong> (the video types <code>rail_3v3</code>), keep
+<strong>Written as</strong> <strong>Text procedure</strong>, then <strong>Create</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/new-test-dialog.webp" alt="The New test window: Test folder name, Written as Text procedure (chosen) or Python (OpenHTF), Cancel and Create (ringed)" /></p>
+<p>Open the skill chat: in the menu bar click <strong>Skills</strong>, then <strong>Skill chat…</strong> (the <strong>✦ Skill
+chat…</strong> button in Studio's header does the same).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/skills-menu.webp" alt="Studio's Skills menu open: Skill chat… (1 skill, ringed), Open skills folder…, How to write a skill…" /></p>
+<p>In the <strong>Skill chat</strong> window, choose a skill in the <strong>Skill</strong> list; under the window's title,
+what it is for. Here, the <em>Power Regulator test builder</em>. Type your request in the box at the
+bottom: the video asks <em>Build the test of U3, the 3.3 V regulator. The PSU feeds J1 at 24 V,
+1 A limit.</em> Then <strong>Run skill</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/skill-chat.webp" alt="The Skill chat window: the Skill list with Power Regulator test builder ringed, the empty Conversation, Context to push, the request typed at the bottom and Run skill ringed" /></p>
+<p>The skill follows the board's nets, then its tool writes the test. The <strong>Conversation</strong> shows
+the steps in one block and, under it, what it did.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/skill-answer.webp" alt="The Skill chat after the reply: the Conversation shows the test's steps and its Expected lines" /></p>
+<p><strong>Insert into procedure</strong> puts that block in the open test: only the test, never the
+explanations. Each section of the block (<code>## Equipment</code>, <code>## Steps</code>, <code>## Expected</code>…) goes into
+the test's section of the same name, so a new test's empty sections are filled. A reply with
+nothing to insert greys the button and says <em>No test draft in this reply.</em> The insert is one Undo step (<strong>Ctrl+Z</strong> takes it back). The test the skill wrote is now
+in <code>rail_3v3</code>, ready to generate like any other.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/15/inserted.webp" alt="The test rail_3v3 in Studio's Text view after the insert: its Meta, Equipment and Steps written by the skill, and the note that labscpi_pack was pinned (Ctrl+Z takes it back)" /></p>
+<h2>What you see after</h2>
+<ul>
+<li>Two new text tests, <code>PSU_3V3</code> and <code>PSU_12V</code>, written by the wizard, and a third, <code>rail_3v3</code>,
+written by the skill. Each still needs <strong>Parse + Generate</strong> before it runs in Bench.</li>
+<li>The wizard and the skill used only what the project already had: the board's parts list and
+netlist, the bundle's instruments and its rules.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Next stays greyed on page 2.</strong> A ticked IC has no rail or no probe point yet. Pick them in
+<strong>Rail</strong> and <strong>Probe</strong>, or untick that IC.</li>
+<li><strong>An IC shows <em>unsure — see chat</em> or <em>needs input</em>.</strong> The AI asked a question: answer it in
+that IC's chat.</li>
+<li><strong>A name on page 4 is already in the project.</strong> It is flagged beside the name; <strong>Finish</strong>
+adds a number (<code>PSU_12V_2</code>). Rename it if you prefer.</li>
+<li><strong>The page stays open with a red line.</strong> A test's text could not be read. Go <strong>Back</strong>, ask the
+AI to correct it, then <strong>Validate</strong> again, or <strong>Finish</strong> and correct the text in Studio.</li>
+</ul>
+<p>To make your own wizard or skill, the AI kit that comes with Procedo has a guided skill that
+builds it with you: see the help topic <a href="help-wizards.html">Studio wizards, skills and tools</a>.</p>
+<h2>Next</h2>
+<p><a href="lesson-16.html">Release a test version</a> freezes a finished test so every result says which
+version made it. The help topic <a href="help-procedo_studio.html#the-power-regulator-test-wizard">Procedo Studio › The Power Regulator test
+wizard</a> describes every page of the
+wizard.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

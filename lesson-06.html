@@ -24,7 +24,140 @@
       <a href="lesson-01.html">Create a project</a><a href="lesson-02.html">Write your first test</a><a href="lesson-03.html">Set up your instruments</a><a href="lesson-04.html">Run your tests</a><a href="lesson-05.html">Check your results</a><a href="lesson-06.html" aria-current="page">Generate a report</a><a href="lesson-07.html">Export procedures for review</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>A <strong>report</strong> is the record of one board: who tested it, which tests ran, every measurement with
+its limit and its result, and the board's overall result. This tutorial makes the report of the
+demo board whose tests passed in <a href="lesson-04.html">Run your tests</a>, corrects its overall result by
+hand, saves it, and finds it again.</p>
+<p>You need the project of the earlier tutorials, with tests that have run on one board: a part
+number, a revision and a serial in the header, and an operator chosen.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Choose the tests the report covers.</li>
+<li>Open the <strong>Generate report</strong> window and read the preview.</li>
+<li>Open a test to see its measurements.</li>
+<li>Change the board's <strong>Overall</strong> result and write why.</li>
+<li>Choose the template, then save the report.</li>
+<li>Find the report again in <strong>View reports</strong> and save a copy to send.</li>
+</ol>
+<h2>1. Choose the tests</h2>
+<p>The report covers the tests that are <strong>ticked</strong> in the <strong>Tests</strong> pane. When no test is ticked,
+it covers the highlighted test (the one you clicked). The video ticks the four tests that ran on
+the board.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/tests-ticked.webp" alt="The Tests pane with four tests ticked: Fan speed, Load regulation, Output ripple and Supply current, each with a green pass mark" /></p>
+<p>A ticked test that never ran on this board is in the report as SKIP.</p>
+<h2>2. Open the Generate report window</h2>
+<p>Click <strong>Generate report</strong> in the header. The same command is in the menu bar:
+<em>Reports › Generate Report…</em>. Bench first checks that an operator is chosen and that a
+<strong>Serial</strong> is entered (or <em>No serial</em> picked).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/generate-button.webp" alt="The Bench header: Operator, Bench: Disconnected, the Generate report button ringed, View reports and Run 4 tests" /></p>
+<p>The <strong>Generate report</strong> window opens. Its title line says what it covers, here
+<em>4 tests run on AX-2210 rev A · SN-0001</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/report-window.webp" alt="The Generate report window: the Report form on the left, the preview of the report on the right with Overall PASS and each test's result" /></p>
+<ul>
+<li>On the left, the <strong>Report</strong> form (see step 5).</li>
+<li>On the right, a <strong>preview</strong> of the report, before it is saved: when it was made, the
+scenario, the board, the serial number, the operator, how many tests, the <strong>Overall</strong>
+result, then one line per test with its result.</li>
+</ul>
+<p>The preview can be changed: the line under the form says <em>Click a value or a comment in the
+preview to correct it; the draft is kept with the run.</em></p>
+<h2>3. Open a test</h2>
+<p>Click a test's name in the preview to open it. Under <strong>Details</strong>, each measurement has its
+line: the <strong>Expression</strong> (the limit), the <strong>Measured Values</strong>, the <strong>Verdict</strong> and a
+<strong>Comment</strong> you can fill in.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/test-opened.webp" alt="A test opened in the preview: the Details table with Expression {101} &lt;= 50 mV, Measured Values {101} = 22.4 mV, Verdict PASS and an empty Comment; below, Measurements, Procedure Steps and Test Logs" /></p>
+<p>Below it, <strong>Measurements</strong>, <strong>Procedure Steps</strong> and <strong>Test Logs</strong> open with a click. The
+output ripple test saved the oscilloscope's screen: it is under <strong>Measurements</strong>, in the
+report too.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/scope-screen.webp" alt="The Measurements of the output ripple test: the oscilloscope's screen, 5.00 mV per division, Pk-Pk(1) 22.4 mV" /></p>
+<p>Each verdict has a list beside it: you can change a test's result, or one measurement's, the
+same way as the overall result below. A comment field is there for the whole report, for each
+test and for each measurement line.</p>
+<h2>4. Change the Overall result</h2>
+<p><strong>Overall</strong> is the result of the board. It follows the results of the tests: here every test
+passed, so it reads PASS.</p>
+<p>But a test cannot see everything. On this board a connector is bent. Open the <strong>Overall</strong> list
+and choose <strong>FAIL</strong>. The list offers PASS, FAIL, SKIP, PARTIAL, ERROR and ABORTED.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/overall-list.webp" alt="The Overall list open under PASS: PASS, FAIL, SKIP, PARTIAL, ERROR, ABORTED" /></p>
+<p>Then click the comment field under it and write why: <em>Bent connector, to be replaced.</em></p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/overall-fail.webp" alt="Overall set to FAIL, with the comment Bent connector, to be replaced" /></p>
+<p>A result you change by hand is marked with a star (<code>FAIL*</code>) in the report, so a reader can
+tell it from the result the tests gave.</p>
+<h2>5. Choose the template, then save</h2>
+<p>The page of the report is made from a <strong>template</strong>: an HTML file with Jinja fields
+(<code>{{ ... }}</code>) that Procedo fills with the results. You can use your own, with your company's
+logo for example.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/report-form.webp" alt="The Report form: Board AX-2210 rev A, Serial SN-0001, File name, Folder, and the Template field with Browse… and Clear ringed" /></p>
+<p>The <strong>Report</strong> form holds:</p>
+<ul>
+<li><strong>Board</strong>: the name printed in the report. It is filled with the board's part number and
+revision as the runs recorded them (<code>AX-2210 rev A</code>); you can change it.</li>
+<li><strong>Serial</strong>: the header's serial, read only.</li>
+<li><strong>File name</strong>: made from the board, the serial and the time
+(<code>AX-2210_revA_SN-0001_test_report_…</code>). You can change it.</li>
+<li><strong>Folder</strong>: the board's <code>reports</code> folder, with its results. It cannot be changed.</li>
+<li><strong>Template</strong>: <strong>Browse…</strong> picks another <code>.html</code> template <strong>for this report only</strong>;
+<strong>Clear</strong> goes back to the project's template. To change the template of the whole project,
+use <em>Project › Project Configuration… › Reports and exports</em> (see
+<a href="lesson-24.html">Use your own document templates</a>). The preview always shows the project's
+template.</li>
+</ul>
+<p>Under the preview, <strong>Reset draft</strong> puts every result back as the tests gave it and clears the
+comments; <strong>Save draft</strong> keeps your changes and closes without making the report. <strong>Cancel</strong>
+closes without saving anything.</p>
+<p>Click <strong>Generate report</strong> at the bottom right.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/generate-save.webp" alt="The bottom of the window: Reset draft and Save draft under the preview, Cancel, and the Generate report button ringed" /></p>
+<p>A <strong>Report saved</strong> message gives the file names (the page, <code>.html</code>, and its data, <code>.json</code>) and
+says the report is saved as evidence of the board and listed in the Report Browser. Click
+<strong>OK</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/report-saved.webp" alt="The Report saved message: the .html and .json file names, Saved as evidence of board AX-2210 rev A · SN-0001 — listed in the Report Browser" /></p>
+<p>The report opens in your web browser. <strong>Overall: FAIL*</strong> carries the star: it was changed by
+hand. Your comment is under it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/report-in-browser.webp" alt="The report in the web browser: Overall FAIL* in red, the comment Bent connector, to be replaced, and the four tests PASS" /></p>
+<p>Your changes are kept with the runs: the next time you open <strong>Generate report</strong> for this board,
+the comments and the results you changed are there again.</p>
+<h2>6. Find the report again and send it</h2>
+<p>Click <strong>View reports</strong> in the header (or <em>Reports › View Reports…</em>).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/view-reports.webp" alt="The Bench header with the View reports button ringed" /></p>
+<p>The <strong>Report Browser</strong> opens on the board chosen in the header: the boards on the left, the
+board's reports in the middle (newest first, with their result), the selected report on the
+right.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/report-browser.webp" alt="The Report Browser: BOARDS with AX-2210 rev A SN-0001, its report FAIL, the report's preview, and the buttons Open in browser, Open folder, Save a copy… (ringed), Export report…, Delete" /></p>
+<ul>
+<li><strong>Open in browser</strong> opens the report in your web browser (a double-click does the same).</li>
+<li><strong>Open folder</strong> opens the board's <code>reports</code> folder.</li>
+<li><strong>Save a copy…</strong> saves the report where you choose.</li>
+<li><strong>Export report…</strong> writes it in another format, for example a PDF (see
+<a href="lesson-28.html">Export a report, and your own report tool</a>).</li>
+<li><strong>Delete</strong> moves the report to the evidence trash, with a reason you type.</li>
+</ul>
+<p>To send the report to someone, click <strong>Save a copy…</strong>, choose a folder and click <strong>Save</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/06/save-copy.webp" alt="The Save a copy window: a folder, the file name AX-2210_revA_SN-0001_test_report_….html, type Report (*.html), and Save" /></p>
+<p>The copy is one file with its pictures inside: a web browser is enough to read it. The report
+itself stays where it is.</p>
+<h2>What you see after</h2>
+<ul>
+<li>The board's report is saved with its results, as an <code>.html</code> page and its <code>.json</code> data.</li>
+<li>It is listed in the <strong>Report Browser</strong>, with its result (FAIL, changed by hand).</li>
+<li>A copy of it is in the folder you chose, ready to send.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Generate report is greyed.</strong> None of the ticked tests (or the highlighted test) has a
+result for the board in the header. Check the part number, revision and serial in the header.</li>
+<li><strong>A message asks for an operator or a serial.</strong> Choose an <strong>Operator</strong> and enter a
+<strong>Serial</strong> (or pick <em>No serial</em>) in the header, then click <strong>Generate report</strong> again.</li>
+<li><strong>The report has a test as SKIP.</strong> That test is ticked but never ran on this board. Untick it,
+or run it first.</li>
+<li><strong>My template is not in the preview.</strong> The preview always uses the project's template; a
+template picked with <strong>Browse…</strong> is used only when the report is written.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-07.html">Export procedures for review</a> turns the tests themselves into a Word document
+to be read and approved. The help topic <a href="help-reports.html">Reports and evidence</a> describes the
+report window, drafts and the Report Browser in full; <a href="help-report_keywords.html">HTML report template
+keywords</a> lists the fields a template can use.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

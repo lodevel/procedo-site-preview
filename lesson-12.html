@@ -24,7 +24,257 @@
       <a href="lesson-11.html">Write a test with the assistant</a><a href="lesson-12.html" aria-current="page">Write more advanced tests</a><a href="lesson-13.html">Work with OpenHTF</a><a href="lesson-14.html">Reuse functions and phases</a><a href="lesson-15.html">Use wizards and skills</a><a href="lesson-16.html">Release a test version</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>A text test does not have to be a flat list of steps. A few keywords, the <strong>directives</strong>, make
+it shorter and smarter: a value written once (<code>@LET</code>), loops (<code>@FOR</code>, <code>@DO</code>), decisions (<code>@IF</code>,
+<code>@ABORT</code>, <code>@BREAK</code>), tables (<code>@TABLE</code>), reserved reading numbers (<code>@ALLOC</code>) and the clock
+(<code>Timestamp</code>). This tutorial writes one test that uses most of them, runs it on a good board and on
+a bad one, then shows four small tests, one per remaining keyword.</p>
+<p>You need the demo project open in Procedo Studio, and to know how to write and generate a text
+test (see <a href="lesson-02.html">Write your first test</a>). The video's test, <em>Supply regulation</em>, is a
+new text test whose <code>## Equipment</code> already lists a supply <code>PSU1</code>, an electronic load <code>ELOAD1</code> and
+the microcontroller <code>CTRL1</code>; its <code>## Steps</code> are empty.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Write <em>Supply regulation</em> in the <strong>Text</strong> view with <code>@LET</code>, <code>@FOR</code>, <code>@IF</code> / <code>@ABORT</code>, a
+computed value and <code>@DO</code> / <code>@WHILE</code>, then its limits.</li>
+<li>Generate it, run it in Bench and read each loop turn in the terminal.</li>
+<li>Run it on a board that draws too much current: <code>@ABORT</code> stops it.</li>
+<li>Read four short tests: <code>@TABLE</code>, <code>@BREAK</code>, <code>@ALLOC</code> and <code>Timestamp</code>.</li>
+<li>Run one of them with <strong>Run interactively</strong> and read its <strong>Values</strong>.</li>
+</ol>
+<h2>Rules every directive follows</h2>
+<ul>
+<li>A directive line starts with <code>@</code> at the very start of the line, in capitals.</li>
+<li>It has <strong>no step number</strong> and <strong>no final dot</strong>. Only the real steps are numbered (<code>4. Set …</code>).</li>
+<li>A block opened by <code>@FOR</code>, <code>@IF</code>, <code>@DO</code> or <code>@TABLE</code> is closed by its own end line: <code>@ENDFOR</code>,
+<code>@ENDIF</code>, <code>@ENDDO</code>, <code>@ENDTABLE</code>. Blocks can be nested.</li>
+<li><code>${name}</code> puts a value (from <code>@LET</code>, a loop or a table) into a step. A reading's number or name
+goes between braces, <code>{Vout}</code>, and an item of a list of readings is <code>{Vout[i]}</code>.</li>
+</ul>
+<h2>1. Write the test in the Text view</h2>
+<p>Open the test, then choose <strong>Text</strong> at the top of the window. Studio checks the text about a second
+after you stop typing: a line it does not understand is underlined in red.</p>
+<h3>A value written once: @LET</h3>
+<pre><code>@LET imax = 0.5
+1. Set PSU1 CH1 current = 1 A.
+2. Set ELOAD1 CH1 current = 0.2 A.
+3. Set ELOAD1 CH1 output = ON.
+</code></pre>
+<p><code>@LET</code> gives a value a name, once, at the top: here <code>imax</code>, the highest input current allowed,
+half an amp. The test uses it twice, as <code>${imax}</code>; to change it, you change this one line. Then the
+supply's current limit is set, and the electronic load draws 0.2 A from the board's 5 V output.</p>
+<h3>A loop: @FOR</h3>
+<pre><code>@FOR i, v IN [5, 12, 24]
+4. Set PSU1 CH1 voltage = ${v} V.
+5. Set PSU1 CH1 output = ON.
+6. Measure ELOAD1 CH1 mean voltage as {Vout[i]}.
+7. Measure PSU1 CH1 current as {Iin[i]}.
+...
+@ENDFOR
+</code></pre>
+<p><code>@FOR</code> runs the steps up to <code>@ENDFOR</code> once for each value of the list: 5, then 12, then 24 volts.
+<code>${v}</code> takes the value of the turn, and <code>i</code> counts the turns: 0, 1, 2. Each turn keeps its own
+readings: <code>{Vout[0]}</code>, <code>{Vout[1]}</code>, <code>{Vout[2]}</code>. Three voltages are read, and no step is copied.</p>
+<p>A loop can also count (<code>@FOR n IN 0..7</code>, both ends included) or go through a table (see
+<code>@TABLE</code> below).</p>
+<h3>A decision: @IF and @ABORT</h3>
+<p>Still inside the loop, after step 7:</p>
+<pre><code>@IF {Iin[i]} &gt; ${imax} A
+8. Set PSU1 CH1 output = OFF.
+@ABORT
+@ENDIF
+</code></pre>
+<p>If the input current goes over <code>imax</code>, the supply is switched off, then <code>@ABORT</code> stops the test
+right there. Otherwise these lines are skipped. A test stopped by <code>@ABORT</code> reads <strong>FAIL</strong>. <code>@IF</code>
+can also have <code>@ELIF &lt;condition&gt;</code> and <code>@ELSE</code> branches before its <code>@ENDIF</code>.</p>
+<h3>A computed value</h3>
+<p>After <code>@ENDFOR</code>:</p>
+<pre><code>9. {Ecart} = {Vout[2]} - {Vout[0]} V.
+</code></pre>
+<p><code>Ecart</code> is the reading at 24 V minus the one at 5 V. It is checked in <code>## Expected</code>, like any
+reading.</p>
+<h3>A wait that ends by itself: @DO and @WHILE</h3>
+<pre><code>@DO k
+10. Measure CTRL1 temperature as {T1}.
+11. Wait 1 s.
+12. Measure CTRL1 temperature as {T2}.
+@WHILE abs({T2} - {T1}) &gt; 0.2
+@ENDDO
+13. Set PSU1 CH1 output = OFF.
+</code></pre>
+<p><code>@DO</code> runs its steps once, then again and again <strong>while</strong> the <code>@WHILE</code> line is true: two
+temperature readings a second apart, until they differ by 0.2 degree or less. There is no fixed
+30-second wait: the test goes on as soon as the temperature is stable. <code>k</code> counts the turns
+from 0. The <code>@WHILE</code> line comes last, right before <code>@ENDDO</code>. A reading taken in a <code>@DO</code> keeps
+only its last value.</p>
+<h3>The limits: ## Expected</h3>
+<pre><code>## Expected
+{Vout[0..2]} = 5 V +/- 2 %
+{Iin[0..2]} &lt;= ${imax} A
+abs({Ecart}) &lt;= 0.05 V
+{T2} &lt;= 60 degC
+</code></pre>
+<p>The three output voltages within 2 % of 5 V (<code>[0..2]</code> means items 0 to 2), the three currents
+under <code>imax</code>, <code>Ecart</code> within 50 mV, and the temperature under 60 degrees.</p>
+<h3>Generate</h3>
+<p>Click <strong>Parse + Generate</strong>. With no error, the status bar says <em>Parse + Generate complete</em> and the
+header shows <strong>✓ All in sync</strong>: the test is ready for Bench. Bench runs a text test only while it
+is declared in sync: after any change to the text, click <strong>Parse + Generate</strong> again.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/text-view-generated.webp" alt="Studio's Text view of supply_regulation after Parse + Generate: the @FOR, @IF, @ABORT, @DO and @WHILE lines and the Expected section; All in sync and the Parse + Generate button ringed" /></p>
+<h2>2. Run it in Bench</h2>
+<p>In Bench, tick <em>Supply regulation</em> in the <strong>Tests</strong> list, type the board's serial in <strong>Serial</strong>
+(here <code>SN-0012</code>) and click <strong>▶ Run 1 test</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/bench-select-run.webp" alt="Procedo Bench: Supply regulation ticked in the Tests list, Serial SN-0012 and the Run 1 test button ringed; Needed by the tests lists CTRL1, ELOAD1 and PSU1" /></p>
+<p>Each step of the loop shows its turn, <code>[i=0, v=5]</code>, then <code>[i=1, v=12]</code>, and each reading has its own
+name: <code>Vout[0]</code>, <code>Vout[1]</code>…</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/run-loop-turns.webp" alt="The terminal of the run: STEP 4 [i=0, v=5], STEP 6 … MEAS Vout[0] = 4.982 V, MEAS Iin[0] = 0.284 A, then the same steps for i=1, v=12" /></p>
+<p>The current stayed under <code>imax</code> at every turn, so step 8 and <code>@ABORT</code> never ran. Then <code>Ecart</code> is
+computed. The temperature loop ran three turns, <code>[k=0]</code> to <code>[k=2]</code>: at the third, 43.3 then
+43.4 degrees, stable, so the test went on after about six seconds instead of thirty.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/run-do-turns.webp" alt="The end of the terminal: STEP 10 [k=1], STEP 11, STEP 12 with MEAS T1 and MEAS T2 for each turn, then STEP 13 - Set PSU1 CH1 output = OFF" /></p>
+<p>Every limit is met: <strong>PASS</strong>.</p>
+<h2>3. A board that fails: @ABORT</h2>
+<p>Board <code>SN-0013</code> draws too much current once its input goes over 10 V. Run the test again on it.
+At 12 V the input current is 0.82 A, over <code>imax</code>: the <code>@IF</code> is taken, the supply is switched off
+(step 8) and <code>@ABORT</code> stops the test. The 24 V turn never runs.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/run-abort.webp" alt="Run complete: 1 test · 1 failed — supply_regulation: aborted by the procedure: @ABORT (ringed), and in the terminal MEAS Iin[1] = 0.82 A, STEP 8 [i=1, v=12] - Set PSU1 CH1 output = OFF, STOPPED by @ABORT after step 8 (ringed)" /></p>
+<p>The test is <strong>FAIL</strong>, and Bench says why: <em>aborted by the procedure: @ABORT</em>.</p>
+<h2>4. Four short examples</h2>
+<p>Each one is a small test of its own, already generated in the demo project.</p>
+<h3>@TABLE: one row per pin (<em>Pin setup</em>)</h3>
+<pre><code>@TABLE PINS
+@ROW PINS pin=PB6 mode=ALT pull=UP
+@ROW PINS pin=PB7 mode=ALT pull=UP
+@ROW PINS pin=PB3 mode=OUTPUT pull=NONE
+@ENDTABLE
+1. Set PSU1 CH1 voltage = 5 V.
+2. Set PSU1 CH1 output = ON.
+3. Set CTRL1 clock GPIOB = ON.
+@FOR i, row IN PINS
+4. Set CTRL1 pin ${row.pin} mode = ${row.mode}.
+5. Set CTRL1 pin ${row.pin} pull = ${row.pull}.
+@ENDFOR
+6. Set CTRL1 pin PB3 = HIGH.
+7. Wait 2 s.
+8. Measure PSU1 CH1 current as {Ifan}.
+</code></pre>
+<p><code>@TABLE</code> lists the microcontroller's pins, one <code>@ROW</code> per pin, each with its name, its mode and its
+pull. One <code>@FOR i, row IN PINS</code> goes through the rows: <code>${row.pin}</code>, <code>${row.mode}</code> and
+<code>${row.pull}</code> take the values of each row. One more pin is one more row, and no new step. Its
+limit is <code>{Ifan} in [0.15, 0.30] A</code>.</p>
+<p>In Bench, steps 4 and 5 run once per row, each with its pin (PB6, PB7, then PB3), then the fan
+turns: 0.213 A, <strong>PASS</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/run-table.webp" alt="The terminal of Pin setup: STEP 4 and STEP 5 for each row (PB6, PB7, PB3) with their mode and pull, then MEAS Ifan = 0.213 A and Test pin_setup finished: PASS" /></p>
+<h3>@BREAK: leave the loop early (<em>Fan start</em>)</h3>
+<pre><code>1. Set PSU1 CH1 voltage = 5 V.
+2. Set PSU1 CH1 output = ON.
+@FOR i, v IN [6, 8, 10, 12]
+3. Set PSU1 CH2 voltage = ${v} V.
+4. Set PSU1 CH2 output = ON.
+5. Measure PSU1 CH2 current as {Ifan[i]}.
+@IF {Ifan[i]} &gt; 0.1 A
+@BREAK
+@ENDIF
+@ENDFOR
+</code></pre>
+<p>The fan's own supply, on channel 2, is raised step by step: 6, 8, 10, 12 V, and its current is read
+at each step. As soon as the current shows the fan turning, <code>@BREAK</code> leaves the loop: no need to go
+higher. <code>@BREAK</code> works in a <code>@FOR</code> and in a <code>@DO</code>. The limit is <code>{Ifan[0]} &lt; 0.05 A</code>: at 6 V the
+fan must still be stopped.</p>
+<p>In Bench: at 6 V and 8 V the fan does not turn; at 10 V it draws 0.183 A, it turns, and <code>@BREAK</code>
+stops the loop. 12 V is never set.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/run-break.webp" alt="The terminal of Fan start: three turns, v=6, v=8 and v=10, MEAS Ifan[2] = 0.183 A, then Test fan_start finished: PASS, with no turn at 12 V" /></p>
+<h3>@ALLOC: numbered readings (<em>Fan start, numbered readings</em>)</h3>
+<pre><code>@ALLOC I START=10 COUNT=4
+1. Set PSU1 CH1 voltage = 5 V.
+2. Set PSU1 CH1 output = ON.
+@FOR i, v IN [6, 8, 10, 12]
+3. Set PSU1 CH2 voltage = ${v} V.
+4. Set PSU1 CH2 output = ON.
+5. Measure PSU1 CH2 current as {I + i}.
+@IF {I + i} &gt; 0.1 A
+@BREAK
+@ENDIF
+@ENDFOR
+</code></pre>
+<p>The same loop, but its readings are numbers. <code>@ALLOC</code> reserves the reading numbers 10 to 13 for it
+(<code>START=10</code>, <code>COUNT=4</code>), under the name <code>I</code>. Each turn's reading is <code>{I + i}</code>: 10, then 11, 12,
+13. The numbers are known in advance, so <code>## Expected</code> can check one of them by number:
+<code>{10} &lt; 0.05 A</code> (reading 10, at 6 V, must show the fan still stopped).</p>
+<h3>Timestamp: measure a time (<em>Fan start time</em>)</h3>
+<pre><code>1. Set PSU1 CH1 voltage = 5 V.
+2. Set PSU1 CH1 output = ON.
+3. Set CTRL1 clock GPIOB = ON.
+4. Set CTRL1 pin PB3 mode = OUTPUT.
+5. Timestamp as {t1}.
+6. Set CTRL1 pin PB3 = HIGH.
+@DO k
+7. Measure PSU1 CH1 current as {Ifan}.
+@WHILE {Ifan} &lt; 0.15 A
+@ENDDO
+8. Timestamp as {t2}.
+9. {t} = {t2} - {t1}.
+</code></pre>
+<p><code>Timestamp</code> reads the clock, in seconds: once just before the fan is switched on, once when its
+current shows it turning. <code>{t}</code> is the time between the two. In <code>## Expected</code>: <code>{t} &lt;= 2 s</code>, the
+fan must turn within 2 seconds.</p>
+<p>In Bench, the terminal shows each timestamp as the local time it was taken, the current read again
+and again (0.062 A while the fan starts, then 0.213 A), and <code>t</code>, here 1.65 s: within its limit,
+<strong>PASS</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/run-timestamp.webp" alt="The terminal of Fan start time: MEAS t1 (timestamp), the current read four times by the @DO loop, MEAS t2 (timestamp), STEP 9 - {t} = {t2} - {t1}, MEAS t (bind) = 1.650538 s" /></p>
+<h2>5. Run one step by step and read its Values</h2>
+<p>To see the values while a test runs, run it interactively. Select <em>Fan start, numbered readings</em>
+in Bench's test list, then click <strong>Run interactively</strong> in its details.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/run-interactively-button.webp" alt="The details of Fan start, numbered readings (fan_block): Not run yet, and the Run interactively button ringed" /></p>
+<p>The <strong>Interactive Execution</strong> window lists the steps on the left; a step inside a loop is marked
+with its turn (<code>⟳1</code>, <code>⟳2</code>…). Click <strong>Run continuously</strong> to run the steps one after the other. Bench
+first lists what it will do on the instruments (<em>Auto-run on live hardware</em>): click <strong>Yes</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/run-continuously.webp" alt="The Interactive Execution window with the Run continuously button, and the Auto-run on live hardware window: the hardware actions in order and the Yes and Cancel buttons" /></p>
+<p>When the run ends, the <strong>Values</strong> tab on the right shows each reading: <code>{10}</code>, <code>{11}</code> and <code>{12}</code>,
+one per turn, and under <em>Procedure names</em> the name <code>I</code>, the block starting at 10. Reading 13 stays
+free: the loop stopped at 10 V. The run log lists the steps of each turn. Click <strong>Finish &amp; Save</strong>
+to save the result.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/12/values-finish-save.webp" alt="The finished Interactive Execution of fan_block: Finished — PASS, the steps of three turns, the run log, the Values tab (ringed) with readings {10} 0.007 A PASS, {11} 0.01 A, {12} 0.183 A and Procedure names I 10 @ALLOC, and Finish &amp; Save (ringed)" /></p>
+<h2>A sequence called in a loop</h2>
+<p>A <strong>sequence</strong> (reusable text steps, called with one <code>Call</code> line, see
+<a href="lesson-14.html">Reuse functions and phases</a>) can be called inside a loop too. It then runs once
+per turn, so each of its readings must be bound to an item of a list of the test, written with the
+loop's variable:</p>
+<pre><code>@FOR ch IN [1, 2, 3]
+6-11. Call power.power_up(supply=PSU1, vset=5 V) as Vin={Vin[ch]} V, Iin={Iin[ch]} A.
+@ENDFOR
+</code></pre>
+<ul>
+<li>A reading bound to a single number (<code>{7}</code>) or a single name (<code>{Vin}</code>) in a loop is refused:
+Studio shows the form to write (<code>as Vin={Vin[ch]} V</code>).</li>
+<li>The index must come from the loop's variables (<code>{Vin[1]}</code> is refused: it would be the same item
+every turn).</li>
+<li>A sequence that has checks of its own is never called in a <code>@DO</code> loop (its number of turns is
+not known when the test is written), only in a <code>@FOR</code> whose values are written in the test.</li>
+</ul>
+<p>In Bench, each turn shows its own <code>STEPS 6-11</code> block and verdict, and the report has one row of
+limits and one row in the <strong>Calls</strong> table per turn. The help topics
+<a href="help-procedo_studio.html">Procedo Studio</a> (section <em>Sequences</em>) and
+<a href="help-test_execution.html">Test Execution &amp; Results</a> (<em>A sequence called in a loop</em>) give the details.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>A directive line is underlined in red.</strong> Check that it starts at the start of the line, has
+no step number and no final dot, and that its block is closed (<code>@ENDFOR</code>, <code>@ENDIF</code>, <code>@ENDDO</code>,
+<code>@ENDTABLE</code>).</li>
+<li><strong><code>@FOR i IN 0 TO 7</code> is refused.</strong> A range is written with two dots: <code>@FOR i IN 0..7</code>. A list
+has no comma at its end: <code>[5, 12, 24]</code>.</li>
+<li><strong><code>${IMAX}</code> is refused after <code>@LET imax = …</code>.</strong> Names are case-sensitive: write them the same way
+everywhere.</li>
+<li><strong>A <code>@DO</code> never ends.</strong> Its <code>@WHILE</code> condition stays true. Make sure the readings it tests
+change, or add an <code>@IF … @BREAK</code> inside the loop.</li>
+<li><strong>Expected cannot check a reading of every turn of a <code>@DO</code>.</strong> A reading in a <code>@DO</code> keeps only
+its last value. Use <code>@FOR</code> with <code>@ALLOC</code> (or a list <code>{X[i]}</code>) when every turn must be kept.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-13.html">Work with OpenHTF</a> shows the second way to write a test: Python with OpenHTF.
+The help topic <a href="help-procedo_studio.html">Procedo Studio</a> describes the Text view, and
+<a href="help-test_execution.html">Test Execution &amp; Results</a> the run view and <strong>Run interactively</strong>.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

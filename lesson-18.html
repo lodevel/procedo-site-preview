@@ -24,7 +24,124 @@
       <a href="lesson-17.html">Configure a project</a><a href="lesson-18.html" aria-current="page">Reuse project settings</a><a href="lesson-19.html">Move or copy a project</a><a href="lesson-20.html">Choose where results are stored</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Setting up a project takes time: the report and export templates your team uses, the
+instrument settings, the assistant's settings, the pictures of the board. A <strong>configuration
+template</strong> keeps that setup, so that every new project starts from it with nothing to set up
+again. This tutorial saves the demo project's setup as a template called <code>Lab_setup</code>, makes it
+the default on this PC, then creates a new project, <code>Power_Board</code>, from it.</p>
+<p>You need a project that is already set up the way you like. The video uses the <code>Demo_Board</code>
+project, which holds the team's own Word export template, <em>Our Word report</em> (see
+<a href="lesson-24.html">Use your own document templates</a>).</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open the <strong>Configuration Templates</strong> window.</li>
+<li>Save the open project as a template.</li>
+<li>Look at what the template holds.</li>
+<li>Make it the default, or export it for another PC.</li>
+<li>Create a new project from the template.</li>
+<li>Check that the new project got the setup.</li>
+</ol>
+<h2>1. Open the Configuration Templates window</h2>
+<p>In Procedo Bench, click <strong>Project</strong>, then <strong>Configuration Templates…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/18/project-menu.webp" alt="The Project menu open, Configuration Templates… ringed" /></p>
+<p>The <strong>Configuration templates</strong> window lists the templates that new projects can start from.
+At first there is only <strong>App base</strong>: the app's own built-in template. It is read-only (<em>built in,
+read-only</em>) and marked <em>default</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/18/templates-window.webp" alt="The Configuration templates window: New… and Import zip… at the top left, the list with App base marked default, its pages Info, Bundle, AI assistant, Reports and exports, Imaging on the right, and Save the open project as a template… at the bottom left" /></p>
+<p>The left side of the window holds:</p>
+<ul>
+<li><strong>New…</strong>: makes an empty template (a name, then an optional description).</li>
+<li><strong>Import zip…</strong>: adds a template that a colleague exported as a zip (see step 4).</li>
+<li>The list of templates. Each row has a <strong>⋯</strong> button with what you can do with that template.</li>
+<li><strong>Save the open project as a template…</strong>: makes a template from the project that is open
+in Bench. This is what the video uses.</li>
+</ul>
+<p><strong>Server Library…</strong> (top right) shows the templates kept on your team's server, when you work
+with one.</p>
+<h2>2. Save the open project as a template</h2>
+<p>Click <strong>Save the open project as a template…</strong>. A small window asks for the name of the new
+template: it offers the project's name. The video types <code>Lab_setup</code> and clicks <strong>OK</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/18/save-as-template.webp" alt="The Save Project as Template window: Name for the new customer configuration, Lab_setup typed, OK ringed; Save the open project as a template… ringed at the bottom left" /></p>
+<p>The template is made in your <strong>Local</strong> package, the place for your own templates on this PC.
+It copies the project's setup:</p>
+<ul>
+<li>the report and export templates and the project's default ones (here, <em>Our Word report</em>),</li>
+<li>the instrument settings (equipment profiles and patterns),</li>
+<li>the assistant's settings (the <strong>AI assistant</strong> page),</li>
+<li>the picture settings (the <strong>Imaging</strong> page),</li>
+<li>the rule documents for Procedo Studio's assistant,</li>
+<li>where results are kept, when they are kept outside the project's own folder.</li>
+</ul>
+<p>It copies no test, no result and no bundle. To give the template a bundle, choose one on its
+<strong>Bundle</strong> page (<strong>Change…</strong>).</p>
+<h2>3. What the template holds</h2>
+<p><code>Lab_setup</code> is now in the list, marked <em>Local</em> and <em>customer template</em>. Its pages are on the
+right: <strong>Info</strong>, <strong>Bundle</strong>, <strong>AI assistant</strong>, <strong>Reports and exports</strong> and <strong>Imaging</strong>. They are
+the same pages as in <em>Project › Project Configuration…</em> (see
+<a href="lesson-17.html">Configure a project</a>), and you change them the same way. On <strong>Reports and
+exports</strong>, the <strong>Exports</strong> card holds <em>Our Word report</em>, the team's Word template that came from
+the project.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/18/template-pages.webp" alt="The Lab_setup template, customer template, on its Reports and exports page: the Exports card holds Our Word report" /></p>
+<p>Changes are not written at once: click <strong>Save</strong> at the bottom right of the window to keep them.
+If you close the window with changes not saved, it asks whether to save them.</p>
+<p>Only the templates of your Local package can be changed here. A template that came in another
+package says <em>read-only</em>: its <strong>Copy to Local</strong> button makes a copy you can change.</p>
+<h2>4. Make it the default, or share it</h2>
+<p>Click the <strong>⋯</strong> at the end of the <code>Lab_setup</code> row. The menu holds <strong>Set as default</strong>,
+<strong>Copy…</strong>, <strong>Rename…</strong>, <strong>Export zip…</strong> and <strong>Delete</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/18/dots-menu.webp" alt="The ⋯ menu of the Lab_setup row: Set as default, Copy…, Rename…, Export zip…, Delete; Set as default and Export zip… ringed" /></p>
+<ul>
+<li><strong>Export zip…</strong> saves the template as a <code>.zip</code> file. On a colleague's PC, <strong>Import zip…</strong> in
+the same window adds it. When the template names a bundle that is in your bundle library, the
+bundle goes into the zip too. <strong>Import zip…</strong> checks what the template carries first (its
+report and export templates, report tools and wording sets): one that would fail when used is
+refused in a <em>Not imported</em> window that names each error, and nothing is imported.</li>
+<li><strong>Set as default</strong> makes the template the one <strong>New Project</strong> starts from on this PC. The video
+clicks it. A message confirms it:</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/18/default-set.webp" alt="The Default Configuration Set message: 'Lab_setup' is now the default configuration. New projects and missing config files will be sourced from it. The list shows Lab_setup marked default" /></p>
+<p>Click <strong>OK</strong>. In the list, <code>Lab_setup</code> now carries the <em>default</em> mark. The default is kept for
+every project on this PC. Click <strong>Close</strong> to close the window.</p>
+<h2>5. Create a new project from the template</h2>
+<p>A new board comes in. Click <strong>File</strong>, then <strong>New Project…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/01/file-menu.webp" alt="The File menu open, New Project… ringed" /></p>
+<p>The <strong>New Project</strong> window is the one of <a href="lesson-01.html">Create a project</a>. The video types the
+name <code>Power_Board</code> and keeps the parent folder. In part 2, <strong>Starting point</strong>, the <strong>Template</strong>
+list already shows <strong>Lab_setup · Local</strong>, because it is the default, and the <strong>Configuration
+name</strong> follows it. You can pick another template in the list. The <strong>Bundle</strong> is chosen apart,
+as for any project. In part 3, <strong>Board</strong>, the video types the part number <code>AX-3100</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/18/new-project-template.webp" alt="The New Project window for Power_Board: Template Lab_setup · Local ringed, Bundle, Configuration name Lab_setup, Part numbers AX-3100, Create an empty starter test ticked, Same place as the project ticked" /></p>
+<p><strong>Create an empty starter test</strong> is left ticked here, so the project starts with one empty test.
+Click <strong>Create project</strong>, then <strong>Close</strong> when the <strong>Creating Project</strong> window says the project is
+ready.</p>
+<h2>What you see after</h2>
+<p><code>Power_Board</code> is open, with its part number <code>AX-3100</code> and its starter test <code>empty_test</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/18/project-open.webp" alt="Procedo Bench with Power_Board open: Part number AX-3100, and the Tests pane with empty_test" /></p>
+<p>The status bar names the configuration the project came from:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/18/status-bar.webp" alt="The status bar: Project Power_Board, Configuration Lab_setup (project), ODB (none), Bundle lab_bench@1.0.0" /></p>
+<p>Open <em>Project › Project Configuration…</em> and its <strong>Reports and exports</strong> page. The heading says
+<em>from template Lab_setup</em>, and <em>Our Word report</em> is already in the <strong>Exports</strong> card: nothing to
+set up again.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/18/config-from-template.webp" alt="Project configuration of Power_Board: the heading Power_Board · from template Lab_setup ringed, and Our Word report — v1.0.0 (Project) ringed in the Exports card" /></p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Save the open project as a template… is greyed.</strong> No project is open in Bench. Open the
+project first.</li>
+<li><strong>A template's pages cannot be changed, and Rename and Delete are greyed.</strong> The template comes
+from a package other than Local (it says <em>read-only</em>). Use <strong>Copy to Local</strong> or <strong>⋯ ›
+Copy…</strong> to make a copy you can change.</li>
+<li><strong>The template is not applied: <em>Bundle Not Available</em>.</strong> The template names a bundle that is not
+in your bundle library. Install that bundle with <em>Packages › Library… › Install from file…</em>,
+then try again.</li>
+<li><strong>An existing project should get the template too.</strong> Open <em>Project › Project Configuration…</em>
+and click <strong>Apply a configuration template…</strong> at the top right. Nothing changes in the project
+until you click <strong>Apply</strong>.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-19.html">Move or copy a project</a> copies a whole project, tests included, or moves it to
+another place. The help topic <a href="help-config_advanced.html">Advanced configuration</a> says exactly
+what a template gives a project, and what each button of the Configuration templates window does.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

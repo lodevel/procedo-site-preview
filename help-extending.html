@@ -13,9 +13,11 @@
 and which page describes it in full.</p>
 <p>You can write each addition by hand, or let an AI write it with one of the AI kit's skills. Both
 ways give the same files, and both are checked the same way. Most additions have a <code>procedo-kit</code>
-command that checks them. HTML report templates and procedure exports have none: you check them in
-Bench, by adding them to a project and using them. The table below says which check goes with
-which addition.</p>
+command that checks them. For an HTML report template, <code>procedo-kit report-template draw</code> draws a
+report's page with it; for a procedure export, <code>procedo-kit export check --draw</code> checks it and
+draws a sample document. You then try both in Bench, by adding them to a project and using them.
+A wording set and a configuration template have no <code>procedo-kit</code> command: you try them in Bench
+only. The table below says which check goes with which addition.</p>
 <h2 id="the-ai-kit">The AI kit</h2>
 <p>The AI kit comes with Procedo. It is in the folder of the installed version, under Procedo's
 installation folder: <code>versions\&lt;version&gt;-&lt;build&gt;\ai_kit</code> in <code>%LOCALAPPDATA%\Programs\Procedo</code> when
@@ -59,6 +61,7 @@ Studio also uses; install it as <em>Studio's AI backend</em> in the <a href="hel
 in a Command Prompt, it uses the model set in OpenCode itself (see OpenCode's documentation).
 Procedo needs no other setting for it: the folder's <code>AGENTS.md</code> sends OpenCode to the kit, and
 OpenCode reads a skill's <code>SKILL.md</code> when you name the skill.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/opencode-start.webp" alt="OpenCode just started in a Command Prompt: its logo, the empty prompt, and under it the folder it was started in" /></p>
 <p>Then ask for what you want and name the skill, for example: <em>&quot;With the new-report-tool skill,
 write a tool that exports the report as a CSV file.&quot;</em> Always start OpenCode from that folder:
 that is how it finds the kit's skills, and the rule that it must ask before touching an
@@ -145,6 +148,14 @@ as looking at a window of Bench, it asks you to do it and to tell it what you se
 <td><strong>Add…</strong> on the <strong>Wording</strong> card, <strong>Set as default</strong>, <strong>Apply</strong>, then an export with <strong>Readable text</strong></td>
 </tr>
 <tr>
+<td>Steps several tests share</td>
+<td>A text sequence: text steps written once, a test calls them with one <code>Call</code> line numbered by a range (<code>6-11. Call power.power_up(…)</code>)</td>
+<td>the project's <code>functions\</code> (a <code>.md</code> file)</td>
+<td><em>Sequences</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic</td>
+<td>none</td>
+<td>Studio's check in the sequence's editor, then a test that calls it, run in Bench</td>
+</tr>
+<tr>
 <td>A test calling a program or a DLL</td>
 <td>A Python function that runs the program, or calls the classic or .NET DLL, installed on the bench; a <code>Call</code> step runs it</td>
 <td>the project's <code>functions\</code></td>
@@ -178,35 +189,100 @@ as looking at a window of Bench, it asks you to do it and to tell it what you se
 </tr>
 </tbody>
 </table></div>
+<h3 id="the-windows-the-table-names">The windows the table names</h3>
+<ul>
+<li>
+<p><strong>A chat skill</strong> runs in Studio's <em>Skills › Skill chat…</em>: the <strong>Skill chat</strong> window, its
+<strong>Skill</strong> list at the top right, the conversation, and <strong>Run skill</strong> at the bottom.</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/studio-skills-menu.webp" alt="Studio's Skills menu open: Skill chat… (ringed, 1 skill), Open skills folder…, How to write a skill…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/skill-chat.webp" alt="The Skill chat window: the skill's description and the Skill list at the top, the Conversation, Context to push, and Run skill and Send at the bottom" /></p>
+</li>
+<li>
+<p><strong>A wizard</strong> starts from Studio's <em>Wizards › Choose a wizard…</em>: the <strong>Wizards</strong> window lists
+the wizards in <strong>Choose a wizard to run</strong>; <strong>OK</strong> starts the one chosen.</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/studio-wizards-menu.webp" alt="Studio's Wizards menu open with Choose a wizard… ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/wizard-chooser.webp" alt="The Wizards window: Choose a wizard to run, with a wizard chosen in the list, OK and Cancel" /></p>
+</li>
+<li>
+<p><strong>An HTML report template</strong> is the page Bench's <strong>Generate report</strong> window shows and saves.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/generate-report.webp" alt="The Generate report window of Bench" /></p>
+</li>
+<li>
+<p><strong>A report tool</strong> runs from <strong>Export report…</strong>, at the bottom of a report in <em>Reports › View
+Reports…</em> (the <strong>Report Browser</strong>). Its window's <strong>Format</strong> list offers each report tool, then
+its <strong>Arguments</strong> and <strong>Save as</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/report-browser-export.webp" alt="The bottom of the Report Browser: Open in browser, Open folder, Save a copy…, Export report… (ringed) and Delete" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/export-report-format.webp" alt="The Export report window: Format set to a report tool (ringed), its description, its Arguments (Title, Font size, Paper, Show comments, Show readings, Show pictures, Logo)" /></p>
+</li>
+<li>
+<p><strong>A procedure export</strong> is a format of <em>Project › Export Procedures…</em>, in its <strong>Format</strong> list
+on the left. <strong>Readable text</strong>, under <strong>Step text</strong>, writes each step with its sentence from
+the wording set.</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/export-procedures.webp" alt="The Export procedures window: the formats Markdown summary, Our Word report and Word report on the left; Step text with Readable text (ringed), Step language and Wording…; then Save as" /></p>
+</li>
+<li>
+<p><strong>Report templates, exports and wording sets</strong> are given to a project on the <strong>Reports and
+exports</strong> page of <em>Project › Project Configuration…</em>: the <strong>Report</strong>, <strong>Exports</strong> and
+<strong>Wording</strong> cards, each with <strong>Add…</strong>; <strong>Set as presentation</strong> on the Report card, <strong>Set as
+default</strong> on the two others; then <strong>Apply</strong> at the bottom.</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/reports-and-exports.webp" alt="The Project configuration window on its Reports and exports page: the Report card (Set as presentation and Add… ringed), the Exports card and the Wording card, each with Set as default, Remove, To library… and Add…, and Apply at the bottom" /></p>
+</li>
+<li>
+<p><strong>A <code>Call</code> line</strong> is tried in <em>Bench › Sandbox…</em>: write the line under <strong>Steps</strong>, run it, and
+read what it returned in <strong>Values</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/sandbox.webp" alt="The Sandbox window: the Equipment row, Steps with the test's text, Values, and the Console" /></p>
+</li>
+<li>
+<p><strong>A configuration template</strong> is made in <em>Project › Configuration Templates…</em> with <strong>Save the
+open project as a template…</strong>, at the bottom left.</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/configuration-templates.webp" alt="The Configuration templates window: the template list on the left with New… and Import zip…, the pages of the selected template, and Save the open project as a template… ringed" /></p>
+<p>It is then chosen in <strong>Template</strong>, under <strong>Starting point</strong>, in <em>File › New Project…</em>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/new-project-template.webp" alt="The New project window: Name and place, Starting point with Template (ringed), Bundle and Configuration name, Board, Where results are kept, and Create project" /></p>
+</li>
+</ul>
 <p><code>packages\</code> is the package library of this PC: <code>%LOCALAPPDATA%\Procedo\packages</code> in an
 installed Procedo. <em>Local</em> is its <code>local\</code> folder, one sub-folder per kind; a new installation
 makes these sub-folders the first time the Packages window opens. A folder you drop there by hand
 is read again when you open <em>Packages › Library… › Package Sources…</em>, or at the next start.</p>
 <h2 id="getting-it-into-procedo">Getting it into Procedo</h2>
 <ul>
-<li><strong>An instrument pack</strong> reaches a project through a bundle: in <em>Packages › Library…</em>, <strong>Build
+<li>
+<p><strong>An instrument pack</strong> reaches a project through a bundle: in <em>Packages › Library…</em>, <strong>Build
 bundle…</strong>, tick the pack in its <strong>Capabilities</strong>, build; then select the new bundle in the
 Library and click <strong>Import into this project</strong> (<em>Building a bundle</em> in <em>Packages and
-bundles</em>).</li>
-<li><strong>A chat skill, a tool or a wizard</strong> in a switched-on package (Local included) is offered in
+bundles</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/library-build-bundle-button.webp" alt="The Library window's header with Build bundle… ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/build-bundle.webp" alt="The Build Bundle window: Bundle ID, Bundle Version, the Capabilities list with the packs ticked, and Build Bundle ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/library-import.webp" alt="The Library window with the new bundle selected and Import into this project ringed" /></p>
+</li>
+<li>
+<p><strong>A chat skill, a tool or a wizard</strong> in a switched-on package (Local included) is offered in
 every project at once, in <em>Skills › Skill chat…</em> and <em>Wizards › Choose a wizard…</em>: Studio
 reads the folders again each time you open its <strong>Skills</strong> or <strong>Wizards</strong> menu. A bundle built with the package carries a copy of them for its
-projects.</li>
-<li><strong>A report template, a report tool or an export</strong> in a switched-on package (Local included)
+projects.</p>
+</li>
+<li>
+<p><strong>A report template, a report tool or an export</strong> in a switched-on package (Local included)
 is offered in every project of this PC as it is. To make it travel with one project (its sync,
 its zip, other PCs), give the project its own copy with <strong>Add…</strong> on the
 <strong>Report</strong> or <strong>Exports</strong> card of <em>Project › Project Configuration… › Reports and exports</em>,
 choosing the folder that holds its <code>schema.json</code>, then <strong>Apply</strong>. An HTML report template is
 used once you select it and click <strong>Set as presentation</strong>, an export once you click <strong>Set as
 default</strong> (or pick it in <em>Export Procedures</em>); a report tool has no default: pick it as the
-<strong>Format</strong> of <em>Export report…</em>.</li>
-<li><strong>A package you received</strong> goes in through <em>Packages › Library… › Package Sources… › Import
-archive…</em>, <em>Import folder…</em> or <em>Clone from git…</em> (<a href="help-packages.html">Packages and bundles</a>).</li>
+<strong>Format</strong> of <em>Export report…</em>.</p>
+</li>
+<li>
+<p><strong>A package you received</strong> goes in through <em>Packages › Library… › Package Sources…</em>: the
+<strong>Packages</strong> window's <strong>Import archive…</strong>, <strong>Import folder…</strong> or <strong>Clone from git…</strong>
+(<a href="help-packages.html">Packages and bundles</a>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/package-sources.webp" alt="The Packages window: the packages labscpi, Procedo and Local, each switched on, the selected package's contents on the right, and the buttons Import folder…, Import archive… and Clone from git… ringed" /></p>
+</li>
 </ul>
 <p>A program an addition brings (a report tool, an export's <code>extract.py</code>, a tool) runs with your
 rights. Procedo asks before the first run of a report tool and shows the exact command; a
 package's tools run because you switched the package on (<em>Programs a package runs</em> in
 <a href="help-packages.html">Packages and bundles</a>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/extending/run-program-question.webp" alt="The Run a program from a package? window: which package the program comes from, that it runs with your rights, the exact command it will run, Asked once for this version, and Run it and Cancel" /></p>
 <h2 id="video-tutorials">Video tutorials</h2>
 <p>The video tutorials on the website show these at work; the reference pages above remain the full
 description (a video does not show every file):</p>

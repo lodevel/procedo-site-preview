@@ -24,7 +24,117 @@
       <a href="lesson-11.html" aria-current="page">Write a test with the assistant</a><a href="lesson-12.html">Write more advanced tests</a><a href="lesson-13.html">Work with OpenHTF</a><a href="lesson-14.html">Reuse functions and phases</a><a href="lesson-15.html">Use wizards and skills</a><a href="lesson-16.html">Release a test version</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>You do not have to write a test in Studio's exact sentences from the start. Jot it down in your own
+words, as in a notebook, and Studio's <strong>Assistant</strong> rewrites your notes as proper steps: it names
+the instruments, numbers the steps, adds the steps an instrument needs, and asks for what you did
+not say. You check its proposal and accept it; nothing changes in your test before that.</p>
+<p>You need the demo project open in Procedo Studio, and Studio's AI backend set up: Studio talks to an
+AI model through OpenCode, set in Studio's <em>File › Settings…</em> (see the help topic
+<a href="help-procedo_studio.html">Procedo Studio</a>, <em>Studio's AI backend</em>). The pill in Studio's header
+names the model in use (here <em>OpenCode · GLM-5.3</em>).</p>
+<h2>What you will do</h2>
+<ol>
+<li>Make a new text test and open its <strong>Text</strong> view.</li>
+<li>Turn <strong>Autocomplete</strong> off and write rough notes.</li>
+<li>Ask the <strong>Assistant</strong> to put them in proper form (and, if you want, give it your own document).</li>
+<li>Review its proposal and accept it.</li>
+<li>Answer its question about the missing limit.</li>
+<li>Generate the test with <strong>Parse + Generate</strong>.</li>
+</ol>
+<h2>1. A new test, in the Text view</h2>
+<p>Click <strong>+ New test…</strong> at the bottom of the Tests list. In <strong>New test</strong>, type the <strong>Test folder
+name</strong> (here <code>tp1_mean</code>), keep <strong>Text procedure</strong> under <strong>Written as</strong>, and click <strong>Create</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/new-test.webp" alt="Studio with the New test window: Test folder name tp1_mean, Written as Text procedure (chosen) or Python (OpenHTF), Create; the + New test… button ringed at the bottom left" /></p>
+<p>The new test opens. Choose <strong>Text</strong> at the top of the window to see the test as text: its sections
+<code>## Title</code>, <code>## Description</code>, <code>## Meta</code>, <code>## Equipment</code>, <code>## Steps</code> and <code>## Expected</code>, all empty
+but <code>## Meta</code>.</p>
+<h2>2. Rough notes, Autocomplete off</h2>
+<p><strong>Autocomplete</strong> (the switch above the text, beside <strong>Save</strong>) offers Studio's sentences while you
+type. Switch it <strong>off</strong>: you type freely, as in a notebook.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/text-view-autocomplete.webp" alt="The new test tp1_mean in the Text view: Text ringed at the top, the empty sections, and the Autocomplete switch (ringed) turned off" /></p>
+<p>Under <code>## Steps</code>, write your notes: the supply, the scope, what you measure. No instrument names,
+no step numbers:</p>
+<pre><code>set PSU voltage 24V
+set current 5A
+connect scope 1 ch1 to TP1
+configure 1v/div 10ms probe attenuation X10
+measure mean as 1
+Save screenshot for 1
+</code></pre>
+<p>About a second after you stop typing, Studio checks the text. It underlines in red the lines it
+does not understand yet, the header says <em>6 errors</em>, and the first one is written under the text:
+<em>Line 14: This line doesn't match any known kind of line in Steps: a numbered action, a directive or
+a note.</em> That is expected: the Assistant will rewrite these lines.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/notes-not-understood.webp" alt="The Text view with the six notes underlined in red, Checked by the engine · 6 errors, Autocomplete off, and the message Line 14: This line doesn't match any known kind of line in Steps (ringed)" /></p>
+<h2>3. Ask the Assistant</h2>
+<p>The <strong>Assistant</strong> panel is on the right (click the <strong>Assistant</strong> tab on the right edge if it is
+folded). Type your request in the box <em>Ask a question or give instructions…</em>, for example <em>Put these
+notes in proper form.</em>, and click <strong>Send</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/assistant-panel.webp" alt="The Assistant panel: the Assistant and Board netlist tabs, the Rules · 7 of 7 button (ringed), the Chat, Findings and Raw tabs, the Board data, Force: resend all and Auto-correct boxes, and the question box with Send (ringed)" /></p>
+<p>The Assistant reads your notes and the rules of the project's instruments (the rule documents of
+the project's bundle), then answers. It can take a moment (the video shortens the wait).</p>
+<p><strong>Your own documents.</strong> The Assistant can also read documents of your own: for example a
+microcontroller's pin table, so it knows which pins it can drive. Click <strong>Rules · 7 of 7</strong> above
+the chat. The <strong>Select rules</strong> window lists the rule documents sent to the AI, all ticked, and
+under <strong>Project</strong> the project's own documents. <strong>Add document…</strong> copies a text, Markdown or PDF
+file into the project; <strong>Open folder</strong> opens the folder that holds them. Click <strong>OK</strong> to keep your
+choice.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/select-rules.webp" alt="The Select rules window (Text view): the seven bundle rule documents ticked with their sizes, the Project section (No project documents: Add document… copies one in), and the Add document… button ringed beside Open folder, Cancel and OK" /></p>
+<p>The documents are sent once per conversation, with the first message, like the rules: keep them
+short (a text document above 16 KB gets a warning, above 64 KB it is refused).</p>
+<h2>4. Review the proposal</h2>
+<p>The Assistant's proposal opens in <strong>Review the proposed changes</strong>, beside your notes: <strong>Original</strong>
+on the left (in red, the lines it replaces), <strong>Proposed</strong> on the right (in green, the new lines),
+and the <strong>Unified diff</strong> below. Nothing is written until you accept.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/review-proposal.webp" alt="Review the proposed changes: Original with the six notes in red, Proposed with labscpi_pack in Meta, PSU1 and SCOPE1 in Equipment and the numbered steps in green, the Unified diff, and the Reject and Accept changes (ringed) buttons" /></p>
+<p>Here it declared the instruments <code>PSU1</code> and <code>SCOPE1</code> under <code>## Equipment</code>, wrote each note as a
+proper step, and added the capture steps a scope measure needs (<em>Arm SCOPE1 single acquisition</em>,
+<em>Set PSU1 CH1 output = ON</em> as the trigger, <em>Acquire SCOPE1</em>). Click <strong>Accept changes</strong> to put it in
+your test, or <strong>Reject</strong> to leave your text as it is.</p>
+<h2>5. Answer its question</h2>
+<p>In the chat, the Assistant says what it did and what it needs. Here: <em>Please confirm three things
+the notes never say: where PSU1's output is wired, where the SCOPE1 CH1 probe ground reference
+connects, and what pass/fail limits apply to the TP1 mean reading — ## Expected stays empty until
+you give tolerances.</em> You gave no limit for the mean, and it does not invent one.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/assistant-reply.webp" alt="The Assistant's reply in the chat: Your notes are now in canonical form…, and the things to confirm, ending with ## Expected stays empty until you give tolerances" /></p>
+<p>So tell it, in the same box, the limit of the mean voltage (in the video, 24 V ± 0.5 V). It proposes
+the line for <code>## Expected</code>, for the reading <code>{1}</code>, in the same review window. Only that line is
+green: <code>{1} = 24 V +/- 0.5 V</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/review-limit.webp" alt="Review the proposed changes for the limit: the steps unchanged, and under ## Expected the new line {1} = 24 V +/- 0.5 V in green, also in the Unified diff" /></p>
+<p>Click <strong>Accept changes</strong>. The chat then shows the proposal as <strong>✓ Applied</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/limit-applied.webp" alt="The chat after the second answer: Deterministic validator passed, Proposal procedure_text.md {1} = 24 V +/- 0.5 V, Applied, and Applied changes to procedure_text.md" /></p>
+<h2>6. Generate the test</h2>
+<p>Your test now has its instruments, its steps in Studio's sentences, the mean read as <code>{1}</code> with its
+screenshot, and its limit under <code>## Expected</code>. Click <strong>Parse + Generate</strong>: Studio checks the test
+once more, then saves the text and makes the test's files.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/11/test-generated.webp" alt="The finished test tp1_mean: Equipment PSU1 and SCOPE1, the ten numbered steps, Expected {1} = 24 V +/- 0.5 V; No findings, All in sync (ringed), the Parse + Generate button (ringed) and the status Parse + Generate complete" /></p>
+<h2>What you see after</h2>
+<p>The status bar says <em>Parse + Generate complete</em>, the text card says <em>No findings</em> and the header
+shows <strong>✓ All in sync</strong>: the test is made, ready to run in Bench (see
+<a href="lesson-04.html">Run your tests</a>). <strong>Parse + Generate</strong> also declares the test <em>in sync</em>: Bench
+runs a test only when Studio declared that its text and its generated files agree. If you change
+the text afterwards, generate again before running it.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>The Assistant does not answer, or the pill in the header says <em>not installed</em> or
+<em>unsupported version</em>.</strong> Studio cannot reach its AI backend. Point at the pill: its tooltip says
+what is missing and the one thing to do. The settings are in Studio's <em>File › Settings…</em> (page
+<strong>LLM backend</strong>).</li>
+<li><strong>A proposal shows <em>Discarded</em>.</strong> You opened another test or view before accepting it. Ask
+again.</li>
+<li><strong>Parse + Generate refuses.</strong> A finding is left (a line still underlined, or a missing limit):
+the findings show in a window and in the Assistant's <strong>Findings</strong> tab. Fix them, or ask the
+Assistant, then generate again.</li>
+<li><strong>The Assistant guessed something wrong.</strong> Edit the text yourself, or tell it in the chat. It
+never invents a limit: give your limits yourself.</li>
+<li><strong>A document is refused.</strong> A text document above 64 KB is too big for the conversation: keep only
+the part the test needs.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-12.html">Write more advanced tests</a> adds values, loops and decisions to a text test. The
+help topic <a href="help-procedo_studio.html">Procedo Studio</a> describes the Assistant, its tasks and the
+rule documents (<em>Project rule documents</em>).</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

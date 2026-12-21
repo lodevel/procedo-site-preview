@@ -9,12 +9,21 @@
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#quick-start">Quick start</a><a href="#skillmd-reference">SKILL.md reference</a><a href="#output-contract-what-insert-copies">Output contract — what Insert copies</a><a href="#worked-example-the-power-regulator-test-builder">Worked example — the Power Regulator test builder</a><a href="#context-tabs">Context tabs</a><a href="#locations-precedence">Locations &amp; precedence</a><a href="#bundling-for-distribution">Bundling for distribution</a><a href="#tools-web-and-project-data">Tools, web and project data</a><a href="#caveats">Caveats</a></nav></details></aside>
-        <article class="prose"><div class="eyebrow">Documentation</div><h1>Writing a chat skill</h1><p>A <strong>skill</strong> is a no-code, LLM chat assistant you add to the test-procedure
-editor. It is just a folder holding a <code>SKILL.md</code> — an LLM system prompt plus a
-little YAML frontmatter. The editor runs that prompt as a multi-turn chat over
-your project data; the model produces a <strong>rough draft</strong> procedure — intent in
-plain, operator-readable steps, <em>not</em> valid DSL grammar — which you insert into
-the test's text, where you finish it into steps Studio validates, as any test you write.</p>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Writing a chat skill</h1><p>A <strong>skill</strong> is an AI chat assistant you add to Procedo Studio, with no code. It is just a
+folder holding a <code>SKILL.md</code> file: the instructions the AI follows (its prompt) plus a few
+settings at the top. Studio's <strong>Skills › Skill chat…</strong> window runs that prompt as a chat
+over your project's data, and <strong>Insert into procedure</strong> puts its result into the open
+test's text.</p>
+<p>What the result is depends on the skill:</p>
+<ul>
+<li>a <strong>rough draft</strong> in plain operator steps (&quot;Probe TP3 and read the voltage&quot;), which you
+then finish, in the test's text, into steps of the project's packs that Studio checks, as
+for any test you write;</li>
+<li>or a <strong>test ready to generate</strong>, written in the project's test syntax: the skill
+<em>Power Regulator test builder</em> that comes with Procedo does this, its tool writing the
+test (see the <a href="#worked-example-the-power-regulator-test-builder">worked example</a>).</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/skill-chat.webp" alt="The Skill chat window running the Power Regulator test builder: the Skill list at the top right with its when-to-use line at the left, the Conversation, the Context to push tabs Rules, Documents and Artifacts, the three tool boxes ticked, Run skill and Send, and Close and Insert into procedure at the bottom" /></p>
 <p>There is nothing to compile, no Python to write, and no rebuild for the skill
 itself. Drop a folder, open <strong>Skills › Skill chat…</strong>, and it is there. (A skill
 <em>may</em> also bring its own Python tools — see
@@ -23,7 +32,9 @@ itself. Drop a folder, open <strong>Skills › Skill chat…</strong>, and it is
 <ol>
 <li>
 <p>In Studio, choose <strong>Skills › Open skills folder…</strong>: it opens the folder of this PC's own
-skills. Make a folder <code>my_first_skill</code> in it, and in that folder a plain text file named
+skills.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/skills-menu.webp" alt="Studio's Skills menu: Skill chat… with the number of skills found (3 skills), Open skills folder… and How to write a skill…" />
+Make a folder <code>my_first_skill</code> in it, and in that folder a plain text file named
 <code>SKILL.md</code> (Notepad will do; save it as UTF-8, with no <code>.txt</code> added):</p>
 <pre><code class="language-text">packages/local/skills/my_first_skill/SKILL.md
 </code></pre>
@@ -54,22 +65,30 @@ loads it; an <code>ERROR</code> line says why it would be skipped and what to fi
 listed in <em>Checking with procedo-kit</em> of <a href="help-wizards.html">Studio wizards, skills and tools</a>).
 Studio itself skips a skill that does not load without a word: its reason is in Studio's
 <em>Help › Log</em>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/help-menu-log.webp" alt="Studio's Help menu: Documentation…, DSL Syntax Reference (F1), Word Export Keywords…, Log (ringed), Buy me a coffee…, About" /></p>
 </li>
 <li>
-<p>In the editor, open the <strong>Skills</strong> menu, choose <strong>Skill chat…</strong>, and pick
-<strong>My first skill</strong> in the window's skill picker (listed as
+<p>In Studio, open the <strong>Skills</strong> menu, choose <strong>Skill chat…</strong> (the <strong>✦ Skill chat…</strong>
+button at the top of Studio's window opens the same window), and pick
+<strong>My first skill</strong> in the window's <strong>Skill</strong> list, at its top right (listed as
 <code>My first skill · v0.1.0 — Local</code>: title, version, then where the copy comes
-from). Skills are re-scanned every time the menu opens, so a freshly-dropped
-folder shows up without a restart.</p>
+from). Its <code>when-to-use</code> line shows under the window's title, at the left. Skills are
+re-scanned every time the menu opens, so a freshly-dropped folder shows up without a
+restart; the menu's <strong>Skill chat…</strong> line says how many skills it found.</p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/skill-picker.webp" alt="The Skill list of the Skill chat window open: Hello skill · v0.1.0 — Hello example, My first skill · v0.1.0 — Local (ringed), Power Regulator test builder · v0.11.19 — Procedo; at the left, the title Skill chat and the line Draft a rough functional test for one feature" /></p>
 </li>
 <li>
-<p>In the chat dialog, check the context you want to send (Rules / Documents /
-Artifacts — see <a href="#context-tabs">Context tabs</a>), then chat. The skill may ask
-questions; refine over a few turns.</p>
+<p>In the Skill chat window, tick the context you want to send in <strong>Context to push</strong>
+(tabs <strong>Rules</strong>, <strong>Documents</strong>, <strong>Artifacts</strong> — see <a href="#context-tabs">Context tabs</a>).
+Type in the box under the conversation what the skill should work on, if you want, then
+click <strong>▶ Run skill</strong>: the skill starts, your text being its first message. Answer its
+questions with the same box and <strong>Send</strong>; refine over a few turns.</p>
 </li>
 <li>
-<p>Click <strong>Insert into procedure</strong>. The latest reply goes into the open
-test's procedure text editor (open or create a test first): the whole reply, or,
+<p>Click <strong>Insert into procedure</strong>, at the bottom right of the window. The latest reply
+goes into the open test's text, in its Text view (open or create a test first;
+with no test open, a message says <em>Open or create a test first — the draft is inserted
+into the open test's procedure.</em>): the whole reply, or,
 for a skill that declares an <a href="#output-contract-what-insert-copies">output contract</a>,
 only the part its contract names. A draft that starts with a section heading
 (<code>## Equipment</code>, for example) goes into the test's sections: each of its sections'
@@ -77,6 +96,7 @@ lines after the ones already in the test's section of the same name (a new test'
 empty sections are filled, not written twice); a section the test lacks is appended
 at the end. Any other draft (a whole reply with prose around its sections, for
 example) is appended at the end as it is. Edit and validate it there as usual.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/insert-no-test-open.webp" alt="The message No test open: Open or create a test first — the draft is inserted into the open test's procedure, with OK" /></p>
 </li>
 </ol>
 <p>The video tutorial <em>Use wizards and skills</em> shows a skill chat at work, from the skill's
@@ -88,7 +108,7 @@ All fields are optional <strong>except the body</strong>.</p>
 <pre><code class="language-markdown">---
 kind: skill-chat        # informational only; default if omitted
 name: My first skill    # title in the skill picker (falls back to folder name)
-when-to-use: One-line description (shown under the skill picker)
+when-to-use: One-line description (shown beside the skill picker)
 version: 0.1.0
 ---
 &lt;the system prompt — the body IS the prompt&gt;
@@ -115,7 +135,7 @@ version: 0.1.0
 <tr>
 <td><code>when-to-use</code> (or <code>description</code>)</td>
 <td>no</td>
-<td>One-line description, shown under the skill picker. <code>description</code> (the Agent-Skills standard key) is accepted as an alias, used when there is no <code>when-to-use</code>.</td>
+<td>One-line description, shown under the window's title, beside the skill picker. <code>description</code> (the Agent-Skills standard key) is accepted as an alias, used when there is no <code>when-to-use</code>.</td>
 </tr>
 <tr>
 <td><code>version</code></td>
@@ -177,16 +197,20 @@ documentation only.</p>
 <p><strong>Writing the body.</strong> The body is the model's whole instruction set. Tell it to
 lean on the attached context first, ask only what it genuinely cannot infer
 (a couple of questions at a time), and emit one coherent block of plain steps —
-one action per line. Where no instrument mapping exists, instruct it to write an
-operator &quot;probe / read / judge&quot; step rather than inventing grammar; the editor's
-pipeline and equipment editor handle binding later.</p>
+one action per line. Where no instrument step fits, instruct it to write an
+operator &quot;probe / read / judge&quot; step rather than inventing test syntax: the engineer
+turns it into steps of the project's packs afterwards, in the test's text.</p>
 <h2 id="output-contract-what-insert-copies">Output contract — what Insert copies</h2>
 <p><strong>Why.</strong> A skill that produces something to keep (a test draft, a table) also talks: it
 explains what it found, asks, warns. Without a contract, <strong>Insert into procedure</strong> copies
 the whole latest reply, explanation included, and the engineer deletes the prose by hand.
 An output contract tells Studio where the product sits in a reply, so Insert copies that
-and nothing else, and stays greyed (the footer saying &quot;No test draft in this reply.&quot;) when
-a reply holds none — a question, for example.</p>
+and nothing else, and stays greyed when a reply holds none — a question, for example. The
+note at the bottom left of the window, beside <strong>Close</strong>, says which: <em>No test draft in this
+reply.</em> (Insert greyed), <em>Draft ready</em> (Insert on), then, after a click on Insert,
+<em>Inserted latest draft into the procedure.</em></p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/insert-no-draft.webp" alt="The bottom of the Skill chat window after a reply that holds no test: the note No test draft in this reply. at the left, and Insert into procedure greyed (ringed)" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/insert-draft-ready.webp" alt="The same after a reply that holds a procedure block: the note Draft ready, and Insert into procedure blue (ringed)" /></p>
 <p><strong>How.</strong> Name the contract in the frontmatter, and tell the model, in the body, to write
 its product that way:</p>
 <pre><code class="language-markdown">---
@@ -228,8 +252,9 @@ output: procedure-block
 in a <code>```procedure</code> block (see Stage 4 below), so <strong>Insert into procedure</strong> copies the
 test and leaves the explanations and questions around it in the chat.</p>
 <p><strong>It starts with the tools it relies on.</strong> <code>tools-on</code> ticks the three tool boxes when
-its chat opens: the prompt reads the netlist and the net guide (🔧) and searches the web
-for datasheets (🌐), saving them for the next test (💾).</p>
+its chat opens (the picture at the top of this page): the prompt reads the netlist and
+the net guide (🔧) and searches the web for datasheets (🌐), saving them for the next
+test (💾).</p>
 <p><strong>The prompt is staged: find the facts, then stop for the user's pick.</strong> Stage 1
 lists every power IC of the board with its rail and probe point, then waits:</p>
 <pre><code class="language-markdown">Work through the stages IN ORDER. Do not skip ahead, and STOP where a stage says
@@ -282,8 +307,11 @@ board and the datasheet, asking the user), and the tool does what must be exact.
 tool also checks the params and names any missing field, so the model knows what to
 find next.</p>
 <h2 id="context-tabs">Context tabs</h2>
-<p>The chat dialog has a three-tab context picker. Each item is checkable and shows
-a live size readout, so you can see how much you are sending.</p>
+<p>The Skill chat window has a three-tab context picker, <strong>Context to push</strong>, at its right.
+Each item has a box to tick and shows its size, so you can see how much you are sending;
+<strong>Select all</strong> and <strong>Deselect all</strong> tick or untick every item, and the line at the bottom
+(<em>Context: 0 items · ~0 tokens (est.)</em>) adds up what is ticked. Each tab's title gives
+how many of its items are ticked (<strong>Rules 0</strong>).</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -294,19 +322,22 @@ a live size readout, so you can see how much you are sending.</p>
 <tbody>
 <tr>
 <td><strong>Rules</strong></td>
-<td>The same rule docs the text tab sends: the bundle's rules, then the project's own rule documents (<code>&lt;project&gt;/config/project_rules/</code>, listed as <code>project/&lt;name&gt;</code>).</td>
+<td>The same rule docs the Text view's Assistant sends: the bundle's rules, then the project's own rule documents (<code>&lt;project&gt;/config/project_rules/</code>, listed as <code>project/&lt;name&gt;</code>).</td>
 </tr>
 <tr>
 <td><strong>Documents</strong></td>
-<td>Files in <code>&lt;project&gt;/documents/</code>. Drop reference docs (datasheets, spec extracts, notes) there to make them selectable.</td>
+<td>Files in <code>&lt;project&gt;/documents/</code>. Drop reference docs (datasheets, spec extracts, notes) there to make them selectable. <strong>Open folder</strong> opens that folder; <strong>Refresh</strong> lists it again after you add a file. With no file there, the tab says <em>No items available.</em></td>
 </tr>
 <tr>
 <td><strong>Artifacts</strong></td>
-<td><strong>Procedure text</strong>, <strong>Procedure JSON</strong>, <strong>Test code</strong> (of the open test), <strong>Netlist (connectivity)</strong> (the project's ODB++ board rendered to text), and the board's <strong>Component part numbers</strong> — one item for ICs (<code>U</code>, <code>IC</code>), one for the other parts.</td>
+<td><strong>Procedure text</strong>, <strong>Procedure JSON</strong>, <strong>Test code</strong> (these three only while a test is open: the open test's), <strong>Netlist (connectivity)</strong> (the project's ODB++ board as text), and the board's part numbers: <strong>Component part numbers (ICs: U, IC)</strong> and <strong>Component part numbers (other: non-IC)</strong>.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Only the items you check are sent with your message.</p>
+<p>Only the items you tick are sent with your message.</p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/context-rules.webp" alt="The Rules tab: the bundle's rule documents, each with its box and its size (73 KB, 4 KB…)" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/context-documents.webp" alt="The Documents tab: Open folder and Refresh, and the project's document power_tree_notes.md, 44 B" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/context-artifacts.webp" alt="The Artifacts tab with a test open: Procedure text, Procedure JSON, Test code, Netlist (connectivity), Component part numbers (ICs: U, IC), Component part numbers (other: non-IC)" /></p>
 <h2 id="locations-precedence">Locations &amp; precedence</h2>
 <p>Skills are discovered by scanning for subfolders that contain a <code>SKILL.md</code> (any
 casing), in three places:</p>
@@ -327,7 +358,7 @@ casing), in three places:</p>
 <tr>
 <td></td>
 <td><code>packages/local/skills/&lt;skill&gt;/</code></td>
-<td>The <strong>Local</strong> package: hand-authored, available in every project on this install. <strong>Skills → Open skills folder…</strong> opens this folder. Labelled <em>Local</em>.</td>
+<td>The <strong>Local</strong> package: hand-authored, available in every project on this PC. <strong>Skills › Open skills folder…</strong> opens this folder. Labelled <em>Local</em>.</td>
 </tr>
 <tr>
 <td></td>
@@ -358,24 +389,31 @@ lacks, and any other <em>reference by id</em> such as the <code>run_skill</code>
 <strong>project, then bundle, then package</strong> (a wizard's step taken that way is logged).
 Two switched-on packages offering the same skill id (for
 example a Local copy of <code>dcdc_bringup</code>) is a conflict, not a shadow: neither copy
-is offered, and the Packages window says <em>&quot;Skill dcdc_bringup is in Procedo and
-Local: switch one off.&quot;</em> To change a shipped skill, copy it under a new folder
-name, or switch the shipping package off.</p>
+is offered, and the Packages window (<em>Packages › Library… › Package Sources…</em>) says
+<em>&quot;Skill dcdc_bringup is in Procedo and Local: switch one off.&quot;</em> To change a shipped
+skill, copy it under a new folder name, or switch the shipping package off (untick it in
+the <strong>On</strong> column of that window).</p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/packages-conflict.webp" alt="The Packages window: the packages labscpi, Procedo, Local and Hello example, all ticked On, and under the list the line Skill dcdc_bringup is in Procedo and Local: switch one off. (ringed), above Import folder…, Import archive… and Clone from git…" /></p>
 <h2 id="bundling-for-distribution">Bundling for distribution</h2>
-<p>A skill is plain files, so &quot;bundling&quot; is a folder copy — not a wheel. The Bundle
-Generator's <strong>Skills</strong> list offers the skills of the switched-on packages (each
-labelled with its package); each skill you tick is copied into the bundle's
-<code>authoring_skills/</code> by the build before the
-bundle's sha is computed. The tools of every switched-on package are copied into
-the bundle's <code>tools/</code> too, so a bundled skill finds the tools it declares.</p>
+<p>A skill is plain files, so &quot;bundling&quot; is a folder copy, not a Python package. The
+<strong>Build Bundle</strong> window (<em>Packages › Library… › Build bundle…</em>) has a <strong>Skills</strong> list: it
+offers the skills of the switched-on packages, each labelled with its package, all
+ticked at first. Each skill you leave ticked is copied into the bundle's
+<code>authoring_skills/</code> folder when the bundle is built, so it is part of the bundle's
+content and of its checks. The tools of every switched-on package are copied into the
+bundle's <code>tools/</code> too, so a bundled skill finds the tools it declares.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/build-bundle-lists.webp" alt="The Skills and Wizards lists of the Build Bundle window: dcdc_bringup (Procedo), hello_skill (Hello example), my_first_skill (Local); the wizards dcdc (2 stages) and hello (Hello example), all ticked" /></p>
 <p>A skill put by hand in the Local package or the project folder needs no build at all —
 just place the folder.</p>
 <h2 id="tools-web-and-project-data">Tools, web and project data</h2>
-<p>The chat window has three per-chat toggles. A box the skill names in its
-<code>tools-on</code> frontmatter starts ticked; every other box starts as Settings says
-(off unless changed there). The operator can untick or tick any box for this
-chat; switching the chat to another skill ticks that skill's <code>tools-on</code> boxes.
-A skill without <code>tools-on</code>, and the main chat, start every box as Settings says.</p>
+<p>The Skill chat window has three boxes above its message box, one per kind of tool, for
+this chat only. A box the skill names in its <code>tools-on</code> frontmatter starts ticked; every
+other box starts as Studio's Settings say (<em>File › Settings…</em>, page <strong>Skills</strong>, <em>Skill
+chat defaults</em>: off unless changed there). The operator can untick or tick any box for
+this chat; switching the chat to another skill ticks that skill's <code>tools-on</code> boxes. A
+skill without <code>tools-on</code>, and the main chat, start every box as Settings say.</p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/tool-boxes.webp" alt="The three tool boxes, ticked: Web access (search + fetch), Project data tools (pull), Save datasheets" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/settings-skill-defaults.webp" alt="Studio's Settings window on its Skills page: Skill chat defaults (this PC) with Web access on by default, Save downloaded datasheets by default, Project data tools on by default; then Models" /></p>
 <ul>
 <li><strong>🌐 Web access (search + fetch)</strong> — lets the model search the web and fetch
 pages, and read a PDF from a URL with the <code>read_pdf</code> tool. Only turn it on for
@@ -389,7 +427,9 @@ project's <code>documents/</code> folder. Needs 🌐 on: ticked alone, it does n
 (<code>list_documents</code> / <code>read_document</code>) and functions and phases (<code>list_functions</code> /
 <code>read_function</code>: the Call line and the <code>## Expected</code> lines to write) are always readable
 by the model. It never writes a <code>functions/</code> file: it proposes the code in the chat and you
-add it with <strong>+ New…</strong>.</p>
+add it with <strong>+ New…</strong>, under the list of Studio's <strong>Functions</strong> tab (see <em>Functions and
+phases</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic).</p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/functions-new.webp" alt="Studio's Functions tab: the phase Power up of functions/board.py, the + New… button under the list (ringed), and the New function or phase window it opens: Kind, Name, Function, File, Cancel and Create" /></p>
 <p><strong>The net guide.</strong> With the project-data tools comes <code>read_net_guide</code>, the shared
 net-following guide (the builtin Procedo package's <code>tools/net_guide</code>): what a same-net
 connection is, which parts a rail passes through, that a split ends nothing, where a rail
@@ -410,14 +450,14 @@ switched-on packages (Local included) and from the project's bundle run; a
 <code>tools.py</code> in the project's own <code>authoring_skills/</code> is never read nor run.</p>
 <h2 id="caveats">Caveats</h2>
 <ul>
-<li><strong>Skill vs. feature.</strong> Dropping a skill folder is enough for the <em>running</em>
-editor to discover it: the Skills menu re-scans each time it opens, so no
-restart is needed for the skill itself. But the skill-chat <strong>feature</strong> (the
-editor code) must be present in the running build. If you run the editor from a
-bundled or installed copy, getting the feature requires a rebundle/reinstall of
-the editor.</li>
-<li><strong>Web and tools need the OpenCode backend.</strong> The toggles and <code>mcp_tools</code> are
-passed to OpenCode as per-request tool switches.</li>
+<li><strong>A skill is files; the Skill chat window is Studio.</strong> Dropping a skill folder is
+enough for a running Studio to find it: the Skills menu looks again each time it
+opens, so no restart is needed for the skill. What the Skill chat window itself can do
+(its boxes, its output contracts, its tools) comes with Procedo: a skill cannot add to
+it; a new version of Procedo can.</li>
+<li><strong>Web and tools need the OpenCode backend.</strong> The tool boxes and <code>mcp_tools</code> work only
+when Studio's AI backend is OpenCode (<em>File › Settings…</em>, page <strong>LLM backend</strong>,
+<strong>Backend</strong> <code>opencode</code>): Studio passes them to OpenCode with each message.</li>
 </ul>
 
         <a class="return" href="#main">Back to top</a></article></div></main>

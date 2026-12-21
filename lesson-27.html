@@ -24,7 +24,174 @@
       <a href="lesson-27.html" aria-current="page">Try steps in the Sandbox</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>The <strong>Sandbox</strong> is a scratch page of steps. You write steps the way you write a test, and you run
+them on the bench one line at a time. It is the quickest way to try a sentence on a real
+instrument before you put it in a test. Nothing done in the Sandbox is recorded: no result, no
+report. When the steps work, the Sandbox makes a test of them.</p>
+<p>You need a project open in Procedo Bench whose bundle drives your instruments (here the demo
+project, with a power supply <code>PSU1</code> and an electronic load <code>ELOAD1</code>). To finish with a test, Procedo
+Studio must be set up too.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open the Sandbox.</li>
+<li>Write steps, with completion and a live check.</li>
+<li>Connect to the bench and run one line at a time.</li>
+<li>See the values the steps read, and fill a missing one.</li>
+<li>Use breakpoints and auto-pass, then <strong>Run all</strong> and <strong>Continue</strong>.</li>
+<li>Stop, run a selection, switch the outputs off, disconnect.</li>
+<li>Convert the steps to a test.</li>
+</ol>
+<h2>1. Open the Sandbox</h2>
+<p>In Procedo Bench, click <strong>Bench</strong>, then <strong>Sandbox…</strong>. A project must be open.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/bench-menu.webp" alt="The Bench menu open, Sandbox… ringed" /></p>
+<p>To try the steps of an existing test, right-click the test in Bench's <strong>Tests</strong> list and choose
+<strong>Open in Sandbox</strong>. The Sandbox opens with that test's Equipment, Steps and Expected lines. The
+test itself is not changed. The item is greyed for a test with no steps written as text (a code
+test, for example). The Sandbox's <strong>Open a test…</strong> button, in its footer, does the same from inside
+the Sandbox.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/open-in-sandbox.webp" alt="A test's right-click menu in the Tests list, Open in Sandbox ringed" /></p>
+<p>The Sandbox is its own window, one per project, which you can keep open beside the main window.
+From top to bottom it has:</p>
+<ul>
+<li>the <strong>header</strong>: the connection state and <strong>Connect</strong> (or <strong>Disconnect</strong>), then the run buttons
+<strong>▶ Run line Ctrl+Enter</strong>, <strong>▶ Run selection</strong>, <strong>▶ Run all</strong>, <strong>■ Stop</strong> and <strong>⏻ All outputs off</strong>;</li>
+<li>the <strong>EQUIPMENT</strong> strip: one chip per instrument;</li>
+<li>the <strong>Steps</strong> card (left), the <strong>Values</strong> card and the <strong>Console</strong> card (right);</li>
+<li>the footer: what was done last, <strong>Open a test…</strong>, <strong>Convert to test…</strong> and <strong>Close</strong>.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/27/sandbox-window.webp" alt="The Sandbox window, connected: the header, the EQUIPMENT strip with PSU1 and ELOAD1, the Steps card with eleven lines, the Values and Console cards, and the footer" /></p>
+<h2>2. Write steps</h2>
+<p>The <strong>Steps</strong> card has three parts. <strong>Equipment</strong>, at the top in a dashed box, is read-only: the
+Sandbox fills it from the steps. <strong>Steps</strong> is where you write. <strong>Expected</strong>, below, holds the
+limits of the values the steps read.</p>
+<p>Completion works as in Procedo Studio. The video types <code>Set</code>, then a space: the list offers the
+project's instruments, and it picks <code>PSU1</code>. Then the list offers that instrument's sentences;
+typing <code>vo</code> and pressing <strong>Enter</strong> writes the whole voltage line. <strong>Tab</strong> goes to the value: <code>12</code>.
+When you pick an instrument that is not declared yet, the Sandbox declares it under
+<strong>Equipment</strong> for you.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/completion.webp" alt="The Steps card while typing line 2: the completion list offers PSU1's sentences, CH… voltage = … V first" /></p>
+<p>Each time you pause typing, the steps are checked. A wrong line gets a red wave, and the reason
+shows under the editor. Here <code>curent</code> is misspelt: the message says what is missing and gives an
+example of a right line. The footer counts the errors (<em>Steps checked 1 s ago · 1 error</em>). Nothing
+runs until the error is fixed; once it is, the message goes.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/check-error.webp" alt="Line 3 with the typo curent underlined, the message Line 3: current is missing or wrong after Set PSU1 CH1 under the editor, and the footer Steps checked 1 s ago · 1 error" /></p>
+<p>The numbers in the margin count the lines from 1, <code>@FOR</code> and the other directives too. Every
+message names a line by this margin number.</p>
+<h2>3. Connect and run one line</h2>
+<p>Each instrument of the Equipment section gets a chip in the <strong>EQUIPMENT</strong> strip: its id and type,
+the address it uses on this PC (the one set for the project's tests in
+<em>Bench › Configure Equipment…</em>), and <strong>Remote</strong> or <strong>Manual</strong>. On <strong>Manual</strong>, you drive the
+instrument yourself: each of its steps asks you, and no address is needed. An address you pick in
+a chip belongs to the Sandbox only; it never changes the tests.</p>
+<p>Click <strong>Connect</strong>. The Sandbox now reserves this PC's bench: the header says
+<em>● Connected — reserving the bench</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/connect.webp" alt="The Sandbox header before connecting: Disconnected, the Connect button ringed, and the PSU1 chip" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/equipment-chips.webp" alt="The header after connecting: Connected — reserving the bench, Disconnect, and the chips PSU1 psu and ELOAD1 eload with their addresses and Remote / Manual" /></p>
+<p>While the Sandbox is connected, the bench has one user: in Bench's main window, <strong>▶ Run</strong> and
+<strong>Run interactively</strong> are greyed, and the bench badge reads <strong>● Sandbox connected</strong>. Disconnect the
+Sandbox to run tests again.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/bench-greyed.webp" alt="Bench's header while the Sandbox is connected: the badge Sandbox connected and the greyed Run 1 test button, both ringed" /></p>
+<p>Put the cursor on a line and press <strong>Ctrl+Enter</strong> (or click <strong>▶ Run line</strong>). That line runs, and
+the cursor moves to the next line. Run line also connects first if you have not clicked Connect.
+Line 1 here is an operator step: the Sandbox shows its question above the console. Do what it
+says, then click <strong>Done</strong> (<strong>Skip</strong> skips it).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/operator-prompt.webp" alt="Line 1 asks: Connect PSU1 CH1 + to J1 pin 2 (5V_IN), - to J1 pin 1 (GND), with the Done button ringed and Skip beside it" /></p>
+<p>Press <strong>Ctrl+Enter</strong> again for each next line. As soon as a step is about to drive a power
+instrument, the header warns <strong>⚡ May be live:</strong> with its id, and its chip shows ⚡. The warning
+goes when the outputs are confirmed off.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/may-be-live.webp" alt="The header with the amber May be live: PSU1 warning, and a ⚡ on the PSU1 chip" /></p>
+<h2>4. Values, and a missing value</h2>
+<p>Line 6 computes <code>{2} = {1} - 5 V</code>, but <code>{1}</code> has not been read yet. The Sandbox does not guess: it
+stops and says where the value comes from, <em>Line 6 needs {1}. {1} comes from line 5: run it
+first</em>, with a <strong>Run line 5</strong> button. (For a value a step reads, you can also type a value
+instead.)</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/missing-value.webp" alt="The message under the editor: Line 6 needs {1}. {1} comes from line 5: run it first, with the Run line 5 button" /></p>
+<p>Run line 5. It calls a phase of the project, <code>power.check_output</code>, which runs as one step: it
+switches the supply on at 12 V, waits 1 s and measures the 5 V output with the load. Its reading
+shows in the <strong>Values</strong> card, with its limits and verdict. The <strong>Console</strong> lists each line run and
+the phase's own steps. Now line 6 has its value and runs.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/values.webp" alt="The Values card with the phase Check output: Reading (1), expected 4.9 … 5.1, value 4.995, PASS; the Console below lists line 5 and the phase steps 5.1, 5.2, 5.3" /></p>
+<p>On a loop's first line (<code>@FOR</code>), Run line runs the whole loop, every turn. Values are kept while
+their line is unchanged; they are never recorded.</p>
+<h2>5. Breakpoints, auto-pass, Run all and Continue</h2>
+<p>Click a line's number in the margin to mark it. Each click goes to the next mark:</p>
+<ul>
+<li><strong>●</strong> <em>breakpoint</em>: a run stops before this line;</li>
+<li><strong>⏩</strong> <em>auto-pass</em>: this operator step passes without asking you;</li>
+<li>no mark.</li>
+</ul>
+<p>The video sets an auto-pass on line 1 and a breakpoint on line 7, before the loop. <strong>▶ Run all</strong>
+then runs every step from the top, starting from no value (values read before are cleared). It
+stops at the breakpoint: the footer says <em>Paused at line 7 · breakpoint</em>, and <strong>Run all</strong> becomes
+<strong>▶ Continue</strong>. Click <strong>Continue</strong> (in the header or in the message) to go on to the end.</p>
+<p>The dot after each line number shows what the last run did on it: grey ran, green passed (a
+reading within its limits), red failed. A blue dot marks the line running now.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/breakpoint-continue.webp" alt="The Steps card paused: ⏩ auto-pass on line 1, a red breakpoint on line 7, dots on lines 1 to 6, and the message Paused before line 7 (breakpoint) with its Continue button ringed" /></p>
+<h2>6. Stop, Run selection, All outputs off, Disconnect</h2>
+<ul>
+<li><strong>■ Stop</strong> stops a run: the step in flight finishes, then every output the Sandbox switched on is
+switched off. The footer then says <em>Stopped</em>.</li>
+<li><strong>▶ Run selection</strong> runs only the lines you selected (Shift+click to select), in order. Here
+lines 2 to 4 are selected and line 2 is running (blue dot). While a run goes, the editor is
+locked.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/27/run-selection.webp" alt="The Steps card running a selection: lines 2 to 4 selected, a blue dot on line 2, and the note editing is locked while it runs" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/run-buttons.webp" alt="The header's run buttons while the selection runs, Run selection ringed" /></p>
+<ul>
+<li><strong>⏻ All outputs off</strong> switches off, at any time, every output the Sandbox switched on. The bench
+stays reserved. Stop and All outputs off are never greyed.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/27/stop-buttons.webp" alt="The Stop and All outputs off buttons, ringed" /></p>
+<ul>
+<li><strong>Disconnect</strong> (in the header, where Connect was) switches every output off, closes the
+instruments and gives the bench back. The steps stay. The Console shows each switch-off and
+whether it was confirmed:</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/27/outputs-off.webp" alt="The Console after Stop, All outputs off and Disconnect: safe-off lines for each instrument, Outputs off — confirmed, then Disconnected: instruments closed, bench released. Steps and values kept." /></p>
+<p>Closing the Sandbox, closing the project or quitting Bench disconnects it the same way.</p>
+<h2>7. Convert the steps to a test</h2>
+<p>When the steps work, click <strong>Convert to test…</strong> in the footer. Give a <strong>Test name</strong> (the video
+types <code>supply_check</code>) and a <strong>Group</strong> for Bench's list (<strong>(no group)</strong> puts it outside any group),
+then click <strong>Convert and open in Studio</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/convert.webp" alt="The Convert to test window: Test name supply_check, Group (no group), and the Convert and open in Studio button ringed" /></p>
+<p>The new test holds the steps, their Equipment section and Expected lines, and the Meta the
+project's packs need. Addresses are not written in the test: like every test, it uses
+<em>Bench › Configure Equipment…</em>. When you picked an address in a chip that is not the project's,
+the window says so, and the new test keeps it as its own address on this PC, as if set in
+Configure Equipment. Remote or Manual is not kept: the test uses its default. The Sandbox keeps
+its steps.</p>
+<h2>What you see after</h2>
+<p><code>supply_check</code> is at the end of Bench's <strong>Tests</strong> list. Nothing you ran in the Sandbox was
+recorded: the test has no result and no report yet.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/bench-new-test.webp" alt="Bench's Tests list with the new test supply_check highlighted at the end" /></p>
+<p>Procedo Studio opens on the new test, in the <strong>Text</strong> view: the Meta the packs need, the Equipment
+the Sandbox wrote and the same steps. From here, <strong>Parse + Generate</strong>, then release it, like any
+test. Bench runs the new test only after <strong>Parse + Generate</strong> has declared it in sync: until then
+its row shows <strong>Not in sync</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/27/studio-test.webp" alt="Procedo Studio with supply_check open: Meta, Equipment PSU1 and ELOAD1, and the same nine steps, with Parse + Generate at the bottom" /></p>
+<p>The steps and the strip's choices are kept on this PC, for this project: they come back the next
+time you open the Sandbox.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Run line, Run all or Convert to test is greyed.</strong> Point at the button: its tooltip says why,
+for example <em>Fix line N first</em>, <em>Wait for the steps to be checked</em> or <em>Write a step first</em>.</li>
+<li><strong>A chip is amber and says <em>pick an address</em>.</strong> The project's tests use different addresses for
+this instrument, or none. Pick one in the chip, choose <strong>Other address…</strong> and type one, or set
+the instrument to <strong>Manual</strong>. Connect is refused until then.</li>
+<li><strong>Connect is refused.</strong> Something else holds the bench (a test run, a bench session), or the
+bench is latched UNSAFE. End that first.</li>
+<li><strong>A selection runs nothing.</strong> A selection must hold each loop or <code>@IF</code> block it touches whole. The
+message offers <strong>Select lines a–b</strong> to select the whole block.</li>
+<li><strong>Open in Sandbox is greyed.</strong> The test has no steps written as text (a code test, or one with its
+procedure only).</li>
+<li><strong>Convert and open in Studio makes nothing.</strong> Procedo Studio is not set up: see
+<em>Test › Studio launch settings…</em>.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-28.html">Export a report, and your own report tool</a> is the next tutorial. The help topic
+<a href="help-sandbox.html">Sandbox</a> describes every button and message of the window, and
+<a href="help-bench_sessions.html">Bench sessions</a> explains the UNSAFE state.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

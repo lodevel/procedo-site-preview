@@ -9,9 +9,12 @@
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-results-and-reports-are-kept">Where results and reports are kept</a><a href="#generate-report">Generate Report</a><a href="#view-reports">View Reports</a><a href="#export-a-report">Export a report</a><a href="#search-results">Search Results</a><a href="#waiting-uploads">Waiting Uploads</a><a href="#evidence-trash">Evidence Trash</a><a href="#choosing-the-presentation-template">Choosing the presentation template</a><a href="#what-the-report-shows">What the report shows</a></nav></details></aside>
-        <article class="prose"><div class="eyebrow">Documentation</div><h1>Reports and evidence</h1><p>This page covers generating HTML test reports, browsing them, searching results
-across projects, and the uploads that wait on this PC before they reach the
-evidence folder.</p>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Reports and evidence</h1><p>This page covers generating HTML test reports, browsing them, exporting them in other
+formats, searching results across projects, the uploads that wait on this PC before they
+reach the evidence folder, and the evidence trash. Everything is in Bench's <strong>Reports</strong> menu:
+<em>Generate Report…</em>, <em>View Reports…</em>, <em>Search Results…</em>, <em>Waiting Uploads…</em> and <em>Evidence
+Trash…</em>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/reports-menu.webp" alt="The Reports menu open: Generate Report…, View Reports…, Search Results…, Waiting Uploads…, Evidence Trash…" /></p>
 <h2 id="where-results-and-reports-are-kept">Where results and reports are kept</h2>
 <p>Every result, report and export of a project goes into the project's <strong>evidence
 folder</strong> (set on the <em>Evidence</em> page of <strong>Project › Project Configuration…</strong>; see
@@ -49,6 +52,7 @@ name as typed.</p>
 </table></div>
 <p>Bench names a board as <code>AX-2210 rev B · SN0042</code>, or by its serial alone when it has
 no part number and no revision.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/serial-operator.webp" alt="The header: Part number AX-2210, Revision A, Serial SN-0001, and the Operator list open with Alex and Manage operators…" /></p>
 <p>A run's PNG pictures are saved compressed, without losing any detail: some instruments
 write their screenshots uncompressed (about 1.8 MB for a 1024×600 scope capture), and the
 run keeps each one, under its own name, as a file many times smaller. This is done for every
@@ -61,6 +65,7 @@ evidence folder (see <a href="#waiting-uploads">Waiting Uploads</a>).</p>
 <p><strong>File › Export Project to Zip…</strong> with <strong>Include results</strong> carries every report's record, and its
 page when there is one, with the runs still waiting on this PC (see the <a href="help-project_structure.html">Project structure</a>
 topic, <em>Export Project to Zip</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-zip.webp" alt="The Export project to zip window: Project, Contents with Include results ticked, Save as with Browse…, the What goes in summary (tests, runs, reports), Cancel and Export" /></p>
 <h2 id="generate-report">Generate Report</h2>
 <p>The video tutorial <em>Generate a report</em> shows this window.</p>
 <p><strong>Reports › Generate Report…</strong> (or the <strong>Generate report</strong> button in the header)
@@ -72,6 +77,8 @@ an operator is chosen and that a <strong>Serial</strong> is entered (or <em>No s
 header. On a web server that lists its users, the report shows the operator's name, not the
 login name the runs record.
 Checked tests without a result appear in the report as SKIP.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/header-buttons.webp" alt="The header: Operator Alex, the Bench badge, and the Generate report and View reports buttons ringed, beside Run 4 tests" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/generate-report.webp" alt="The Generate Report window: the Report form on the left, the preview of the Test Report with each test's verdict on the right, Reset draft and Save draft under it, Cancel and Generate report at the bottom" /></p>
 <p>The window shows &quot;Generate report · N tests run on &lt;board&gt;&quot; (the whole board, such
 as <code>AX-2210 rev B · SN0042</code>; &quot;1 test run&quot; for one): the <strong>Report</strong> form on the left, an
 editable preview of the report on the right. Its top says the board's lot, the work order and
@@ -102,7 +109,7 @@ it is read ahead again.</p>
 <tbody>
 <tr>
 <td><strong>Board</strong></td>
-<td>Board name printed in the report; defaults to the project's name, editable</td>
+<td>Board name printed in the report. It starts with the board the runs recorded, its part number and revision (<code>AX-2210 rev A</code>), else the project's name; editable</td>
 </tr>
 <tr>
 <td><strong>Serial</strong></td>
@@ -136,6 +143,11 @@ it is read ahead again.</p>
 </table></div>
 <p>The template picked with <strong>Browse…</strong> is used for the generated report; the
 preview always uses the presentation template (see <em>Choosing the presentation template</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/generate-form.webp" alt="The Report form: Board AX-2210 rev A, Serial SN-0001 greyed, Work order WO-2291, File name, Folder with Browse… greyed, Template with Browse… and Clear, and the note on correcting the preview" /></p>
+<p>Board and File name cannot be empty. When one is, <strong>Generate report</strong> says so and writes
+nothing: <em>Missing Information</em>, &quot;Board name is required.&quot; (or &quot;Filename is required.&quot;). A
+field of the report marked required says the same (&quot;Work order is required.&quot;).</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/missing-board.webp" alt="The Missing Information message: Board name is required., with OK" /></p>
 <h3 id="comments-and-verdict-overrides">Comments and verdict overrides</h3>
 <p>The preview is editable: &quot;Click a value or a comment in the preview to correct
 it; the draft is kept with the run.&quot;</p>
@@ -148,6 +160,8 @@ with an asterisk, e.g. <strong>PASS*</strong>, so reviewers can tell it from the
 one. The overall verdict follows the tests' verdicts as you change them, unless you
 picked it yourself.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/reports/preview-comment.webp" alt="The preview: the Overall verdict changed to FAIL in its list, with the note &quot;follows the tests' verdicts; a value picked here overrides it&quot;, the report comment &quot;Bent connector, to be replaced.&quot; typed in its box, and each test with its own verdict list" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/verdict-list.webp" alt="The Overall verdict list open in the preview: PASS, FAIL, SKIP, PARTIAL, ERROR, ABORTED" /></p>
 <p>How a template provides these fields is described in the <em>HTML report keywords</em>
 topic.</p>
 <h3 id="buttons">Buttons</h3>
@@ -179,10 +193,12 @@ topic.</p>
 </table></div>
 <p><strong>Reset draft</strong> and <strong>Save draft</strong> are under the preview; <strong>Cancel</strong> and
 <strong>Generate report</strong> are at the bottom of the window.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/generate-buttons.webp" alt="Reset draft and Save draft under the preview; Cancel and Generate report at the bottom of the window" /></p>
 <p>After <strong>Generate report</strong>, a <em>Report saved</em> message gives the file names and
 says the report is saved as evidence of the board and listed in the Report
 Browser. If the evidence folder cannot be reached, the report is kept on this PC
 and uploaded when the folder answers.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/report-saved.webp" alt="The Report saved message: the page's and the data's file names, &quot;Saved as evidence of board AX-2210 rev A · SN-0001 — listed in the Report Browser.&quot;, and OK" /></p>
 <h3 id="when-what-a-run-ran-cannot-be-read">When what a run ran cannot be read</h3>
 <p>A run on a draft keeps the documents it ran with. When Bench cannot read them (the
 folder holding the run does not answer, or one of those files is missing or damaged),
@@ -208,10 +224,11 @@ report</strong>). Tests you already accepted are not asked about again.</p>
 <li><strong>Save draft</strong> stores each test's and each Expected row's comments and verdict
 overrides with that test's run (the same notes the <em>Test Details</em> window edits,
 with the operator's name), and the report-level part (report comment, overall
-override, board name, template) as the board's draft in its <code>reports</code> folder.</li>
+override, board name, work order, the report's own fields, template) as the board's
+draft in its <code>reports</code> folder.</li>
 <li>When the Generate Report window opens again, the draft and the runs' notes are
-loaded: comments and overrides reappear, and the board name and template are
-restored.</li>
+loaded: comments and overrides reappear, and the board name, the work order, the
+report's own fields and the template are restored.</li>
 <li>Generating a report saves the same draft, so the next report keeps it.</li>
 <li><strong>Reset draft</strong> clears all changes in the preview (save or generate to keep that).</li>
 </ul>
@@ -231,6 +248,7 @@ board to list its reports.</li>
 waiting to be uploaded is listed as &quot;(pending upload)&quot; and opens from this PC's copy.</li>
 <li><strong>Preview</strong> (right): the selected report; the newest one is shown at once.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/reports/report-browser.webp" alt="The Report Browser: BOARDS with AX-2210 · 1 board and its card rev A · SN-0001 FAIL, REPORTS OF AX-2210 rev A · SN-0001 with one report, the preview of the Test Report, and the buttons Open in browser, Open folder, Save a copy…, Export report…, Delete and Close" /></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -257,7 +275,7 @@ waiting to be uploaded is listed as &quot;(pending upload)&quot; and opens from 
 </tr>
 <tr>
 <td><strong>Delete</strong></td>
-<td>Moves the selected report (its data and its page) to the evidence trash, with the reason you type (greyed for a report not uploaded yet; greyed on a web server without a trash to put it in, its tooltip saying &quot;This server does not offer deleting results.&quot;)</td>
+<td>Moves the selected report (its data and its page) to the evidence trash, with the reason you type (greyed for a report not uploaded yet; greyed on a web server without a trash to put it in, its tooltip saying &quot;This server does not offer deleting results.&quot;; in a database, only a manager's login deletes: another login is refused, &quot;This login is not a manager: only a manager deletes, restores or purges.&quot;)</td>
 </tr>
 <tr>
 <td><strong>Close</strong></td>
@@ -265,6 +283,11 @@ waiting to be uploaded is listed as &quot;(pending upload)&quot; and opens from 
 </tr>
 </tbody>
 </table></div>
+<p><strong>Delete</strong> asks first, in the <em>Delete report</em> window: it names the report and its board,
+says how long it can be restored from the evidence trash, and asks for a <strong>Reason</strong>
+(required: <strong>Move to trash</strong> stays greyed until you type one). The reason is kept with the
+deletion, with your name and this PC. <strong>Cancel</strong> deletes nothing.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/delete-report.webp" alt="The Delete report window: Move the report … to the evidence trash?, It can be restored from Evidence trash for 90 days, the Reason box filled in, Cancel and Move to trash" /></p>
 <p>When the evidence folder is offline, a banner says &quot;Evidence store offline —
 showing only what is already known.&quot; A row that could not be checked against the
 evidence folder is greyed, with the reason in its tooltip. A failed load offers
@@ -328,6 +351,8 @@ issued, nothing run again. The report itself is not changed.</p>
 else installed), a box says &quot;No report format is installed. Switch Procedo on in Packages,
 or install one from Packages › Library…&quot;.</p>
 <p>The <em>Export report</em> window names the report and its board, then:</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-report.webp" alt="The Export report window for the PDF summary tool: Format, its Arguments (Title, Font size, Paper, Show comments, Show readings, Show pictures, Logo with Browse… and Clear), Save as with Browse…, the line Runs as a separate program: Stop ends it., Cancel and Export" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-format-list.webp" alt="The Format list open: Broken example, HTML report, PDF summary and Slow demo, each with its version, where it comes from and its kind" /></p>
 <ul>
 <li><strong>Format</strong>: every HTML template and every report tool this PC sees (the built-in ones,
 the packages' and Local's, the open project's own), in one list by title. Each line says
@@ -363,41 +388,62 @@ it takes, and after <strong>Stop</strong> the file at <em>Save as</em> is never 
 <p><strong>A report tool</strong> is a program a package brings (the <a href="help-report_tools.html">Report tools</a> topic says how to write
 one):</p>
 <ul>
-<li><strong>Asked once.</strong> The first time it runs on this PC, <strong>Run a program from a package?</strong>
+<li>
+<p><strong>Asked once.</strong> The first time it runs on this PC, <strong>Run a program from a package?</strong>
 names it, its version and where it comes from, and shows the exact command, your
 arguments in it: all of it read from the copy that runs. If that copy now writes another
 type of file than the one listed (its folder changed meanwhile), <em>Save as</em> takes its
 extension (unless you gave it another ending); a file already there under that name is not replaced: a box asks you to choose
 <em>Save as</em> again. <strong>Cancel</strong> runs nothing and brings the <em>Export report</em> window back as you
 filled it. Your yes is kept for exactly that version and those files (<em>Programs a package
-runs</em> in the <em>Packages</em> topic); a built-in tool is never asked about.</li>
-<li><strong>What it gets.</strong> A copy of the report's data (its <code>.json</code>) and of its pictures, in a work
+runs</em> in the <em>Packages</em> topic); a built-in tool is never asked about.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/run-program.webp" alt="The Run a program from a package? question: PDF summary 1.0.0 (from: project Demo_Board) is a program that runs with your rights, the exact command with its arguments, Asked once for this version, Run it and Cancel" /></p>
+</li>
+<li>
+<p><strong>What it gets.</strong> A copy of the report's data (its <code>.json</code>) and of its pictures, in a work
 folder of its own, never the report itself. It runs from a copy of its package in that
-work folder, which is deleted after the run, however the run ends.</li>
-<li><strong>While it runs</strong>, a wait counts the time and has <strong>Stop</strong>. There is no time limit.
+work folder, which is deleted after the run, however the run ends.</p>
+</li>
+<li>
+<p><strong>While it runs</strong>, a wait counts the time and has <strong>Stop</strong>. There is no time limit.
 <strong>Stop</strong> ends the tool and every program it started: the line says &quot;Stopped: nothing was
 saved.&quot;, and a file already at <em>Save as</em> stays as it was. A program Windows starts on the
 tool's behalf (Word through COM) is not one it started: Stop may leave it running.
-Closing the window the export came from ends the tool too, and nothing is said.</li>
+Closing the window the export came from ends the tool too, and nothing is said.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-wait.webp" alt="The wait of a tool: Running Slow demo… 0:05, and Stop" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-stopped.webp" alt="The line beside the Report Browser's buttons after Stop: Stopped: nothing was saved." /></p>
+</li>
 </ul>
 <p>What came of it is said on the line beside the buttons (<em>Report Browser</em>) or the status
 line (<em>Search Results</em>):</p>
 <ul>
-<li><strong>Saved</strong>: &quot;Saved r.pdf in Documents. Show in folder&quot; (pointing at it shows the whole
+<li>
+<p><strong>Saved</strong>: &quot;Saved r.pdf in Documents. Show in folder&quot; (pointing at it shows the whole
 path; <strong>Show in folder</strong> opens its folder with the file selected). The file opens at
 once when it is a document: <code>.pdf</code>, <code>.csv</code>, <code>.xlsx</code>, <code>.xls</code>, <code>.docx</code>, <code>.odt</code>, <code>.ods</code>,
 <code>.txt</code>, <code>.html</code>, <code>.htm</code>, <code>.md</code>, <code>.json</code>, <code>.xml</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code> or <code>.svg</code>. Any
-other file is saved and not opened: on Windows, opening it could run it.</li>
-<li><strong>The tool failed</strong>: a box says &quot;PDF summary failed (exit code 1). Nothing was saved.&quot;
+other file is saved and not opened: on Windows, opening it could run it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-saved.webp" alt="The line beside the Report Browser's buttons: Saved AX-2210_revA_SN-0001_test_report_20261219_145450.pdf in Documents, and the Show in folder link" /></p>
+</li>
+<li>
+<p><strong>The tool failed</strong>: a box says &quot;PDF summary failed (exit code 1). Nothing was saved.&quot;
 with the last 30 lines it wrote, and &quot;The file at Save as, if there was one, is
-unchanged.&quot;; <strong>Copy</strong> copies it all. The line says the same in red.</li>
-<li><strong>It ended without writing a file</strong>: &quot;PDF summary ended without writing a file. Nothing
-was saved.&quot;, with its last lines.</li>
-<li><strong>The file could not be saved</strong> (the folder is locked, the disk is full): a box says
-&quot;The file could not be saved to …: … Nothing was replaced.&quot;</li>
-<li><strong>A place it may not go</strong> (<em>Save as</em> inside the evidence) or <strong>an HTML template that
+unchanged.&quot;; <strong>Copy</strong> copies it all. The line says the same in red.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-failed.webp" alt="The error box of a tool that failed: Broken example failed (exit code 2). Nothing was saved., the last lines it wrote, The file at Save as, if there was one, is unchanged., Copy and OK" /></p>
+</li>
+<li>
+<p><strong>It ended without writing a file</strong>: &quot;PDF summary ended without writing a file. Nothing
+was saved.&quot;, with its last lines.</p>
+</li>
+<li>
+<p><strong>The file could not be saved</strong> (the folder is locked, the disk is full): a box says
+&quot;The file could not be saved to …: … Nothing was replaced.&quot;</p>
+</li>
+<li>
+<p><strong>A place it may not go</strong> (<em>Save as</em> inside the evidence) or <strong>an HTML template that
 cannot draw this report</strong> (&quot;Lab report cannot draw this report: …&quot;): a box says so,
-nothing is written, and the <em>Export report</em> window comes back as you filled it.</li>
+nothing is written, and the <em>Export report</em> window comes back as you filled it.</p>
+</li>
 </ul>
 <p>A file already at <em>Save as</em> is replaced only by a whole new file, never left half-written.</p>
 <p><strong>From Search Results</strong>, the formats listed are the ones this PC sees, plus the open
@@ -412,6 +458,7 @@ kept</strong>: a folder on this PC or a share, a database, a web server, or a fo
 an FTPS or SFTP server. No project needs to be open, and the window stays open
 beside the main window. Every storage answers the same search with the same rows
 in the same order.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/search-results.webp" alt="The Search results window: the filters Projects, Part number, Board, Test, Verdict, From and To with Search; the second line Operator, Bench, Measurement between … and … greyed with its hint; the table of reports and runs, and the count line under it" /></p>
 <p>Filters, along the top:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -423,7 +470,7 @@ in the same order.</p>
 <tbody>
 <tr>
 <td><strong>Projects</strong></td>
-<td>Which projects to search; the open project is ticked. A folder project shows its folder; a project on a server shows its server, as <em>Settings ▸ Server</em> names it (<code>Database (PostgreSQL) — db.lab.local:5432/procedo</code>, a web server's address, an FTPS or SFTP server and its folder). A project that cannot be searched is greyed with the reason: &quot;folder not found&quot; (a moment after the window opens, once the folder was checked), or &quot;no sign-in on this PC for …&quot; for a server this PC has no sign-in for (add it in <em>Settings ▸ Server</em>, or <em>Settings ▸ Database</em> for a database), or &quot;Test server does not offer search&quot; for a web server that offers no search (once Bench has asked the server what it offers: at once when it knows, else a moment after the window opens)</td>
+<td>Which projects to search; the open project is ticked. A folder project shows its folder; a project on a server shows its server, as <em>Settings › Server</em> names it (<code>Database (PostgreSQL) — db.lab.local:5432/procedo</code>, a web server's address, an FTPS or SFTP server and its folder). A project that cannot be searched is greyed with the reason: &quot;folder not found&quot; (a moment after the window opens, once the folder was checked), or &quot;no sign-in on this PC for …&quot; for a server this PC has no sign-in for (add it in <em>Settings › Server</em>, or <em>Settings › Database</em> for a database), or &quot;Test server does not offer search&quot; for a web server that offers no search (once Bench has asked the server what it offers: at once when it knows, else a moment after the window opens)</td>
 </tr>
 <tr>
 <td><strong>Part number</strong></td>
@@ -514,7 +561,7 @@ see the rest&quot;.</p>
 results are still listed, and one red sentence per server under the line says
 what happened and which projects are missing, for example <em>Cannot reach
 db.lab.local:5432: no answer in 30 s — PSU-Board-AX2210 is not in this list.</em>
-<strong>Test sign-in</strong> in <em>Settings ▸ Server</em> (or <em>Settings ▸ Database</em>) says what to do
+<strong>Test sign-in</strong> in <em>Settings › Server</em> (or <em>Settings › Database</em>) says what to do
 about it.</p>
 <p>On an FTPS or SFTP server the search reads the project's search index there. This
 PC keeps a copy of it, so the next search fetches only what was added since; a
@@ -524,7 +571,8 @@ row from a server is first fetched to this PC (<em>Opening…</em>): that run or
 only. A row deleted or moved meanwhile says &quot;Not found: …&quot;.
 <strong>Right-click</strong> a row for its menu: <strong>Open</strong> (as a double-click) and <strong>Export report…</strong>
 (see <em>Export a report</em>), greyed on a run, its tooltip saying &quot;Only a report can be
-exported, not a run.&quot;
+exported, not a run.&quot;</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/search-menu.webp" alt="The right-click menu on a report's row of Search results: Open and Export report…" />
 The search reads what has reached the evidence storage; results still waiting on
 this PC to be uploaded are not found. The Part number, Board and Test you last
 searched for are remembered; Operator, Bench and Measurement are forgotten when
@@ -550,6 +598,7 @@ test id: it is never uploaded, since its test could not be told, and it stays on
 PC, listed here with that reason.</p>
 <p>At the top: <strong>This project</strong> / <strong>All projects</strong>, <strong>Show set-aside items</strong>, and a
 search field (project, test, board, error).</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/waiting-uploads.webp" alt="The Waiting uploads window with nothing waiting: This project / All projects, Show set-aside items ticked, the search field, the columns, the buttons Retry now, Send elsewhere…, Export to a folder…, Show in Explorer, Copy details and Delete… greyed, and the empty Details card" /></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -639,12 +688,13 @@ saved at <strong>▶ Run</strong> are put in that queue first; quitting while th
 written there, the footer says <em>Saving the board's fields… Bench closes when it is
 written</em>, and Bench closes on its own once they are.</p>
 <h2 id="evidence-trash">Evidence Trash</h2>
-<p><strong>Reports ▸ Evidence Trash…</strong> lists the runs and reports of the open project that
+<p><strong>Reports › Evidence Trash…</strong> lists the runs and reports of the open project that
 were deleted. On a web server that has no trash (it does not offer deleting, restoring and
 purging, or no search of deleted runs), the menu item is greyed, its tooltip saying &quot;This
 server has no trash.&quot; A delete never destroys anything: it moves the run or the report into
 the evidence folder's <code>.trash</code>, with a record of the reason (asked at the delete),
 who deleted it and on which PC. After 90 days it is removed for good.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/evidence-trash.webp" alt="The Evidence trash window: one deleted report with when, by whom (Alex · BENCH-07), the reason, what, the board and the day it is gone for good; Restore, Show in Explorer, Copy details and Delete for good…, then Close" /></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -706,7 +756,7 @@ who deleted it and on which PC. After 90 days it is removed for good.</p>
 </tbody>
 </table></div>
 <p>The trash travels with the evidence when it is moved (<strong>Project › Project Configuration… ›
-Evidence › Move evidence…</strong>; see <em>Where it is set</em> in the <a href="help-project_structure.html">Project Structure</a> topic): a
+Evidence › Move evidence…</strong>, or <strong>Copy evidence…</strong>; see <em>Where it is set</em> in the <a href="help-project_structure.html">Project Structure</a> topic): a
 deletion is a deletion at the new place, with its reason, who and when. Moved onto a web
 server, the evidence lands as it was, written as this PC's account for that server (it needs
 the right to move data in, which the server's administrator gives). A web server that does not
@@ -724,17 +774,23 @@ warning says so before the move (<em>The server &quot;…&quot; picks the curren
 On how many boards the choice will be lost; every run is still copied): <strong>Cancel</strong>, the
 default, stops; <strong>Move anyway</strong> (<strong>Copy anyway</strong> for a copy) goes on. With no such choice
 nothing more is asked.</p>
-<p>Opening the window removes what is older than 90 days. Evidence kept in a database
-cannot be deleted from the app yet, so it has no Evidence Trash.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/evidence-page.webp" alt="The Evidence page of Project Configuration: where the results are kept, Move or copy the evidence with To, Folder and Browse…, and the buttons Copy evidence… and Move evidence… ringed" /></p>
+<p>Opening the window removes what is past its time (90 days on a folder). In a database,
+deleting, <strong>Restore</strong> and <strong>Delete for good…</strong> take a manager's login: another login is
+refused with &quot;This login is not a manager: only a manager deletes, restores or purges.&quot;. A
+database keeps a deletion as long as it is set to (90 days unless set otherwise).</p>
 <h2 id="choosing-the-presentation-template">Choosing the presentation template</h2>
 <p>The <strong>presentation template</strong> is the HTML template the <em>Generate Report</em> preview draws:
 the one you type comments and changed verdicts into, and the one the page kept with the
 report is drawn with. Report templates ship inside <strong>HTML report packages</strong>. The template
 used is, in order:</p>
 <ol>
-<li><strong>For one report</strong>: the one picked with <em>Template › Browse…</em> in the Generate
-Report window (the preview still shows the presentation template).</li>
-<li><strong>The project's presentation template</strong>: chosen on the <em>Reports and exports</em> page of
+<li>
+<p><strong>For one report</strong>: the one picked with <em>Template › Browse…</em> in the Generate
+Report window (the preview still shows the presentation template).</p>
+</li>
+<li>
+<p><strong>The project's presentation template</strong>: chosen on the <em>Reports and exports</em> page of
 <strong>Project › Project Configuration…</strong>. The <strong>Report</strong> card lists the HTML templates and
 the report tools together, by title (whatever its case), each row ending with its kind (<code>· HTML</code> or
 <code>· tool</code>); the presentation template is bold, with <code>★ presentation</code>. Select an HTML
@@ -747,11 +803,16 @@ added, and the window <em>Not added</em> says why, file and line. A variable the
 give, or a field of one, is no error (every field is optional: it writes nothing, and a sum,
 a comparison, a loop or a filter on it does not fail). The choice remembers where its template comes from, so a
 project keeping its own copy of the built-in report under the same id can still use the
-built-in one.</li>
-<li>When the presentation template is not there any more (its package switched off, its copy
+built-in one.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/report-card.webp" alt="The Reports and exports page of Project Configuration: the Report card with HTML report (Procedo, HTML, ★ presentation) in bold and PDF summary (Project, tool), its buttons Set as presentation, Remove, To library… and Add…, the Exports and Wording cards, and Apply ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/not-added.webp" alt="The Not added window: broken_report was not added, the check found 1 error, Lab report HTML report template, report_template.html line 6: Encountered unknown tag 'endfo'" /></p>
+</li>
+<li>
+<p>When the presentation template is not there any more (its package switched off, its copy
 removed), another copy of the same template (same id) from another place; else the
 built-in <em>HTML report</em> package; else, when that is switched off too, the first HTML
-template by title (then by id, then by where it comes from).</li>
+template by title (then by id, then by where it comes from).</p>
+</li>
 </ol>
 <p>A template with no entry markup (see the <em>HTML report keywords</em> topic) can be the
 presentation template too: its preview then offers no comment box.</p>
@@ -761,8 +822,8 @@ tool there, is also a format <strong>Export report…</strong> can write a repor
 a report</em>).
 Procedo Studio's <em>Project Configuration</em> shows the same card; the note under it says the
 preview and <strong>Export report…</strong> are Procedo Bench's.</p>
-<p>How to write a template, starting from a copy of the built-in one (<em>Copy to Local…</em> in
-<em>Packages › Library…</em>), and how to check it, is described in the <em>HTML report keywords</em> topic;
+<p>How to write a template, starting from a copy of the built-in one (<strong>Copy to Local…</strong> on the
+<em>Reports</em> tab of <em>Packages › Library…</em>), and how to check it, is described in the <em>HTML report keywords</em> topic;
 how to write a report tool, in the <a href="help-report_tools.html">Report tools</a> topic. The video tutorial <em>Use your own
 document templates</em> adds a report template to a project and sets it as the presentation template.</p>
 <h2 id="what-the-report-shows">What the report shows</h2>
@@ -773,17 +834,22 @@ bundle and procedure it ran with. The bundle reads <em>(modified)</em>, in amber
 its files did not match its signature when the test ran (changed by hand, on
 this PC or on the server); the run records it.</p>
 <ul>
-<li><strong>Expected table</strong>: one row per check. The expression is the procedure's
+<li>
+<p><strong>Expected table</strong>: one row per check. The expression is the procedure's
 Expected line, or the reading's name and limits (<code>rise_time: x &lt;= 5e-06</code>). The
 Measured column shows each reading the check judges (<code>{Vout} = 4.96 V</code>; one a step's line
 names, <code>{1} scale = 0.2 V/div</code>; in hexadecimal when the first limit on the reading is written
 so, <code>{1} = 0x1A00</code>, whichever check the row is: hover it to read it in decimal), and the
-row's verdict (PASS, FAIL or SKIP).</li>
-<li><strong>Readings</strong>: every value the run measured, with the name its step's line gives it
+row's verdict (PASS, FAIL or SKIP).</p>
+</li>
+<li>
+<p><strong>Readings</strong>: every value the run measured, with the name its step's line gives it
 (<code>1 scale</code>) and its unit as recorded (<code>V/div</code>, <code>V/A</code>), in natural order (<code>Vrail[2]</code>
 before <code>Vrail[10]</code>). One whose first limit is written in hexadecimal reads so here too (see
-<a href="help-test_execution.html">Test Execution &amp; Results</a>).</li>
-<li><strong>Evidence</strong>: pictures and files the run kept (screenshots, photos, plots). A
+<a href="help-test_execution.html">Test Execution &amp; Results</a>).</p>
+</li>
+<li>
+<p><strong>Evidence</strong>: pictures and files the run kept (screenshots, photos, plots). A
 picture attached to a reading is shown with that reading; the others are shown
 in a separate section. One for a reading the run never took says so (&quot;for
 Vout, not measured&quot;). Pictures (PNG, JPG, GIF, WebP, BMP, SVG) are embedded in
@@ -798,8 +864,11 @@ reported as usual. <strong>Export as a single file…</strong> still saves the r
 the files it could not put inside. A file put back on the storage shows again
 (on a server, at the latest the next time Bench starts). The run's card in
 <strong>Test › Details… › Results</strong> says how many files are missing; see the <em>Test
-Execution &amp; Results</em> topic.</li>
-<li><strong>Problems during the run</strong>: one line per problem the run recorded, with its
+Execution &amp; Results</em> topic.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/test-details.webp" alt="The Test Details window of Load regulation on its Results tab: the run of 17 Dec, FAIL, its report with the measured value and the verdict, Reset draft and Save draft" /></p>
+</li>
+<li>
+<p><strong>Problems during the run</strong>: one line per problem the run recorded, with its
 step. Besides what failed or stopped the run, it lists what the run went past
 without changing its verdict: a step skipped (its reference named no reading),
 an @IF or @WHILE that no reading decided, a Call that failed, a file a Call was
@@ -809,7 +878,8 @@ the end that failed, a file the run kept that was not in its folder when the run
 was saved, and for an
 interactive run the steps never done and its loop limit reached. In a text test
 with no check, they are its verdict: ERROR (SKIP for steps never done); see the
-<a href="help-test_execution.html">Test Execution &amp; Results</a> topic.</li>
+<a href="help-test_execution.html">Test Execution &amp; Results</a> topic.</p>
+</li>
 </ul>
 
         <a class="return" href="#main">Back to top</a></article></div></main>

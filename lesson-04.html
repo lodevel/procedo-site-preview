@@ -24,7 +24,106 @@
       <a href="lesson-01.html">Create a project</a><a href="lesson-02.html">Write your first test</a><a href="lesson-03.html">Set up your instruments</a><a href="lesson-04.html" aria-current="page">Run your tests</a><a href="lesson-05.html">Check your results</a><a href="lesson-06.html">Generate a report</a><a href="lesson-07.html">Export procedures for review</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Once the tests are written and the instruments are set up, the operator runs them on each board
+in Procedo Bench. This tutorial runs two tests of the demo project on one board: <em>Fan speed</em>,
+which uses a power supply set to <strong>Manual</strong> (the operator sets it by hand), and <em>Supply
+current</em>, written in <a href="lesson-02.html">Write your first test</a>, which starts with a connection
+step and its board pictures.</p>
+<p>You need the project with its tests, and its instruments set up as in
+<a href="lesson-03.html">Set up your instruments</a>. The board under test is connected to the bench.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Say which board is tested (its serial number) and who tests it (the operator).</li>
+<li>Tick the tests to run and click <strong>Run</strong>.</li>
+<li>Answer what Bench asks for the manual supply.</li>
+<li>Connect the board where the pictures show, and confirm.</li>
+<li>Read the result.</li>
+</ol>
+<h2>1. Which board, and who tests it</h2>
+<p>The header of Bench's window says which board is tested and who tests it. Both are kept with
+the results.</p>
+<ul>
+<li><strong>Part number</strong> and <strong>Revision</strong> name the kind of board (here <code>AX-2210</code>, revision <code>A</code>).</li>
+<li><strong>Serial</strong>: type the board's serial number, or scan its barcode into the field. The video
+types <code>SN-0001</code>. The list also offers the serials of boards already tested, and <em>No serial</em>
+at its top, to run without one.</li>
+<li><strong>Operator</strong>: the person who runs the tests. The list is empty the first time. Choose
+<strong>Manage operators…</strong> at its end to add a name.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/04/serial-operator.webp" alt="The header: Part number AX-2210, Revision A, Serial SN-0001 (ringed), and the Operator list open (ringed) with Alex and Manage operators…" /></p>
+<p>In the <strong>Operators</strong> window, type the name, click <strong>Add</strong>, then <strong>Close</strong>. Then choose the name
+in the <strong>Operator</strong> list. Next time, the name is already in the list.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/manage-operators.webp" alt="The Operators window: an empty list, the name Alex typed, the Add button, and Close" /></p>
+<p><strong>Run</strong> stays greyed until a serial (or <em>No serial</em>) and an operator are chosen.</p>
+<h2>2. Tick the tests and run</h2>
+<p>Tick the tests to run in the <strong>Tests</strong> list: here <strong>Fan speed</strong> and <strong>Supply current</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/tick-tests.webp" alt="The Tests list with Fan speed and Supply current ticked (ringed)" /></p>
+<p>The <strong>Run</strong> button counts them: click <strong>▶ Run 2 tests</strong>. The tests run one after the other, in
+the order of the list.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/run-button.webp" alt="The header buttons Generate report, View reports and Run 2 tests (ringed)" /></p>
+<p>During the run the window shows the run view: <strong>This run</strong> on the left lists the tests and how
+each one went; the <strong>Terminal</strong> shows what the running test does, step by step; <strong>Media</strong>
+shows the pictures of the running step.</p>
+<h2>3. A supply on Manual</h2>
+<p>Fan speed uses PSU2, which is set to <strong>Manual</strong>: Bench cannot drive it, so it tells the operator
+what to do. A yellow <strong>Action required</strong> banner shows the step: first <em>Set PSU2 CH1 voltage =
+12 V, then press Enter</em>. Set 12 V on the supply, then click <strong>Confirm · Enter</strong> (or press
+Enter). The next step asks to switch its output on: do it, and confirm again.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/manual-prompt.webp" alt="The run view: Action required, Set PSU2 CH1 output = ON, then press Enter, with Confirm · Enter ringed, and the Terminal of fan_speed" /></p>
+<p>Bench does the other steps by itself with PSU1, which is on <strong>Remote</strong>.</p>
+<p>At the end of the test, Bench switches PSU1 off by itself, and asks you to check that PSU2 is off
+too (<em>SAFE STATE: Ensure PSU2 output is OFF.</em>). Switch it off, then confirm.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/safe-state-test.webp" alt="Action required: SAFE STATE: Ensure PSU2 output is OFF., above the terminal of fan_speed" /></p>
+<h2>4. Connect the board where the pictures show</h2>
+<p>Supply current runs next. Its first step is the <strong>Connect</strong> step: Bench asks you to connect the
+power supply and says where (<em>Connect PSU1 CH1 + to J1 pin 2 (5V_IN), - to J1 pin 1 (GND)</em>).
+Under the terminal, <strong>Media</strong> shows a picture of each place on the board. Bench made them by
+itself from the board's ODB++ file.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/connect-step.webp" alt="The Connect step: Action required with the wiring text, the terminal with J1 pin 2 and J1 pin 1 underlined, and Media · 2 locations · click one to zoom with the pictures of J1 pin 1 and J1 pin 2" /></p>
+<p>To see a place better, click its name, underlined in the terminal, or click its picture. A
+window opens with two views of it: <strong>Wide</strong> on the left (where it is on the whole board) and
+<strong>Zoomed</strong> on the right (the exact pin, with a red cross). Click the picture to close the window.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/board-view.webp" alt="The view of J1 pin 2 · 5V_IN: the Wide view of the whole board and the Zoomed view of the pin, each with a red cross" /></p>
+<p>The other wire goes to pin 1, the ground:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/board-view-gnd.webp" alt="The view of J1 pin 1 · GND: Wide and Zoomed views" /></p>
+<p>Connect the two wires, then click <strong>Confirm · Enter</strong>. All the other instruments of this test
+are on Remote: Bench does the rest by itself.</p>
+<h2>5. Read the result</h2>
+<p>Before the run ends, Bench asks once more to put PSU2 in a safe state (outputs off), because it
+is on Manual. Check it and confirm.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/safe-state-run.webp" alt="Action required at the end of the run: SAFE STATE: put fan_speed/PSU2 into a safe state (outputs off, de-energized), then confirm, with Confirm · Enter ringed" /></p>
+<p>The terminal keeps every step, with what was measured: <code>MEAS 1 = 0.213 A</code>. It is below the
+limit of 0.5 A, so the test passes. Bench has also switched PSU1 off.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/measured-value.webp" alt="The terminal of supply_current: steps 2 to 6 and MEAS 1 = 0.213 A" /></p>
+<p>The banner says <strong>Run complete · 2 tests · 2 passed</strong>, and <strong>This run</strong> shows <strong>PASS</strong> on both
+tests. <strong>Generate report</strong> makes the report of this board (<a href="lesson-06.html">Generate a report</a>);
+<strong>← Back to tests</strong> goes back to the main window.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/run-complete.webp" alt="Run complete, 2 tests · 2 passed: fan_speed and supply_current PASS, and the ← Back to tests button ringed" /></p>
+<h2>What you see after</h2>
+<p>Back in the main window, the green ticks beside Fan speed and Supply current are the results of
+this board, <code>SN-0001</code>. They are the results of the serial shown in the header: type another
+serial and the list shows that board's results.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/04/green-ticks.webp" alt="The main window after the run: Serial SN-0001, and Fan speed and Supply current ticked with a green tick each" /></p>
+<p>For the next board, change the serial number and click <strong>Run</strong> again.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Run is greyed.</strong> Choose an operator, and type a serial (or pick <em>No serial</em>). A part number
+or revision marked in red must be filled too.</li>
+<li><strong>Bench asks about existing results.</strong> A ticked test already has a result for this serial.
+Nothing is overwritten: the new run becomes the current result and the earlier one stays in
+the test's history (see <a href="lesson-05.html">Check your results</a>).</li>
+<li><strong>A test fails or stops because an instrument does not answer.</strong> Check the instrument in
+<em>Bench › Configure Equipment…</em>: it needs an address on this PC, and <strong>Test connection</strong> must
+get an answer. An instrument with no cable to the PC must be set to Manual.</li>
+<li><strong>No picture under Media.</strong> The project has no ODB++ file, or the step names no place on the
+board.</li>
+<li><strong>You need to stop.</strong> <strong>■ Stop test</strong> stops the running test; <strong>■ Stop all</strong> also cancels the
+tests still waiting.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-05.html">Check your results</a> looks at a failed test's results and their history. The help
+topic <a href="help-test_execution.html">Test Execution &amp; Results</a> describes the run view in full.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

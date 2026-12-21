@@ -24,7 +24,123 @@
       <a href="lesson-17.html">Configure a project</a><a href="lesson-18.html">Reuse project settings</a><a href="lesson-19.html">Move or copy a project</a><a href="lesson-20.html" aria-current="page">Choose where results are stored</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Every run leaves <strong>results</strong>: the measurements, the pictures, the reports. By default they go into
+the <code>evidence</code> folder inside the project. They can also be kept apart from the tests, in a shared
+folder, on an SFTP or FTPS server, on a web server, or in a PostgreSQL database. Then several
+benches file their runs in one place, while each bench keeps its tests. This tutorial moves the
+demo project's results to a shared folder, runs a test, and shows what happens when the shared
+place cannot be reached.</p>
+<p>You need a project that already has results (the video uses <code>Demo_Board</code>), and a shared folder
+this PC can write to. For a server or a database, you need its address and a sign-in from the
+person who runs it.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open the <strong>Evidence</strong> page of the project's configuration.</li>
+<li>Move the results to the shared folder, then apply.</li>
+<li>Run a test, and see its result arrive on the share.</li>
+<li>See what waits when the share cannot be reached.</li>
+<li>Set up a server or a database for results.</li>
+</ol>
+<h2>1. Open the Evidence page</h2>
+<p>Click <strong>Project</strong>, then <strong>Project Configuration…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/project-menu.webp" alt="The Project menu open, Project Configuration… ringed" /></p>
+<p>In the list on the left, under <strong>Outputs</strong>, click <strong>Evidence</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/evidence-nav.webp" alt="The Project configuration window, Evidence ringed in the page list" /></p>
+<p>The page has two cards at the top:</p>
+<ul>
+<li><strong>Where this project's results are kept</strong>: the place in use now. Here it is
+<strong>Folder (this PC or a share)</strong>, <code>/srv/Projects/Demo_Board/evidence</code>: the <code>evidence</code> folder
+inside the project. <strong>Check access</strong> checks that this PC can list, write, rename and delete
+there.</li>
+<li><strong>Move or copy the evidence</strong>: where to send the results. <strong>To</strong> is a folder (this PC or a
+share) or one of the servers set on this PC (step 5). <strong>Folder</strong> is the folder there.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/20/evidence-page.webp" alt="The Evidence page: Where this project's results are kept, Folder (this PC or a share) /srv/Projects/Demo_Board/evidence, Check access; Move or copy the evidence, To Folder (this PC or a share), Folder, Copy evidence… and Move evidence… greyed" /></p>
+<p>While a project has no result yet, its place can simply be changed. This project holds results
+already, so they are moved with the second card. Lower on the page, <strong>Pictures and files of a
+run</strong> chooses whether a run's pictures and files are kept as separate files beside its results
+(the default, fastest to open on a share) or inside the results file.</p>
+<h2>2. Move the results to the shared folder</h2>
+<p>Keep <strong>To</strong> on <strong>Folder (this PC or a share)</strong>. In <strong>Folder</strong>, type the shared folder: the video
+types <code>/srv/Lab_share/Demo_Board_results</code>; on Windows it is a share such as
+<code>\\labserver\Results\Demo_Board</code>. The folder you give <em>is</em> the results folder: Procedo adds no
+folder name of its own. Then click <strong>Move evidence…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/move-to-share.webp" alt="Move or copy the evidence: Folder /srv/Lab_share/Demo_Board_results, Copy evidence… and Move evidence…, Move evidence… ringed" /></p>
+<ul>
+<li><strong>Move evidence…</strong> sends the results there, and the project uses that place from then on.</li>
+<li><strong>Copy evidence…</strong> copies and checks them there, and the project keeps using the place it
+had.</li>
+</ul>
+<p>A question says from where and to where. Every file is copied and checked (or the folder is
+renamed when it can be), the project is switched to the new place, and only then is the old
+folder emptied. Click <strong>Yes</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/move-question.webp" alt="The Move evidence question: Move this project's evidence to another store? From /srv/Projects/Demo_Board/evidence To /srv/Lab_share/Demo_Board_results, with Yes and No" /></p>
+<p>The answer says how many files were copied and that the old folder was emptied. Click <strong>OK</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/evidence-moved.webp" alt="The Evidence moved message: Evidence moved to /srv/Lab_share/Demo_Board_results, Files copied 39, Already there 0, Removed from the folder it came from (39 files)" /></p>
+<p>The first card now names the share. The results live there; the tests stay in the project, on
+this PC.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/evidence-after.webp" alt="Where this project's results are kept: Folder (this PC or a share) /srv/Lab_share/Demo_Board_results" /></p>
+<p>The move is written to the project as soon as it is done: it does not wait for <strong>Apply</strong>. The
+video then clicks <strong>Apply</strong> at the bottom right, which saves any other change made in the window.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/apply.webp" alt="The bottom of the Project configuration window: Cancel and Apply, Apply ringed" /></p>
+<h2>3. Run a test, and see its result arrive</h2>
+<p>Run a test as usual (see <a href="lesson-04.html">Run your tests</a>): the video runs <em>Fan control</em> on the
+board <code>SN-0001</code>. The run is written on this PC first, then sent to the share. Back in the Tests
+pane, select the test: <strong>Last runs</strong> shows the new run, read from the share.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/last-run.webp" alt="The details of Fan control: Last runs shows PASS, 19 Dec 16:06, SN-0001, AX-2210 rev A, ringed" /></p>
+<h2>4. When the share cannot be reached</h2>
+<p>A run that cannot be sent is never lost: it waits on this PC. To see what waits, click
+<strong>Reports</strong>, then <strong>Waiting Uploads…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/reports-menu.webp" alt="The Reports menu open: Generate Report…, View Reports…, Search Results…, Waiting Uploads… (ringed), Evidence Trash…" /></p>
+<p>The <strong>Waiting uploads</strong> window lists everything kept on this PC until its results place takes
+it, for this project or for <strong>All projects</strong>: each item's project, test, board, kind, where it
+goes, how many attempts failed, the last error and when it is tried next. A waiting upload is
+tried again on its own, more and more rarely (after 1, 2, 4, 8, 15 and 30 minutes, then every
+hour), and sent as soon as the share answers. <strong>Retry now</strong> tries at once. Here nothing waits.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/waiting-uploads.webp" alt="The Waiting uploads window: This project / All projects, Show set-aside items, the empty list with its columns Project, Test, Board, Kind, Waiting for, Attempts, Last error, Next attempt, and Retry now" /></p>
+<p>When something waits, the footer of the main window says so too (for example <em>1 run pending
+upload</em>), and clicking it opens the same window.</p>
+<h2>5. A server or a database for results</h2>
+<p>Servers and the database are set <strong>once on each PC</strong>: click <strong>File</strong>, then <strong>Settings…</strong>. A
+project then names them by their name.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/settings-menu.webp" alt="The File menu open, Settings… ringed" /></p>
+<p>On the <strong>Server</strong> page, <strong>Add server…</strong> adds a server: give it a <strong>Name</strong>, then choose its
+<strong>Server type</strong>: <strong>FTPS server</strong>, <strong>SFTP server</strong> or <strong>Web server</strong>. Fill in its address and
+folder, then <strong>Check access</strong>, and <strong>Save</strong>. From then on, <strong>To</strong> in <em>Move or copy the evidence</em>
+offers that server by its name. The sign-in stays on this PC, never in the project.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/settings-server.webp" alt="File › Settings…, Server page: the Servers list with a New server, Add server… and Remove, and the Server type list open with FTPS server, Web server and SFTP server" /></p>
+<p>The <strong>Database</strong> page sets the PostgreSQL database for results: <strong>Host</strong>, <strong>Port</strong>,
+<strong>Database</strong>, and the sign-in (<strong>User</strong>, <strong>Password</strong>). Once it is set, <strong>To</strong> in <em>Move or copy
+the evidence</em> also offers <strong>Database (PostgreSQL)</strong>. Results moved there go into the database;
+their pictures and files are kept beside it, in a folder or on an FTPS or SFTP server.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/20/settings-database.webp" alt="File › Settings…, Database page: Evidence database, Host, Port 5432, Database procedo, Advanced connection settings, and Database sign-in with User and Password" /></p>
+<p>A whole project can live on a server too, not only its results: this PC then works on its own
+copy, kept in sync, even while offline. That is the tutorial
+<a href="lesson-25.html">Connect to a project server</a>.</p>
+<h2>What you see after</h2>
+<ul>
+<li>The Evidence page names the shared folder as the place of the project's results.</li>
+<li>New runs are written on this PC, then sent to the share, and Bench reads them from there.</li>
+<li><em>Reports › Waiting Uploads…</em> lists what has not reached the share yet.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Move evidence… is greyed.</strong> The <strong>Folder</strong> field is empty: type the folder. With a web
+server in <strong>To</strong>, it is also greyed when that server does not offer moving data in; its
+tooltip says so, and the server's administrator decides.</li>
+<li><strong>The folder is refused.</strong> It belongs to another project: two projects never share one
+results folder. Give a folder of its own to each project.</li>
+<li><strong>Runs keep waiting in Waiting Uploads.</strong> The share does not answer (a network share not
+connected, a server down). They are sent on their own once it answers. Use <strong>Check access</strong>
+on the Evidence page to see why it cannot be reached, then <strong>Retry now</strong>.</li>
+<li><strong>A server is not offered in To.</strong> It is not set on this PC yet: add it in
+<em>File › Settings… › Server</em>.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-21.html">Add an instrument with the AI Kit</a> links a new instrument's driver to Procedo.
+The help topics <a href="help-project_structure.html">Project structure</a> (where results are kept, and how
+they move) and <a href="help-reports.html">Reports and evidence</a> (Waiting Uploads) say more.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

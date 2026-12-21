@@ -24,7 +24,202 @@
       <a href="lesson-21.html" aria-current="page">Add an instrument with the AI Kit</a><a href="lesson-22.html">Choose an integration method</a><a href="lesson-23.html">Install a package from a colleague</a><a href="lesson-24.html">Use your own document templates</a><a href="lesson-25.html">Connect to a project server</a><a href="lesson-26.html">Build an instrument pack by hand</a><a href="lesson-28.html">Export a report, and your own report tool</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Procedo drives an instrument through a <strong>pack</strong>: it links the instrument's driver to the steps a
+test writes. When your instrument has no pack yet, an AI assistant can make one for you. It
+follows <strong>add-instrument</strong>, a skill of the <strong>AI Kit</strong> that comes with Procedo: it reads the
+driver, asks you what the files do not say, writes the pack, checks it, tries it on the
+instrument, and gives a verdict. You then put the pack into your project's bundle, and your tests
+can use the instrument in Procedo Studio and Procedo Bench.</p>
+<p><strong>What driver do you need?</strong> Any one of these works:</p>
+<ul>
+<li>a <strong>Python library</strong> from the maker (one <code>.py</code> file, a folder, a project or a wheel);</li>
+<li>the maker's <strong>C or .NET library</strong> (a DLL its software installs), with its header or manual;</li>
+<li><strong>no driver at all</strong>, for an instrument that speaks SCPI: its <strong>programming manual</strong> is enough,
+and the AI writes the commands from it.</li>
+</ul>
+<p>The video takes one case: the maker of a demo electronic load, the <em>DemoLoad DL-1</em>, gives a
+Python driver, <code>demoload.py</code>. With a DLL or a manual, the steps are the same; only what you
+tell the AI at step 2 changes.</p>
+<p>You need:</p>
+<ul>
+<li>Procedo installed, and a project to use the instrument in (the video uses <code>Demo_Board</code>).</li>
+<li>The driver, the DLL or the programming manual.</li>
+<li><strong>OpenCode</strong>, the AI assistant Procedo works with, installed and given an AI model (see the
+help topic <a href="help-add_instrument.html">Adding an instrument</a>, <em>With the AI</em>).</li>
+<li>The instrument itself is welcome but not required: when this PC cannot reach it, the pack is
+tried without it.</li>
+</ul>
+<h2>What you will do</h2>
+<ol>
+<li>Look at what the driver can do.</li>
+<li>Start OpenCode in Procedo's folder and ask for the add-instrument skill.</li>
+<li>Answer the AI's questions.</li>
+<li>Let it try the pack on the instrument, and read its verdict.</li>
+<li>Build a new bundle with the pack, and import it into the project.</li>
+<li>Write a test with the new instrument in Procedo Studio.</li>
+<li>Give the instrument its address in Bench.</li>
+</ol>
+<h2>1. What the driver can do</h2>
+<p>The driver file says what the load is: one input that draws a set current, driven by SCPI
+commands over VISA.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/driver-file.webp" alt="The top of demoload.py: DemoLoad DL-1 electronic load, SCPI over VISA (PyVISA), class DemoLoad, its resource string and timeout" /></p>
+<p>Its methods are what the load can do: <code>set_current</code>, <code>output_on</code>, <code>output_off</code>,
+<code>measure_voltage</code> and <code>measure_current</code>. Procedo does not know them yet.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/driver-methods.webp" alt="The methods of demoload.py: set_current, output_on, output_off, measure_voltage, measure_current, each with the SCPI command it sends" /></p>
+<p>You do not need to read the code yourself: the AI does. It only helps to know what the
+instrument should be able to do.</p>
+<h2>2. Start OpenCode in Procedo's folder</h2>
+<p>Open a terminal (on Windows, a Command Prompt) <strong>in Procedo's folder</strong>, and type <code>opencode</code>.
+Always start it from there: that is where it finds the AI Kit's skills, add-instrument among them,
+and the rule that makes it ask you before it touches an instrument. The help topic
+<a href="help-add_instrument.html">Adding an instrument</a> (<em>What you need</em>) says how to find that folder.
+The bottom line of OpenCode shows the folder it runs in (here <code>/opt/Procedo</code>, on the demo PC).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/opencode-start.webp" alt="OpenCode started: its prompt, the model it uses, and the folder it runs in, /opt/Procedo" /></p>
+<p>Type what you want, naming the skill and where the driver is. The video types:
+<code>Integrate this driver /opt/drivers/demoload/demoload.py with the add-instrument skill.</code></p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/prompt.webp" alt="The request typed in OpenCode: Integrate this driver /opt/drivers/demoload/demoload.py with the add-instrument skill" /></p>
+<p>With another kind of driver, say so in the same words: <em>I only have the maker's DLL, …, and its
+header …</em>, or <em>Its programming manual is …</em>. The AI reads the skill, then the driver.</p>
+<h2>3. Answer the AI's questions</h2>
+<p>A load is a kind of instrument that <strong>LabSCPI</strong>, the pack that comes with Procedo, already knows.
+So the AI offers two ways and says which it recommends:</p>
+<ul>
+<li><strong>(a) a separate pack around the driver</strong>: the steps are this instrument's own, and the pack
+keeps every function of the driver, even the ones outside what a load usually does;</li>
+<li><strong>(b) a LabSCPI extension</strong>: the model is added to a local copy of LabSCPI, and tests use the
+usual load steps, so the load can be swapped for another one.</li>
+</ul>
+<p>Here it recommends (b), as the driver does nothing beyond a usual load.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/pack-or-extension.webp" alt="The AI's two ways: (a) a separate pack around the driver, (b) a LabSCPI extension, and its recommendation" /></p>
+<p>Then it asks, in one list, only what the files do not say: can it reach the load from this PC,
+and at which address? Is anything wired to its input? If something is wired, may it test in
+place, and within which limits? And which of the two ways?</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/questions.webp" alt="The AI's questions: is the DL-1 reachable from this PC and at which address, is anything wired to its input, if wired within which limits, separate pack or LabSCPI extension" /></p>
+<p>The video answers: the load is reachable at its VISA address, nothing is wired to its input, and
+it keeps the driver's own pack, a separate pack.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/answers.webp" alt="The answer typed: It is our DemoLoad DL-1 electronic load. It is reachable from this PC at TCPIP0::192.168.1.30::5025::SOCKET. Nothing is wired to its input. A separate pack around the driver." /></p>
+<p>For a separate pack, it lists the operations it read in the driver, numbered, with the command
+each one sends: here four, none dangerous. Connect, close, identify and <em>input off</em> are always
+built: <em>input off</em> switches the load off at the end of every test. It asks: all four, or which to
+leave out? The video answers <code>All.</code></p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/operations.webp" alt="The operations list: 1 Set the current the load draws (0 to 30 A), 2 Start drawing its set current, 3 Measure the voltage at its input, 4 Measure the current it draws, with their commands, and the two things it asks" /></p>
+<p>The AI then writes the pack straight into Procedo's <strong>Local</strong> package library, with each step's
+wording, its examples and the rules Studio's assistant reads. It runs the checks until they are
+green, then the pack's own tests.</p>
+<h2>4. The trial on the instrument, and the verdict</h2>
+<p>Before its first command to the load, the AI asks once more whether anything is wired: the wiring
+may have changed since you answered. The video confirms that nothing is connected to the input.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/confirm-wiring.webp" alt="The AI asks again: Can you confirm that nothing is wired to the DL-1's input right now? The answer typed: Confirmed: nothing is connected to its input" /></p>
+<p>Then OpenCode itself asks your permission for the command that touches the instrument. Read what
+it says, then choose <strong>Allow once</strong> when it is right, <strong>Reject</strong> when it is not. Allow once asks
+again in every new session: never allow it for always.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/permission.webp" alt="OpenCode's Permission required: the procedo-kit instrument checkpoint command, with Allow once (ringed) and Reject" /></p>
+<p>Now the AI talks to the load: its identity, then every operation. Zero volts and zero amps come
+back, as expected with nothing wired.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/real-load.webp" alt="The trial: the identity query answers DemoLoad,DL-1,000123,1.0, the vendor and model match; the trial completed cleanly, readings 0 V / 0 A" /></p>
+<p>Its report ends with the <strong>verdict</strong>. <strong>SUCCESS</strong> means every check passes and every operation
+tried did what the driver says. (<strong>PARTIAL</strong> lists what was not tried or does not work;
+<strong>FAILED</strong> says what is missing.) Here: readings came back, settings were accepted (this driver
+reads nothing back to confirm them), and all four operations are covered. The AI leaves the
+bundle for you to build in Bench.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/verdict.webp" alt="Verdict: SUCCESS. Every operation built was verified on the instrument; all four operations covered; pack check and pack test green" /></p>
+<h2>5. Build a bundle with the pack, and import it</h2>
+<p>A project runs on its <strong>bundle</strong>: the new pack reaches the project once a bundle holds it. In
+Bench, click <strong>Packages</strong>, then <strong>Library…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/packages-menu.webp" alt="The Packages menu open: Library… ringed, Create Package…" /></p>
+<p>The <strong>Library</strong> window lists the bundles on this PC. Click <strong>Build bundle…</strong> at the top.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/library.webp" alt="The Library window: On this PC, the Bundles tab with baseline and demo_bench, the details of the selected bundle, and Build bundle… ringed" /></p>
+<p>In <strong>Build Bundle</strong>:</p>
+<ul>
+<li><strong>Bundle ID</strong>: keep the project's bundle, <code>baseline</code>.</li>
+<li><strong>Bundle Version</strong>: its next version, <code>0.2.0</code>. The previous version stays in the library.</li>
+<li><strong>Capabilities</strong>: the packs the bundle holds. The new pack, <code>demoload_pack</code>, is there, from
+<em>Local</em>, beside <code>ctrl_pack</code> and <code>labscpi_pack</code>. Keep them all ticked.</li>
+</ul>
+<p>Click <strong>Build Bundle</strong> and wait: <strong>Build Complete</strong> says <em>Bundle built successfully</em>. Click
+<strong>OK</strong>, then <strong>Close</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/build-bundle.webp" alt="The Build Bundle window: Bundle ID baseline, Bundle Version 0.2.0, Capabilities ctrl_pack, demoload_pack and labscpi_pack ticked, the build log, Build Bundle ringed, and the Build Complete message" /></p>
+<p>In the Library, the new version <code>0.2.0</code> is in the list. Select it, then click <strong>Import into this
+project</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/import-bundle.webp" alt="baseline 0.2.0 selected: its packs base, ctrl_pack, demoload_pack 0.1.0, labscpi_pack, and Import into this project ringed" /></p>
+<p>A question asks whether to replace the project's bundle. Click <strong>Yes</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/replace-bundle.webp" alt="Replace Project Bundle: The project already has a bundle. Replace it with baseline@0.2.0 from the library? Yes ringed" /></p>
+<p>Close the Library. The footer of Bench says the project now runs on the new bundle:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/footer-bundle.webp" alt="The status bar: Project Demo_Board, Configuration Demo_Board (project), ODB AX-2210.tgz, Bundle baseline@0.2.0" /></p>
+<h2>6. Write a test with the new instrument</h2>
+<p>Open Procedo Studio on the project (see <a href="lesson-02.html">Write your first test</a>). Under the Tests
+list, click <strong>+ New test…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/tests-list.webp" alt="Studio's Tests list with load_check selected, and + New test… ringed" /></p>
+<p>Name the test <code>load_check</code>, keep <strong>Text procedure</strong>, and click <strong>Create</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/new-test.webp" alt="The New test window: Test folder name load_check, Written as Text procedure, Create ringed" /></p>
+<p>In the <strong>Text</strong> view:</p>
+<ul>
+<li>
+<p>Under <code>## Equipment</code>, type <code>DEMOLOAD1 : demoload</code>: the load's name in this test, and its type
+from the new pack. Studio adds the pack to <code>## Meta</code> by itself.</p>
+</li>
+<li>
+<p>Under <code>## Steps</code>, type <code>Set DEMOLOAD1</code> and a space: the list shows what the load can set, from
+the new pack. Pick <code>current = … A</code>, press <strong>Enter</strong>, and type the value: <code>2</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/autocomplete.webp" alt="Typing step 1, Set DEMOLOAD1: the list offers current = … A" /></p>
+</li>
+<li>
+<p>In the same way, from the list, in a few keys: <code>Switch DEMOLOAD1 input on.</code>,
+<code>Measure DEMOLOAD1 voltage as {1}.</code>, <code>Switch DEMOLOAD1 input off.</code></p>
+</li>
+<li>
+<p>Under <code>## Expected</code>, the limit for the voltage read: <code>{1} in [11.5, 12.5] V</code>.</p>
+</li>
+</ul>
+<p>Click <strong>Parse + Generate</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/studio-text.webp" alt="The load_check text: Meta with demoload_pack, Equipment DEMOLOAD1 : demoload, the four steps, Expected {1} in 11.5 to 12.5 V, and Parse + Generate ringed" /></p>
+<p>The test is made: four steps with the new load, its reading checked. The header says <em>All in
+sync</em>, and <strong>Meta</strong> names the new pack and its version. <strong>Parse + Generate</strong> also declares the
+test in sync: Bench runs a test's files only when it is declared so (see the help topic
+<a href="help-test_execution.html">Test execution</a>, <em>A test not in sync</em>).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/studio-header.webp" alt="The header of load_check: Text and Boxes, Draft, never released, and All in sync" /></p>
+<p>Click <strong>Boxes</strong>. Each step is a box: the load's name, what it does, its value. The new steps work
+as the others do.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/boxes.webp" alt="The Boxes view of load_check: Equipment DEMOLOAD1 DemoLoad DL-1, the steps Set current amps 2 A, Output on, Measure voltage with its limit 11.5 … 12.5 V, Output off; Boxes ringed" /></p>
+<p>On the right, <strong>Add boxes</strong> has a group for the new load, <em>DEMOLOAD DL-1</em>, with its five steps,
+ready to drag into a test.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/add-boxes.webp" alt="Add boxes: the DEMOLOAD DL-1 group with Set current, Output on, Output off, Measure voltage, Measure current, then the Controller and Power supply groups" /></p>
+<h2>7. Give the instrument its address in Bench</h2>
+<p>Back in Bench, click <strong>Bench</strong>, then <strong>Configure Equipment…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/bench-menu.webp" alt="The Bench menu open: Configure Equipment… ringed" /></p>
+<p><code>DEMOLOAD1</code> is listed under <strong>Loads</strong>, used by <code>load_check</code>. Click it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/equipment-list.webp" alt="The Equipment list: Controllers CTRL1, Loads DEMOLOAD1 (selected, with its address) and ELOAD1, Power supplies, Scopes" /></p>
+<p>Its settings are the ones the pack declared: <strong>Drive</strong> (<strong>Manual</strong> or <strong>Remote</strong>), a <strong>VISA
+address</strong> and a <strong>Timeout (ms)</strong>. Type its address, here <code>TCPIP0::192.168.1.30::5025::SOCKET</code>,
+then click <strong>Apply to 1 test</strong>. Once the load is on the bench, <strong>Test connection</strong> checks that it
+answers.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/21/equipment-settings.webp" alt="DEMOLOAD1's settings: Connection type VISA, Drive Manual / Remote, VISA address TCPIP0::192.168.1.30::5025::SOCKET, Timeout 2000, Test connection and Apply to 1 test ringed" /></p>
+<h2>What you see after</h2>
+<ul>
+<li>The new pack, <code>demoload_pack</code>, is in your Local package library, and in the project's bundle
+<code>baseline@0.2.0</code>.</li>
+<li>In Studio, the new load's steps come in the autocompletion list and in <strong>Add boxes</strong>.</li>
+<li>In Bench, <code>DEMOLOAD1</code> has its address under <strong>Loads</strong>: <code>load_check</code> can run.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>OpenCode does not find the add-instrument skill.</strong> It was not started in Procedo's folder.
+Close it, go to that folder, and start it again.</li>
+<li><strong>OpenCode never asks before touching the instrument.</strong> It was started from a folder without
+Procedo's OpenCode settings. Start it from Procedo's folder. Never answer <em>Allow always</em>.</li>
+<li><strong>The instrument cannot be reached.</strong> That is normal when it is not on the bench: the AI tries
+the pack without it, and says what was not tried on the instrument.</li>
+<li><strong>The new pack is not in Build Bundle's Capabilities.</strong> Your Local package is switched off.
+Switch it on in <em>Packages › Library… › Package Sources…</em>.</li>
+<li><strong>Studio does not offer the new steps.</strong> The project still runs on the old bundle: check the
+footer, and import the new version with <strong>Import into this project</strong>.</li>
+</ul>
+<h2>Next</h2>
+<p>For a SCPI model that LabSCPI does not drive yet, the same skill, add-instrument, adds it to a
+local copy of LabSCPI: that is <a href="lesson-22.html">Choose an integration method</a>, with the other
+cases. <a href="lesson-26.html">Build an instrument pack by hand</a> writes every file of a pack yourself.
+The help topic <a href="help-add_instrument.html">Adding an instrument</a> covers every way, step by step.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

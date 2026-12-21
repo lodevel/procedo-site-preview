@@ -11,25 +11,39 @@
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#the-main-window">The main window</a><a href="#running-tests">Running tests</a><a href="#stopping-tests">Stopping tests</a><a href="#serial-numbers">Serial numbers</a><a href="#operator-and-board-from-the-server">Operator and board from the server</a><a href="#where-results-go">Where results go</a><a href="#a-tests-results-history">A test&#x27;s results history</a><a href="#test-groups">Test groups</a><a href="#scenarios">Scenarios</a><a href="#code-tests-openhtf">Code tests (OpenHTF)</a><a href="#run-interactively">Run interactively</a><a href="#while-a-test-runs">While a test runs</a><a href="#test-menu">Test menu</a><a href="#verdict-system">Verdict System</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Test Execution &amp; Results</h1><p>This page covers the main window's tests list, running and stopping tests, serial
 numbers, a test's results history, test groups, scenarios, code tests (OpenHTF),
-interactive runs and the verdicts.</p>
+interactive runs and the verdicts. The pictures show the demo project of the video
+tutorials: its tests are text tests, run on a board AX-2210 rev A.</p>
 <h2 id="the-main-window">The main window</h2>
+<p>The window has a header at the top, the <strong>Tests</strong> card on the left and, once you click a
+test, that test on the right.</p>
 <ul>
-<li><strong>Header</strong> (top): the board (<strong>Part number</strong>, <strong>Revision</strong> and <strong>Serial</strong>, see
-<a href="#serial-numbers">Serial numbers</a>) and <strong>Operator</strong>, the bench session badge (see the
-<a href="help-bench_sessions.html">Bench sessions</a> topic), <strong>Generate report</strong>, <strong>View reports</strong> and <strong>▶ Run</strong>. The line
-under the project name says how many tests are selected.</li>
-<li><strong>Tests</strong> card (left): the filter chips <strong>All</strong>, <strong>Failed</strong> (FAIL, ERROR or
+<li>
+<p><strong>Header</strong> (top): the project name, and under it how many tests are selected; the board
+(<strong>Part number</strong>, <strong>Revision</strong> and <strong>Serial</strong>, see <a href="#serial-numbers">Serial numbers</a>) and
+<strong>Operator</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/header.webp" alt="The header: Demo_Board, 0 of 6 tests selected, Part number AX-2210, Revision A, Serial SN-0001, Operator Alex" /></p>
+<p>Then the bench session badge (see the <a href="help-bench_sessions.html">Bench sessions</a> topic), <strong>Generate report</strong>,
+<strong>View reports</strong> and <strong>▶ Run</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/header-buttons.webp" alt="The right end of the header: the badge Bench: Disconnected, Generate report, View reports and the Run button, greyed while no test is checked" /></p>
+</li>
+<li>
+<p><strong>Tests</strong> card (left): the filter chips <strong>All</strong>, <strong>Failed</strong> (FAIL, ERROR or
 ABORTED), <strong>Never run</strong> and <strong>Selected</strong>, each with its count; the scenario list and
 its <strong>⋯</strong> button; <strong>☑</strong> (select all) and <strong>☐</strong> (clear the selection); the
-<strong>Search tests…</strong> field; then the tests, in their groups.</li>
-<li><strong>The selected test</strong> (right, once you click a test): its name and verdict pill,
+<strong>Search tests…</strong> field; then the tests, in their groups.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/tests-card.webp" alt="The Tests card: the chips All 6, Failed 0, Never run 2, Selected 0; the scenario list (No scenario), the ⋯ button, ☑ and ☐; Search tests…; the groups Power and Signals with their tests, and Board temperature below them with the Not in sync pill" /></p>
+</li>
+<li>
+<p><strong>The selected test</strong> (right, once you click a test): its name and verdict pill,
 <strong>ⓘ Details…</strong>, <strong>✎ Edit</strong> and <strong>🧭 Run interactively</strong>, then its description with its
 count of checks and steps (the first time a test is selected they are read from its
 files: its folder name shows meanwhile, with <em>Loading…</em> under it); the <strong>Equipment</strong>
 card (each instrument with its <strong>✋ Manual | 📶 Remote</strong> switch, and <strong>Addresses &amp;
 settings…</strong>: see the <a href="help-equipment.html">Equipment and devices</a> topic); the <strong>Last runs</strong> card; the
 test's <strong>Media</strong>; and <strong>Needed by the tests</strong>, what the checked tests (all tests when
-none is checked) need from each instrument.</li>
+none is checked) need from each instrument.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/selected-test.webp" alt="The selected test Supply current: its PASS pill, Details…, Edit and Run interactively; the Equipment card with PSU1 and its Manual | Remote switch, Addresses &amp; settings…; the Last runs card with one PASS run and its report link; the Media card; Needed by the tests listing CTRL1, ELOAD1, PSU1, PSU2 and SCOPE1" /></p>
+</li>
 </ul>
 <p>A test's row shows, before its name, whether its instruments are all remote (📶),
 all manual (✋) or mixed, and at its right edge its format, <strong>TXT</strong> (a text test) or
@@ -45,32 +59,31 @@ row to read what its verdict means and why.</p>
 </li>
 <li>
 <p>Choose an <strong>Operator</strong> (required). The list ends with <strong>Manage operators…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/serial-operator.webp" alt="The header with the Operator list open: (Select Operator), Alex and Manage operators…" /></p>
 </li>
 <li>
 <p>Type, scan or pick the <strong>Serial</strong> number of the board under test (required), or
 pick <em>No serial</em> at the top of the Serial list.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/serial-list.webp" alt="The Serial list open: No serial in italics at the top, then the serial SN-0001" /></p>
 <p>On a web server that keeps its own users or boards, the Operator, and the Part number,
 Revision and Serial, come from the server's lists instead: see
 <a href="#operator-and-board-from-the-server">Operator and board from the server</a>.</p>
 </li>
 <li>
 <p>Click <strong>▶ Run</strong> (it reads <strong>▶ Run 3 tests</strong>, for example).</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/run-3-tests.webp" alt="The header with three tests checked: the Run 3 tests button ringed" /></p>
 </li>
 </ol>
 <p>The tests run one after another, in the order the list shows them: drag a test or a group
 in the list to change it (see <a href="#test-groups">Test groups</a>). A test placed in no group yet
 sits at the end of the list, in alphabetical order. If a checked test
-already has a result for this serial, Bench asks first (<strong>Existing Results</strong>).
-Nothing is overwritten: every run is kept, the new one becomes the test's current
+already has a result for this serial, Bench asks first (<strong>Existing Results</strong>): it lists
+those tests and says that their previous results are archived before the new run. <strong>Yes</strong>
+runs, <strong>No</strong> runs nothing.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/existing-results.webp" alt="The Existing Results question: The following tests already have results: supply_current, load_regulation. Previous results will be archived before re-running. Continue? Yes, No" /></p>
+<p>Nothing is overwritten: every run is kept, the new one becomes the test's current
 result, and the earlier ones stay in its
 <a href="#a-tests-results-history">results history</a>.</p>
-<p>A text test procedure generated by an older engine is not started, before any instrument is
-touched: its row reads ERROR and the terminal says, after its name, <em>&quot;not started: Generated by an
-older engine: regenerate this test procedure (Studio › Project › Regenerate Test
-Procedures)&quot;</em>; a bench session claims none of its instruments. Run <strong>Project › Regenerate
-Test Procedures…</strong> in Studio once per project. A release made before keeps the file it was made from:
-when Run runs each test's latest release (the <em>Runs</em> page), release each regenerated test
-procedure again in Studio (<strong>Release…</strong>), or pick its files in <em>Run version…</em>.</p>
 <p>Until the first test has started, the window takes no click; when starting it lasts, a
 small window says <em>Starting the run…</em>, and its <strong>Stop</strong> stops the run. A test not launched
 yet never starts: nothing of it runs, and it reads <strong>NOT RUN</strong>. One whose process had just
@@ -83,11 +96,15 @@ start, and says so: run it again, and the session ends first.
 <strong>▶ Run</strong> pressed again before the previous run has ended, or while the bench session is
 ending or restarting, does nothing: the status line says so.</p>
 <h3 id="a-test-not-in-sync">A test not in sync</h3>
+<p>In short: <strong>Bench runs a test only when its author has declared it in sync in Procedo
+Studio.</strong> A test that is not declared in sync shows <strong>Not in sync</strong> and does not run, even
+when checked.</p>
 <p>Bench runs a test's files only when the test is <strong>declared in sync</strong>: its author said in
 Procedo Studio that its text, <code>procedure.json</code> and <code>test.py</code> agree (<strong>Parse + Generate</strong>,
 acknowledging the sync, <strong>Mark Procedure In Sync</strong>, <strong>Project › Regenerate Test
 Procedures…</strong>, <strong>Declare in sync</strong> after a function changed; for a code test, saving its code in
-Studio). A new project's starter test is declared in sync when it is made (not when the new project overwrites a folder whose <code>empty_test</code> already held your text or <code>procedure.json</code>). The declaration is part of the test: Studio writes it in the test's
+Studio). A new project's starter test is declared in sync when it is made (not when the new
+project overwrites a folder whose <code>empty_test</code> already held your text or <code>procedure.json</code>). The declaration is part of the test: Studio writes it in the test's
 <code>test.json</code>, which travels with the test (a share, a server, a project zip). It covers
 every file the run uses: the text, <code>procedure.json</code>, <code>test.py</code>, and each <code>functions/</code> file
 the test calls or imports, also through another function file; a code test's
@@ -95,9 +112,17 @@ the test calls or imports, also through another function file; a code test's
 files again and compares: a test never declared in sync, or one whose files changed since
 (here or on another PC, a function it uses included), is <strong>Not in sync</strong>.</p>
 <p>Such a test shows the <strong>Not in sync</strong> pill on its row and beside its name in the selected
-test; hovering the row says why (<em>&quot;procedure_text.md was changed after procedure.json and
-test.py were made.&quot;</em>, <em>&quot;functions/power.py changed since it was declared in sync.&quot;</em>, <em>&quot;it
-was never declared in sync in Studio.&quot;</em>) and what to do. It does not run, even when
+test; hovering the row says why and what to do. The reasons are:</p>
+<ul>
+<li><em>&quot;procedure_text.md was changed after procedure.json and test.py were made.&quot;</em></li>
+<li><em>&quot;procedure.json and test.py were changed one without the other.&quot;</em></li>
+<li><em>&quot;functions/power.py changed since it was declared in sync.&quot;</em> (the files named, a text
+sequence's <code>.md</code> too)</li>
+<li><em>&quot;it was never declared in sync in Studio.&quot;</em></li>
+</ul>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/not-in-sync-tooltip.webp" alt="The Tests card with Board temperature highlighted: its Not in sync pill, and its tooltip: All instruments remote. Not in sync: procedure_text.md was changed after procedure.json and test.py were made. Open it in Studio and use Parse + Generate (or acknowledge the sync). Until then it does not run, even when checked." /></p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/not-in-sync-selected.webp" alt="The selected test Board temperature: its Not run yet and Not in sync pills, and its Run interactively button greyed, both ringed" /></p>
+<p>It does not run, even when
 checked: <strong>▶ Run</strong> counts only the tests that run and its tooltip names the others; with
 only such tests checked it is greyed. <strong>Run group</strong> leaves it out the same way. <strong>🧭 Run
 interactively</strong> is greyed for it, and <strong>Run version…</strong> refuses its files (<strong>Edit in
@@ -110,19 +135,20 @@ When Run runs each test's latest release (the <em>Runs</em> page), a test not in
 latest trusted release instead of its files, as long as it has one: its row says
 <em>runs vN</em>, without the greyed look.</p>
 <p>Bench cannot declare a test in sync: open it in Studio (<strong>✎ Edit</strong>) and use <strong>Parse +
-Generate</strong>, or acknowledge the sync. <strong>Project › Regenerate Test Procedures…</strong> in Studio
+Generate</strong>, or acknowledge the sync. Studio's header then reads <strong>✓ All in sync</strong>; its
+<strong>Release…</strong> button makes a release of the test (see the <a href="help-procedo_studio.html">Procedo Studio</a> topic).</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/studio-sync.webp" alt="Procedo Studio with the test supply_current open in the Text view: the All in sync badge and the Release… button at the top, and the Parse + Generate button at the bottom, all three ringed" /></p>
+<p><strong>Project › Regenerate Test Procedures…</strong> in Studio
 declares many tests in one go: each one whose files really agree is declared in sync.</p>
-<p>A project whose bundle was built for an older version of the app is refused: opening it,
-and then <strong>▶ Run</strong>, <strong>Run interactively</strong> or a bench session, say in the status line
-<em>This project's bundle is older than this app needs: rebuild it with Packages › Library › Build bundle…</em>, and nothing starts. Build the bundle again and import it into
-the project (see <em>A bundle older than the app</em> in the <a href="help-packages.html">Packages and bundles</a> topic).</p>
 <h3 id="when-a-test-fails">When a test fails</h3>
 <p>What a run does when a test fails is set for the project, on the <strong>Runs</strong> page of
 <strong>Project › Project Configuration…</strong>, in two cards: <strong>When a limit fails</strong> (<em>Stop a test
 at its first failed limit</em>, <em>Switch outputs off when a test stops</em>) and <strong>When a test
-fails</strong> (its three choices). At first a test
+fails</strong> (its three choices). The card above them, <strong>What Run runs</strong>, chooses between each
+test's files (the default) and its latest release. At first a test
 does not stop at its first failed limit and a run goes on with the next test; Bench takes
 the options when the project opens, after <strong>Apply</strong> and after <strong>Project › Refresh</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/runs-page.webp" alt="The Runs page of Project configuration: What Run runs (The test's files, default; The latest release), When a limit fails (Stop a test at its first failed limit; Switch outputs off when a test stops, bench session), When a test fails (Go on with the next test, default; Skip the rest of its group; Skip all the remaining tests), then Cancel and Apply" /></p>
 <ul>
 <li>
 <p><strong>Stop a test at its first failed limit</strong>: the test ends at its first failed limit and
@@ -149,12 +175,20 @@ with <strong>■ Stop test</strong> never skips anything: the run goes on with t
 </ul>
 <p>After a test that reads FAIL:</p>
 <ul>
-<li>With <strong>Go on with the next test</strong> (with or without <strong>Stop a test at its first failed
-limit</strong>), the run goes on with the next test. In a bench session the queue first pauses
-and asks whether to go on (<strong>Test FAILED — queue paused</strong>, see the <a href="help-bench_sessions.html">Bench sessions</a>
-topic).</li>
-<li>With either skip, the run skips what the choice says and goes on with the rest, in a
-bench session too: no pause, nothing is asked.</li>
+<li>
+<p>With <strong>Go on with the next test</strong> (with or without <strong>Stop a test at its first failed
+limit</strong>), the run goes on with the next test, once you say so. A text test runs in a
+bench session: your own (see the <a href="help-bench_sessions.html">Bench sessions</a> topic), or one Bench opens for the
+run and ends after it. So when a text test reads FAIL and tests are still waiting, the
+run first pauses and asks <strong>Test FAILED — queue paused</strong>: <strong>Yes</strong> goes on with the next
+test, <strong>No</strong> stops there. The terminal says <em>&quot;[PAUSED] … verdict is FAIL — queue
+paused&quot;</em>. After the last test there is nothing to ask.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/queue-paused.webp" alt="The run paused after load_regulation: the terminal ends with its (PAUSED) line, and the question Test FAILED — queue paused: load_regulation finished with a FAIL verdict. Continue with the remaining queue? (No stops here.) Yes, No" /></p>
+</li>
+<li>
+<p>With either skip, the run skips what the choice says and goes on with the rest, in a
+bench session too: no pause, nothing is asked.</p>
+</li>
 </ul>
 <p>The same page decides whether a stopped test switches its outputs off in a bench session.
 The interactive window does not follow these options: it has its own <strong>Break on fail</strong> box
@@ -185,61 +219,99 @@ without parentheses: <code>Connect SCOPE1 CH1 to TP1 with 10:1 probe</code>. Cli
 <li>The header shows the progress (<strong>Test 2 of 5</strong>), the serial and the operator, and
 the <strong>■ Stop test</strong> and <strong>■ Stop all</strong> buttons.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/run-answer.webp" alt="The run view of three tests: This run lists supply_current RUNNING, load_regulation and input_power; the header shows Running · SN-0001 · Alex, the progress bar, Test 1 of 3, Stop test and Stop all; the banner Action required asks to connect PSU1 to J1 pin 2 and J1 pin 1, with Confirm · Enter; below it the terminal; at the bottom the Media card with the two pictures J1 pin 1 · GND and J1 pin 2 · 5V_IN" /></p>
+<p>Before a test asks anything, the banner reads <strong>Answer the test</strong>, its field and its
+<strong>Submit · Enter</strong> button greyed. Click a picture of the Media card, or a component name
+underlined in the terminal, to open its two views:</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/picture-window.webp" alt="The picture window of J1 pin 2 · 5V_IN: on the left the Wide view, the whole board with a red cross on the pin; on the right the Zoomed view, the pin and its neighbours" /></p>
 <p>When the run ends, the banner above the terminal sums it up (<strong>3 tests · 2 passed · 1 failed</strong>,
 with the first reason a test did not pass) and offers <strong>Generate report</strong> (see the
 <a href="help-reports.html">Reports and evidence</a> topic) and <strong>← Back to tests</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/run-end.webp" alt="The end of a run: This run lists supply_current PASS, load_regulation FAIL and input_power PASS; the banner Run complete reads 3 tests · 2 passed · 1 failed — load_regulation: {101} &gt;= 4.9 V, with Back to tests and Generate report; the terminal ends with Bench session ended (bench safed)" /></p>
 <h3 id="a-sequence-step">A sequence step</h3>
 <p>A text sequence (see <em>Sequences</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic) is a group of text steps kept in
-<code>functions/</code>, called from a text test with one line numbered by the range of steps it takes:
-<code>6-9. Call power.power_up(meter=DMM1) as Vin={7} V.</code>. The run takes its steps as the test's
-own, numbered 6 to 9: Stop at first fail, pictures and the record work as for any step. The
-terminal shows the call around them:</p>
-<pre><code>STEPS 6-9 - Call power.power_up(meter=DMM1) as Vin={7} V
+<code>functions/</code>, called from a text test with one line numbered by the range of steps it takes.
+In the pictures below, the test <em>Input power</em> calls the sequence <code>power.power_up</code>, kept in
+<code>functions/power/power_up.md</code>, which sets the supply, switches it on, waits and measures the
+input voltage <code>{Vin}</code>, checked by its own <code>## Expected</code> line <code>{Vin} in [4.75, 5.25] V</code>:</p>
+<pre><code>1. Set PSU1 CH1 current = 1 A.
+2-5. Call power.power_up(supply=PSU1) as Vin={1} V.
+6. Measure PSU1 CH1 current as {101}.
+</code></pre>
+<p>The run takes its steps as the test's own, numbered 2 to 5: Stop at first fail, pictures and
+the record work as for any step. The terminal shows the call around them:</p>
+<pre><code>STEP 1 - Set PSU1 CH1 current = 1 A
+STEPS 2-5 - Call power.power_up(supply=PSU1) as Vin={1} V
   Power the board up — functions/power/power_up.md
-STEP 6 - Set DMM1 DC voltage range = 10 V
-STEP 7 - Wait 100 ms
-STEP 8 - Measure DMM1 DC voltage as {7}
-STEP 9 - Operator: confirm the power LED is on
-  Vin = 5.01 V   (4.75 … 5.25 V)   OK
-Steps 6-9  PASS
+STEP 2 - Set PSU1 CH1 voltage = 5 V
+STEP 3 - Set PSU1 CH1 output = ON
+STEP 4 - Wait 100 ms
+STEP 5 - Measure PSU1 CH1 voltage as {1}
+MEAS 1 = 5 V
+  Vin = 5 V   (4.75 … 5.25 V)   OK
+Steps 2-5  PASS
+STEP 6 - Measure PSU1 CH1 current as {101}
 </code></pre>
 <ul>
-<li>The first line is the call as the test writes it, the second the sequence's title and its
-file. Each step then runs as any step: its text is the sequence's line with the test's values
-in it (<code>${meter}</code> is <code>DMM1</code>) and each reading the call binds written as the test's own number
-(<code>{7}</code>, not <code>{Vin}</code>).</li>
-<li>After the steps, each of the sequence's own checks (its <code>## Expected</code>), as a phase's reading
+<li>
+<p>The <code>STEPS</code> line is the call as the test writes it, the next line the sequence's title and
+its file. Each step then runs as any step: its text is the sequence's line with the test's
+values in it (<code>${supply}</code> is <code>PSU1</code>) and each reading the call binds written as the test's
+own number (<code>{1}</code>, not <code>{Vin}</code>).</p>
+</li>
+<li>
+<p>After the steps, each of the sequence's own checks (its <code>## Expected</code>), as a phase's reading
 with a limit: the reading by the sequence's name, its value, its limit, <code>OK</code> or <code>FAIL</code>
-(<code>skipped</code> for a reading not made); a check that is not a limit shows its line and its verdict.</li>
-<li>The last line is the call's verdict: <code>FAIL</code> when one of its checks failed, <code>PASS</code> when one
-passed, <code>done</code> when it has none. The test's verdict counts each check as any limit.</li>
-<li>A step that stops the test stops the call there: no check line, no verdict line; the call is
-still in the report's <strong>Calls</strong> table, with why it stopped.</li>
-<li><strong>Run Interactively</strong> shows the sequence's steps as ordinary steps (6 to 9), with no <code>STEPS</code>
-line, no check lines and no <strong>Calls</strong> row; its checks still count in the test's verdict.</li>
+(<code>skipped</code> for a reading not made); a check that is not a limit shows its line and its verdict.</p>
+</li>
+<li>
+<p>The last line is the call's verdict: <code>FAIL</code> when one of its checks failed, <code>PASS</code> when one
+passed, <code>done</code> when it has none. The test's verdict counts each check as any limit.</p>
+</li>
+<li>
+<p>A step that stops the test stops the call there: no check line, no verdict line; the call is
+still in the report's <strong>Calls</strong> table, with why it stopped.</p>
+</li>
+<li>
+<p><strong>Run Interactively</strong> shows the sequence's steps as ordinary steps (2 to 5), with no <code>STEPS</code>
+line, no check lines and no <strong>Calls</strong> row; its checks still count in the test's verdict.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/sequence-interactive.webp" alt="The Steps list of the interactive run of Input power: step 1, then steps 2 to 5 of the sequence as plain steps (Set PSU1 CH1 voltage = 5 V, Set PSU1 CH1 output = ON, Wait 100 ms, Measure PSU1 CH1 voltage as {1}), step 6, then steps 7 to 10 once per turn of the loop, marked ⟳1 and ⟳2" /></p>
+</li>
 </ul>
-<p>The report lists the call as one step, its steps under it with their real numbers; the
-<strong>Calls</strong> table has one row for it (Step <code>6-9</code>, File the <code>.md</code>, its values as the test writes
-them, the readings it took, each by its name); each of its checks is in the limits table named
-by the sequence and the steps: <code>power_up: {Vin} in [4.75, 5.25] V · steps 6-9</code>.</p>
+<p>The report lists the call as one step, its steps under it with their real numbers:</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/sequence-report-steps.webp" alt="The report's Procedure Steps: 1. Set PSU1 CH1 current = 1 A; 2-5. Call power.power_up(supply=PSU1) as Vin={1} V, with steps 2 to 5 under it; 6. Measure PSU1 CH1 current as {101}; 7-10. Call power.power_up(supply=PSU1, vset=5 V) as Vin={Vrail(ch)} V, with its steps under it" /></p>
+<p>The <strong>Calls</strong> table has one row for it: Step <code>2-5</code>, the sequence's name, File the <code>.md</code>, its
+values as the test writes them (Arguments), the readings it took, each by its name
+(Returned), and where they went (Stored). Each of its checks is in the limits table named by
+the sequence and the steps: <code>power_up: {Vin} in [4.75, 5.25] V · steps 2-5</code>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/sequence-report-calls.webp" alt="The report's Calls table: columns Step, Function, File, Arguments, Returned, Stored (SI), Duration, Error; one row for steps 2-5 and one row for each turn of steps 7-10, (ch=1) and (ch=2), each with File functions/power/power_up.md, Arguments vset=5 V, supply=PSU1, Returned Vin=5 V" /></p>
 <h4 id="a-sequence-called-in-a-loop">A sequence called in a loop</h4>
 <p>Inside a <code>@FOR</code> or <code>@DO</code> the call runs once per turn, its readings bound to items of a list
-(<code>as Vin={Vin[ch]} V</code>). Each turn shows its <code>STEPS</code> lines, its steps, its own check lines for that
-turn's item and <code>Steps 6-9  PASS</code> or <code>FAIL</code> for that turn:</p>
-<pre><code>STEPS 6-9 - Call power.power_up(meter=DMM1) as Vin={Vin[ch]} V
+(<code>as Vin={Vrail[ch]} V</code>). The test <em>Input power</em> goes on with:</p>
+<pre><code>@FOR ch IN [1, 2]
+7-10. Call power.power_up(supply=PSU1, vset=5 V) as Vin={Vrail[ch]} V.
+@ENDFOR
+</code></pre>
+<p>Each turn shows its <code>STEPS</code> lines, its steps with the turn's values (<code>[ch=2]</code>), its own check
+lines for that turn's item and <code>Steps 7-10  PASS</code> or <code>FAIL</code> for that turn:</p>
+<pre><code>STEPS 7-10 - Call power.power_up(supply=PSU1, vset=5 V) as Vin={Vrail[ch]} V
   Power the board up — functions/power/power_up.md
-STEP 6 - Set DMM1 DC voltage range = 10 V   (ch = 2)
-...
-  Vin = 5.01 V   (4.75 … 5.25 V)   OK
-Steps 6-9  PASS
+STEP 7 [ch=2] - Set PSU1 CH1 voltage = 5 V
+STEP 8 [ch=2] - Set PSU1 CH1 output = ON
+STEP 9 [ch=2] - Wait 100 ms
+STEP 10 [ch=2] - Measure PSU1 CH1 voltage as {Vrail[ch]}
+MEAS Vrail[2] = 5 V
+  Vin = 5 V   (4.75 … 5.25 V)   OK
+Steps 7-10  PASS
 </code></pre>
 <p>Each check of the sequence is judged whole in each turn, on that turn's items (<code>{Vin} &gt; {V3v3}</code>
 is <code>{Vin[2]} &gt; {V3v3[2]}</code> in the turn <code>ch=2</code>). The test's verdict counts every turn: the limits
-table has one row per turn (<code>power_up: {Vin[1]} in [4.75, 5.25] V · steps 6-9</code>, then <code>{Vin[2]}</code> …),
-and the <strong>Calls</strong> table one row per turn with the loop's values. The checks are judged like the
+table has one row per turn (<code>power_up: {Vrail[1]} in [4.75, 5.25] V · steps 7-10</code>, then
+<code>{Vrail[2]}</code> …), and the <strong>Calls</strong> table one row per turn with the loop's values (<code>7-10 (ch=1)</code>,
+<code>7-10 (ch=2)</code>, in the picture above). The checks are judged like the
 test's own (a runtime <code>@IF</code> in <code>## Expected</code>, <strong>Run Interactively</strong>, a call the run never reached:
 not measured). A procedure export lists each check once, as the call binds it
-(<code>power_up: {Vin[ch]} in [4.75, 5.25] V · steps 6-9</code>). A sequence with checks is called only in a
+(<code>power_up: {Vrail[ch]} in [4.75, 5.25] V · steps 7-10</code>). A sequence with checks is called only in a
 <code>@FOR</code> whose values are written in the test, never in a <code>@DO</code>.</p>
 <h3 id="a-phase-step">A phase step</h3>
 <p>A text test's <code>Call</code> of a phase (see <em>Functions and phases</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic) is
@@ -371,7 +443,8 @@ Running it out of order asks first, including during auto-run. Driver questions 
 in the step card. Stop prevents the next driver method from starting; a method already
 running can finish. A second Stop can end an unresponsive interactive run.</li>
 </ul>
-<p>A code test's phases show their sub-steps, readings and <em>&quot;Step N PASS&quot;</em> lines the same way.</p>
+<p>A code test's phases show their sub-steps, readings and <em>&quot;Step N PASS&quot;</em> lines the same way:</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/phase-terminal.webp" alt="The terminal of the code test power_rail: STEP 1 - Output voltage, its sub-step 1.1 with its time, Connect PSU1 to the 5 V rail, Vout = 5 V (4.9 … 5.1 V) OK, Step 1 PASS; STEP 2 - Input current, Iin = 0.213 A (≤ 0.5 A) OK, Step 2 PASS" /></p>
 <h2 id="stopping-tests">Stopping tests</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -391,6 +464,7 @@ running can finish. A second Stop can end an unresponsive interactive run.</li>
 </tr>
 </tbody>
 </table></div>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/running.webp" alt="The header while tests run: Test 1 of 2, the Bench badge, and the Stop test and Stop all buttons ringed" /></p>
 <p>A Stop pressed while a test is still starting: a test not launched yet never starts (the
 terminal says <em>Test … stopped before it started</em>) and reads <strong>NOT RUN</strong>; one whose process
 had just started is stopped as below.</p>
@@ -457,18 +531,26 @@ as it does for a required field still empty.</p>
 <p>A project whose evidence is on a web server picks its <strong>Operator</strong>, and its board's <strong>Part
 number</strong>, <strong>Revision</strong> and <strong>Serial</strong>, from the server's own lists when the server keeps them:</p>
 <ul>
-<li><strong>Operator</strong>, when the server lists its users: only the server's users, by name; in the open
+<li>
+<p><strong>Operator</strong>, when the server lists its users: only the server's users, by name; in the open
 list each one's login name shows small and grey on the right, so two people with the same
 name can be told apart. A run records the login name; reports and the results history show
 the name. There is no <em>(Select Operator)</em>, no <em>Manage operators…</em> and no typing. The person
 picked last on this PC for this server comes back next time. While nobody is picked the box
 reads <em>Pick…</em>, outlined in red, the line under the header says &quot;Pick the operator to run.&quot;
-and <strong>▶ Run</strong> waits.</li>
-<li><strong>Part number, Revision and Serial</strong>, when the server registers its boards: three plain
+and <strong>▶ Run</strong> waits.
+<img loading="lazy" decoding="async" src="help/images/test-execution/server-operator.webp" alt="The header of a project on a web server, the Operator list open: the server's users by name (Albert Roy, Alice Martin, Ann Lee…), each with its login name small and grey on the right" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/server-pick.webp" alt="The header of a project on a web server with nobody picked: the Operator box reads Pick…, outlined in red, and the red line under the header says Pick the operator to run." /></p>
+</li>
+<li>
+<p><strong>Part number, Revision and Serial</strong>, when the server registers its boards: three plain
 lists filled from the server's boards, so only a board the server holds can be picked
-(see <a href="#the-board-from-the-server">The board from the server</a>).</li>
-<li>A server whose list of users is empty: the box reads <em>No users</em>, <strong>▶ Run</strong> waits, and the
-line says &quot;The server lists no users: ask its administrator.&quot;</li>
+(see <a href="#the-board-from-the-server">The board from the server</a>).</p>
+</li>
+<li>
+<p>A server whose list of users is empty: the box reads <em>No users</em>, <strong>▶ Run</strong> waits, and the
+line says &quot;The server lists no users: ask its administrator.&quot;</p>
+</li>
 </ul>
 <p>Bench keeps the last lists it read on this PC, per server (names only), so they show at once
 when the project opens; the server's are read again in the background, and the line and the
@@ -587,19 +669,22 @@ the first character of a serial named like one of the evidence folder's own fold
 the names back as typed. A later run never moves or overwrites it. A
 run is first saved on this PC, then uploaded: until then its card says <strong>pending
 upload</strong> (<strong>Reports › Waiting Uploads…</strong> lists them). If the evidence folder refuses a
-run, Bench says so (<strong>Evidence not saved</strong>) and the test reads ERROR.
+run, Bench says so (<strong>Evidence not saved</strong>) and the test reads ERROR.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/reports-menu.webp" alt="The Reports menu: Generate Report…, View Reports…, Search Results…, Waiting Uploads…, Evidence Trash…" />
 The <a href="help-project_structure.html">Project structure</a> topic describes the evidence folder; the <em>Reports and
 evidence</em> topic covers reports and searching results.</p>
 <h2 id="a-tests-results-history">A test's results history</h2>
 <p>The <strong>Last runs</strong> card lists the selected test's runs for the serial shown, newest
 first: verdict, date and serial. Its <strong>View reports…</strong> link and each run's <strong>report</strong>
 link open <strong>Test › Details…</strong> on its <strong>Results</strong> tab.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/last-runs.webp" alt="The selected test Load regulation, FAIL: its Equipment card, and its Last runs card listing four runs of SN-0001, newest first (FAIL, FAIL, PASS, PASS), each with its date, its version and its report link, and View reports… at the top" /></p>
 <p>The <strong>Results</strong> tab shows one card per run (verdict, date, <strong>current</strong> on the current
 one, serial, operator and bundle, <em>(modified)</em> after it when the bundle's files did not
 match its signature when the run ran) and, beside them, the selected run's report. Click a
 value or comment in the report to edit the run's draft, then <strong>Save draft</strong> (or
 <strong>Reset draft</strong>); see the <a href="help-reports.html">Reports and evidence</a> topic. <strong>Export as a single file…</strong>
 saves the run as one OpenHTF results file with every picture inside.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/results-tab.webp" alt="The Test Details window of Load regulation on its Results tab: the Runs column with three runs, the newest marked current, each with its ⋯ button and Export as a single file…; beside them the selected run's report, FAIL, with its Details table; Reset draft and Save draft" /></p>
 <p><strong>Save draft</strong> and <strong>Reset draft</strong> stay greyed while the run's report is read; when that
 takes longer than a moment (a slow share), the Report card says <strong>Reading run</strong> with the
 run's date and the old report is cleared. If the read fails (the share holding the run's
@@ -640,7 +725,7 @@ another board, press F5, open another project, or a new run of the board arrives
 </tr>
 <tr>
 <td><strong>Delete</strong></td>
-<td>Moves the run to the evidence trash, with the reason you type; it can be restored for 90 days (<strong>Reports ▸ Evidence Trash…</strong>). Deleting the current run makes the most recent earlier run current, or leaves the test with no result.</td>
+<td>Moves the run to the evidence trash, with the reason you type; it can be restored for 90 days (<strong>Reports › Evidence Trash…</strong>). Deleting the current run makes the most recent earlier run current, or leaves the test with no result.</td>
 </tr>
 <tr>
 <td><strong>Mark as not run</strong></td>
@@ -648,6 +733,16 @@ another board, press F5, open another project, or a new run of the board arrives
 </tr>
 </tbody>
 </table></div>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/run-menu.webp" alt="The Runs column with the ⋯ menu of an earlier run open: Set as current and Delete (the current run's menu offers Delete and Mark as not run)" /></p>
+<p><strong>Delete</strong> asks why, in the <strong>Delete result</strong> window: it names the run, says which run becomes
+current, and how long the trash keeps it. Type the <strong>Reason</strong> (required), then <strong>Move to
+trash</strong>; <strong>Cancel</strong> deletes nothing. The reason is kept with the deletion, with your name and
+this PC.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/delete-reason.webp" alt="The Delete result window: Move the run of 21 Dec 23:26 (AX-2210 rev A · SN-0001 · load_regulation) to the evidence trash? It is the Current result: the run of 21 Dec 23:22 becomes Current. It can be restored from Evidence trash for 90 days. The Reason field holds Wrong board on the bench; Cancel and Move to trash" /></p>
+<p><strong>Reports › Evidence Trash…</strong> lists what was deleted, with who deleted it, why, what it was
+and when it goes for good; select a row to <strong>Restore</strong> it (see the <a href="help-reports.html">Reports and evidence</a>
+topic).</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/evidence-trash.webp" alt="The Evidence trash window: one row deleted today by Alex, reason Wrong board on the bench, what run 21 Dec 23:26, board and test AX-2210 rev A · SN-0001 · load_regulation, gone for good 21 Mar; the buttons Restore, Show in Explorer, Copy details and Delete for good; Close" /></p>
 <p>On a web server that does not offer an action, the menu still opens and the action is greyed,
 its tooltip saying why: <strong>Set as current</strong> and <strong>Mark as not run</strong> &quot;This server does not let
 Bench choose the current run.&quot;, <strong>Delete</strong> &quot;This server does not offer deleting results.&quot;
@@ -693,7 +788,8 @@ the list: the tests' folders do not move. The groups are saved in the project, s
 Procedo Studio and every bench working on the project show the same groups.</p>
 <ul>
 <li><strong>Make a group</strong>: the scenario list's <strong>⋯ → New group…</strong>; right-click a group →
-<strong>New sub-group…</strong>; or select tests, right-click one → <strong>New group from selected…</strong>.
+<strong>New sub-group…</strong>; or tick tests, right-click one of them → <strong>New group from the N ticked
+tests…</strong> (right-click a test that is not ticked: <strong>New group with this test…</strong>).
 Type the name in place and press Enter (Escape cancels). Two groups side by side
 cannot share a name: the message under the list says so.</li>
 <li><strong>Move tests</strong>: drag them onto a group or between rows, or right-click → <strong>Move to
@@ -707,6 +803,12 @@ the group was; no test is deleted.</li>
 alone, and run as with <strong>▶ Run</strong>. It is greyed during a run and for a group with no
 test Bench can run.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/group-menu.webp" alt="A group's right-click menu: Run group (in bold), New sub-group…, Rename group…, Delete group…, Expand all, Collapse all" /></p>
+<p>A test's right-click menu holds <strong>Edit in Procedo Studio</strong> (once Studio is set up), <strong>Show
+Details…</strong>, <strong>Run version…</strong>, <strong>Open in Sandbox</strong> (see the <a href="help-sandbox.html">Sandbox</a> topic), <strong>Rename
+Test…</strong>, <strong>Move to group</strong> (each group, and <strong>No group</strong>) and <strong>New group from the N ticked
+tests…</strong> (on a test that is not ticked, <strong>New group with this test…</strong>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/test-right-click.webp" alt="A test's right-click menu: Edit in Procedo Studio, Show Details…, Run version…, Open in Sandbox, Rename Test…, Move to group with its list Power, Signals and No group open, New group from the 3 ticked tests…" /></p>
 <p>A group's box checks or clears its tests; <strong>n of m</strong> at its right says how many are
 checked. A change shows at once and is saved in the background, into the groups as
 they are on disk at that moment, so a test another app made or renamed meanwhile
@@ -757,18 +859,26 @@ shown at the top level, and the file is left as it is until a group is changed.<
 <h2 id="scenarios">Scenarios</h2>
 <p>A scenario is a named selection of tests saved for reuse, in the project's
 <code>scenarios</code> folder. Its actions are in the <strong>⋯</strong> button beside the scenario list.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/scenario-menu.webp" alt="The ⋯ button beside the scenario list, ringed, and its menu: Save Selection as Scenario…, Load Scenario from File…, Delete Scenario… (greyed: no scenario matches the checked tests), New group…" /></p>
 <ul>
-<li><strong>Save Selection as Scenario…</strong>: name the checked tests' selection, or pick an
+<li>
+<p><strong>Save Selection as Scenario…</strong>: name the checked tests' selection, or pick an
 existing scenario to update it. Characters other than letters, digits, <code>_</code> and <code>-</code>
 become <code>_</code> in the name; a name that then matches an existing scenario (<code>a b</code> and
 <code>a_b</code>, or <code>Smoke</code> and <code>smoke</code>: letter case does not count) asks before it updates
-that one, under its own name.</li>
-<li><strong>Load</strong>: choose a scenario in the list (<strong>(No scenario)</strong> is none) and its tests
+that one, under its own name.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/scenario-save.webp" alt="The Save Scenario window: Scenario name (pick an existing one to update it, or type a new name), the name field, OK and Cancel" /></p>
+</li>
+<li>
+<p><strong>Load</strong>: choose a scenario in the list (<strong>(No scenario)</strong> is none) and its tests
 are checked, alone. <strong>Load Scenario from File…</strong> loads a scenario file from
 elsewhere. A test the scenario names that the project does not have is listed in a
-warning.</li>
-<li><strong>Delete Scenario…</strong> deletes the scenario the checked tests match, after
-confirmation. A delete that fails says so.</li>
+warning.</p>
+</li>
+<li>
+<p><strong>Delete Scenario…</strong> deletes the scenario the checked tests match, after
+confirmation. A delete that fails says so.</p>
+</li>
 </ul>
 <p>The list shows the scenario that matches the checked tests, if any.</p>
 <h2 id="code-tests-openhtf">Code tests (OpenHTF)</h2>
@@ -777,6 +887,8 @@ made in Procedo Studio (<strong>+ New test…</strong>, then <strong>Python (Ope
 Studio</em> topic) and runs in Bench like any other test: check it and click <strong>▶ Run</strong>.
 Its row shows the <strong>HTF</strong> pill (a text test shows <strong>TXT</strong>), and its tooltip says
 <em>&quot;Code test: runs openhtf/test.py.&quot;</em></p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/new-code-test.webp" alt="Studio's New test window: Test folder name power_rail, and under Written as the two choices Text procedure and Python (OpenHTF), the second one ringed; Cancel and Create" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/code-test-list.webp" alt="Bench with the code test power_rail checked: its row shows the HTF pill where the text tests show TXT; on the right its Equipment card lists PSU1 with remote · no manual mode" /></p>
 <p>What <code>openhtf/test.py</code> must hold, when you write it yourself:</p>
 <ul>
 <li><strong>One <code>openhtf.Test</code> at module level</strong>, made of its phases: none, or two, and the test
@@ -877,6 +989,7 @@ run; while it saves, the window waits for it, and after a moment a small window 
 <em>Saving the result…</em>. With <em>No serial</em> picked, <strong>Result Saved</strong> says &quot;No serial was
 selected — saved under No serial.&quot; With no test ticked, <strong>Generate report</strong> then reports
 the test just run (the highlighted one; see the <a href="help-reports.html">Reports and evidence</a> topic).</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/result-saved.webp" alt="The Result Saved message: Interactive-execution result saved — overall: PASS, and OK" /></p>
 <p>Start it from <strong>Test › Run Interactively…</strong>, the selected test's <strong>🧭 Run
 interactively</strong> button, or the same button in <strong>Test › Details…</strong>. It is available
 when a text test is selected (clicked, not only checked), a serial is entered (or
@@ -885,37 +998,55 @@ after a moment a small window says <em>Opening the interactive run…</em>, with
 stopping opens nothing. When the project's engine could not read the test (it failed, or it
 is not there), nothing opens and a message says so with the engine's error: fix what it names
 (often the bundle's packs, see <em>Packages › Library…</em>), then start it again.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/test-menu.webp" alt="The Test menu: Details…, Edit…, Run Interactively…, Rename…, Open Procedo Studio…, Studio launch settings…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/interactive-window.webp" alt="The Interactive Execution window of the test fan_control: at the top the test's name, the status line (Idle — step through manually, or press a Run button), Step 2 of 16 with its counts and bar; the toolbar Previous, Next, AUTO-RUN Run to next stop, Run continuously, Run this loop, Pause, Stop, Break on fail, Sound alert, Finish &amp; Save and Close; the Steps list on the left, the current step with Execute remotely in the middle, Media and the Run log under it, and the Values, Terminals and Explorer tabs on the right" /></p>
 <h3 id="the-interactive-window">The interactive window</h3>
 <ul>
-<li><strong>Steps</strong> (left): click a step to go to it. Double-click a step to set a ●
+<li>
+<p><strong>Steps</strong> (left): click a step to go to it. Double-click a step to set a ●
 breakpoint, again for ⏩ auto-pass, again to clear it. A 🔒 step waits for the step
 that decides its branch. Below the steps, dimmed and marked <em>(skipped)</em>, the readings of
 a branch not taken (they read SKIP), each with its loop turn (⟳2) inside a loop; the other
-steps of that branch are not listed.</li>
-<li><strong>The current step</strong>: what it asks, its expected value, its verdict and its controls;
+steps of that branch are not listed. Inside a loop, each turn's steps are listed with
+their turn (⟳1, ⟳2…).</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/breakpoint.webp" alt="The Steps list with a ● breakpoint on step 15, Wait 30 s, the step highlighted" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/loop-turns.webp" alt="The Steps list of a test with a loop: steps 3 to 5 listed once per turn, marked ⟳1, ⟳2 and ⟳3, each turn's reading (10), (11), (12)" /></p>
+</li>
+<li>
+<p><strong>The current step</strong>: what it asks, its expected value, its verdict and its controls;
 below it the step's <strong>Media</strong> and the <strong>Run log</strong>. A step with no picture folds
 <strong>Media</strong> to its title line, which says why (<em>&quot;No media for this step.&quot;</em>; a reason
 longer than the card is shortened with &quot;…&quot;, whole in its tooltip): the step card gets
 the room. When the window is short, <strong>Media</strong> and the <strong>Run log</strong> shrink first, the
 Run log down to two lines; when even then the step does not fit, <strong>Media</strong> is left out
-until there is room again (a taller window, a shorter step).</li>
-<li><strong>Values</strong>, <strong>Terminals</strong> and <strong>Explorer</strong> tabs (right): every <code>{N}</code> with its value
+until there is room again (a taller window, a shorter step).</p>
+</li>
+<li>
+<p><strong>Values</strong>, <strong>Terminals</strong> and <strong>Explorer</strong> tabs (right): every <code>{N}</code> with its value
 and check (hover a value shown cut, in hexadecimal or in engineering notation to read it
 whole, in decimal), a
 list attached as a CSV with how many values it holds (<em>3 values</em>; one too short for a
 check on its values is said in the red banner); a terminal per
-instrument; the board's components and nets.</li>
-<li>The header says where the run is (<em>Step 2 of 5</em>, with its bar) and counts the checks
+instrument; the board's components and nets.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/values-tab.webp" alt="The Values tab: Find a value, a step, a name…; READINGS &amp; RESULTS, 2 pass · 0 fail · 0 to enter; {101} 0.213 A PASS, step 16, its check {101} in (0.15, 0.3) A; {102} 0.062 A PASS" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/terminals-tab.webp" alt="The Terminals tab: one terminal per instrument, CTRL1 and PSU1; the console of CTRL1, its command field and Send" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/explorer-tab.webp" alt="The Explorer tab: Components / Nets, the filter field, the Components and Nets lists (C1, C2, C3, C4 on top), Show auto nets, and the Board image area" /></p>
+</li>
+<li>
+<p>The header says where the run is (<em>Step 2 of 5</em>, with its bar) and counts the checks
 passed and failed and what is still to enter (<em>3 pass · 1 fail · 2 to enter</em>): the
 readings not taken, the function calls and the phases not made yet, or to make again
 because a reading they use changed. A function call or
 phase judged by limits (an <strong>Expected</strong> line on its outputs, or the phase's own limits)
-counts as one check. In an auto-run both follow each step as the run reaches it.</li>
-<li>A red banner says why the run cannot go on as planned: the procedure's <code>@ABORT</code> fired
+counts as one check. In an auto-run both follow each step as the run reaches it.</p>
+</li>
+<li>
+<p>A red banner says why the run cannot go on as planned: the procedure's <code>@ABORT</code> fired
 (the steps after it are not run), or a step's value was refused (<em>Stopped: …</em>). <em>A limit
 cannot be judged: …</em> stops nothing: a check needs a value its list does not hold. Go back
 to correct the reading or attach another file, and do the remaining steps; saved as it is,
-the run ends in an error.</li>
+the run ends in an error.</p>
+</li>
 </ul>
 <p>Move with <strong>Previous</strong> / <strong>Next</strong>, or Backspace / Enter when the cursor is not in a
 text field.</p>
@@ -928,6 +1059,12 @@ says why. <strong>Clear</strong> leaves the step unanswered: it records
 SKIP. A step you judge: an optional <strong>Observation</strong>, then <strong>Yes (PASS)</strong>, <strong>No (FAIL)</strong>
 or <strong>Skip</strong>; in a loop, the last turn's answer counts, and going back to an earlier turn
 changes that turn's answer only. A loop: <strong>↻ Continue loop</strong> or <strong>■ Stop loop</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/break-on-fail-stop.webp" alt="The current step Measure PSU1 CH1 current as {101}, an Operator reading, FAIL: Expected {101} in (0.15, 0.3) A, the value 0.062 typed, Submit and Clear, Execute remotely; above it the status line Action needed — Stopped at a failed check, and the toolbar with Break on fail ticked" /></p>
+<p>While the window opens, the step card shows every control it may offer, greyed: the
+field with <strong>Submit</strong> and <strong>Clear</strong>, <strong>Attach CSV…</strong> and <strong>Skip</strong> (a list reading), <strong>⚡ Execute
+remotely</strong>, <strong>↻ Continue loop</strong> and <strong>■ Stop loop</strong>, then the observation field with <strong>Yes
+(PASS)</strong>, <strong>No (FAIL)</strong> and <strong>Skip</strong>. A step shows only the ones it needs.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/run-interactively.webp" alt="The Interactive Execution window while it opens (Working…): the step card shows Waiting for you, the Expected field with Submit and Clear, Attach CSV… and Skip, Execute remotely, Continue loop and Stop loop, then Yes (PASS), No (FAIL) and Skip, all greyed" /></p>
 <p>A step giving several readings (<code>Autoscale SCOPE1 CH1 as scale={1}, offset={2}.</code>) shows one
 box per reading, each labelled with its reading and unit (<code>{1} scale (V/div)</code>); Tab moves to
 the next box. Type each one as a single reading, then <strong>Submit</strong> records them all. <strong>Clear</strong>
@@ -935,6 +1072,7 @@ empties every box and leaves the step unanswered.</p>
 <p><strong>⚡ Execute remotely</strong> runs the current step on its instrument, when the instrument
 has an address and is in remote mode. It connects without a reset. A reading comes back
 as if you typed it. It runs on the click, without a confirmation.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/phase-steps.webp" alt="The Steps list of an interactive run that calls a phase: step 3, Check output, under the PHASE pill, with its reading (2) and PASS, among the other steps" /></p>
 <p><strong>A phase step.</strong> A phase is one step, under a <strong>PHASE</strong> pill. Its card shows the phase's
 title, its description and the <code>Call</code> line, a table of its readings (<strong>Reading</strong>,
 <strong>Expected</strong>, <strong>Value</strong>) and, as it runs, its sub-steps, time first as in the run view
@@ -996,7 +1134,9 @@ only <strong>Skip</strong> is offered. <strong>Skip</strong> leaves its readings
 their checks SKIPPED, the phase's own limits too.
 <strong>Next</strong> moves past a phase without running it.</p>
 <p><strong>Auto-run</strong> needs an open project. Before it touches the instruments it lists what it
-will do and asks. When the instruments are held elsewhere (another Procedo Bench window,
+will do and asks.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/autorun-confirm.webp" alt="The Auto-run on live hardware question: Auto-run will operate these instruments on LIVE hardware, out of manual order: PSU1. Hardware actions (in order): PSU1 CH1 set_voltage 5.0 V, output ON; PSU1 CH2 set_voltage 6 V, output ON, measure_current. On any error it tries to switch the energized outputs off and says so if it could not. Proceed? Yes, Cancel" /></p>
+<p>When the instruments are held elsewhere (another Procedo Bench window,
 another session of this project) it starts nothing, switches nothing off and says why;
 if an earlier lost connection left an output unconfirmed, the status line goes on saying
 <em>&quot;bench NOT confirmed safe&quot;</em> with the instrument's name.
@@ -1069,22 +1209,35 @@ creating or closing a project is greyed too, and so are <strong>Project › Proj
 Configuration…</strong>, <strong>Refresh</strong> (F5), <strong>Move or Copy Project…</strong> and <strong>Re-point Project…</strong>.
 All come back when the run ends.</p>
 <h2 id="test-menu">Test menu</h2>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/test-menu.webp" alt="The Test menu: Details…, Edit…, Run Interactively…, Rename…, Open Procedo Studio…, Studio launch settings…" /></p>
 <ul>
-<li><strong>Test › Details…</strong> (or <strong>ⓘ Details…</strong>, or a double-click on a test): the test's
+<li>
+<p><strong>Test › Details…</strong> (or <strong>ⓘ Details…</strong>, or a double-click on a test): the test's
 <strong>Procedure</strong>, <strong>Equipment</strong> and <strong>Results</strong> tabs, with <strong>Run version…</strong> to run
 the test's draft or a release (its files only when the test is in sync: see
-<a href="#a-test-not-in-sync">A test not in sync</a>).</li>
-<li><strong>Test › Edit…</strong> (or <strong>✎ Edit</strong>): opens the test in Procedo Studio, once Studio is set
+<a href="#a-test-not-in-sync">A test not in sync</a>). <strong>Run version…</strong> is also in a test's
+right-click menu. Its window lists the test's files (<strong>Draft</strong>, with when they changed)
+and each release; pick one and click <strong>Run</strong> (<strong>Show its procedure…</strong> shows what it
+runs).</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/run-version.webp" alt="The Run a version of load_regulation window: the Draft row, the test's files now, changed today 23:00; Show its procedure…, Cancel and Run" /></p>
+</li>
+<li>
+<p><strong>Test › Edit…</strong> (or <strong>✎ Edit</strong>): opens the test in Procedo Studio, once Studio is set
 up (<strong>Test › Studio launch settings…</strong>; see the <a href="help-procedo_studio.html">Procedo Studio</a> topic). A Studio
 already open on the project comes to the front with the test; while a Studio starts,
-the button is greyed.</li>
-<li><strong>Test › Rename…</strong> (or right-click → <strong>Rename Test…</strong>): renames the test. It keeps
+the button is greyed. <strong>Test › Open Procedo Studio…</strong> opens Studio on the project, with no test open.</p>
+</li>
+<li>
+<p><strong>Test › Rename…</strong> (or right-click → <strong>Rename Test…</strong>): renames the test in the <strong>Rename
+Test</strong> window. It keeps
 its results and its releases: they are kept under the test's hidden id, which a
 rename does not change, so nothing of them moves. The new name is written in the
 test's text and <code>procedure.json</code> too. Its place in the groups and
 scenarios, its instrument values and its connection settings follow it. If Procedo
 Studio is open, it may show the old name until it reloads. A name Windows keeps for
-itself (<code>CON</code>, <code>NUL</code>, <code>COM1</code>…) or one that ends with a dot is refused, with the reason.</li>
+itself (<code>CON</code>, <code>NUL</code>, <code>COM1</code>…) or one that ends with a dot is refused, with the reason.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/rename.webp" alt="The Rename Test window: Enter new test name:, the field holding supply_current, OK and Cancel" /></p>
+</li>
 </ul>
 <h2 id="verdict-system">Verdict System</h2>
 <h3 id="a-tests-verdict">A test's verdict</h3>
@@ -1123,10 +1276,9 @@ Call, a file a Call was told to keep, an @IF or @WHILE no reading decided, a ste
 skipped, a kept file missing, an interactive run's loop limit (tooltip <em>&quot;No check to
 judge, and an operation failed: …&quot;</em>) — or when a value could not be computed (<em>&quot;…, and
 a value was not computed: …&quot;</em>); <strong>SKIP</strong> when an interactive run was saved before its
-end (<em>&quot;Nothing judged: saved unfinished.&quot;</em>). A text test's PASS without checks needs
-its test procedure regenerated once (<strong>Project › Regenerate Test Procedures…</strong> in
-Studio); until then it reads SKIP, as does an interactive run in a bench session that
-leaves an output on, switched off only after the save. A code test without limits
+end (<em>&quot;Nothing judged: saved unfinished.&quot;</em>).
+An interactive run in a bench session that leaves an output on, switched off only after
+the save, reads SKIP too. A code test without limits
 reads PASS, OpenHTF's own verdict.</li>
 <li>An instrument held by a bench session is closed when that session ends, after the
 records of its runs were saved: after a normal Bench run of a text test (the queue's
@@ -1194,6 +1346,8 @@ ABORTED; grey otherwise) or <strong>Classic pictos</strong> (a symbol after the 
 </tbody>
 </table></div>
 <p>A <code>*</code> after the verdict means an operator override set it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/tests-verdicts.webp" alt="The Tests list with classic pictos: Supply current ✅, Load regulation ❌, Input power ✅, Output ripple ✅, Fan speed ✅; Board temperature, never run, with its Not in sync pill" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings.webp" alt="The Settings window on its Appearance page: the Theme choices, and under Indicators the two styles Classic pictos and Badges" /></p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

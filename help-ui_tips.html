@@ -63,6 +63,10 @@
 </tr>
 </tbody>
 </table></div>
+<p>A new group's name is typed in place, in the Tests list (F2 does the same on a group):</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/group-name.webp" alt="The Tests list with a new group at the bottom, its name New group selected for typing" /></p>
+<p><strong>Previous</strong> and <strong>Next</strong> are at the top left of the <strong>Interactive Execution</strong> window:</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/run-interactively.webp" alt="The Interactive Execution window of the test fan_control: Previous and Next at the top left, the steps on the left, the current step in the middle, the values and terminals on the right" /></p>
 <h3 id="procedo-studio">Procedo Studio</h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -186,7 +190,22 @@
 </tr>
 </tbody>
 </table></div>
+<p>Studio's menus, with the shortcuts beside each entry:</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/studio-file-menu.webp" alt="Studio's File menu: New Project… Ctrl+N, Open Project… Ctrl+O, Open Project from Server…, Open Recent, Save Text Ctrl+S, Save All Ctrl+Shift+S, Export, Settings… Ctrl+, and Exit" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/studio-edit-menu.webp" alt="Studio's Edit menu: Find… Ctrl+F, Replace… Ctrl+H, Mark Artifacts In Sync" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/studio-view-menu.webp" alt="Studio's View menu: Show Workspace Ctrl+Shift+E and Show Assistant Ctrl+Shift+A, both ticked" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/studio-help-menu.webp" alt="Studio's Help menu: Documentation…, DSL Syntax Reference F1, Word Export Keywords…, Log, Buy me a coffee…, About" /></p>
+<p>In the Text view, the autocompletion list opens at the cursor (here, the instruments a step may
+name); the <strong>Autocomplete</strong> switch is at the top right of the editor:</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/studio-completion.webp" alt="Studio's text editor: a step being typed after 1. Set, and the autocompletion list offering PSU1, ELOAD1, CTRL1 and SIGGEN1" /></p>
+<p>In the Boxes view, <strong>↶ Undo</strong>, <strong>↷ Redo</strong> and <strong>Delete</strong> are at the top of the boxes, and the
+<strong>Add boxes</strong> tab is on the right. A call of a text sequence is one box, its number column
+showing the range of steps (<code>6-11</code>): <strong>▸</strong> on its row unfolds the sequence's steps under it,
+greyed and read only, and <strong>▾</strong> folds them again. A new sequence call is written in the Text
+view (see <em>Sequences</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic).</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/boxes-view.webp" alt="Studio in the Boxes view: the toolbar Undo, Redo and Delete (ringed) above the steps as boxes, the selected box's form in the middle, and the Add boxes tab (ringed) with its search and its list of boxes by instrument" /></p>
 <h2 id="ask-the-help">Ask the help</h2>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/help-ask.webp" alt="The Help window: the topics on the left, Getting started in the middle, the Ask button ringed and its column Ask the help with Clear, the question field and Send" /></p>
 <p><strong>Ask</strong>, beside the search field of this window, opens a column on the right where
 you ask a question about Procedo in your own words, in any language. An AI answers
 from these pages only. Under its answer, <strong>Show in: …</strong> opens the passage it comes
@@ -203,6 +222,7 @@ change. The
 of a test's name, upper or lower case alike. Groups holding no matching test are
 hidden.</p>
 <p>☑ ticks every test, ☐ clears the ticks.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/tests-list.webp" alt="The Tests card: the chips All 5, Failed 0, Never run 5, Selected 1, the scenario list with ⋯, ☑ and ☐, Search tests…, and the tests" /></p>
 <h2 id="open-a-recent-project">Open a recent project</h2>
 <p><em>File › Open Recent</em> lists the last <strong>10</strong> projects opened, the newest first. A
 working copy of a server project is listed by the project's name, followed by the server
@@ -210,22 +230,40 @@ it came from.
 A project moved with <strong>Project › Move or Copy Project…</strong> is listed at its new place
 only; a copy is listed beside its original. An entry whose folder is gone or cannot be
 reached says so when picked (&quot;Project Not Found&quot;) and opens nothing.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/open-recent.webp" alt="The File menu with Open Recent ringed and its list open" /></p>
 <h2 id="test-groups">Test groups</h2>
 <p>Groups keep the Tests list in order; they don't change what a test does.</p>
 <ul>
-<li><strong>New group…</strong> on the ⋯ button beside the scenario list makes a group at the top
-level; you type its name in place (Enter keeps it, Esc cancels).</li>
-<li>Right-click a group: <strong>Run group</strong> (runs its tests), <strong>New sub-group…</strong>,
+<li>
+<p><strong>New group…</strong> on the ⋯ button beside the scenario list makes a group at the top
+level; you type its name in place (Enter keeps it, Esc cancels).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/scenario-button.webp" alt="The ⋯ button beside the scenario list, ringed, and its menu: Save Selection as Scenario…, Load Scenario from File…, Delete Scenario…, New group…" /></p>
+</li>
+<li>
+<p>Right-click a group: <strong>Run group</strong> (runs its tests), <strong>New sub-group…</strong>,
 <strong>Rename group…</strong>, <strong>Delete group…</strong> (its contents move up a level), <strong>Expand
-all</strong>, <strong>Collapse all</strong>.</li>
-<li>Right-click a test: <strong>Move to group</strong> and <strong>New group from selected…</strong>.</li>
-<li>Right-click a test written as text: <strong>Open in Sandbox</strong> copies its steps into
-the Sandbox to try them on the bench (see <a href="help-sandbox.html">Sandbox</a>).</li>
-<li>Drag tests and groups to move them.</li>
+all</strong>, <strong>Collapse all</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/group-right-click.webp" alt="The group Power right-clicked: Run group, New sub-group…, Rename group…, Delete group…, Expand all, Collapse all" /></p>
+</li>
+<li>
+<p>Right-click a test: <strong>Move to group</strong> and <strong>New group with this test…</strong>. When the test is
+ticked with others, the entry reads <strong>New group from the 3 ticked tests…</strong> (for 3) and acts on
+all the ticked tests.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/test-right-click.webp" alt="A test right-clicked: Edit in Procedo Studio, Show Details…, Run version…, Open in Sandbox, Rename Test…, Move to group, New group with this test…" /></p>
+</li>
+<li>
+<p>Right-click a test written as text: <strong>Open in Sandbox</strong> copies its steps into
+the Sandbox to try them on the bench (see <a href="help-sandbox.html">Sandbox</a>).</p>
+</li>
+<li>
+<p>Drag tests and groups to move them.</p>
+</li>
 </ul>
 <h2 id="rename-a-test">Rename a test</h2>
 <p>Select the test and choose <em>Test › Rename…</em>, or right-click it and choose
-<strong>Rename Test…</strong>. The rename changes, together:</p>
+<strong>Rename Test…</strong>. Type the new name and click <strong>OK</strong>:</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/rename-test.webp" alt="The Rename Test window: Enter new test name: fan_speed, OK and Cancel" /></p>
+<p>The rename changes, together:</p>
 <ol>
 <li>the scenarios that name the test;</li>
 <li>the test's folder, <code>tests/&lt;old name&gt;</code> to <code>tests/&lt;new name&gt;</code>;</li>
@@ -254,33 +292,40 @@ comes to the front with it);</li>
 <li>the tabs <strong>Procedure</strong> (description, steps, pass criteria), <strong>Equipment</strong> (the
 instruments this test uses, with the number missing) and <strong>Results</strong> (the runs).</li>
 </ul>
-<p>On <strong>Results</strong>, right-click a run: <strong>Set as current</strong> (an older run), <strong>Delete</strong>,
-or <strong>Mark as not run</strong> (the current run; the test shows as not run, and the run
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/test-details.webp" alt="The Test Details window of Load regulation on its Results tab: Edit, Run interactively and Run version… at the top, the tabs Procedure, Equipment and Results, the runs on the left and the report of the selected run" /></p>
+<p>On <strong>Results</strong>, right-click a run or click its <strong>⋯</strong>: <strong>Set as current</strong> (an older run),
+<strong>Delete</strong>, or <strong>Mark as not run</strong> (the current run; the test shows as not run, and the run
 stays in the list). More in <em>Test execution and results</em>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/run-menu.webp" alt="The Runs list of Test Details: the current run and an older one, the older one's menu open with Set as current and Delete" /></p>
 <h2 id="operators">Operators</h2>
 <p>The <strong>Operator</strong> list in the header must name someone before you run tests or
 make a report; the name is written in the results and the report.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/serial-operator.webp" alt="The header's Operator list open: (Select Operator), Alex and Manage operators…" /></p>
 <p>To add, rename or remove operators, choose <strong>Manage operators…</strong>, the last entry
 of the <strong>Operator</strong> list. The <strong>Operators</strong> window lists them, each with <strong>✎</strong>
 (rename) and <strong>✕</strong> (remove, after a confirmation). Type a name in <strong>New operator
 name</strong> and click <strong>Add</strong> (or press Enter). Each change is saved at once; <strong>Close</strong>
 updates the header's list. Operators are kept for this PC, the same in every
 project, in alphabetical order.</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/operators.webp" alt="The Operators window: Alex with ✎ and ✕, the New operator name field, Add and Close" /></p>
 <h2 id="board-pictures-rotation">Board pictures: rotation</h2>
 <p>In a component's picture window (its <strong>Wide</strong> and <strong>Zoomed</strong> views), <strong>⟲</strong>
 turns the board 90° left and <strong>⟳</strong> 90° right. The angle belongs to the board: it
 is saved in the project, so every picture of that board (the media panel, the
 interactive run, the explorers, Procedo Studio) shows at that angle, on every PC.
 The Word document is not turned.</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/board-picture.webp" alt="The picture window of J1 pin 2 · 5V_IN: the Wide view and the Zoomed view, and the ⟲ and ⟳ buttons at the top right, ringed" /></p>
 <h2 id="appearance">Appearance</h2>
 <p><em>File › Settings…</em> › <strong>Appearance</strong> chooses the theme and how verdicts show in
 the Tests list: <strong>Classic pictos</strong> (a symbol after the name) or <strong>Badges</strong> (a
 coloured pill). The <a href="help-index.html">Getting started</a> topic lists every Settings page.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings.webp" alt="The Settings window on its Appearance page: Theme (Light, Dark, Pride (light), Pride (dark)) and Indicators (Classic pictos, Badges), Cancel and Save" /></p>
 <h2 id="export-procedures">Export procedures</h2>
 <p><em>Project › Export Procedures…</em> exports the tests you tick in its window (the main
 window's checks are not used). On the left, <strong>Format</strong> lists every export format
 available (Word or Markdown), each with where it comes from; the project's default
-(none set: the builtin Word report) is marked <em>default</em> and chosen first. <strong>Set as
+(none set: <strong>Word report</strong>, the Word export format that comes with Procedo) is marked
+<em>default</em> and chosen first. <strong>Set as
 project default</strong> makes the chosen one the
 default on <strong>Export</strong>. <strong>More formats: Server Library…</strong> fetches other formats from
 the server (greyed when its web server offers no library). <strong>Tests</strong> lists the project's tests in their groups, with <strong>All</strong> /
@@ -292,6 +337,9 @@ exports folder by default) and, for Word, the document's fields. On the right, a
 preview of the format's template (<strong>Show preview</strong> hides it). <strong>Export</strong> writes the
 file. What a Markdown file holds is set by its format's template. See <em>Word export
 workflow</em> for the tests, the scenario, the preview and Word.</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/export-procedures.webp" alt="The Export procedures window: the formats Markdown summary and Word report (default), Set as project default, More formats: Server Library…, the tests with All and None and the Scenario list; Step text with Readable text and Wording…; Save as with Folder and File name; the Word document's fields" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/export-preview.webp" alt="The preview column: Show preview ticked, and the template of Word report as it is" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/export-button.webp" alt="Cancel and Export, at the bottom right of the window" /></p>
 <h2 id="start-bench-with-a-project">Start Bench with a project</h2>
 <p>On Windows, copy the Procedo Bench shortcut of the Start menu, open the copy's
 <strong>Properties</strong> and add the options at the end of <strong>Target</strong>, after <code>bench</code>. On Linux,

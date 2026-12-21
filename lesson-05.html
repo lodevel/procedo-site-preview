@@ -24,7 +24,105 @@
       <a href="lesson-01.html">Create a project</a><a href="lesson-02.html">Write your first test</a><a href="lesson-03.html">Set up your instruments</a><a href="lesson-04.html">Run your tests</a><a href="lesson-05.html" aria-current="page">Check your results</a><a href="lesson-06.html">Generate a report</a><a href="lesson-07.html">Export procedures for review</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>After a run, Bench keeps every result of every board. This tutorial looks at a test that failed,
+changes its verdict by hand with a reason, runs the test again, and chooses which run goes in the
+board's report. Nothing is ever lost: each run stays in the test's history.</p>
+<p>You need a project whose tests have been run on a board, as in <a href="lesson-04.html">Run your tests</a>.
+Here, on board <code>SN-0001</code>, the test <em>Load regulation</em> has failed.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open the failed test's <strong>Results</strong> tab.</li>
+<li>Change its verdict from FAIL to PASS, write why, and <strong>Save draft</strong>.</li>
+<li>Run the test again, and keep the earlier result in the history.</li>
+<li>Choose the run that goes in the report: the <strong>current</strong> run.</li>
+<li>Add a comment to the run and generate the report.</li>
+</ol>
+<h2>1. Open the failed test's results</h2>
+<p>In the <strong>Tests</strong> list, a red cross after a test's name means its last result on this board is
+FAIL (the green ticks are passes). The list shows the results of the serial in the header.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/failed-test.webp" alt="The Tests list: Load regulation (ringed) with a red cross, the other tests with green ticks" /></p>
+<p>Double-click <strong>Load regulation</strong>. Its <strong>Test Details</strong> window opens. Click the <strong>Results</strong> tab
+(the number beside it counts the runs).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/results-tab.webp" alt="Test Details of Load regulation, Results tab (ringed): Runs on the left with one FAIL run marked current, and its report on the right with the verdict FAIL, Add test comment…, and the Details table {101} &gt;= 4.9 V, measured {101} = 4.82 V, FAIL" /></p>
+<ul>
+<li><strong>Runs</strong>, on the left, has one card per run: its verdict, its date, <strong>current</strong> on the run that
+counts, the serial, the part number and the test version. <strong>Export as a single file…</strong> saves the
+run as one file with every picture inside.</li>
+<li><strong>Report</strong>, on the right, is the report of the selected run: the test's verdict at the top, a
+comment field, then <strong>Details</strong>, each check with what it expected (<strong>Expression</strong>), what was
+measured (<strong>Measured Values</strong>) and its <strong>Verdict</strong>.</li>
+<li>The yellow line <em>This run used a draft, not a released version</em> is normal for a test that has
+never been released: it says the report shows the procedure as it ran. See
+<a href="lesson-16.html">Release a test version</a>.</li>
+</ul>
+<p>Here the test expected at least 4.9 V and measured 4.82 V. We know why: the load's cable loses
+some of the voltage. The board itself is good.</p>
+<h2>2. Change the verdict, with a reason</h2>
+<p>Click the verdict at the top of the report (<strong>FAIL</strong>). The list offers <strong>PASS</strong>, <strong>FAIL</strong>,
+<strong>SKIP</strong>, <strong>PARTIAL</strong>, <strong>ERROR</strong> and <strong>ABORTED</strong>. Choose <strong>PASS</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/verdict-list.webp" alt="The verdict list open at the top of the report (ringed): PASS, FAIL, SKIP, PARTIAL, ERROR, ABORTED" /></p>
+<p>Then click <strong>Add test comment…</strong> and write why the verdict was changed. Anyone who reads the
+report will see it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/reason.webp" alt="The test comment field (ringed) with Known limitation: voltage typed, and the verdict now PASS" /></p>
+<p>Click <strong>Save draft</strong>. The line beside it says what was saved (<em>Saved (1 comment, 1 verdict).</em>).
+<strong>Reset draft</strong> throws away the changes not saved yet.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/saved-draft.webp" alt="After Save draft (ringed): the verdict PASS with a star (ringed) and who changed it, and the run card saying override · raw FAIL · by Alex (ringed)" /></p>
+<p>The test is now passed. The <strong>*</strong> after the verdict shows that it was changed by hand: the run
+card keeps the verdict the test really gave (<em>override · raw FAIL · by Alex</em>), and the comment
+keeps the name and time. The Tests list shows the star too:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/star-in-list.webp" alt="The Tests list: Load regulation (ringed) now with a green tick and a star" /></p>
+<h2>3. Run the test again</h2>
+<p>Later, the cable is replaced. Close the Test Details window, tick Load regulation and click
+<strong>Run</strong>. Bench says the test already has a result for this board:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/existing-results.webp" alt="The Existing Results question: The following tests already have results: load_regulation. Previous results will be archived before re-running. Continue? Yes / No" /></p>
+<p>Click <strong>Yes</strong>. Nothing is overwritten: the earlier result goes to the test's history, and the new
+run becomes its current result. This time the test passes by itself.</p>
+<h2>4. Choose the run that goes in the report</h2>
+<p>Double-click the test again and open <strong>Results</strong>. Both runs are there, newest first, each with
+its result. The newest is marked <strong>current</strong>: it is the one the report uses.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/two-runs.webp" alt="The Results tab with two runs: the new PASS run marked current, and the earlier one with override · raw FAIL · by Alex" /></p>
+<p>To use another run, click its <strong>⋯</strong> button (or right-click the run card) and choose <strong>Set as
+current</strong>: that run goes in the report instead. <strong>Delete</strong> moves a run to the evidence trash,
+with a reason, for 90 days. On the current run, the menu also offers <strong>Mark as not run</strong>: the
+test then shows as never run, and the run stays in the history.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/set-as-current.webp" alt="The ⋯ menu of the earlier run open (ringed): Set as current, Delete" /></p>
+<p>The video keeps the new run as current.</p>
+<h2>5. Comment the run and generate the report</h2>
+<p>Select the current run, click its comment field and write a comment (the video writes <em>New load
+cable.</em>). Click <strong>Save draft</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/run-comment.webp" alt="The current run's report with the comment New load cable. (ringed) and Save draft (ringed); the line Saved (1 comment)." /></p>
+<p>Close the window and click <strong>Generate report</strong> in Bench's header.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/generate-report-button.webp" alt="Bench's header buttons: Generate report (ringed), View reports, Run 1 test" /></p>
+<p>The <strong>Generate report</strong> window shows the board's report as it will be made. It takes each
+test's <strong>current</strong> run, with its verdict and its comments: here Load regulation with PASS and
+<em>New load cable.</em></p>
+<p><img loading="lazy" decoding="async" src="tutorials/05/report-current-run.webp" alt="The Generate report window: Board AX-2210 rev A, Serial SN-0001, File name, Folder and Template on the left; on the right the report of load_regulation with PASS (ringed) and the comment New load cable. (ringed)" /></p>
+<p>The next tutorial, <a href="lesson-06.html">Generate a report</a>, finishes this report.</p>
+<h2>What you see after</h2>
+<ul>
+<li>Load regulation has two runs on <code>SN-0001</code>: the new one (PASS, current) and the earlier one
+(FAIL changed to PASS by hand, with its reason).</li>
+<li>The Tests list shows a green tick, and the star while the current run's verdict was set by
+hand.</li>
+<li>The report uses the current run.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>The Results tab is empty.</strong> The test has no run for the serial in the header. Check the
+<strong>Serial</strong> (and the part number and revision): the results shown are always those of that
+board.</li>
+<li><strong>Save draft is greyed.</strong> The run's report is still being read (a slow shared folder): wait
+until it shows.</li>
+<li><strong>A run was deleted by mistake.</strong> It is in <em>Reports › Evidence Trash…</em> for 90 days, and can be
+restored from there.</li>
+<li><strong>The report shows the wrong run.</strong> Open the test's <strong>Results</strong>, and use <strong>⋯ › Set as current</strong>
+on the run you want.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-06.html">Generate a report</a> makes the board's report. The help topic
+<a href="help-test_execution.html#a-tests-results-history">Test Execution &amp; Results</a> describes a test's
+results history.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

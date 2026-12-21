@@ -24,7 +24,631 @@
       <a href="lesson-21.html">Add an instrument with the AI Kit</a><a href="lesson-22.html">Choose an integration method</a><a href="lesson-23.html">Install a package from a colleague</a><a href="lesson-24.html">Use your own document templates</a><a href="lesson-25.html">Connect to a project server</a><a href="lesson-26.html" aria-current="page">Build an instrument pack by hand</a><a href="lesson-28.html">Export a report, and your own report tool</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>An <strong>instrument pack</strong> links an instrument's driver to Procedo. With it, a test can say
+<code>Set DEMOLOAD1 current = 1 A.</code>: Procedo Studio offers the sentence while you type, Procedo Bench
+knows the instrument and asks for its address, and at run time each step calls the driver (in
+<strong>Remote</strong>) or asks the operator to do it by hand (in <strong>Manual</strong>). A pack is a folder of a few text
+files and two small Python files. This tutorial writes every one of them by hand, so that you know
+what each is for.</p>
+<p><strong>The driver can be anything that drives the instrument.</strong> It can be a Python library (the maker's,
+or one you have), the maker's C or .NET library (a DLL) with a small Python wrapper you write
+around it, or a driver you write yourself from the instrument's SCPI programming manual. Whatever
+it is, it goes into the pack's <code>lib</code> folder, and the pack calls its methods. A maker's Python
+driver is copied there as it is; a wrapper or a driver you wrote is yours, and you change it there
+when needed. This tutorial uses a small
+Python driver that comes with Procedo, <code>demoload.py</code>, so that you can follow every step with no
+instrument. For the other cases, see <a href="help-add_instrument.html">Adding an instrument</a>: it has a
+section for a SCPI instrument with no driver yet and one for a maker's DLL.</p>
+<p><strong>Usually you do not write a pack by hand.</strong> Procedo can write the whole pack, code included: ask an AI
+assistant (OpenCode, started in Procedo's folder) to use the AI Kit's <strong>add-instrument</strong> skill (see
+<a href="lesson-21.html">Add an instrument with the AI Kit</a>), or run <code>procedo-kit pack scaffold</code> from a short
+spec. Writing by hand is only worth it for a special behaviour. Knowing each file then helps you
+change what you need in a generated pack.</p>
+<p>You need Procedo installed, a text editor, and an Internet connection (the bundle downloads the
+driver's Python libraries). The finished pack of this tutorial is in Procedo's folder, under
+<code>ai_kit\examples\demoload_pack</code>: compare your files with it at any time.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Read the driver and sort its methods into two groups.</li>
+<li>Make the pack's folder, and put the driver in <code>lib</code> with its <code>pyproject.toml</code>.</li>
+<li>Write the pack's own <code>pyproject.toml</code> and its Python package.</li>
+<li>Write <code>rules_index.json</code>: the pack's identity card and the instrument's life (<code>devices</code>).</li>
+<li>Write <code>schema_fragment.json</code>: the steps a test can write.</li>
+<li>Write the equipment profile: how the app presents the instrument.</li>
+<li>Write the code that turns each step into a driver call.</li>
+<li>Write the examples, the worked test, the assistant's guide, the sentences for Word exports and
+the tests.</li>
+<li>Check the pack with <code>procedo-kit</code>.</li>
+<li>Use it in Bench: build a bundle, write a test, run it in Manual, then in Remote.</li>
+</ol>
+<h2>1. The driver</h2>
+<p>The driver here is one file, <code>demoload.py</code>. It is in Procedo's folder, under
+<code>ai_kit\examples\demoload_driver</code>. Copy it to your <em>Documents</em> folder. It drives a made-up
+electronic load (the DemoLoad DL-1): an instrument that draws a set current from a supply, to test
+that supply.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/driver.webp" alt="The text editor with demoload.py: class DemoLoad, its init(resource, timeout_ms), connect, close and set_current methods" /></p>
+<p>Everything is in one class, <code>DemoLoad</code>. Its methods fall into two groups:</p>
+<ul>
+<li><strong>The instrument's life</strong>: create it (<code>__init__</code>, with its address <code>resource</code> and a
+<code>timeout_ms</code>), open the connection (<code>connect</code>), close it (<code>close</code>), ask who it is (<code>identify</code>).
+Procedo does these by itself; you only declare them.</li>
+<li><strong>What a test asks for</strong>: set the current, 0 to 30 A (<code>set_current</code>), start and stop drawing it
+(<code>output_on</code>, <code>output_off</code>), measure the voltage and the current (<code>measure_voltage</code>,
+<code>measure_current</code>, which return a number). The test writes these, one line per step.</li>
+</ul>
+<p><code>output_off</code> is in both groups: a test can ask for it, and Procedo also calls it at the end of
+every test, for safety.</p>
+<h2>2. The pack's folder and its driver</h2>
+<p>Open a <strong>Command Prompt</strong> (Start menu, type <code>cmd</code>, Enter) and make the pack's folder. Procedo looks
+for your own packs in <code>packages\local\capabilities</code>, in its own folder of your user profile:</p>
+<pre><code>mkdir &quot;%LOCALAPPDATA%\Procedo\packages\local\capabilities\demoload_pack&quot;
+cd /d &quot;%LOCALAPPDATA%\Procedo\packages\local\capabilities\demoload_pack&quot;
+</code></pre>
+<p>The last name, <code>demoload_pack</code>, is the pack's identity: you write it again later, exactly the
+same. Stay in this folder: every command of this tutorial is typed there.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/mkdir.webp" alt="The Command Prompt after the mkdir command that makes the demoload_pack folder" /></p>
+<p>Open the same folder in your text editor. Windows hides <code>AppData</code>: paste the folder's path in the
+editor's Open window.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/open-folder.webp" alt="The text editor's open folder line: C:ppDataocalrocedoackagesocalapabilitiesemoload_pack" /></p>
+<p>Make a folder <code>lib</code> inside it and copy <code>demoload.py</code> into <code>lib</code>. Do not change a line of it: the
+pack adapts to the driver, not the reverse. (Only a driver you wrote yourself, from a manual or
+around a DLL, is changed, and it is changed there, in <code>lib</code>.)</p>
+<p>Each Procedo project has its own Python, separate from yours: the driver must be installed there.
+Python can install a file when a small <code>pyproject.toml</code> next to it says what it is. Write it in
+<code>lib</code>. (If your driver already has its <code>pyproject.toml</code>, copy its whole folder into <code>lib</code>, so that
+you get <code>lib\pyproject.toml</code>, and skip this file. A maker's DLL gets a Python wrapper, listed here
+the same way, with the DLL as package data: see <em>Only the maker's library (a DLL)</em> in
+<a href="help-add_instrument.html#only-the-makers-library-a-dll">Adding an instrument</a>.)</p>
+<pre><code class="language-toml">[build-system]
+requires = [&quot;setuptools&gt;=68&quot;, &quot;wheel&quot;]
+build-backend = &quot;setuptools.build_meta&quot;
+
+[project]
+name = &quot;demoload&quot;
+version = &quot;1.0.0&quot;
+description = &quot;Driver of the DemoLoad DL-1 electronic load.&quot;
+requires-python = &quot;&gt;=3.10&quot;
+dependencies = [&quot;pyvisa&gt;=1.13&quot;, &quot;pyvisa-py&gt;=0.7&quot;]
+
+[tool.setuptools]
+py-modules = [&quot;demoload&quot;]
+</code></pre>
+<p><img loading="lazy" decoding="async" src="tutorials/26/lib-pyproject.webp" alt="libyproject.toml in the text editor, its fields filled in" /></p>
+<ul>
+<li>The first three lines say how Python builds the driver. They never change: copy them.</li>
+<li><code>name</code>: the name the driver is installed under (<code>demoload</code>, like the file). The pack names it
+again below.</li>
+<li><code>version</code>, <code>description</code>, <code>requires-python</code>: the driver's version, a sentence for the reader,
+the Python versions it runs on.</li>
+<li><code>dependencies</code>: what to install with it. <code>demoload.py</code> imports <code>pyvisa</code>, which needs <code>pyvisa-py</code>
+to open the connection. For your driver, look at its <code>import</code> lines.</li>
+<li><code>py-modules</code>: the file to install, without <code>.py</code>.</li>
+</ul>
+<p>In the video, a note beside each field says whether it is <strong>Required</strong> (write it, or something will
+not work) or <strong>Optional</strong> (you can leave it out), and whether you copy it as it is or change it for
+your instrument:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/field-note.webp" alt="The video's field note: Required, write it, or something will not work; Optional, you can leave it out" /></p>
+<h2>3. The pack's pyproject.toml and its Python package</h2>
+<p>The pack is installed in the project too, so it has its own <code>pyproject.toml</code>, at the top of the
+pack (not in <code>lib</code>):</p>
+<pre><code class="language-toml">[build-system]
+requires = [&quot;setuptools&gt;=68&quot;, &quot;wheel&quot;]
+build-backend = &quot;setuptools.build_meta&quot;
+
+[project]
+name = &quot;demoload_pack&quot;
+version = &quot;0.1.0&quot;
+dependencies = [&quot;rules_packager_base&gt;=0.2.0&quot;, &quot;demoload&quot;]
+
+[tool.setuptools.packages.find]
+where = [&quot;src&quot;]
+
+[tool.setuptools.package-data]
+&quot;demoload_pack&quot; = [&quot;rules/*/*.json&quot;, &quot;rules/*/*.md&quot;, &quot;rules/*/examples/*.md&quot;]
+</code></pre>
+<ul>
+<li><code>name</code>: <code>demoload_pack</code>, like the folder. <code>version</code>: the pack's own version; raise it when you
+change the pack.</li>
+<li><code>dependencies</code>: Procedo's engine (<code>rules_packager_base</code>) and the driver's name (<code>demoload</code>). Keep
+both.</li>
+<li><code>where = [&quot;src&quot;]</code>: the pack's code is in the folder <code>src</code>.</li>
+<li><code>package-data</code>: Python installs only <code>.py</code> files by default; this line adds the pack's JSON and
+text files. Only the pack's name changes from one pack to another.</li>
+</ul>
+<p>Then make <code>src\demoload_pack\</code> and in it <code>__init__.py</code>:</p>
+<pre><code class="language-python">__version__ = &quot;0.1.0&quot;
+__rules_version__ = &quot;2.0.1&quot;
+</code></pre>
+<p><code>__rules_version__</code> is the version of the pack's rules, that is, of the way its steps are written.
+Each test notes it in its header, under <code>## Meta</code> (<code>demoload_pack: demoload@2.0.1</code>).</p>
+<p>Make <code>src\demoload_pack\rules\</code> with an empty <code>__init__.py</code>, and in it a folder named after that
+version, <code>2.0.1</code>: it holds the pack's data files. (In the Command Prompt, <code>type nul &gt; __init__.py</code>
+makes an empty file.)</p>
+<h2>4. rules_index.json: the pack's identity and the instrument's life</h2>
+<p>The first data file, <code>rules\2.0.1\rules_index.json</code>, is the pack's identity card. Procedo reads it
+first.</p>
+<pre><code class="language-json">{
+  &quot;rules_version&quot;: &quot;2.0.1&quot;,
+  &quot;workflow_defaults&quot;: &quot;pack_workflow_defaults.json&quot;,
+  &quot;files&quot;: [
+    {
+      &quot;name&quot;: &quot;DEMOLOAD_Text_Procedure_v2.md&quot;,
+      &quot;sha256&quot;: &quot;&lt;written by procedo-kit pack rule-docs&gt;&quot;
+    }
+  ],
+  &quot;pack_capabilities&quot;: {
+    &quot;meta_pin&quot;: {&quot;name&quot;: &quot;demoload&quot;, &quot;order&quot;: 50},
+    &quot;equipment_types_owned&quot;: [&quot;demoload&quot;],
+    &quot;verbs_claimed&quot;: [&quot;demoload.*&quot;],
+    &quot;parser_fragment_module&quot;: &quot;demoload_pack.rules.v2_0_1.parser&quot;,
+    &quot;codegen_module&quot;: &quot;demoload_pack.rules.v2_0_1.parser&quot;,
+    &quot;schema_fragment&quot;: &quot;schema_fragment.json&quot;,
+    &quot;op_namespaces&quot;: [&quot;demoload&quot;],
+    &quot;htf_plugs&quot;: {&quot;demoload&quot;: &quot;Demoload&quot;},
+    &quot;driver_modules&quot;: [&quot;demoload&quot;],
+    &quot;devices&quot;: { … see below … }
+  }
+}
+</code></pre>
+<ul>
+<li><code>rules_version</code>: the name of the folder the file is in.</li>
+<li><code>workflow_defaults</code>: the file that presents the instrument in the app (section 6).</li>
+<li><code>files</code>: the guide written for Studio's assistant (section 8). Type the <code>sha256</code> text as it is:
+<code>procedo-kit pack rule-docs</code> replaces it with the guide's fingerprint.</li>
+<li><code>meta_pin</code>: the line each test notes in its <code>## Meta</code>. <code>name</code> is the word before the <code>@</code>
+(<code>demoload</code>); <code>order</code> places it among other packs' lines (50 is fine).</li>
+<li><code>equipment_types_owned</code>: the type of instrument the pack brings, a word you choose: a test writes
+it after the instrument's name (<code>DEMOLOAD1 : demoload</code>).</li>
+<li><code>verbs_claimed</code>: each step has an internal name such as <code>demoload.set_current</code>; <code>demoload.*</code>
+claims every name starting with <code>demoload.</code>. That is how Procedo knows which pack handles a step.
+Two packs cannot claim the same names.</li>
+<li><code>parser_fragment_module</code> and <code>codegen_module</code>: where the pack's code is, as Python writes it
+(section 7). The second one says that the pack can produce code: without it, Studio could not make
+the test's program.</li>
+<li><code>schema_fragment</code>: the file that describes the steps (section 5).</li>
+<li><code>op_namespaces</code>: the word before the dot, on its own.</li>
+<li><code>htf_plugs</code> and <code>driver_modules</code>: only for tests written directly in Python (OpenHTF). The first
+is the instrument's name there; the second keeps Studio from touching the instrument while it
+checks such a test. If you never write such tests, leave both out.</li>
+</ul>
+<h3>devices: the instrument's life</h3>
+<p><code>devices</code> describes the first group of methods for the type <code>demoload</code>. You write no code for
+them:</p>
+<pre><code class="language-json">&quot;devices&quot;: {
+  &quot;demoload&quot;: {
+    &quot;connection&quot;: {&quot;type&quot;: &quot;visa&quot;, &quot;address&quot;: &quot;$visa&quot;, &quot;timeout_ms&quot;: &quot;$timeout_ms&quot;},
+    &quot;drive_modes&quot;: [&quot;remote&quot;, &quot;manual&quot;],
+    &quot;settings&quot;: [
+      {&quot;name&quot;: &quot;visa&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;VISA address&quot;, &quot;keep&quot;: &quot;pc&quot;,
+       &quot;required&quot;: &quot;remote&quot;, &quot;allow_none&quot;: true, &quot;default&quot;: &quot;&quot;},
+      {&quot;name&quot;: &quot;timeout_ms&quot;, &quot;type&quot;: &quot;integer&quot;, &quot;label&quot;: &quot;Timeout (ms)&quot;, &quot;keep&quot;: &quot;project&quot;,
+       &quot;default&quot;: 2000, &quot;on_share&quot;: &quot;max&quot;}
+    ],
+    &quot;driver&quot;: {&quot;module&quot;: &quot;demoload&quot;, &quot;call&quot;: &quot;DemoLoad&quot;},
+    &quot;create&quot;: {&quot;args&quot;: [&quot;$visa&quot;], &quot;kwargs&quot;: {&quot;timeout_ms&quot;: &quot;$timeout_ms&quot;}},
+    &quot;open&quot;: [{&quot;call&quot;: &quot;connect&quot;}],
+    &quot;reset&quot;: [],
+    &quot;close&quot;: [{&quot;call&quot;: &quot;close&quot;}],
+    &quot;safe_off&quot;: {&quot;order&quot;: 10, &quot;calls&quot;: [{&quot;call&quot;: &quot;output_off&quot;}]},
+    &quot;identify&quot;: {&quot;call&quot;: &quot;identify&quot;}
+  }
+}
+</code></pre>
+<p><img loading="lazy" decoding="async" src="tutorials/26/devices.webp" alt="rules_index.json in the text editor, the end of the devices block with identify, and below it the Test connection answer it gives in Configure Equipment" /></p>
+<ul>
+<li><code>connection</code>: how Procedo reaches the instrument. <code>type</code> is <code>visa</code> here (a common way to talk to
+instruments); the others are <code>serial</code>, <code>ble</code> (Bluetooth) and <code>custom</code>. The help topic
+<a href="help-instrument_packs.html#connection-types">Instrument packs</a> explains the four, with examples
+to copy. <code>address</code> and <code>timeout_ms</code> are not typed here: <code>$visa</code> means &quot;take the setting named
+<code>visa</code>&quot;, since each bench has its own address.</li>
+<li><code>drive_modes</code>: who drives the instrument. <code>remote</code>: the driver. <code>manual</code>: the operator, by hand,
+typing what they read. With both, Bench shows a <strong>Manual / Remote</strong> switch; the first in the list
+is chosen at the start.</li>
+<li><code>settings</code>: what the user sets for this instrument, one row each in <em>Bench › Configure
+Equipment…</em>. The list is yours: one instrument needs an address, another a channel, another
+nothing.
+<ul>
+<li><code>name</code>: the name <code>$</code> refers to (nobody sees it). <code>type</code>: <code>text</code>, <code>number</code>, <code>integer</code>, a yes or
+no, or a choice in a list. <code>label</code>: the words in front of the field.</li>
+<li><code>keep</code>: where the value is saved. <code>pc</code>: on this computer only (another bench has another
+address). <code>project</code>: it travels with the project, the same on every bench.</li>
+<li><code>required: &quot;remote&quot;</code>: in Remote, Bench does not start a test while the field is empty
+(<code>remote</code> is its only value). <code>allow_none</code> adds a <strong>None</strong> box, to say on purpose: no address.
+<code>default</code>: the starting value.</li>
+<li><code>on_share: &quot;max&quot;</code>: when two tests share the instrument in one bench session with different
+timeouts, the longer one is kept.</li>
+</ul>
+</li>
+<li><code>driver</code>: the file to open (<code>module</code>, without <code>.py</code>) and the class in it (<code>call</code>, with its
+capitals).</li>
+<li><code>create</code>: what the class is given to create it: <code>args</code> in order (the address first, as
+<code>__init__</code> wants), <code>kwargs</code> by name.</li>
+<li><code>open</code>, <code>reset</code>, <code>close</code>: the methods to call to open the connection, to start each test from a
+clean state (nothing here: an empty list), and to close it.</li>
+<li><code>safe_off</code>: what makes the instrument safe. Bench calls <code>output_off</code> at the end of every test,
+even if the test did not. <code>order</code>: who goes first with several instruments, smaller first (loads
+10, power supplies 20).</li>
+<li><code>identify</code>: the method that asks who the instrument is. <strong>Test connection</strong> calls it and shows
+the answer.</li>
+</ul>
+<p>This is what the block becomes in <em>Bench › Configure Equipment…</em>: the connection type (<strong>VISA</strong>,
+with <strong>Open terminal…</strong>), the <strong>Drive</strong> switch (<strong>Manual</strong>, <strong>Remote</strong>), the two settings
+(<strong>VISA address</strong> with its <strong>None</strong> box, <em>this PC</em>; <strong>Timeout (ms)</strong>, <em>project</em>) and <strong>Test
+connection</strong>:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/configure-equipment.webp" alt="Configure Equipment for DEMOLOAD1: Connection type VISA with Open terminal…, Drive Manual / Remote, VISA address with None and this PC, Timeout (ms) 2000 project, Test connection, Connection, Apply to 1 test, and the Per test table" /></p>
+<h2>5. schema_fragment.json: the steps</h2>
+<p>The second group of methods are the steps. <code>rules\2.0.1\schema_fragment.json</code> describes each one:
+the line a test writes, and its values. One block per step, all inside <code>$defs</code>:</p>
+<pre><code class="language-json">{
+  &quot;$defs&quot;: {
+    &quot;Op_demoload_set_current&quot;: {
+      &quot;required&quot;: [&quot;amps&quot;, &quot;amps_unit&quot;],
+      &quot;properties&quot;: {
+        &quot;amps&quot;: {
+          &quot;title&quot;: &quot;Amps&quot;,
+          &quot;$ref&quot;: &quot;#/$defs/NumberOrLoopVarRef&quot;,
+          &quot;x-limits&quot;: {&quot;min&quot;: &quot;0 A&quot;, &quot;max&quot;: &quot;30 A&quot;}
+        },
+        &quot;amps_unit&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;A&quot;, &quot;mA&quot;]}
+      },
+      &quot;x-forms&quot;: [&quot;Set {device} current = {amps} {amps_unit}&quot;],
+      &quot;x-hint&quot;: &quot;The current the load draws when its input is on, 0 to 30 A (the driver's set_current).&quot;
+    },
+    &quot;Op_demoload_output_on&quot;: {
+      &quot;x-forms&quot;: [&quot;Switch {device} input on&quot;],
+      &quot;x-hint&quot;: &quot;Starts the load drawing its set current (the driver's output_on, INP ON).&quot;
+    },
+    &quot;Op_demoload_output_off&quot;: {
+      &quot;x-forms&quot;: [&quot;Switch {device} input off&quot;],
+      &quot;x-hint&quot;: &quot;Stops the load drawing current (the driver's output_off, INP OFF; the pack runs it at every test's end too).&quot;
+    },
+    &quot;Op_demoload_measure_voltage&quot;: {
+      &quot;required&quot;: [&quot;ref&quot;],
+      &quot;properties&quot;: {&quot;ref&quot;: {&quot;title&quot;: &quot;Reading&quot;, &quot;$ref&quot;: &quot;#/$defs/CriterionRef&quot;}},
+      &quot;x-forms&quot;: [&quot;Measure {device} voltage as {ref}&quot;],
+      &quot;x-hint&quot;: &quot;Reads the voltage at the load's input into a reading, in V (the driver's measure_voltage).&quot;
+    },
+    &quot;Op_demoload_measure_current&quot;: {
+      &quot;required&quot;: [&quot;ref&quot;],
+      &quot;properties&quot;: {&quot;ref&quot;: {&quot;title&quot;: &quot;Reading&quot;, &quot;$ref&quot;: &quot;#/$defs/CriterionRef&quot;}},
+      &quot;x-forms&quot;: [&quot;Measure {device} current as {ref}&quot;],
+      &quot;x-hint&quot;: &quot;Reads the current the load draws into a reading, in A (the driver's measure_current).&quot;
+    }
+  }
+}
+</code></pre>
+<p>Field by field, for <code>set_current</code>:</p>
+<ul>
+<li>The block's name: <code>Op_</code>, the type, then the step, with underscores. Studio shows the step as
+<em>Set current</em>; a <code>title</code> line in the block gives it another name.</li>
+<li><code>required</code>: what the step cannot go without: <code>amps</code> (the number) and <code>amps_unit</code> (its unit).</li>
+<li><code>properties</code>: those values, one by one. <code>amps</code> is a number or a loop variable (<code>$ref</code> points to
+what Procedo already describes). <code>x-limits</code> gives its range, as in the driver: a test asking for
+35 A is refused. <code>amps_unit</code> is always the number's name plus <code>_unit</code>; <code>enum</code> lists the units a
+test may write. Procedo converts them for the driver.</li>
+<li><code>x-forms</code>: the sentence itself, fixed words and the values between braces. Procedo lays each
+test line on it (<code>device</code> is <code>DEMOLOAD1</code>, <code>amps</code> is <code>1</code>, <code>amps_unit</code> is <code>A</code>), and Studio proposes
+it while you type. <code>device</code>, the instrument's name, needs no description: every step has it.</li>
+<li><code>x-hint</code>: one sentence on what the step does, for whoever reads the pack. Procedo does not show
+it today.</li>
+</ul>
+<p><code>output_on</code> and <code>output_off</code> have no value: no <code>required</code>, no <code>properties</code>. A measurement has one
+value, <code>ref</code>: the label under which its result is kept. In a test, <code>2. Measure DEMOLOAD1 voltage as {1}.</code> keeps the voltage as <code>{1}</code>, and the <code>## Expected</code> section gives the limits of <code>{1}</code>. What all
+steps have in common (the step's number, its internal name…), Procedo adds itself. The line that
+declares the instrument (<code>DEMOLOAD1 : demoload</code>) needs nothing here.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/schema-fragment.webp" alt="schema_fragment.json in the text editor with the set_current block, and below it the line it gives in Studio's completion: current = … A" /></p>
+<h2>6. The equipment profile</h2>
+<p><code>rules\2.0.1\pack_workflow_defaults.json</code> says how the app presents the instrument:</p>
+<pre><code class="language-json">{
+  &quot;equipment_profiles&quot;: [
+    {
+      &quot;equipment_type&quot;: &quot;demoload&quot;,
+      &quot;subtype&quot;: &quot;&quot;,
+      &quot;display_name&quot;: &quot;DemoLoad DL-1&quot;,
+      &quot;category&quot;: &quot;Loads&quot;,
+      &quot;id_pattern&quot;: &quot;^demoload([-_0-9].*)?$&quot;,
+      &quot;aliases&quot;: [],
+      &quot;defaults&quot;: {}
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li><code>equipment_type</code>: the type it presents. <code>subtype</code>: for a type with variants; empty here.</li>
+<li><code>display_name</code>: the instrument's name in the app (above its steps in Studio).</li>
+<li><code>category</code>: the heading it goes under in Bench's Configure Equipment (<strong>LOADS</strong>).</li>
+<li><code>id_pattern</code>: how Procedo recognises the type from a name: <code>demoload</code>, alone or followed by a
+digit, a dash or an underscore. <code>DEMOLOAD1</code> is one.</li>
+<li><code>aliases</code>: other names for the type (none). <code>defaults</code> has no effect here: leave it empty.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/26/profiles.webp" alt="pack_workflow_defaults.json in the text editor, and below it the LOADS heading with DEMOLOAD1 in Configure Equipment" /></p>
+<h2>7. The code: one driver call per step</h2>
+<p>The code goes in its own folder, <code>src\demoload_pack\rules\v2_0_1\</code> (the same version, with
+underscores: a Python name cannot hold dots), with an empty <code>__init__.py</code>, and in it a folder
+<code>parser</code>.</p>
+<p>The first file, <code>parser\demoload_codegen.py</code>, writes the driver call of each step. It drives
+nothing itself: Studio turns a test into a Python program, <code>test.py</code>, and this file fills in the
+lines of our steps.</p>
+<pre><code class="language-python">from __future__ import annotations
+
+from rules_packager_base.pack_api import number_expr
+
+
+def emit_demoload_python(op: dict, ctx) -&gt; None:
+    eid = op[&quot;device&quot;]
+    var = ctx.var_for(eid)
+    name = op[&quot;op&quot;]
+    if name == &quot;demoload.set_current&quot;:
+        ctx.remote_or_manual_action(
+            eid, f&quot;{var}.set_current(amps={number_expr(op['amps'], op['amps_unit'])})&quot;)
+    elif name == &quot;demoload.output_on&quot;:
+        ctx.remote_or_manual_action(
+            eid, f&quot;{var}.output_on()&quot;)
+    elif name == &quot;demoload.output_off&quot;:
+        ctx.remote_or_manual_action(
+            eid, f&quot;{var}.output_off()&quot;)
+    elif name == &quot;demoload.measure_voltage&quot;:
+        ctx.remote_or_manual_measure(
+            eid, ctx.ref_key(op[&quot;ref&quot;]), f&quot;float({var}.measure_voltage())&quot;, default_unit=&quot;V&quot;)
+    elif name == &quot;demoload.measure_current&quot;:
+        ctx.remote_or_manual_measure(
+            eid, ctx.ref_key(op[&quot;ref&quot;]), f&quot;float({var}.measure_current())&quot;, default_unit=&quot;A&quot;)
+    else:
+        raise ValueError(f&quot;no code for step {name!r}&quot;)
+</code></pre>
+<ul>
+<li>Every tool the pack takes from the engine comes from one place, <code>pack_api</code>.</li>
+<li>The function gets <code>op</code>, the step with the values described in section 5, and <code>ctx</code>, Procedo's
+helper that writes the program. <code>eid</code> is the instrument's name (<code>DEMOLOAD1</code>), <code>var</code> its variable
+in <code>test.py</code> (<code>demoload1</code>), <code>name</code> the step's internal name.</li>
+<li><code>remote_or_manual_action</code> writes two cases: in Remote the driver call, in Manual the same
+sentence shown to the operator. <code>remote_or_manual_measure</code> does the same for a measurement: in
+Remote it calls the driver, in Manual it asks the operator for the number, and it stores the
+result under <code>ref</code>. <code>default_unit</code> is the unit the driver answers in.</li>
+<li><code>number_expr</code> takes care of the unit: whatever the test writes, the driver gets the base unit
+(amps, volts, seconds), so 500 mA arrives as 0.5. If your driver wants another unit (milliamps,
+say), use <code>driver_number</code> from <code>pack_api</code> instead, with that unit.</li>
+<li>A step with no code here raises an error that names it.</li>
+</ul>
+<p>The second file, <code>parser\__init__.py</code>, presents the pack to the engine. Only the names change from
+one pack to another:</p>
+<pre><code class="language-python">&quot;&quot;&quot;The demoload_pack pack (DemoLoad DL-1, equipment type `demoload`).&quot;&quot;&quot;
+from __future__ import annotations
+
+from rules_packager_base.pack_api import pack_parser
+
+from .demoload_codegen import emit_demoload_python
+
+PACK_PARSER = pack_parser(__file__, emit={&quot;demoload&quot;: emit_demoload_python})
+BINDING_KINDS: dict[str, str] = {&quot;demoload.measure_voltage&quot;: &quot;measure&quot;, &quot;demoload.measure_current&quot;: &quot;measure&quot;}
+</code></pre>
+<p><code>PACK_PARSER</code>: Procedo already reads and writes the sentences from <code>schema_fragment.json</code>; this
+adds that, for <code>demoload</code>, the driver calls come from our function. <code>BINDING_KINDS</code> lists the steps
+that take a reading: <code>measure</code> for a number (<code>query</code> would be a text).</p>
+<p>One more file is optional: <code>src\demoload_pack\htf.py</code>, which gives the instrument a class for tests
+written directly in Python (OpenHTF). If you never write such tests, skip it and remove
+<code>htf_plugs</code> and <code>driver_modules</code> from <code>rules_index.json</code>; otherwise copy it from the finished pack
+and change the names.</p>
+<h2>8. Examples, worked test, guide, sentences and tests</h2>
+<p><strong><code>rules\2.0.1\examples.json</code></strong> teaches Studio's assistant how to write the steps: the instrument
+the examples use, then pairs of what a person asks for (<code>wrote</code>) and the line to write (<code>write</code>),
+at least one per step, and common mistakes (<code>wrong</code>, <code>right</code>, <code>why</code>). Procedo checks that each
+wrong line really is refused.</p>
+<pre><code class="language-json">{
+  &quot;equipment&quot;: [&quot;DEMOLOAD1 : demoload&quot;],
+  &quot;examples&quot;: {
+    &quot;demoload&quot;: [
+      {&quot;wrote&quot;: &quot;load draws 5 amps&quot;, &quot;write&quot;: &quot;Set DEMOLOAD1 current = 5 A.&quot;},
+      {&quot;wrote&quot;: &quot;let it start drawing&quot;, &quot;write&quot;: &quot;Switch DEMOLOAD1 input on.&quot;},
+      {&quot;wrote&quot;: &quot;check the voltage at its input&quot;, &quot;write&quot;: &quot;Measure DEMOLOAD1 voltage as {1}.&quot;}
+    ]
+  },
+  &quot;mistakes&quot;: {
+    &quot;demoload&quot;: [
+      {&quot;wrong&quot;: &quot;Set DEMOLOAD1 current = 35 A.&quot;, &quot;right&quot;: &quot;Set DEMOLOAD1 current = 30 A.&quot;,
+       &quot;why&quot;: &quot;The current the load can draw is 0 to 30 A.&quot;}
+    ]
+  }
+}
+</code></pre>
+<p>(The finished pack has six examples and three mistakes.)</p>
+<p><strong><code>rules\2.0.1\examples\demoload_demo.md</code></strong> is a complete worked test. It shows the steps
+together, and Procedo runs it to try the pack:</p>
+<pre><code># DEMOLOAD_DEMO
+The load sinks a set current from the 12 V bench supply at its input; the drawn current and the input voltage are read back.
+
+## Meta
+format_version: 2.0.1
+board: BRD-DEMO
+rules_pack: rules_packager_base@4.5.0
+demoload_pack: demoload@2.0.1
+
+## Equipment
+DEMOLOAD1 : demoload
+
+## Steps
+1. Set DEMOLOAD1 current = 1 A.
+2. Measure DEMOLOAD1 voltage as {1}.
+3. Switch DEMOLOAD1 input on.
+4. Measure DEMOLOAD1 current as {2}.
+5. Measure DEMOLOAD1 voltage as {3}.
+6. Switch DEMOLOAD1 input off.
+7. Set DEMOLOAD1 current = 500 mA.
+8. Switch DEMOLOAD1 input on.
+9. Measure DEMOLOAD1 current as {4}.
+10. Switch DEMOLOAD1 input off.
+
+## Expected
+{1} in [11.5, 12.5] V
+{2} in [0.95, 1.05] A
+{3} in [11.4, 12.6] V
+{4} in [0.45, 0.55] A
+</code></pre>
+<p>In your own tests Studio writes the <code>## Meta</code> header; here you type it: the test format's version,
+the board, the engine's rules version (<code>rules_pack</code>) and the pack's (<code>demoload_pack</code>).</p>
+<p><strong><code>rules\2.0.1\DEMOLOAD_Text_Procedure_v2.md</code></strong> is the guide for the assistant, the file named in
+<code>rules_index.json</code>, in plain text: a few sentences on the instrument, how to declare it, and your
+advice (what a person who knows the instrument would say). Where the table of sentences, the
+examples, the mistakes and the worked test go, leave a marker instead of typing them; the
+<code>rule-docs</code> command fills them in:</p>
+<pre><code>&lt;!-- generated: forms demoload.set_current demoload.output_on demoload.output_off demoload.measure_voltage demoload.measure_current
+columns: Driver method | Canonical form
+demoload.set_current: `set_current`
+demoload.output_on: `output_on`
+demoload.output_off: `output_off`
+demoload.measure_voltage: `measure_voltage`
+demoload.measure_current: `measure_current`
+--&gt;
+&lt;!-- end --&gt;
+</code></pre>
+<p>The other markers are <code>&lt;!-- generated: examples demoload --&gt;</code>, <code>&lt;!-- generated: mistakes demoload --&gt;</code>
+and the worked test's, each closed by <code>&lt;!-- end --&gt;</code>. Copy the finished pack's guide and change the
+words.</p>
+<p><strong><code>rules\2.0.1\wording.en.json</code></strong> (optional) gives each step its sentence when Bench exports a test
+as a Word document. One file per language: <code>wording.fr.json</code> has the same names and braces, with
+the sentences in French. The names in braces are the step's values: <code>{device}</code> becomes
+<code>DEMOLOAD1</code>, <code>{amps}</code> becomes <code>1 A</code> with its unit, <code>{ref}</code> is the measurement's number.</p>
+<pre><code class="language-json">{
+  &quot;Op_demoload_set_current&quot;: {&quot;text&quot;: [&quot;Set the current drawn by {device} to {amps}&quot;]},
+  &quot;Op_demoload_output_on&quot;: {&quot;text&quot;: [&quot;Switch on the input of {device}&quot;]},
+  &quot;Op_demoload_output_off&quot;: {&quot;text&quot;: [&quot;Switch off the input of {device}&quot;]},
+  &quot;Op_demoload_measure_voltage&quot;: {&quot;text&quot;: [&quot;Measure the voltage at the input of {device}, record as {ref}&quot;]},
+  &quot;Op_demoload_measure_current&quot;: {&quot;text&quot;: [&quot;Measure the current drawn by {device}, record as {ref}&quot;]}
+}
+</code></pre>
+<p><img loading="lazy" decoding="async" src="tutorials/26/word-en-fr.webp" alt="The same test exported to Word in English and in French: the steps written with the pack's sentences" /></p>
+<p>A step with no sentence shows the line of the test. <code>procedo-kit</code> sees a missing value in a
+sentence, not a wrong word: read your sentences again.</p>
+<p><strong><code>tests\</code></strong> (optional) holds two small files that check the pack: <code>conftest.py</code> tells the tests
+where the code and the driver are; <code>test_demoload_pack.py</code> runs Procedo's own checks, then the
+worked test on a pretend driver (no instrument needed). They are the same in every pack except the
+names: copy them from the finished pack.</p>
+<p>Every file is written. Your folder should look like this:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/folder-tree.webp" alt="The pack's folder tree: lib with demoload.py and pyproject.toml; srcemoload_pack with rules.0.1 (examples, the guide, examples.json, pack_workflow_defaults.json, rules_index.json, schema_fragment.json, wording.en.json, wording.fr.json) and rules2_0_1arser; htf.py; tests; pyproject.toml" /></p>
+<h2>9. Check the pack with procedo-kit</h2>
+<p><code>procedo-kit</code> is a tool for people who write packs. It comes with Procedo; it has no window: you
+type its commands in the Command Prompt. First tell the window where Procedo is (once per window),
+then check that it answers with a list:</p>
+<pre><code>set &quot;PATH=%LOCALAPPDATA%\Programs\Procedo;%PATH%&quot;
+procedo-kit help
+</code></pre>
+<p>If Procedo was installed for all users, the first line is
+<code>set &quot;PATH=%ProgramFiles%\Procedo;%PATH%&quot;</code>.</p>
+<p><strong>rule-docs</strong> fills in the guide's markers from your steps and examples, and writes the guide's
+fingerprint into <code>rules_index.json</code>. Run it again whenever you change a step or an example:</p>
+<pre><code>procedo-kit pack rule-docs src\demoload_pack\rules\2.0.1
+</code></pre>
+<p><img loading="lazy" decoding="async" src="tutorials/26/rule-docs.webp" alt="The Command Prompt: procedo-kit help lists its topics, then pack rule-docs answers wrote DEMOLOAD_Text_Procedure_v2.md and wrote rules_index.json" /></p>
+<p><strong>check</strong> reads everything and runs the worked test on a pretend driver. With <code>--show-calls</code> it
+shows each line of the test and the call the driver receives (look at step 7: 500 mA arrive as
+<code>amps=0.5</code>), then each step with its sentences in English and French:</p>
+<pre><code>procedo-kit pack check . --show-calls
+</code></pre>
+<p><img loading="lazy" decoding="async" src="tutorials/26/check-show-calls.webp" alt="procedo-kit pack check . --show-calls: each step of the worked test and the driver call it makes, such as demoload1.set_current(amps=0.5) for step 7" /></p>
+<p>It ends with <code>PACK CHECK: GREEN</code> when everything fits together. If not, each line names the file
+and what to fix.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/check-green.webp" alt="The end of the check: each step with its en and fr sentences, then PACK CHECK: GREEN (demoload_pack)" /></p>
+<p><strong>test</strong> runs the pack's own tests:</p>
+<pre><code>procedo-kit pack test .
+</code></pre>
+<p><img loading="lazy" decoding="async" src="tutorials/26/pack-test.webp" alt="procedo-kit pack test .: 2 passed, PACK TEST: GREEN (demoload_pack)" /></p>
+<h2>10. Use the pack in Bench</h2>
+<p><strong>A project and a bundle.</strong> In Bench, make a new project (<em>File › New Project…</em>; here <code>Load_Demo</code>,
+with the bundle <code>baseline</code>), and set the board's revision in the header (<code>A</code>). See
+<a href="lesson-01.html">Create a project</a>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/new-project.webp" alt="New Project: Name Load_Demo, Location Folder, Bundle baseline@0.1.2, Create project" /></p>
+<p>A project uses packs through its bundle. Build one: click <strong>Packages</strong>, then <strong>Library…</strong>, then
+<strong>Build bundle…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/packages-menu.webp" alt="The Packages menu open, Library… ringed" /></p>
+<p>The pack is already in the <strong>Capabilities</strong> list: Procedo found it in its folder. Tick everything,
+give a <strong>Bundle ID</strong> (<code>load_demo</code>) and a <strong>Bundle Version</strong> (<code>0.1.0</code>), and click <strong>Build Bundle</strong>.
+It takes a moment; the <strong>Build log</strong> shows what it does.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/build-bundle.webp" alt="The Build Bundle window: Bundle ID load_demo, Bundle Version 0.1.0, Capabilities demoload_pack (Local) and labscpi_pack ticked, the Build log, and the Build Bundle button" /></p>
+<p>Select the new bundle in the Library and click <strong>Import into this project</strong>. The project now knows
+the instrument.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/import-bundle.webp" alt="The Library with load_demo 0.1.0 selected (base 0.2.1, demoload_pack 0.1.0, labscpi_pack 0.1.0) and Import into this project ringed" /></p>
+<p><strong>A test.</strong> In Procedo Studio, click <strong>+ New test…</strong>, name it <code>load_check</code>, keep <strong>Text procedure</strong>,
+and click <strong>Create</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/studio-new-test.webp" alt="Studio's New test window: Test folder name, Written as Text procedure or Python (OpenHTF), Create" /></p>
+<p>Under <code>## Equipment</code>, declare the load: <code>DEMOLOAD1 : demoload</code>. Studio adds the pack's line in
+<code>## Meta</code> by itself. Under <code>## Steps</code>, type <code>1. Set DEMOLOAD1</code>: Studio proposes the sentence;
+Enter, then the value. Do the same for the other steps, then the limits under <code>## Expected</code>:</p>
+<pre><code>## Equipment
+DEMOLOAD1 : demoload
+
+## Steps
+1. Set DEMOLOAD1 current = 1 A.
+2. Switch DEMOLOAD1 input on.
+3. Measure DEMOLOAD1 current as {1}.
+4. Measure DEMOLOAD1 voltage as {2}.
+5. Switch DEMOLOAD1 input off.
+
+## Expected
+{1} in [0.95, 1.05] A
+{2} in [11.5, 12.5] V
+</code></pre>
+<p><img loading="lazy" decoding="async" src="tutorials/26/studio-test.webp" alt="Studio's Text view with load_check: Meta with demoload_pack: demoload@2.0.1, Equipment DEMOLOAD1 : demoload, the steps being typed and the completion offering DEMOLOAD1" /></p>
+<p>Click <strong>Parse + Generate</strong>: it makes the program, <code>test.py</code>, in the test's folder. Here are the
+lines the pack's code wrote: in Remote the driver call, in Manual the prompt for the operator. It
+also declares the test in sync: Bench runs a test's files only when they are declared so.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/test-py.webp" alt="test.py: step 1 writes demoload1.set_current(amps=1.0) when DEMOLOAD1 is in Remote, else a prompt Set DEMOLOAD1 current = 1 A, then press Enter." /></p>
+<p><strong>Run it by hand (Manual).</strong> Back in Bench, open <em>Bench › Configure Equipment…</em>. There is no real
+load on the table, so set <strong>Drive</strong> to <strong>Manual</strong> and click <strong>Apply to 1 test</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/manual-apply.webp" alt="Configure Equipment with DEMOLOAD1 on Manual, and the message Updated 1 value(s) across all tests after Apply" /></p>
+<p>Bench needs to know who runs the test. In the <strong>Operator</strong> list, choose <strong>Manage operators…</strong>, add a
+name (<code>Demo</code>) with <strong>Add</strong>, close, and choose it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/manage-operators.webp" alt="The Operator list open, Manage operators… ringed" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/operators.webp" alt="The Operators window: the list of operators, still empty, and the New operator name field" /></p>
+<p>Type the serial number (<code>SN-0001</code>), tick <code>load_check</code> and click <strong>Run</strong>. Bench shows each of the
+pack's sentences and asks you to do it (<strong>Confirm · Enter</strong>); for a measurement, you type the value
+you read (here 0.998, then 12) and press <strong>Submit · Enter</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/action-required.webp" alt="Action required: Switch DEMOLOAD1 input on, then press Enter., with Confirm · Enter" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/reading-required.webp" alt="Reading required: Measure DEMOLOAD1 voltage and enter the value:, the value 12 V and Submit · Enter" /></p>
+<p>At the end, Bench asks you to check that the load is safe: that is the pack's <code>safe_off</code>. The test
+passes: the pack works from one end to the other, by hand.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/safe-off.webp" alt="Action required: SAFE STATE: put load_check/DEMOLOAD1 into a safe state (outputs off, de-energized), then confirm., with the end of the run in the terminal: Test load_check finished (bench session: PASS)" /></p>
+<p><strong>Run it in Remote, with the simulator.</strong> Procedo comes with a small program that plays the load.
+In <code>ai_kit\examples\demoload_driver</code>, next to the driver, double-click <code>demoload_simulator.cmd</code>
+and leave its window open. In <em>Bench › Configure Equipment…</em>, choose <strong>Remote</strong>, type the address
+its window shows (<code>TCPIP0::127.0.0.1::5025::SOCKET</code>; with a real instrument, its own), and click
+<strong>Test connection</strong>: it answers with the instrument's name. That is <code>identify</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/test-connection.webp" alt="Configure Equipment with DEMOLOAD1 on Remote, VISA address TCPIP0::127.0.0.1::5025::SOCKET, and Test connection answered: DEMOLOAD1 answered: DemoLoad,DL-1,000123,1.0 (opened: connect(), identity, closed)" /></p>
+<h2>What you see after</h2>
+<p>Click <strong>Run</strong> again. No question this time: each step calls the driver, and the simulator's window
+shows each command it received. The last one, <code>INP OFF</code>, is Bench switching the load off
+(<code>safe_off</code>).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/26/remote-run.webp" alt="Run complete, 1 test, 1 passed, with the run's terminal, and the simulator's window listing *IDN?, CURR 1.0, INP ON, MEAS:CURR? 0.9980, MEAS:VOLT? 11.995 and INP OFF" /></p>
+<p>For your own instrument:</p>
+<ul>
+<li>your driver in <code>lib</code>, and what it is in <code>lib\pyproject.toml</code>;</li>
+<li>its life and its settings in <code>rules_index.json</code> (<code>devices</code>);</li>
+<li>its steps in <code>schema_fragment.json</code>;</li>
+<li>one call per step in the codegen file;</li>
+<li>for the rest, mostly copy the finished pack and change the names.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong><code>procedo-kit</code> is not found.</strong> The Command Prompt does not know where Procedo is: type the
+<code>set &quot;PATH=…&quot;</code> line again (once per window).</li>
+<li><strong>The check names another number than <code>4.5.0</code> for <code>rules_packager_base</code>.</strong> Open
+<code>examples\demoload_demo.md</code>, write the number it asks for after <code>rules_packager_base@</code>, save,
+then run <code>rule-docs</code> and <code>check</code> again.</li>
+<li><strong>The check says the guide is out of date.</strong> You changed a step or an example: run
+<code>procedo-kit pack rule-docs</code> again.</li>
+<li><strong>The pack is not in Build Bundle's list.</strong> Its folder is not in
+<code>%LOCALAPPDATA%\Procedo\packages\local\capabilities</code>.</li>
+<li><strong>A change to the pack does nothing in the project.</strong> A changed pack takes effect only in a
+bundle built after the change: build the bundle again (raise the pack's <code>version</code>) and import it.</li>
+<li><strong>In Remote, the test does not start.</strong> The <strong>VISA address</strong> is empty and the setting is
+<code>required</code> in Remote: type it, or tick <strong>None</strong> on purpose.</li>
+</ul>
+<h2>Next</h2>
+<p>Every key of every file, with the full text of each, is in the pack format reference: type
+<code>procedo-kit help pack_format</code>. The help topic <a href="help-instrument_packs.html">Instrument packs</a>
+describes the folders and the checks, and <a href="help-add_instrument.html">Adding an instrument</a> compares
+the ways to add an instrument. The next tutorial, <a href="lesson-27.html">Try steps in the Sandbox</a>, tries
+a pack's steps on the bench, one line at a time.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

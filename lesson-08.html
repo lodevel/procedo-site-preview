@@ -24,7 +24,141 @@
       <a href="lesson-08.html" aria-current="page">Debug a test step by step</a><a href="lesson-09.html">Check an instrument connection</a><a href="lesson-10.html">Keep a bench session open</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>When a new test fails, the quickest way to find why is to look at the board <strong>as the test left
+it</strong>. <strong>Run interactively</strong> runs a test one step at a time, in its own window. With <strong>Break on
+fail</strong> on, the run stops on the first failed check and switches nothing off: you can then talk
+to the board's microcontroller, follow a net on the board, try a fix by hand and run only the
+steps that follow, without redoing the whole setup.</p>
+<p>The video uses a test of the demo project, <em>Fan control</em>: it sets up the board's
+microcontroller (13 steps: clocks, pins, pull-ups…), then measures the current the fan draws.
+You need a text test (written in Procedo Studio), its instruments connected and set to
+<strong>Remote</strong>, and a serial in the header.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Start an interactive run.</li>
+<li>Learn the window and its buttons.</li>
+<li>Run the test until it fails.</li>
+<li>Look into the board: <strong>Terminals</strong> and <strong>Explorer</strong>.</li>
+<li>Try a fix and run only what follows.</li>
+<li>Use a breakpoint, read <strong>Values</strong>, and save the run with <strong>Finish &amp; Save</strong>.</li>
+</ol>
+<h2>1. Start an interactive run</h2>
+<p>In Bench, click the test in the <strong>Tests</strong> pane (click its name: a tick alone is not enough),
+then click <strong>Run interactively</strong> in its details. The same command is in
+<em>Test › Run Interactively…</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/run-interactively.webp" alt="The details of the Fan control test in Bench: Not run yet, its equipment CTRL1 and PSU1 in Remote, and the Run interactively button ringed" /></p>
+<p>The button works when a text test is selected, a serial is entered (or <em>No serial</em> picked) and
+no other run is going on.</p>
+<h2>2. The interactive window</h2>
+<p>The <strong>Interactive Execution</strong> window opens on the first step. Nothing has run yet: the status
+line says <em>Idle — step through manually, or press a Run button</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/interactive-window.webp" alt="The Interactive Execution window of fan_control: the Steps list on the left, step 1 Set PSU1 CH1 voltage = 5 V in the middle with Execute remotely, the Values tab on the right" /></p>
+<ul>
+<li><strong>Steps</strong> (left): every step of the test. Click a step to go to it. Double-click a step to put
+a breakpoint on it.</li>
+<li><strong>The current step</strong> (middle): what it does, its expected value and its controls; under it
+the step's <strong>Media</strong> (pictures) and the <strong>Run log</strong>.</li>
+<li><strong>Values</strong>, <strong>Terminals</strong> and <strong>Explorer</strong> (right): the readings and their results, a
+terminal for each instrument, and the board's components and nets.</li>
+<li>The header says where the run is (<em>Step 1 of 16</em>) and counts the checks passed, failed and
+still to do.</li>
+</ul>
+<p>The toolbar holds the buttons that move through the test:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/toolbar.webp" alt="The toolbar: Previous, Next, AUTO-RUN with Run to next stop, Run continuously, Run this loop, Pause and Stop, the Break on fail box ticked, Sound alert, Finish &amp; Save and Close" /></p>
+<ul>
+<li><strong>Next</strong> moves to the next step without running the current one. <strong>Previous</strong> goes back.</li>
+<li><strong>⚡ Execute remotely</strong>, on the step itself, runs the current step on its instrument.</li>
+<li><strong>Run to next stop</strong> and <strong>Run continuously</strong> run the steps by themselves, no <strong>Next</strong>
+needed: up to the next stop, or to the end. <strong>Run this loop</strong> runs the loop you are in.
+<strong>Pause</strong> waits after the step in progress; <strong>Stop</strong> stops and switches the outputs off.</li>
+<li><strong>Break on fail</strong>: when a check fails, the run stops on it and the board stays exactly as the
+test left it. It is ticked to start with.</li>
+<li><strong>Sound alert</strong> beeps when the run waits for you.</li>
+<li><strong>Finish &amp; Save</strong> saves the run as the test's result; <strong>Close</strong> switches every output off and
+saves nothing.</li>
+</ul>
+<h2>3. Run until it fails</h2>
+<p>Click <strong>Run continuously</strong>. Before it touches the instruments, Procedo lists what it will do on
+them and asks. Click <strong>Yes</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/autorun-question.webp" alt="The Auto-run on live hardware question: the instruments CTRL1 and PSU1, the hardware actions in order, and Yes and Cancel" /></p>
+<p>The steps run one after the other. At step 14 the measurement reads <strong>0.062 A</strong>, below the limit
+of 0.15 A: the fan does not turn. Because <strong>Break on fail</strong> is on, the run stops on that step,
+with the board still powered. The status line says which check failed.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/stopped-on-fail.webp" alt="The run stopped: Action needed — Stopped at a failed check: {101} in [0.15, 0.3] A (step 14); step 14 Measure PSU1 CH1 current shows 0.062 and FAIL" /></p>
+<p>Nothing was switched off: we can look at the board as the test left it.</p>
+<h2>4. Look into the board</h2>
+<h3>Talk to the microcontroller: Terminals</h3>
+<p>Click the <strong>Terminals</strong> tab, then the instrument (here <strong>CTRL1</strong>, the board's microcontroller).
+Type a command in the line at the bottom and click <strong>Send</strong> (or press Enter). The video types
+<code>gpio</code>, a command of the board's test firmware that lists its pins.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/terminals.webp" alt="The Terminals tab on CTRL1: gpio answers PB3 pin 8 FAN_EN in, pull=none, level=0, and the I2C pins PB6 and PB7" /></p>
+<p>PB3 drives <strong>FAN_EN</strong>, the fan's enable line. It is still an <strong>input</strong>: it reads 0, so the fan
+is not enabled.</p>
+<p>A terminal always sends for real, to the instrument as it is now. Every command and its answer
+also go to the <strong>Run log</strong>, and are saved with the run.</p>
+<h3>Follow a net on the board: Explorer</h3>
+<p>Is PB3 the right pin? Click the <strong>Explorer</strong> tab, type <code>FAN_EN</code> in the filter line
+(<em>Filter by component, pin, or net…</em>) and click the <strong>Nets</strong> tab under it. Open the net to see
+its pins, and click a pin: <strong>Board image</strong> shows where it is on the board.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/explorer.webp" alt="The Explorer tab: the net FAN_EN with 2 pins, Q1 pin 1 and U2 pin 8, and the board image showing U2 pin 8" /></p>
+<p>FAN_EN goes from U2 pin 8 (PB3 on the microcontroller) to Q1, the fan's transistor. The pin is
+right: the test simply never made it an output. The Explorer needs the project's ODB++ file;
+without it, the tab is empty.</p>
+<h2>5. Try a fix and run only what follows</h2>
+<p>Make the pin an output by hand: in <strong>Terminals</strong>, the video types <code>gpio PB3 mode out</code>; the
+board answers <code>OK</code>.</p>
+<p>Then redo only what follows, not the whole setup: click step 13, <em>Set CTRL1 pin PB3 = HIGH</em>,
+and click <strong>⚡ Execute remotely</strong> to run it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/pb3-output.webp" alt="Step 13 Set CTRL1 pin PB3 = HIGH selected, with Execute remotely; the terminal shows gpio PB3 mode out and OK" /></p>
+<p>Then click step 14, the measurement, and click <strong>⚡ Execute remotely</strong> again. It now reads
+<strong>0.213 A</strong>: PASS, the fan turns.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/measure-again.webp" alt="Step 14 Measure PSU1 CH1 current as {101}: 0.213 and PASS, the mouse on Execute remotely" /></p>
+<p>The cause is found and the fix tried, without redoing the setup. Click <strong>Close</strong>: every output
+is switched off and nothing is saved. The fix still has to go into the test itself, in
+Procedo Studio, for the next runs (see <a href="lesson-02.html">Write your first test</a>).</p>
+<h2>6. Breakpoints, Values and Finish &amp; Save</h2>
+<p>The test is now corrected: it makes PB3 an output, then waits 30 seconds for the fan before
+measuring. Start <strong>Run interactively</strong> again.</p>
+<p>To look at the fan before that wait, <strong>double-click</strong> the step <em>Wait 30 s</em>: a red dot ● marks
+the breakpoint. (Double-click again for ⏩ auto-pass, which runs the step without stopping;
+a third time clears it.)</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/breakpoint.webp" alt="The Steps list: step 15 Wait 30 s with a red breakpoint dot, before step 16 Measure PSU1 CH1 current" /></p>
+<p>Click <strong>Run continuously</strong> and answer <strong>Yes</strong>. The run stops before the wait: the status line
+says <em>Stopped at breakpoint — press a Run button to go on.</em></p>
+<p>The fan already turns: no need to wait 30 seconds. Click the measurement step after the wait
+and click <strong>⚡ Execute remotely</strong>. Then click <strong>Run continuously</strong> again: the run goes on to
+the end. The status line says <em>Finished — PASS</em>.</p>
+<p>The <strong>Values</strong> tab shows each reading with its value and its result, and the limit it was
+checked against.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/values.webp" alt="The Values tab: READINGS &amp; RESULTS, 2 pass, 0 fail: {101} 0.213 A PASS, in [0.15, 0.3] A; {102} 0.062 A PASS, &lt;= 0.1 A" /></p>
+<p>Click <strong>Finish &amp; Save</strong>. The run is saved as the test's result for this board, like a normal
+run. A message confirms it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/finish-save.webp" alt="Finish &amp; Save at the top right of the window, and the Result Saved message: Interactive-execution result saved — overall: PASS" /></p>
+<h2>What you see after</h2>
+<p>Back in Bench, the test reads <strong>PASS</strong> with its date, and <strong>Last runs</strong> lists the run for the
+board in the header (here SN-0003), like any run.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/08/bench-after.webp" alt="The details of Fan control in Bench: PASS · 09 Dec 10:48, and under Last runs: PASS, SN-0003, AX-2210 rev A, Draft, report" /></p>
+<p>An interactive run is a little slower than <strong>▶ Run</strong>: the window follows every step live. Use
+it to find a mistake; use <strong>▶ Run</strong> for production.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Run interactively is greyed.</strong> Click the test's name (a tick is not enough), enter a serial
+(or pick <em>No serial</em>), and wait for any run in progress to end. Code tests (OpenHTF) do not
+run interactively.</li>
+<li><strong>Execute remotely is greyed.</strong> The step's instrument has no address, or is not in
+<strong>Remote</strong> mode: set it in the test's details or in <em>Bench › Configure Equipment…</em> (see
+<a href="lesson-03.html">Set up your instruments</a>).</li>
+<li><strong>The run went on past a failed check.</strong> <strong>Break on fail</strong> was unticked. While a run goes on
+the box is greyed: press <strong>Pause</strong>, tick it, then press a Run button.</li>
+<li><strong>A terminal answers &quot;bench busy&quot;.</strong> A step is running; type the command again when it ends.</li>
+<li><strong>&quot;Bench may be ENERGIZED&quot;.</strong> An output could not be switched off: switch it off by hand before
+touching the board.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-09.html">Check an instrument connection</a> checks an instrument and talks to it outside
+any test. The help topic <a href="help-test_execution.html">Test Execution &amp; Results</a> describes the
+interactive window in full, including function calls, phases and sequences.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

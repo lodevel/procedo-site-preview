@@ -14,7 +14,9 @@ in C, C++, C#, LabVIEW, Rust…), a <strong>classic DLL</strong> (one that expor
 It goes through a small Python function in the project's <code>functions</code> folder, which a <code>Call</code> step
 runs. Procedo gives one ready function for each case: copy it into the project, change the name
 of the program or of the DLL, and write the <code>Call</code> line. Its values become readings, checked by
-<code>## Expected</code> like any other.</p>
+<code>## Expected</code> like any other. (A <code>Call</code> line also runs the project's Python functions and
+phases, and its text sequences: see <em>Functions and phases</em> and <em>Sequences</em> in the <em>Procedo
+Studio</em> topic.)</p>
 <p>The program or the DLL must be <strong>installed on every bench PC</strong> that runs the test, at the same
 place (a program can also be found by its name on the PC's <code>PATH</code>). Procedo does not carry it
 with the project: install it on each bench as its maker says. Bench reads the <code>PATH</code> when it
@@ -28,7 +30,10 @@ whole on this page.</p>
 <p>Copy the example into the project's <code>functions</code> folder: <code>bench_program.py</code> for a program,
 <code>meter_dll.py</code> for a classic DLL, <code>meter_dotnet.py</code> for a .NET DLL. Give it a name of your
 own if you like (<code>fw_check.py</code>): the <code>Call</code> line names the file without <code>.py</code>. In Procedo
-Studio, <em>Workspace → Functions</em> lists its function as a <strong>FUNCTION</strong> card; <strong>✎ Edit</strong> opens it.</p>
+Studio, the <strong>Functions</strong> tab of the left column lists its function as a <strong>FUNCTION</strong> card,
+under the file's name. Click the card to select it: its buttons show, <strong>⧉ Copy line</strong>,
+<strong>✎ Edit</strong>, <strong>Rename…</strong> and <strong>🗑 Delete</strong>. <strong>✎ Edit</strong> opens the file in the editor.</p>
+<p><img loading="lazy" decoding="async" src="help/images/external-code/functions-tab.webp" alt="Procedo Studio with the Functions (3) tab ringed: the FUNCTION cards check_board, read_voltage and read_voltage of the three example files, check_board selected with Copy line and Edit ringed, and its file bench_program.py open on the right" /></p>
 </li>
 <li>
 <p>Change what its top lines name: the program or the DLL, and what the function calls in it
@@ -46,8 +51,11 @@ numbers and units after <code>as</code>, in the order the function returns its v
 </code></pre>
 </li>
 <li>
-<p>Try it: in <em>Bench › Sandbox…</em>, write the <code>Call</code> line and run it; the Values card shows what
-it returned. Then run the test.</p>
+<p>Try it: in <em>Bench › Sandbox…</em>, write the <code>Call</code> line under <strong>Steps</strong>, put the cursor on it
+and click <strong>▶ Run line</strong> (or Ctrl+Enter): the Sandbox connects first when it is not
+connected yet. The
+<strong>Values</strong> card shows what it returned, and the <strong>Console</strong> each line run. Then run the test.</p>
+<p><img loading="lazy" decoding="async" src="help/images/external-code/sandbox-call.webp" alt="The Sandbox window: a Call line ringed among the steps, and in Values its reading with the expected range and the value, ringed; the Console below lists the lines run" /></p>
 </li>
 </ol>
 <p>The function's values reach the readings as a function's do (see <em>Functions and phases</em> in the
@@ -342,12 +350,19 @@ drive): install it on the bench's own disk.</li>
 <p>The function runs in a process of its own, the functions worker, started for the run: its
 current folder is the run's folder.</p>
 <ul>
-<li><strong>A time limit</strong>: a <code>Call</code> may run 60 s. Write a longer or shorter one after its <code>)</code>, before
+<li>
+<p><strong>A time limit</strong>: a <code>Call</code> may run 60 s. Write a longer or shorter one after its <code>)</code>, before
 <code>as</code>: <code>Call bench_program.check_board(port=&quot;COM3&quot;) (timeout = 40 s) as {5} V, {6}.</code> (in <code>s</code>,
 <code>ms</code> or <code>us</code>). Past it, the worker ends, and with it the program the function started:
-the <code>Call</code> fails with <em>…timed out after 40 s</em>, and the next <code>Call</code> starts a new worker.</li>
-<li><strong>■ Stop test</strong> ends the worker the same way, at once.</li>
-<li><strong>A crash</strong> (a DLL's, the worker's) fails that <code>Call</code> only.</li>
+the <code>Call</code> fails with <em>…timed out after 40 s</em>, and the next <code>Call</code> starts a new worker.</p>
+</li>
+<li>
+<p><strong>■ Stop test</strong>, in Bench's header while a test runs, ends the worker the same way, at once.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/running.webp" alt="Bench's header while tests run: Test 1 of 2, the Bench badge, and the Stop test and Stop all buttons ringed" /></p>
+</li>
+<li>
+<p><strong>A crash</strong> (a DLL's, the worker's) fails that <code>Call</code> only.</p>
+</li>
 </ul>
 <p>These apply to a function that takes values only, as the three examples do. A function that
 takes an instrument (<code>supply: Psu</code>) runs in the test's own process, with no time limit.</p>
@@ -457,7 +472,7 @@ kept.</li>
 </table></div>
 <h2 id="writing-it-with-an-ai">Writing it with an AI</h2>
 <p>The AI kit holds this page (<code>procedo-kit help external_code</code>) and the three examples. Start the
-AI in the kit's folder (<em>With an AI</em> in <a href="help-extending.html">Extending Procedo</a>) and ask, for example: <em>&quot;Following
+AI in the folder that holds the kit (<em>With an AI</em> in <a href="help-extending.html">Extending Procedo</a>) and ask, for example: <em>&quot;Following
 the external_code reference, write a function that runs C:\Tools\fwcheck.exe with the port and
 returns the voltage it prints.&quot;</em> Give it what the program or the DLL needs: the program's command
 line and what it prints, the DLL's header file (<code>.h</code>), or the .NET DLL's documentation. It starts

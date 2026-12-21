@@ -22,6 +22,9 @@ of the switched-on packages are offered at once, beside the bundle's (see <em>Ho
 item reaches a project</em> under <em>Make a package and share it</em>).</li>
 </ul>
 <h2 id="packages">Packages</h2>
+<p>Both apps have a <strong>Packages</strong> menu: <em>Library…</em> opens the Library window (packages and bundles of
+this PC and of the server), <em>Create Package…</em> writes a file of your own items for another PC.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/packages-menu.webp" alt="The Packages menu of Bench open: Library… and Create Package…" /></p>
 <p>A package is a folder with one sub-folder per kind of item:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -142,19 +145,27 @@ exports</em>, a package switched on or off. A template folder added, changed or
 removed by hand in <code>packages/</code> is not seen by itself: open the Packages window
 (it reads the packages again, for both apps), or start the app again.</p>
 <h2 id="the-packages-window">The Packages window</h2>
-<p>In either app, open <em>Packages › Library… › Package Sources…</em> on <em>On this PC</em>.
-The Packages window lists
+<p>In either app, open <em>Packages › Library…</em>: the Library opens on <em>On this PC</em>. Click
+<strong>Package Sources…</strong> at the right of its header.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/library.webp" alt="The Library window on On this PC, its Bundles tab open, with Package Sources… ringed at the right of the header, beside Install from file… and Build bundle…" /></p>
+<p>The Packages window lists
 every package with its switch (<strong>On</strong>), its name (<strong>Package</strong>), where it comes
 from (<strong>Source</strong>: <em>Ships with the app</em>, <em>Your loose items</em>, <em>Copied folder</em>, or
 a git address with a <em>git</em> badge) and its <strong>Version</strong>. The panel beside the list
-shows what the selected package contains, kind by kind, and <em>Open folder</em>.
+shows what the selected package contains, kind by kind, its version and folder, and <em>Open folder</em>.
 Problems (see below) show under the list.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/package-sources.webp" alt="The Packages window: labscpi, Procedo and Local (Ships with the app, Your loose items) and Lab extras (Copied folder, 1.0.0), each switched on; Lab extras selected, its contents on the right (Report templates lab_summary_report, Skills test_reviewer); under the list Import folder…, Import archive…, Clone from git… and Remove Lab extras" /></p>
 <ul>
-<li><strong>On</strong> — switch a package off and its items leave the menus and the Build
-Bundle window. It stays listed, greyed, and a line under the window says so.
-Items imported while Local is off still go into Local: the import says to
-switch it on to use them.</li>
-<li><strong>Import folder…</strong> — what you pick is a <em>package</em> when it holds a
+<li>
+<p><strong>On</strong> — switch a package off and its items leave the menus and the Build
+Bundle window. It stays listed, greyed, and a line under the window says so
+(<em>Lab extras is off: what it holds is not offered until it is on.</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/package-off.webp" alt="The Packages window with Lab extras switched off: its row greyed, and the line under the window saying that what it holds is not offered until it is on" /></p>
+<p>Items imported while Local is off still go into Local: the import says to
+switch it on to use them.</p>
+</li>
+<li>
+<p><strong>Import folder…</strong> — what you pick is a <em>package</em> when it holds a
 <code>package.json</code>, or one of the kind folders above, and is not itself a single
 item. A package is copied whole (git information included) into
 <code>packages/installed/</code>. When a package with the same id is installed, the app
@@ -163,8 +174,10 @@ downgrade). A folder that is a <em>single item</em> — a skill or wizard (<code
 a tool (<code>tools.json</code>), a capability, a configuration template (<code>config.json</code>
 with a manifest), a report/export template, a report tool or a wording set (<code>schema.json</code>) — goes into
 Local, in its kind's folder; a built bundle goes into the bundle library. If
-Local already has it, the app asks before replacing it.</li>
-<li><strong>Import archive…</strong> — takes a <code>.zip</code> or <code>.tpkg</code> and imports what it unpacks
+Local already has it, the app asks before replacing it.</p>
+</li>
+<li>
+<p><strong>Import archive…</strong> — takes a <code>.zip</code> or <code>.tpkg</code> and imports what it unpacks
 to, exactly as <em>Import folder…</em> does. An archive made by <em>Create Package…</em> is
 the exception: its items are spread into Local one by one (and its bundle
 into the bundle library); one that is not what its folder says (a
@@ -173,21 +186,29 @@ a <code>configs/</code> folder without a <code>config.json</code> manifest) is r
 A template zip from the Configuration templates window's <em>Export zip…</em> goes
 into Local's configurations, the bundle it carries into the bundle library.
 An archive that cannot be opened (damaged, password-protected) or a bundle
-that fails its check is refused with the reason.</li>
-<li><strong>Clone from git…</strong> — give a repository address; the package is cloned into
+that fails its check is refused with the reason.</p>
+</li>
+<li>
+<p><strong>Clone from git…</strong> — give a repository address; the package is cloned into
 <code>packages/installed/</code> at its latest release tag (the default branch when it
 has no tags), submodules included. Access is your git's own: a repository git
-cannot reach gives git's reason. Greyed when git is not installed on this PC.</li>
-<li><strong>Version</strong> of a git package — click it to pick another version: a filter
+cannot reach gives git's reason. Greyed when git is not installed on this PC.</p>
+</li>
+<li>
+<p><strong>Version</strong> of a git package — click it to pick another version: a filter
 box, then <em>TAGS</em>, <em>BRANCHES · LATEST COMMIT</em> and <em>RECENT COMMITS</em>, the current
 one ticked. The list is fetched from the repository first (if that fails, the
 last fetch is shown and said so); <em>Fetch again</em> refreshes it. Picking another
 version checks it out, submodules included. It is refused while files in the
-package's folder are changed.</li>
-<li><strong>Remove</strong> — deletes an installed package's folder after asking. Builtin
-packages and Local cannot be removed. When some of its files cannot be
+package's folder are changed.</p>
+</li>
+<li>
+<p><strong>Remove</strong> (it reads <em>Remove</em> and the selected package's name) — deletes an installed
+package's folder after asking. Builtin packages and Local cannot be removed: the button is
+greyed for them. When some of its files cannot be
 deleted (a file in use), the package still leaves the list and a message
-names the hidden folder that holds the rest, to delete by hand.</li>
+names the hidden folder that holds the rest, to delete by hand.</p>
+</li>
 </ul>
 <h4 id="checked-as-it-comes-in">Checked as it comes in</h4>
 <p>What <em>Import folder…</em>, <em>Import archive…</em>, <em>Clone from git…</em> or a new <strong>Version</strong> brings is
@@ -241,31 +262,42 @@ report says where its template comes from) or a builtin package's id, a folder a
 <code>packages/</code> folder, a package holding folder links.</p>
 <h3 id="same-id-in-two-packages">Same id in two packages</h3>
 <ul>
-<li>Two packages with the same id, in any mix of upper and lower case: only the
+<li>
+<p>Two packages with the same id, in any mix of upper and lower case: only the
 first is read (Local before any, then the builtin packages, then the installed packages
 in the order of their folders' names),
 and the window says so (<em>Package id &quot;…&quot; is used by … and …: only … is read.</em>).
 So a package whose id is <code>local</code> or a builtin package's id is never read, however
-it got there (a git version switched to, say).</li>
-<li>A package whose id is <code>project</code>, in any case, is never read either: that id names
+it got there (a git version switched to, say).</p>
+</li>
+<li>
+<p>A package whose id is <code>project</code>, in any case, is never read either: that id names
 a project's own templates. The window says so (<em>Package id &quot;project&quot; names a
-project's own templates: … is not read.</em>).</li>
-<li>Configuration, report and export templates are listed with their package's
-name, so two with the same name are both offered and you can tell them apart.</li>
-<li>A project's presentation template (its report template) and its default export template
+project's own templates: … is not read.</em>).</p>
+</li>
+<li>
+<p>Configuration, report and export templates are listed with their package's
+name, so two with the same name are both offered and you can tell them apart.</p>
+</li>
+<li>
+<p>A project's presentation template (its report template) and its default export template
 are remembered with where they come from: the project's own, or the package each is in.
 So when the project keeps its own copy of a template under the same id, you can still
 make the packaged one (the built-in, say) the one used: select its row on <em>Reports and
 exports</em> and press <strong>Set as presentation</strong> (Report card) or <strong>Set as default</strong> (Exports
 card). If that package is later removed or switched off, the first template with that id
 is used (the project's own first). The ★ on <em>Reports and exports</em> always marks the one in
-effect (<code>★ presentation</code> in the Report card).</li>
-<li>Capabilities, skills, wizards and tools are referred to by id. When two
+effect (<code>★ presentation</code> in the Report card).</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/reports-and-exports.webp" alt="The Reports and exports page of Project configuration: the Report card (HTML report v1.0.0 (Procedo) ★ presentation, Lab summary report v1.0.0 (Lab extras)) with Set as presentation ringed, Remove, To library… and Add…; the Exports card (Markdown summary, Word report ★) with Set as default ringed; the Wording card; Server Library… at the bottom" /></p>
+</li>
+<li>
+<p>Capabilities, skills, wizards and tools are referred to by id. When two
 switched-on packages offer the same id, the window lists it as a problem
 (<em>… is in … and …: switch one off.</em>) and neither copy is offered until you
 switch one off. In <strong>Build Bundle</strong> you can pick one package's capability,
 skill or wizard for that bundle only. This window keeps showing the problem
-until you switch one package off.</li>
+until you switch one package off.</p>
+</li>
 </ul>
 <h3 id="where-you-see-the-package">Where you see the package</h3>
 <ul>
@@ -289,7 +321,8 @@ a report</em> in the <a href="help-reports.html">Reports and evidence</a> topic)
 Procedo never runs such a program inside itself: it runs as a separate program,
 from a copy of the package made for that run, with your rights on this PC.</p>
 <ul>
-<li><strong>Asked once.</strong> The first time a package's program is about to run on this
+<li>
+<p><strong>Asked once.</strong> The first time a package's program is about to run on this
 PC, <strong>Run a program from a package?</strong> names the package, its version and where
 it comes from (<em>project &lt;name&gt;</em>, <em>Local</em>, or the package it is in), says that it
 can read, change or send your files, and shows the exact command that will run.
@@ -303,34 +336,47 @@ under it <em>Asked once for this version; asked again if its files change.</em> 
 for a package you got from someone you trust and whose version is the one they sent.
 Procedo does not sign packages: check with the sender, by another way than the one that
 brought the file, which package and version they sent; for a git package, the tag they
-released.</li>
-<li><strong>Asked again when it changes.</strong> The yes is for exactly what runs: the
+released.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/run-program-question.webp" alt="The Run a program from a package? question for the report tool PDF summary 1.0.0 (from: project Demo_Board): the sentence on your rights, the exact command, Asked once for this version; asked again if its files change, and the Run it and Cancel buttons" /></p>
+</li>
+<li>
+<p><strong>Asked again when it changes.</strong> The yes is for exactly what runs: the
 package's id, its version, and every file in its folder, <code>schema.json</code>
 included. Another version, or a file changed, added or removed (by a project
-sync, a download, an edit by hand) asks again. A yes is never taken back.</li>
-<li><strong>Kept on this PC.</strong> Your yeses are in this PC's Procedo settings (the
+sync, a download, an edit by hand) asks again. A yes is never taken back.</p>
+</li>
+<li>
+<p><strong>Kept on this PC.</strong> Your yeses are in this PC's Procedo settings (the
 <code>package_trust</code> list of <code>app_settings.json</code>), never in the project: a package
-that comes with a shared project is asked about on each PC that runs it.</li>
-<li><strong>Built-in packages are never asked about.</strong> That is decided by where Procedo
+that comes with a shared project is asked about on each PC that runs it.</p>
+</li>
+<li>
+<p><strong>Built-in packages are never asked about.</strong> That is decided by where Procedo
 found the package (the app's own built-in packages folder), never by its name: a
 Local package called &quot;Procedo&quot; is asked about. A package whose folder holds a link
 to a file or folder outside it does not run (&quot;… is a link to …, outside it&quot;), and
 neither does one whose folder now holds another id or version than the format
-you selected (&quot;… changed on disk … Choose the format again.&quot;).</li>
-<li><strong>While it runs</strong>, a wait counts the time and has <strong>Stop</strong>, which ends the
+you selected (&quot;… changed on disk … Choose the format again.&quot;).</p>
+</li>
+<li>
+<p><strong>While it runs</strong>, a wait counts the time and has <strong>Stop</strong>, which ends the
 program and everything it started (on Windows too). There is no time limit. A
 program Windows starts on its behalf (Word through COM) is not one it started:
 Stop may leave it running. A program that fails shows its exit code and the last
 30 lines it wrote (at most its last 16 KB). The copy it ran from is deleted after
-each run, whatever happened.</li>
-<li><strong>Studio's author tools</strong> (a package's <code>tools/</code>, started by Studio for its
+each run, whatever happened.</p>
+</li>
+<li>
+<p><strong>Studio's author tools</strong> (a package's <code>tools/</code>, started by Studio for its
 assistant) keep their own rule, said above: switching the package on trusts
-its tools to run.</li>
+its tools to run.</p>
+</li>
 </ul>
 <h2 id="create-package">Create Package…</h2>
 <p><em>Packages › Create Package…</em> writes a <code>.tpkg</code> file that carries your own items
 to another PC, where <em>Package Sources… › Import archive…</em> puts them
 into its Local.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/create-package.webp" alt="The Create Package window: Seed from config (none), Local packages (à la carte) with the capability ctrl_pack_v8 ticked, Output with Browse…, 1 item, and the Create and Close buttons" /></p>
 <ul>
 <li><strong>Seed from config:</strong> — pick a configuration template, Local's or another
 package's (it goes in under its own name). It is included, with
@@ -340,7 +386,8 @@ that bundle).</li>
 <li><strong>Local packages (à la carte)</strong> — tick any of Local's skills, wizards,
 capabilities and tools, and any version of a report or export template, of a
 report tool or of a wording set on this PC (not your own sentences: they need a name first). Builtin items are not offered: every PC has them.</li>
-<li><strong>Output:</strong> — the file to write (<em>Browse…</em>); <strong>Create</strong> writes it.</li>
+<li><strong>Output:</strong> — the file to write (<em>Browse…</em>). The count under it says how many items are
+ticked (<em>1 item</em>); <strong>Create</strong> writes the file, <strong>Close</strong> leaves without writing.</li>
 </ul>
 <h2 id="make-a-package-and-share-it">Make a package and share it</h2>
 <p>A package of your own is a folder you write by hand, check with <code>procedo-kit</code>, then send as a
@@ -731,8 +778,8 @@ anything means building a new version. It holds:</p>
 <ul>
 <li>the <strong>wheels</strong> of the chosen capabilities (the grammar and instrument drivers
 tests run with), plus the Python packages they need, each at an exact version
-(OpenHTF's shipped as wheels; the others downloaded when a project installs it,
-unless the bundle is built Self-sufficient);</li>
+(OpenHTF's and pythonnet's shipped as wheels, with what they need; the others
+downloaded when a project installs it, unless the bundle is built Self-sufficient);</li>
 <li>the <strong>rule documents</strong> Procedo Studio's assistant reads (without the parts meant
 for authors only: see <em>A capability's rule documents</em> in the AI kit's
 <code>packaging_authoring_guide.md</code>);</li>
@@ -765,21 +812,35 @@ with <strong>Review now</strong> and <strong>Later</strong> (see <a href="help-w
 <h2 id="building-a-bundle">Building a bundle</h2>
 <p><em>Packages › Library… ›</em> <strong>Build bundle…</strong> (in the window's header, on
 <em>On this PC</em>, <em>Bundles</em> tab) opens <strong>Build Bundle</strong>:</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/build-bundle.webp" alt="The Build Bundle window: Bundle ID baseline, Bundle Version 0.2.0, Target, the two options, the Capabilities ctrl_pack_v8 (Local) and labscpi_pack (labscpi) ticked with Select all and Select none, the Skills and Wizards lists, the Build log, and the Build Bundle button ringed beside Cancel and Close" /></p>
 <ul>
-<li><strong>Bundle ID</strong> and <strong>Bundle Version</strong>; <strong>Target</strong> shows the library folder.
+<li>
+<p><strong>Bundle ID</strong> and <strong>Bundle Version</strong>; <strong>Target</strong> shows the library folder.
 <em>Overwrite if a bundle with the same id+version already exists</em> must be ticked
-to rebuild a version you already have.</li>
-<li><strong>Self-sufficient: installs with no internet</strong> starts unticked. A regular bundle
+to rebuild a version you already have.</p>
+</li>
+<li>
+<p><strong>Self-sufficient: installs with no internet</strong> (the label ends with the build PC's system,
+<em>(Windows PCs only)</em> on Windows) starts unticked. A regular bundle
 ships OpenHTF, pythonnet and their dependencies, and downloads the other pinned Python
 packages when a project installs it. Tick this option for a bench without
 internet. The build downloads and includes all pinned wheels and their licences,
 and checks that they install without internet. The larger bundle works on the
-build PC's platform only.</li>
-<li><strong>Capabilities</strong> — those of the switched-on packages, each with its package's
+build PC's platform only. The note under the option says which way the bundle installs.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/build-offline.webp" alt="The top of Build Bundle with Self-sufficient: installs with no internet ticked, and the note under it: every Python package goes inside the bundle, which then installs with no internet, but only on PCs of this system" /></p>
+</li>
+<li>
+<p><strong>Capabilities</strong> — those of the switched-on packages, each with its package's
 name; all ticked unless you narrowed them for an earlier build (<em>Select all</em>,
-<em>Select none</em>).</li>
-<li><strong>Skills</strong> and <strong>Wizards</strong> — those of the switched-on packages, to tick.</li>
-<li>When two switched-on packages offer the same capability, skill or wizard,
+<em>Select none</em>).</p>
+</li>
+<li>
+<p><strong>Skills</strong> and <strong>Wizards</strong> — those of the switched-on packages, to tick, each with its
+package's name (a wizard shows its number of stages).</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/build-skills-wizards.webp" alt="The Skills list (dcdc_bringup from Procedo, test_reviewer from Lab extras) and the Wizards list (dcdc, 2 stages), all ticked" /></p>
+</li>
+<li>
+<p>When two switched-on packages offer the same capability, skill or wizard,
 each package has its own row. Both rows start unticked. Tick one to include
 that package's item, or leave both unticked to leave it out. If you tick both,
 the blue bars and the line under the rows turn red and <strong>Build Bundle</strong> is
@@ -787,15 +848,19 @@ greyed out. A red note next to the buttons says <code>Keep one &lt;id&gt; to bui
 <em>Select all</em> leaves these rows as they are, and <em>Select none</em> unticks them.
 Your choice applies only to this bundle. Both packages stay switched on in
 <em>Package Sources…</em>. The rest of the app uses neither package's item until you
-switch one package off there.</li>
-<li><strong>Python packages</strong> — extra packages the project's own code imports, one per
+switch one package off there.</p>
+</li>
+<li>
+<p><strong>Python packages</strong> — extra packages the project's own code imports, one per
 line: a package name, then optionally its extras in <code>[ ]</code> and a version
 (<code>scipy&gt;=1.13</code>, <code>pandas[excel]==2.2.3</code>, <code>numpy</code>). Blank lines and text after <code>#</code> are
 left out. An environment marker (<code>; python_version…</code>), a URL (<code>@ https://…</code>) or a
 pip option (<code>--index-url</code>) is refused: the build stops and names the line. Filled
 in from the newest bundle with the same id. You never write OpenHTF or pythonnet there:
 every bundle ships OpenHTF 1.6.3, for phases and code tests, and pythonnet 3.0.5, for a
-function calling a .NET DLL (<a href="help-external_code.html">Programs and DLLs in a test</a>), with everything they need.</li>
+function calling a .NET DLL (<a href="help-external_code.html">Programs and DLLs in a test</a>), with everything they need.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/build-python-packages.webp" alt="The Python packages box of Build Bundle holding the line scipy&gt;=1.13" /></p>
+</li>
 </ul>
 <p><strong>Build Bundle</strong> runs the build and shows its log; <strong>Cancel</strong> stops it, pip and every
 process the build started with it, then says <em>Build stopped</em> (a failed build says <em>Build
@@ -808,12 +873,17 @@ PC. Select a version in the Library to see how it installs.</p>
 <h2 id="the-library-window">The Library window</h2>
 <p><em>Packages › Library…</em> opens on <em>On this PC</em>. The switch in its header
 also opens <em>On the server</em>. <em>Package Sources…</em> on this PC opens the Packages window.
+Beside the switch, the <strong>Server</strong> list (see below) and, with no server set, the line <em>No server
+is set on this PC — add one in Settings › Server.</em>
 The Library has one tab per kind: <em>Bundles</em>,
 <em>Configuration templates</em>, <em>Reports</em>, <em>Export templates</em>, <em>Wording sets</em>. <em>Reports</em> lists the
 HTML report templates and the report tools together, its <strong>KIND</strong> column saying which
 (<em>HTML</em> or <em>tool</em>). The Library opened from <em>Export Procedures</em> (<em>More formats: Server
 Library…</em>) has the <em>Export templates</em> (Word, Markdown) and <em>Reports</em> tabs only, and its
-<em>Reports</em> tab lists the HTML templates alone: procedure exports never use a report tool.</p>
+<em>Reports</em> tab lists the HTML templates alone: procedure exports never use a report tool.
+Each template tab has, under its rows, <strong>Add…</strong>, <strong>Download</strong> (on the server side), <strong>Publish</strong>,
+<strong>Copy to Local…</strong> and <strong>Refresh</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/library-reports.webp" alt="The Library's Reports tab on this PC: the tabs Bundles, Configuration templates, Reports, Export templates and Wording sets ringed; the rows builtin_html_report and lab_summary_report with their WHERE, FROM, KIND, ID, VERSION, SIZE and HASH; Add…, Publish, Copy to Local… and Refresh under them" /></p>
 <h3 id="comparing-with-the-server">Comparing with the server</h3>
 <p>Every tab on the server side, and the template tabs on this PC, list one row per
 <code>id@version</code> with <strong>WHERE</strong>, <strong>ID</strong>, <strong>VERSION</strong>, <strong>SIZE</strong> and <strong>HASH</strong>. Only the
@@ -878,13 +948,13 @@ publisher role.&quot;, adding &quot;(greyed here; the tooltip says why)&quot; wh
 An FTPS or SFTP server has no roles: nothing is greyed. While this PC lacks the SFTP module,
 the window shows a band under its header with <strong>Install the module…</strong>, and only this PC's
 items are listed.</p>
-<p>A web server made before report tools existed refuses their kind. Its <em>Reports</em> tab then
+<p>A web server may not offer report tools. Its <em>Reports</em> tab then
 lists the server's HTML templates and says under them: &quot;This server does not offer report
 tools: only its HTML templates are listed. Report tools on this PC are still listed.&quot;
 <strong>Publish</strong> is greyed on this PC's report tools, its tooltip saying &quot;This server does not
 offer report tools.&quot;, whatever the login's roles. <strong>To library…</strong> on a report tool then does
 not offer to publish it: it says the tool is in this PC's library and that the server does not
-offer report tools. The other tabs, and everything on this PC, work as before.</p>
+offer report tools. The other tabs, and everything on this PC, work as usual.</p>
 <p><strong>Download</strong> or <strong>Publish</strong> pressed while another server call is still running (a slow listing,
 or a check you cancelled that the server has not answered yet) waits for it, up to ten seconds,
 then runs; if it is still running then, it says &quot;A server call is still running — try again
@@ -896,7 +966,7 @@ saying &quot;This server does not offer a library.&quot;: the Library's <em>On t
 bundle chooser, and <em>More formats: Server Library…</em> in <em>Export Procedures</em>. <em>To library…</em> still
 takes a template into this PC's library, without offering to publish it. It is the library's
 server that counts (the one the window's <strong>Server</strong> list picks), which may not be the project's.
-On this PC's side everything else works as before: the rows, <em>Add…</em>, <em>Copy to Local…</em>,
+On this PC's side everything else works as usual: the rows, <em>Add…</em>, <em>Copy to Local…</em>,
 <em>Import into this project</em> and the rest of the bundle pane; only <strong>Publish</strong> is greyed there.</p>
 <h3 id="templates-on-a-server">Templates on a server</h3>
 <p>A report or export template, or a wording set (see <a href="help-wording.html">Sentences in exports</a>), reaches a server
@@ -1063,46 +1133,72 @@ with a name, and that copy travels.
 every version</em> for the rest); the version the open project uses is marked
 <strong>this project</strong>. <em>Search…</em> keeps the bundles whose id contains what you type.
 The header adds bundles: <strong>Install from file…</strong> and <strong>Build bundle…</strong>.</p>
-<p>The pane on the right shows the selected version — its capabilities, <em>Built
-from</em>, <em>Wheels</em>, <em>SHA</em> (right-click to copy it whole), <em>Self-test</em> and <em>Folder</em> —
-and acts on it:</p>
+<p>The pane on the right shows the selected version — its name with <em>Integrity</em> when its files
+match its signature, its capabilities, <em>Built from</em>, <em>Wheels</em>, <em>Install</em> (how it installs: with
+its Python packages downloaded, or with no internet), <em>SHA</em> (right-click to copy it whole),
+<em>Self-test</em> and <em>Folder</em> — and acts on it:</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/library-import.webp" alt="The Library's Bundles tab: the version baseline 0.1.0 selected and marked this project; its pane with Integrity, the capabilities, Built from, Wheels, Install, SHA, Self-test, Folder, and the Import into this project button ringed, then Publish to server (greyed), Verify, Edit… and ⋯" /></p>
 <ul>
-<li><strong>Import into this project</strong> — copies the version into the open project's
+<li>
+<p><strong>Import into this project</strong> — copies the version into the open project's
 <code>bundle/</code> folder (asking before it replaces the one there) and makes sure
-this PC has its Python environment. Needs an open project.</li>
-<li><strong>Publish to server</strong> — the same publish as on the server side. Greyed until
+this PC has its Python environment. Needs an open project.</p>
+</li>
+<li>
+<p><strong>Publish to server</strong> — the same publish as on the server side. Greyed until
 <em>File › Settings… › Server</em> lists a server, and for a web server's login
-without the <em>publisher</em> role (a bundle's wheels are code).</li>
-<li><strong>Verify</strong> — recomputes the SHA and compares it with the manifest.</li>
-<li><strong>Edit…</strong> — opens a bundle editor; saving creates a new id/version, the one
-you opened stays untouched.</li>
-<li><strong>⋯ › Set as self-test default</strong> — after asking, installs the bundle's labscpi
+without the <em>publisher</em> role (a bundle's wheels are code).</p>
+</li>
+<li>
+<p><strong>Verify</strong> — recomputes the SHA and compares it with the manifest.</p>
+</li>
+<li>
+<p><strong>Edit…</strong> — opens a bundle editor; saving creates a new id/version, the one
+you opened stays untouched.
+<img loading="lazy" decoding="async" src="help/images/packages/library-more.webp" alt="The ⋯ button ringed and its menu open: Set as self-test default, Export zip…, Delete…" /></p>
+</li>
+<li>
+<p><strong>⋯ › Set as self-test default</strong> — after asking, installs the bundle's labscpi
 into the app's own Python (a wait shows while it installs), so <em>Bench ›
 Equipment Self-Test…</em> works with no project open (see the <em>Virtual
-environments</em> topic).</li>
-<li><strong>⋯ › Export zip…</strong> — writes the version as a zip that <em>Install from file…</em>
-takes back, here or on another PC.</li>
-<li><strong>⋯ › Delete…</strong> — removes this version from the library, after asking.
-Projects that imported it keep their own copy.</li>
-<li><strong>Install from file…</strong> — adds a bundle zip to the library. The zip may hold
+environments</em> topic).</p>
+</li>
+<li>
+<p><strong>⋯ › Export zip…</strong> — writes the version as a zip that <em>Install from file…</em>
+takes back, here or on another PC.</p>
+</li>
+<li>
+<p><strong>⋯ › Delete…</strong> — removes this version from the library, after asking.
+Projects that imported it keep their own copy.</p>
+</li>
+<li>
+<p><strong>Install from file…</strong> — adds a bundle zip to the library. The zip may hold
 the bundle at its root or inside a folder. A bundle without its signature
 (the <code>bundle_sha256</code> the Bundle Generator writes) is refused. Its integrity is
 checked before it is moved into place. The same id and version with the same content is a no-op;
-with different content, the app asks before overwriting.</li>
+with different content, the app asks before overwriting.</p>
+</li>
 </ul>
 <h2 id="a-projects-bundle">A project's bundle</h2>
 <ul>
-<li><strong>New project</strong> (<em>File › New Project…</em>) needs a bundle: its <em>Bundle</em> list
+<li>
+<p><strong>New project</strong> (<em>File › New Project…</em>) needs a bundle: its <em>Bundle</em> list
 offers the library's bundles, the newest selected. If the library is empty,
-build or install one in <em>Packages › Library…</em> first.</li>
-<li><strong>Changing it later</strong> — <em>Packages › Library… › Import into this
+build or install one in <em>Packages › Library…</em> first.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/new-project-bundle.webp" alt="The New Project window with its Bundle list ringed" /></p>
+</li>
+<li>
+<p><strong>Changing it later</strong> — <em>Packages › Library… › Import into this
 project</em>, <em>Change…</em> on the <em>Bundle</em> page of <em>Project › Project
 Configuration…</em> (the same import), or <em>Apply a configuration template…</em> with
 a template that names a bundle. That bundle must already be in your library;
 if it is not, the template is not applied (<em>Bundle Not Available</em>). In
 <em>Project › Configuration Templates…</em>, the <em>Bundle</em> page's <em>Change…</em> sets the
-bundle the template names.</li>
-<li><strong>The footer</strong> at the bottom of the main window shows <code>Bundle: id@version</code>,
+bundle the template names.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/config-bundle.webp" alt="The Bundle page of Project configuration: baseline 0.1.0 and its capabilities, the buttons Change… and Check Bundle Conformance… ringed beside Reinstall…, Apply a configuration template… at the top, then Equipment profiles, Equipment patterns and What Studio's AI may change" /></p>
+</li>
+<li>
+<p><strong>The footer</strong> at the bottom of the main window shows <code>Bundle: id@version</code>,
 <code>Bundle: (missing)</code> when the project's <code>bundle/</code> folder is missing (Run is
 greyed), or <code>Bundle: (none)</code> with no project open. It adds <em>· 1 missing package</em> (or
 more) when the project's own Python code imports a package the bundle does not
@@ -1114,7 +1210,9 @@ server. A value changed in <code>bundle.json</code> counts (its packs, <code>pyt
 nor do <code>bundle_sha256</code>, <code>content_bytes</code> and <code>created_at</code>. The sync carries such changes like any other; the app only says so.
 The tooltip lists the files that differ from the same bundle in this PC's
 library (up to five). Click the bundle in the footer to open <em>Project
-Configuration</em> on its <em>Bundle</em> page, where the original can be restored.</li>
+Configuration</em> on its <em>Bundle</em> page, where the original can be restored.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/footer-bundle.webp" alt="The footer of Bench: Project Demo_Board, Configuration Demo_Board (project), ODB AX-2210.tgz, and Bundle: baseline@0.1.0 ringed" /></p>
+</li>
 </ul>
 <p>Opening a project makes sure this PC has the Python environment its bundle
 asks for, building it when needed. See the <a href="help-virtual_environments.html">Virtual environments</a> topic.</p>
@@ -1125,7 +1223,8 @@ open project's bundle provides what the app expects of one. Use it after
 building a bundle with a new or changed capability.</p>
 <p>For each capability, a summary (<em>N of M required satisfied</em>) and a table:
 <strong>Requirement</strong>, <strong>Status</strong> (✓ or ✗) and <strong>Detail</strong>. Required items are bold;
-optional ones are greyed. A capability that cannot be checked at all shows in
+optional ones are greyed. <strong>Close</strong> closes the window.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/bundle-conformance.webp" alt="The Bundle Conformance window of baseline@0.1.0: for ctrl_pack_v8, 25 of 27 required satisfied, 2 missing, in red, then the Requirement, Status and Detail rows; one row has a red ✗ (the fragment's written forms), its detail naming the problem" /> A capability that cannot be checked at all shows in
 red with the reason. The check runs in the project's Python environment, so the
 window says so when this PC has not built it yet. With no project open, or a
 project without a bundle, it says that instead.</p>

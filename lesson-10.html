@@ -24,7 +24,133 @@
       <a href="lesson-08.html">Debug a test step by step</a><a href="lesson-09.html">Check an instrument connection</a><a href="lesson-10.html" aria-current="page">Keep a bench session open</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Without a session, every test opens its instruments, resets them and switches them off at its
+end. That is safe, but slow, and the board loses its power between two tests. A <strong>bench session</strong>
+keeps the instruments you choose connected from one test to the next: they are opened once, the
+board can stay powered, and everything is switched off when you end the session.</p>
+<p>You need the demo project with a few tests that use the same instruments (here <em>Load
+regulation</em>, <em>Output ripple</em> and <em>Supply current</em>, which use a power supply, an electronic load and
+an oscilloscope), and their addresses set (see <a href="lesson-03.html">Set up your instruments</a>).</p>
+<h2>What you will do</h2>
+<ol>
+<li>Run three tests without a session, to compare.</li>
+<li>Open the <strong>Start Bench Session</strong> window and choose the instruments to hold.</li>
+<li>Start the session and read the badge.</li>
+<li>Run the tests again on the next board.</li>
+<li>Talk to an instrument during the session.</li>
+<li>See what the session does when an instrument was unplugged.</li>
+<li>End the session.</li>
+</ol>
+<h2>1. Without a session</h2>
+<p>Tick the three tests in the <strong>Tests</strong> list, fill in the board's serial number (here <code>SN-0004</code>) and
+click <strong>Run 3 tests</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/run-three-tests.webp" alt="The Bench header: Serial SN-0004, the badge Bench: Disconnected, and the Run 3 tests button ringed" /></p>
+<p>Each test connects to its instruments, resets them, and switches their
+outputs off at its end. The three tests pass. Note how long the run takes: in the video, about
+36 seconds.</p>
+<h2>2. Open the Start Bench Session window</h2>
+<p>Click <strong>Bench</strong>, then <strong>Start Bench Session…</strong>. The badge in the header still reads <strong>● Bench:
+Disconnected</strong>: no session is running.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/bench-menu-start.webp" alt="The Bench menu open with Start Bench Session… ringed; End Session and Restart Bench Session are greyed; three tests ticked in the Tests list" /></p>
+<p>The <strong>Start Bench Session</strong> window lists every instrument that any test of the project uses, one
+row per instrument address. The rows used by the tests you ticked are highlighted (<code>· selected</code>).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/start-bench-session.webp" alt="The Start Bench Session window: Hold ticked for the power supply, the electronic load and the oscilloscope, unticked (ringed) for COM7, the microcontroller; the manual instrument line; Keep equipment state between tests ticked" /></p>
+<ul>
+<li><strong>HOLD</strong>: ticked, the instrument stays connected for the whole session. Unticked, each test
+opens and closes it itself, as without a session. The ticked list <em>is</em> the session: it does not
+depend on which tests are selected.</li>
+<li><strong>INSTRUMENT</strong>, <strong>TYPE</strong>: the address and the kind of instrument (<em>Power supply</em>,
+<em>Electronic load</em>, <em>Oscilloscope</em>…).</li>
+<li><strong>IDENTITY</strong>: the last identity this instrument gave (<code>cached: …</code>). The session checks it when it
+connects.</li>
+<li><strong>USED BY</strong>: how many tests use it.</li>
+<li><strong>CONNECTION</strong>: <em>Held all session</em> for a ticked row, <em>Per step (self-managed)</em> for an
+unticked one.</li>
+<li><strong>STATUS</strong>: <code>ready</code>, <code>not held</code>, or a conflict to fix before starting.</li>
+<li>The ✎ button at the end of a row changes that instrument's address.</li>
+</ul>
+<p>Today's tests do not use the microcontroller (<code>COM7</code>, type <em>Ctrl</em>): the video <strong>unticks</strong> it. A
+test that needs it still opens it itself, as before.</p>
+<p>Under the table, the line <em>+ 1 manual instrument — needed on the bench; you are asked to put them
+in a safe state at End session</em> is the fan's supply, <code>PSU2</code>, which is set by hand. Bench cannot
+switch it off: it will ask you to do it when the session ends.</p>
+<p><strong>Keep equipment state between tests</strong> (ticked to start with): between two tests, the held
+instruments stay as the last test left them, so the board stays powered. Untick it to have the
+held outputs switched off between tests, while the connections stay open.</p>
+<h2>3. Start the session</h2>
+<p>Click <strong>Start session · 3 held</strong> (the number is how many rows are ticked).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/start-session-button.webp" alt="The bottom of the Start Bench Session window: Keep equipment state between tests ticked, Cancel, and Start session · 3 held ringed" /></p>
+<p>Bench connects the three instruments, sets them up without a reset, and checks that each one is
+the instrument it saw before (its identity). The badge in the header changes:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/badge-outputs-live.webp" alt="The Bench header with the badge Bench: OUTPUTS MAY BE LIVE ringed" /></p>
+<p><strong>● Bench: OUTPUTS MAY BE LIVE</strong> means a session is on, it holds a power instrument, and <em>Keep
+equipment state</em> is ticked: outputs may stay on between tests. Treat the bench as powered. With
+the box unticked, the badge reads <strong>● Bench: Connected</strong>. Click the badge to open the <strong>Bench</strong>
+menu.</p>
+<h2>4. Run the tests on the next board</h2>
+<p>Change the serial to the next board (<code>SN-0005</code>) and run the same three tests. The terminal says
+<em>Execution: bench session (persistent equipment holder)</em>: the instruments are already open, so
+there is no reconnection and no reset.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/run-in-session.webp" alt="The run view during the session: Test 2 of 3, the badge OUTPUTS MAY BE LIVE, and in the terminal the line Execution: bench session (persistent equipment holder) ringed" /></p>
+<p>The run is much faster (about 24 seconds instead of 36 in the video), and the board stayed
+powered from one test to the next.</p>
+<h2>5. Talk to an instrument during the session</h2>
+<p>Is the board still powered? Open <em>Bench › Equipment Self-Test…</em> (the last item of the <strong>Bench</strong>
+menu shown in step 2), choose the supply's address and
+send <code>MEAS:VOLT?</code> with <strong>Send</strong>. It answers <code>5.0</code>: the board kept its power. Without a session, the
+last test would have switched the supply off and it would read 0.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/self-test-in-session.webp" alt="Equipment Self-Test during a session: the note Through the bench session: one line and its reply. The full self-test is unavailable during a bench session; the console shows the command MEAS:VOLT? and the response 5.0" /></p>
+<p>During a session, a line you send goes <strong>through the session's own connection</strong>, one line and its
+reply at a time: never a second connection beside it. The full self-test (<strong>Run full
+self-test</strong>) is not available while a session runs. See
+<a href="lesson-09.html">Check an instrument connection</a> for the Self-Test window itself.</p>
+<h2>6. An instrument was unplugged</h2>
+<p>Someone unplugs the oscilloscope's cable and plugs it back: its connection is cut. On the next
+board (<code>SN-0006</code>), the video runs <em>Output ripple</em>, which uses the scope.</p>
+<p>Before each test, the session checks each held instrument the test uses. The scope did not
+answer, so the session reconnected it once and checked that the same scope answers. The terminal
+says so, then the test runs as usual:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/reconnected.webp" alt="The terminal of Output ripple: the line [SESSION] visa:tcpip::192.168.1.13::5025::socket connection lost — re-established, identity verified, ringed" /></p>
+<p>If a different instrument answered, the run would be refused and you would go back to <strong>Start
+Bench Session</strong>. If the reconnection failed, the held instruments would be switched off and the
+session would end.</p>
+<h2>7. End the session</h2>
+<p>At the end of the day, click <strong>Bench</strong>, then <strong>End Session</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/bench-menu-end.webp" alt="The Bench menu during a session: End Session ringed, Start Bench Session… greyed" /></p>
+<p>End Session switches every output off (loads before supplies) and closes the connections. It
+always does, even with <em>Keep equipment state</em> ticked. Then the <strong>Manual SAFE STATE</strong> window lists
+what Bench cannot switch off itself: here the fan's supply <code>PSU2</code>, set by hand. Switch it off
+yourself, then click <strong>OK</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/manual-safe-state.webp" alt="The Manual SAFE STATE window: Bench cannot switch these off: SAFE STATE: put fan_speed/PSU2 into a safe state (outputs off, de-energized), then confirm. OK" /></p>
+<h2>What you see after</h2>
+<p>The badge reads <strong>● Bench: Disconnected</strong> again: nothing is held any more, and the next test
+opens its own instruments as in step 1.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/10/badge-disconnected.webp" alt="The Bench header with the badge Bench: Disconnected ringed" /></p>
+<p>A session also ends by itself when you close or switch the project, change the installed bundle,
+or quit Bench. <strong>Bench › Restart Bench Session</strong> ends a live session safely and starts it again at
+once with the same instruments (for example after you regenerated a test).</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Start Bench Session… is greyed.</strong> A test is running, a session is already on, the Sandbox
+is connected (the badge reads <em>● Sandbox connected</em>: disconnect it first), or the badge reads
+<strong>UNSAFE</strong>.</li>
+<li><strong>Start session is greyed.</strong> A ticked row has a conflict (listed under the table). Fix it, or
+untick that row: a conflict on an unticked row is only a warning.</li>
+<li><strong>The badge reads ● Bench: UNSAFE.</strong> An output's switch-off could not be confirmed. Nothing
+runs until it is cleared: end or restart the session, or, with no session, choose <em>Bench › End
+Session</em> and <em>Clear UNSAFE bench latch</em> only after checking by hand that every output is off.</li>
+<li><strong>&quot;Another Procedo Bench window holds the instruments.&quot;</strong> Only one Bench window on a PC holds
+the instruments at a time. End the session (or the interactive run) in the other window first.</li>
+<li><strong>A test is refused with &quot;state lost&quot;.</strong> With <em>Keep equipment state</em> ticked, a power instrument
+had to be reconnected: the board may have lost its power. Run the test again to continue.</li>
+<li><strong>The board is unpowered between tests although the session is on.</strong> Only <strong>held</strong> (ticked)
+instruments keep their state. An unticked supply is switched off at the end of every test.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-11.html">Write a test with the assistant</a> lets Studio's assistant turn rough notes into a
+test. The help topic <a href="help-bench_sessions.html">Bench Sessions</a> describes every column, badge and
+message of a session.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

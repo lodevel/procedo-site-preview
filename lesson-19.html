@@ -24,7 +24,124 @@
       <a href="lesson-17.html">Configure a project</a><a href="lesson-18.html">Reuse project settings</a><a href="lesson-19.html" aria-current="page">Move or copy a project</a><a href="lesson-20.html">Choose where results are stored</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>A project can be <strong>copied</strong> or <strong>moved</strong>. The two are not the same:</p>
+<ul>
+<li>A <strong>copy</strong> is a new project that starts from this one. It gets the tests and the settings, but
+no results. Use it when a new board revision needs its own project.</li>
+<li>A <strong>move</strong> is the same project in a new place. Its results go with it. Use it when the project
+should live somewhere else, for example in the lab's shared folder.</li>
+</ul>
+<p>This tutorial copies the demo project as <code>Demo_Board_RevB</code>, then moves <code>Demo_Board</code> to a shared
+folder and checks that its results came along. Last, it shows how to take a project to a PC that
+has no link to this one, with a zip file.</p>
+<p>You need a project with some results (the video uses <code>Demo_Board</code>, made in
+<a href="lesson-01.html">Create a project</a> and run in <a href="lesson-04.html">Run your tests</a>), and a folder to
+copy or move it to.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Copy the project as a new project.</li>
+<li>Give the copy its board revision.</li>
+<li>Move the original project to a shared folder.</li>
+<li>Check that its results came along.</li>
+<li>Export the project to a zip, and import it on another PC.</li>
+</ol>
+<h2>1. Copy the project as a new project</h2>
+<p>Open the project to copy. Click <strong>Project</strong>, then <strong>Move or Copy Project…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/project-menu.webp" alt="The Project menu open, Move or Copy Project… ringed" /></p>
+<p>The <strong>Move or copy project</strong> window opens:</p>
+<ul>
+<li><strong>Action</strong>: <strong>Move the project</strong> or <strong>Copy as a new project</strong>. Click <strong>Copy as a new project</strong>.</li>
+<li><strong>To</strong>: <strong>A folder</strong> (a folder on this PC or on a share). <strong>A server</strong> is for a move only.</li>
+<li><strong>Folder</strong>: the new project's folder. Type it or click <strong>Browse…</strong>. The video types
+<code>/srv/Projects/Demo_Board_RevB</code>; on Windows it is a folder such as <code>C:\Tests\Demo_Board_RevB</code>.</li>
+<li><strong>What will happen</strong> says where the project goes and what is copied.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/19/copy-dialog.webp" alt="The Move or copy project window: Copy as a new project ringed, To A folder, Folder /srv/Projects/Demo_Board_RevB, What will happen, and Copy project ringed" /></p>
+<p>Click <strong>Copy project</strong>. A question says what will be done: every file is copied and checked,
+the copy gets a new project id and no results at all (no runs, no reports, no exports), and the
+original is left exactly as it is. Click <strong>Yes</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/copy-confirm.webp" alt="The question before the copy: Copy Demo_Board to /srv/Projects/Demo_Board_RevB as a NEW project, with Yes and No" /></p>
+<h2>2. Give the copy its board revision</h2>
+<p>The copy opens: <code>Demo_Board_RevB</code>, with the same tests, ready to change for revision B. In the
+header, the video sets <strong>Revision</strong> to <code>B</code>, the revision of the boards this project tests.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/revision-b.webp" alt="The header of Demo_Board_RevB: Part number AX-2210, and Revision B ringed" /></p>
+<h2>3. Move the original project to a shared folder</h2>
+<p>Now the lab keeps its projects in one shared folder. First, go back to the original project:
+click <strong>File</strong>, then <strong>Open Recent</strong>, then <code>Demo_Board</code>. After a copy, Open Recent lists both
+projects.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/open-recent-back.webp" alt="File › Open Recent open: /srv/Projects/Demo_Board_RevB and /srv/Projects/Demo_Board, the second ringed" /></p>
+<p>Click <strong>Project › Move or Copy Project…</strong> again. This time click <strong>Move the project</strong>. In
+<strong>Folder</strong>, type the new place: the video types <code>/srv/Lab_share/Demo_Board</code> (on Windows, a
+share such as <code>\\labserver\Projects\Demo_Board</code>). <strong>What will happen</strong> says that every file is
+copied and checked, and only then is the original folder removed.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/move-dialog.webp" alt="The Move or copy project window: Move the project ringed, Folder /srv/Lab_share/Demo_Board, What will happen, and Move project ringed" /></p>
+<p>Click <strong>Move project</strong>, then <strong>Yes</strong> in the question. The project keeps its id, so it stays the
+same project, with its results.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/move-confirm.webp" alt="The question before the move: Move Demo_Board to /srv/Lab_share/Demo_Board, with Yes and No" /></p>
+<p>Bench closes the project, copies every file, checks it, removes the old folder, and opens the
+project again at its new place.</p>
+<h2>4. Check that its results came along</h2>
+<p>Where is the open project now? Click <strong>File › Open Recent</strong>: it lists <code>Demo_Board</code> at its new
+place, <code>/srv/Lab_share/Demo_Board</code>, and no longer at the old one.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/open-recent-new.webp" alt="File › Open Recent open: /srv/Lab_share/Demo_Board ringed, and /srv/Projects/Demo_Board_RevB" /></p>
+<p>In the header, type the serial of a board that was tested before: the video types <code>SN-0001</code>.
+The tests show their results for this board (a green tick beside each test that passed): the
+results came along with the project.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/results-came-along.webp" alt="Demo_Board open after the move: Serial SN-0001 ringed, and green ticks beside Fan speed, Load regulation, Output ripple and Supply current" /></p>
+<h2>5. Take the project to a PC with no link to this one</h2>
+<p>A move or a copy needs both places to be reachable from this PC. For a PC with no link to this
+one (a bench with no network, a customer's site), use a zip file. Both commands are in the
+<strong>File</strong> menu.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/file-menu-zip.webp" alt="The File menu: Import Project from Zip… and Export Project to Zip… ringed" /></p>
+<p>Click <strong>File › Export Project to Zip…</strong>. The window shows:</p>
+<ul>
+<li><strong>Project</strong>: where the project is.</li>
+<li><strong>Contents</strong>: <strong>Include results</strong>, ticked to start with. Ticked, the zip holds the project and
+all its results. Unticked, it holds the project only: tests, settings, bundle, releases.</li>
+<li><strong>Save as</strong>: the zip file. <strong>Browse…</strong> picks another place.</li>
+<li><strong>What goes in</strong>: what the zip will hold, where the results come from, and its size. Sign-ins,
+passwords and this PC's own values (the instruments' addresses, for example) are never in the
+zip.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/19/export-zip.webp" alt="The Export project to zip window: Project /srv/Lab_share/Demo_Board, Include results ringed, Save as, What goes in, and the Export button" /></p>
+<p>Click <strong>Export</strong>. The zip is written, then checked file by file.</p>
+<p>On the other PC, click <strong>File › Import Project from Zip…</strong>. It places the project the way
+<strong>New Project</strong> makes one: you choose where everything goes.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/19/import-zip.webp" alt="The Import project from zip window: 1 Zip (Zip file, Browse…), 2 Import as (Same project, A copy), 3 Name and place (Name, Location, Parent folder)" /></p>
+<ol>
+<li><strong>Zip</strong>: choose the zip with <strong>Browse…</strong>. The window reads it and shows what it holds. The
+other steps wait until a zip is chosen.</li>
+<li><strong>Import as</strong>: <strong>Same project</strong> keeps the project's identity, as a move does: its results come
+with it. <strong>A copy</strong> makes a new project, as <em>Copy as a new project</em> does, with no results.</li>
+<li><strong>Name and place</strong>: the name, the <strong>Location</strong> and the <strong>Parent folder</strong>, as in New Project.</li>
+<li><strong>Where results are kept</strong>: as in New Project (see <a href="lesson-01.html">Create a project</a>).</li>
+</ol>
+<p>Click <strong>Import project</strong>, then <strong>Yes</strong> in the question. At the end the project opens.</p>
+<h2>What you see after</h2>
+<ul>
+<li><code>Demo_Board_RevB</code> is a new project beside the original, with the same tests and no result.
+Its tests run at once: each test's <em>in sync</em> declaration travels in its own files, so a copy,
+a move or a zip keeps it (Bench checks the files again on each PC).</li>
+<li><code>Demo_Board</code> lives in the shared folder, with all its results.</li>
+<li><strong>File › Open Recent</strong> lists both projects at their places.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>The move is refused because results still wait to be uploaded.</strong> Some runs made on this PC
+have not reached their results folder yet. Open <em>Reports › Waiting Uploads…</em> (see
+<a href="lesson-20.html">Choose where results are stored</a>), let them go, then move again.</li>
+<li><strong>The folder you typed is refused.</strong> It already holds another project. Choose another
+folder, or a new folder name.</li>
+<li><strong>A copy should keep the results.</strong> It never does: a copy starts with no results. To keep them,
+move the project, or export it with <strong>Include results</strong> and import it as <strong>Same project</strong>.</li>
+<li><strong>The project should go onto your team's server.</strong> Choose <strong>To › A server</strong> in the Move window
+(see <a href="lesson-25.html">Connect to a project server</a>).</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-20.html">Choose where results are stored</a> keeps the results apart from the tests, in a
+shared place. The help topic <a href="help-project_structure.html">Project structure</a> says in full what a
+move, a copy, an export and an import do.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

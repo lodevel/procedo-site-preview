@@ -21,6 +21,8 @@ saves the file it writes. To write a tool with an AI, the AI kit's <code>new-rep
 what the tool should write, drafts its <code>schema.json</code>, writes it and tries it (<em>Trying a tool with
 procedo-kit</em>). The AI kit's <code>examples/pdf_summary_tool/</code> is a finished tool (<em>The PDF summary
 example</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-report.webp" alt="The Export report window for the PDF summary tool: Format, the tool's Arguments (Title, Font size, Paper, three tick boxes, Logo with Browse… and Clear), Save as with Browse…, Cancel and Export" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/search-menu.webp" alt="The right-click menu on a report's row of Search results: Open and Export report…" /></p>
 <p>Watch the video tutorial <em>Export a report, and your own report tool</em>: a tool added to a project,
 exported with, asked about, stopped, and one that fails.</p>
 <h2 id="where-a-tools-folder-goes">Where a tool's folder goes</h2>
@@ -67,6 +69,10 @@ into this PC's library and asks whether to publish it to the server too (<strong
 your rights: on a web server, publishing a tool, or a configuration that carries one, needs a
 login with the <em>publisher</em> role, whatever the program's files are named.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/reports/report-card.webp" alt="The Report card of Project Configuration › Reports and exports: HTML report (★ presentation) and PDF summary marked · tool, with Set as presentation, Remove, To library… and Add…; Apply ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/package-sources.webp" alt="The Packages window opened by Package Sources… in the Library: the packages with their source and version, Import folder…, Import archive…, Clone from git… and Open folder" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/library-reports.webp" alt="The Library on This PC, Reports tab: its rows, and Add…, Publish, Copy to Local… and Refresh under them" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/create-package.webp" alt="The Create Package window: Seed from config, the list of Local packages to tick, Output with Browse…, Create and Close" /></p>
 <p>A changed tool gets a new <code>package_version</code>: the library keeps each version, and every PC that
 runs the changed files is asked again (<em>Asked once: approving a tool</em>).</p>
 <h2 id="schemajson-key-by-key">schema.json, key by key</h2>
@@ -276,7 +282,7 @@ never read. A key given as <code>null</code> is refused: leave it out.</p>
 </tr>
 <tr>
 <td><code>file</code></td>
-<td>A file's path, with <strong>Browse…</strong> and <strong>Clear</strong>. It has no default: a path on one PC means nothing on another.</td>
+<td>A file's path, with <strong>Browse…</strong> and <strong>Clear</strong> (the <em>Logo</em> row in the picture above). It has no default: a path on one PC means nothing on another.</td>
 <td><code>required</code>, <code>filter</code></td>
 <td>The file's full path. Left empty, nothing is sent.</td>
 </tr>
@@ -321,6 +327,7 @@ value arrives unchanged.</p>
 <code>PYTHONIOENCODING=utf-8</code>. There is no time limit: the user stops it with <strong>Stop</strong>, which ends it
 and every program it started. A program Windows starts on the tool's behalf (Word through COM) is
 not one it started: <strong>Stop</strong> may leave it running.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-wait.webp" alt="The wait while a tool runs: Running Slow demo… 0:05, and Stop" /></p>
 <h3 id="reading-the-arguments">Reading the arguments</h3>
 <p>This reader takes the items in the order Procedo sends them. Use it rather than <code>argparse</code>, which
 would take a text value such as <code>--other</code> for an option of its own:</p>
@@ -373,6 +380,9 @@ report_path, output_path, args = read_arguments(sys.argv[1:])
 </tr>
 </tbody>
 </table></div>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-saved.webp" alt="The line beside the Report Browser's buttons after a tool worked: Saved … .pdf in Documents, and Show in folder" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-failed.webp" alt="The error box of a tool that failed: Broken example failed (exit code 2). Nothing was saved., the last lines it wrote, Copy and OK" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-stopped.webp" alt="The line after Stop: Stopped: nothing was saved." /></p>
 <p>Whatever happens, a file already at the destination stays as it was until a new one replaces it
 whole. Write only the output path: the rest of the work folder (the record copy, the pictures,
 anything else written there) is deleted with it.</p>
@@ -423,6 +433,7 @@ of the app's own built-in packages is never asked about; a Local one named like 
 is. A folder holding a link to a file or folder outside it does not run. The whole rule, for
 every program a package brings, is <em>Programs a package runs</em> in the <a href="help-packages.html">Packages and bundles</a>
 topic.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/run-program.webp" alt="The Run a program from a package? question: PDF summary 1.0.0 (from: project Demo_Board), the exact command with the user's arguments, Asked once for this version; asked again if its files change., Run it and Cancel" /></p>
 <h2 id="what-the-tool-reads">What the tool reads</h2>
 <h3 id="the-record-copy">The record copy</h3>
 <p>The tool reads the report's <strong>record</strong>: the data the report's page is drawn from, as the report
@@ -563,7 +574,7 @@ keeps it, on every storage. It is a copy: the tool may change it, the report sta
 </tr>
 <tr>
 <td><code>steps</code></td>
-<td>The steps of its procedure.</td>
+<td>The steps of its procedure, in order: each a text, or an object holding at least <code>n</code> (its number) and <code>text</code> (its line). A step run by a text sequence the test calls has <code>call</code>, the line of that call (<code>6-9. Call power.power_up(meter=DMM1).</code>), empty for any other step: the steps with the same <code>call</code> are that one call's.</td>
 </tr>
 <tr>
 <td><code>log</code></td>

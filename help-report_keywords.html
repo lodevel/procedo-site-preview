@@ -45,6 +45,7 @@ three places, and each is listed with where it comes from:</p>
 <p>The project's own copies win a lookup by id. To use a project's template in other projects,
 <strong>To library…</strong> on the same card copies it into this PC's library, then offers to publish it
 to the server (see <em>Templates on a server</em> in <a href="help-packages.html">Packages and bundles</a>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/report-card.webp" alt="The Reports and exports page of Project Configuration: the Report card lists HTML report (Procedo, HTML, ★ presentation) and PDF summary (Project, tool), with Set as presentation, Remove, To library… and Add…; Apply ringed at the bottom" /></p>
 <p>Watch the video tutorials <em>Generate a report</em> (the Generate Report window, its comments and
 changed verdicts) and <em>Use your own document templates</em> (an AI writes a report template, which
 is then added to a project and set as its presentation template).</p>
@@ -56,13 +57,22 @@ in Bench (<em>Checking a template</em>).</p>
 <p>The built-in report is the most complete example: every variable below is used in it. To get
 its files:</p>
 <ol>
-<li>Open <em>Packages › Library…</em>, select <strong>On this PC</strong>, then the <strong>Reports</strong> tab.</li>
-<li>Select the row <em>HTML report</em>, the one from <em>Procedo</em> (read-only), and click <strong>Copy to
+<li>
+<p>Open <em>Packages › Library…</em>, select <strong>On this PC</strong>, then the <strong>Reports</strong> tab.</p>
+</li>
+<li>
+<p>Select the row <em>HTML report</em>, the one from <em>Procedo</em> (read-only), and click <strong>Copy to
 Local…</strong>. Give the copy its own id, for example <code>lab_report</code> (letters, digits, <code>.</code>, <code>_</code>
-and <code>-</code>). A name Local already has is refused: &quot;'lab_report' already exists in Local.&quot;</li>
-<li>The copy is in <code>packages/local/reports/lab_report/1.0.0/</code>: open <em>Packages › Library… ›
+and <code>-</code>). A name Local already has is refused: &quot;'lab_report' already exists in Local.&quot;</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/library-reports.webp" alt="The Library on This PC, Reports tab: the row builtin_html_report, Delivered with Procedo · read-only, selected; Add…, Publish, Copy to Local… (ringed) and Refresh" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/copy-to-local.webp" alt="The Copy to Local question: builtin_html_report is read-only. Name of the editable copy in the Local library:, the name box, OK and Cancel" /></p>
+</li>
+<li>
+<p>The copy is in <code>packages/local/reports/lab_report/1.0.0/</code>: open <em>Packages › Library… ›
 Package Sources…</em>, select <em>Local</em> and click <em>Open folder</em>, then <code>reports</code>. Its
-<code>schema.json</code> already names the new id; give it your own <code>title</code>.</li>
+<code>schema.json</code> already names the new id; give it your own <code>title</code>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/package-sources.webp" alt="The Packages window opened by Package Sources…: labscpi, Procedo and Local with their source and version, what the selected one contains, Import folder…, Import archive…, Clone from git…, and Open folder" /></p>
+</li>
 </ol>
 <p>Or start from <a href="#minimal-template-example">the minimal template</a> at the end of this page: put
 it in a new folder, beside the <code>schema.json</code> below.</p>
@@ -274,7 +284,11 @@ name holds <code>&amp;</code>, <code>&lt;</code> and <code>&gt;</code>, and a co
 <li><strong>Export it</strong>: <em>Reports › View Reports…</em>, a report, <strong>Export report…</strong>, your template as
 the <strong>Format</strong>: the page drawn without the preview's boxes.</li>
 </ol>
+<p><img loading="lazy" decoding="async" src="help/images/reports/report-browser.webp" alt="The Report Browser: the boards, the board's reports, the preview, and the buttons Open in browser, Open folder, Save a copy…, Export report…, Delete and Close" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/export-format-list.webp" alt="The Format list of the Export report window: each HTML template and report tool with its version, where it comes from and its kind" /></p>
 <p>What you may see, and what to do:</p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/not-added.webp" alt="The Not added window: broken_report was not added, the check found 1 error, report_template.html line 6: Encountered unknown tag 'endfo'" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/missing-board.webp" alt="The Missing Information message: Board name is required." /></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -709,7 +723,7 @@ A group none of whose tests are in the report has no section.</p>
 <tr>
 <td><code>test.steps</code></td>
 <td>list</td>
-<td>Procedure step texts, as the run ran them: from the release it ran, or from the copy a run on a draft keeps; a run that kept neither (made before runs kept them) shows the project's procedure as it is now; a test without a procedure: the steps its run recorded</td>
+<td>Procedure step texts, as the run ran them: from the release it ran, or from the copy a run on a draft keeps; a run that kept neither shows the project's procedure as it is now; a test without a procedure: the steps its run recorded</td>
 </tr>
 <tr>
 <td><code>test.step_rows</code></td>
@@ -764,7 +778,7 @@ A group none of whose tests are in the report has no section.</p>
 <tr>
 <td><code>test.test_version_label</code></td>
 <td>string</td>
-<td>The test version that ran, as Bench shows it: <code>v4</code> (a release), <code>Draft (from v4) · a1b2c3d4</code> (a draft, changed since v4, with its fingerprint's first 8 characters), <code>Draft · a1b2c3d4</code> (a test never released, or a run from before versions); empty for a run that recorded none</td>
+<td>The test version that ran, as Bench shows it: <code>v4</code> (a release), <code>Draft (from v4) · a1b2c3d4</code> (a draft, changed since v4, with its fingerprint's first 8 characters), <code>Draft · a1b2c3d4</code> (a test never released); empty for a run that recorded none</td>
 </tr>
 <tr>
 <td><code>test.test_version_warning</code></td>
@@ -1050,6 +1064,8 @@ When the user clicks <strong>Generate report</strong>, it is rendered again with
 <code>preview_mode = false</code>. This two-pass design lets you add <strong>editable
 comment fields</strong> and <strong>verdict override dropdowns</strong> that appear only in
 the preview and are captured before export.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/generate-report.webp" alt="The Generate Report window: the Report form on the left, the preview on the right with each verdict in a list, Reset draft, Save draft, Cancel and Generate report" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/reports/preview-comment.webp" alt="The preview: the Overall verdict picked as FAIL, the report comment typed in its box, each test's verdict list" /></p>
 <h3 id="generate-report-buttons">Generate Report Buttons</h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1077,6 +1093,7 @@ the preview and are captured before export.</p>
 </tr>
 </tbody>
 </table></div>
+<p><img loading="lazy" decoding="async" src="help/images/reports/generate-buttons.webp" alt="Reset draft and Save draft under the preview; Cancel and Generate report at the bottom of the window" /></p>
 <h3 id="draft-system">Draft System</h3>
 <p>The <strong>Save draft</strong> button stores per-test and per-criterion comments and
 verdict overrides with each test's run, and the report-level state (report
@@ -1352,12 +1369,14 @@ the template, so that a template only writes the elements above:</p>
 <li>A comment box whose <code>data-cid</code> is <code>report</code> or <code>test:…</code> shows &quot;Add comment...&quot; again when it
 is left empty (a <code>.comment-placeholder</code> span), and the placeholder goes when the box is
 clicked. A criterion's box (<code>crit:…</code>) is left empty.</li>
-<li>Every <code>select[data-vid]</code> opens Bench's own list of verdicts instead of the system's. The
+<li>Every <code>select[data-vid]</code> opens Bench's own list of verdicts instead of the system's
+(PASS, FAIL, SKIP, PARTIAL, ERROR, ABORTED). The
 <code>&lt;select&gt;</code> keeps its value and fires its <code>change</code> event, so its <code>onchange</code> runs as written.</li>
 <li>The overall verdict follows the tests' verdicts as they are changed: Bench sets the overall
 <code>&lt;select data-vid=&quot;overall&quot;&gt;</code> to the verdict the tests now give (unless it carries
 <code>data-picked</code>), its <code>data-original</code> to it, and its class to <code>verdict-override-badge vsel-&lt;verdict&gt;</code>, plus <code>modified</code> when it differs. Style these classes to colour it.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/reports/verdict-list.webp" alt="Bench's own verdict list open on the Overall verdict: PASS, FAIL, SKIP, PARTIAL, ERROR, ABORTED" /></p>
 <h3 id="who-set-a-verdict-or-a-comment-the-history-link">Who set a verdict or a comment: the history link</h3>
 <p><code>test.verdict_mark</code>, <code>test.comment_mark</code>, <code>crit.verdict_mark</code> and <code>crit.comment_mark</code> say who
 set the current verdict or comment (<code>by</code>: who and when, <code>bob · today 09:12</code> in the preview,

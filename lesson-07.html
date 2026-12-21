@@ -24,7 +24,150 @@
       <a href="lesson-01.html">Create a project</a><a href="lesson-02.html">Write your first test</a><a href="lesson-03.html">Set up your instruments</a><a href="lesson-04.html">Run your tests</a><a href="lesson-05.html">Check your results</a><a href="lesson-06.html">Generate a report</a><a href="lesson-07.html" aria-current="page">Export procedures for review</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>A test procedure often has to be read, checked or approved by someone who does not use Procedo.
+<strong>Export Procedures</strong> writes the project's tests into a document (here a Word file) in your own
+company layout: a title page, the people who wrote, checked and approved it, a revision history,
+then each test with its equipment, its steps and its success conditions. When the reviewer
+sends the document back with changes, Procedo reads their changes back, so you never type them
+twice.</p>
+<p>You need the project of the earlier tutorials, with its tests. The video uses an export format
+of the project's own, <strong>Our Word report</strong> (how to make one is in
+<a href="lesson-24.html">Use your own document templates</a>); the built-in <strong>Word report</strong> works the same
+way. Microsoft Word is needed to open the document, not to make it.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open <strong>Export Procedures</strong> and choose a format.</li>
+<li>Choose the tests to export.</li>
+<li>Fill in the document's details.</li>
+<li>Add board pictures, then export.</li>
+<li>Read the reviewed document back with <strong>Fill from › Import from document…</strong>.</li>
+<li>Add a test, start a new revision and export again.</li>
+</ol>
+<h2>1. Open Export Procedures and choose a format</h2>
+<p>Click <strong>Project</strong>, then <strong>Export Procedures…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/project-menu.webp" alt="The Project menu open, Export Procedures… ringed" /></p>
+<p>The <strong>Export procedures</strong> window opens. Its title line says how many tests are ticked
+(<em>4 of 5 tests</em>).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/export-window.webp" alt="The Export procedures window: FORMAT and TESTS on the left, Step text, Save as and the Document form in the middle, the template's preview on the right" /></p>
+<p>On the left, <strong>FORMAT</strong> lists the export formats this project can use, each with its kind,
+version and where it comes from:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/formats.webp" alt="The FORMAT list: Markdown summary (markdown, Procedo), Our Word report (docx, Project) ringed, Word report (docx, Procedo) marked default; Set as project default; More formats: Server Library…" /></p>
+<ul>
+<li><strong>Word report</strong> comes with Procedo. It is marked <em>default</em>: the project's default format is
+selected when the window opens.</li>
+<li><strong>Our Word report</strong> is the project's own template. The video clicks it.</li>
+<li><strong>Markdown summary</strong> writes a short text file instead of a Word document.</li>
+<li><strong>Set as project default</strong> makes the selected format the default when you click <strong>Export</strong>.
+<strong>More formats: Server Library…</strong> downloads more formats from your server.</li>
+</ul>
+<p>On the right, <strong>PREVIEW</strong> shows the template as it is: a plain Word file, page by page
+(<strong>‹</strong> and <strong>›</strong> turn the pages). Procedo fills in the words between braces, such as
+<code>{{ project }}</code> or <code>{{ customer }}</code>. <strong>Show preview</strong>, at the top right, hides or shows it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/preview.webp" alt="The preview of the template: page 1 of 7 with {{ project }}, {{ title }}, CUSTOMER: {{ customer }} and the table of people" /></p>
+<h2>2. Choose the tests</h2>
+<p>Under <strong>TESTS</strong>, tick the tests to export. <strong>All</strong> and <strong>None</strong> tick every test or none; the
+<strong>Scenario</strong> list ticks exactly the tests of one scenario. The ticks of the main window are not
+used here.</p>
+<p>The fan speed test is not ready yet: the video unticks <strong>fan_speed</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/tests.webp" alt="The TESTS list: Scenario (No scenario), board_temperature ticked, fan_speed unticked, load_regulation, output_ripple and supply_current ticked" /></p>
+<p>Above the form, <strong>Step text</strong> chooses how the steps are written: with <strong>Readable text</strong> ticked,
+each step is a sentence, in the <strong>Step language</strong> chosen; <strong>Wording…</strong> opens the sentences to
+read or correct them (see the help topic <a href="help-wording.html">Sentences in exports</a>). Under it,
+<strong>Save as</strong> gives the <strong>Folder</strong> and the <strong>File name</strong> of the document. The folder is the
+project's <code>exports</code> folder with its results, so the document is kept as evidence of the
+project.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/step-text-save-as.webp" alt="Step text with Readable text ticked, Step language English and Wording…; Save as with Folder …/Demo_Board/evidence/exports and File name test_procedures_summary.docx; the Document, Settings and JSON tabs and Fill from" /></p>
+<h2>3. Fill in the document's details</h2>
+<p>Below, the <strong>Document</strong> tab holds the details the template asks for: here a document header
+(title, project, customer, reference, revision, date, status), a scope, the people who
+perform, control and approve, a revision history, applicable documents, acronyms and
+definitions. The fields come from the template, so your own template asks for its own.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/document-fields.webp" alt="The Document tab: Revision A, Date 05/12/2026, Status Draft, and Scope &amp; Purpose being typed" /></p>
+<p>Fill them in. Tables have <strong>Add Row</strong> and <strong>Remove Row</strong>; <strong>Add Row</strong> puts today's date in the
+revision history. The video leaves the <em>Control</em> line empty: it is for the colleague who will
+check the document.</p>
+<p>You type these details once: they are saved beside the document (in a <code>.meta.json</code> file).
+When the window opens again, it loads the details saved beside the document of its default
+<strong>File name</strong>; <strong>Fill from › Load manifest…</strong> loads those of another document.</p>
+<h2>4. Add board pictures, then export</h2>
+<p>Click the <strong>Settings</strong> tab and tick <strong>Include board images</strong>. The document will then show, on
+the board, where to connect each probe and each wire. Procedo makes the pictures from the
+project's ODB++ file the first time (this can take up to a minute).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/settings.webp" alt="The Settings tab: Images with Include board images ringed and ticked, Convert images to JPEG (smaller file) ticked; Tests with Write tests in alphabetical order and Show test titles in headings" /></p>
+<ul>
+<li><strong>Convert images to JPEG (smaller file)</strong> keeps the document small.</li>
+<li><strong>Write tests in alphabetical order</strong> sorts the tests by name.</li>
+<li><strong>Show test titles in headings</strong> writes each test's heading as <em>name (title)</em>.</li>
+</ul>
+<p>Click <strong>Export</strong> at the bottom right.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/export-button.webp" alt="The bottom right of the window: Cancel and the Export button ringed" /></p>
+<p>A message says where the document was saved, and where its details were saved beside it
+(the <code>.meta.json</code> file).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/export-done.webp" alt="The Word Document Generated message: Document saved to …/evidence/exports/test_procedures_summary.docx, Sidecar metadata saved to …test_procedures_summary.docx.meta.json" /></p>
+<p>The video opens the document in Word: the title page in the company layout, with the names
+filled in, then one chapter per test, with its equipment, its steps and the board pictures.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/word-title-page.webp" alt="The document in Word: the title page with TEST PROCEDURES, CUSTOMER: EXAMPLE LABS and the Perform, Control and Approve lines" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/word-board-images.webp" alt="A test's chapter in Word: SUPPLY_CURRENT with its requirement, its equipment PSU1, its steps and two board pictures showing J1 pin 2" /></p>
+<h2>5. Read the reviewed document back</h2>
+<p>The document went to a colleague. They read it, changed a few things and approved it, directly
+in Word: their name is now on the <em>Control</em> line, and the revision history has a revision B,
+<em>Checked and approved</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/reviewed-document.webp" alt="The reviewed document in Word: the Control line filled in" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/reviewed-revisions.webp" alt="The revision table of the reviewed document: A, First version; B, Checked and approved" /></p>
+<p>No need to type that again. Open <em>Project › Export Procedures…</em> again, with the same format
+selected, click <strong>Fill from</strong> and choose <strong>Import from document…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/fill-from.webp" alt="The Fill from menu open: Load manifest… and Import from document… ringed" /></p>
+<p>Choose the reviewed document and click <strong>Open</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/choose-document.webp" alt="The Import Metadata from Document window in the exports folder: test_procedures_reviewed.docx and test_procedures_summary.docx" /></p>
+<p>The first time, Procedo asks a question: the template brings a small program that reads the
+document, and that program runs with your rights on this PC. Click <strong>Run it</strong> only if you trust
+where the template comes from (here, it is the project's own). <strong>Cancel</strong> runs nothing. The
+question comes back only when the template's files change.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/run-it.webp" alt="The Run a program from a package? question, with a warning sign, the command that will run, and the Run it and Cancel buttons" /></p>
+<p>A message lists the fields read from the document. Click <strong>OK</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/import-done.webp" alt="The Import from Document message: Imported 16 field(s) from test_procedures_reviewed.docx, and their names" /></p>
+<p>The fields read from the document are shown in <strong>green</strong>, with your colleague's changes.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/green-fields.webp" alt="The Document Header in green: Title, Project, Customer, Document Reference, Revision B, Date" /></p>
+<h2>6. A new revision, then export again</h2>
+<p>Meanwhile, the fan speed test is ready: tick <strong>fan_speed</strong> under <strong>TESTS</strong>. A new test means a
+new revision, to be read again. In the <strong>Document</strong> tab, set <strong>Revision</strong> to <em>C</em> and <strong>Status</strong>
+to <em>Draft</em>, and add a line to the revision history with <strong>Add Row</strong> (here <em>Fan speed test
+added</em>).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/revision-c.webp" alt="The Revision History: A First version, B Checked and approved, C Fan speed test added; Add Row and Remove Row" /></p>
+<p>Give the new document its own <strong>File name</strong> under <strong>Save as</strong> (the video types
+<code>test_procedures_rev_c.docx</code>), so the approved revision B stays as it is, then click <strong>Export</strong>.
+The new document reads <em>Revision C, Draft</em>, and has the fan speed test.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/07/word-rev-c.webp" alt="The footer of the new document: REF TP-0001, REVISION C, DATE 07/12/2026, STATUS Draft, Page 1 of 10" /></p>
+<p>Send it to be read again, and take their changes back the same way.</p>
+<h2>What you see after</h2>
+<ul>
+<li>In the project's <code>exports</code> folder: the first document and revision C, each with its
+<code>.meta.json</code> file of details, and the reviewed document your colleague sent back.</li>
+<li>The next time you open <strong>Export Procedures</strong>, the form starts from the details saved beside
+the document of the default file name (<code>test_procedures_summary.docx</code>). To start from
+revision C's, use <strong>Fill from › Load manifest…</strong> and pick <code>test_procedures_rev_c.docx.meta.json</code>.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>A test is missing from the document.</strong> A test is exported whole or not at all. The message
+at the end of the export names the tests left out and why (for example a code test, which has
+no written procedure).</li>
+<li><strong>&quot;No Importer&quot; when importing a document.</strong> The selected format cannot read a document back.
+The built-in <strong>Word report</strong> can; your own format needs a reader in its package (see the help
+topic <a href="help-word_export_keywords.html">Word export keywords</a>).</li>
+<li><strong>I clicked Cancel at the Run it question.</strong> Nothing was read and the form is as it was. Choose
+<strong>Import from document…</strong> again and click <strong>Run it</strong>.</li>
+<li><strong>&quot;Image not found&quot; in the document.</strong> A board picture could not be made: check that the
+project has an ODB++ file (<em>Project › Project Configuration… › Imaging</em>).</li>
+<li><strong>A sentence of a step reads badly.</strong> Open <strong>Wording…</strong> to correct it; read the document
+before you send it.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-08.html">Debug a test step by step</a> runs a test one step at a time to find why it fails.
+The help topic <a href="help-word_export.html">Word export workflow</a> describes every field and setting
+of this window; <a href="lesson-24.html">Use your own document templates</a> makes a format like
+<strong>Our Word report</strong>.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

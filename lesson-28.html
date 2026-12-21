@@ -24,7 +24,142 @@
       <a href="lesson-21.html">Add an instrument with the AI Kit</a><a href="lesson-22.html">Choose an integration method</a><a href="lesson-23.html">Install a package from a colleague</a><a href="lesson-24.html">Use your own document templates</a><a href="lesson-25.html">Connect to a project server</a><a href="lesson-26.html">Build an instrument pack by hand</a><a href="lesson-28.html" aria-current="page">Export a report, and your own report tool</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>A report, once saved, can be written again in other formats with <strong>Export report…</strong>: as an HTML
+page, or with a <strong>report tool</strong>. A report tool is a program of your own that reads the report's
+data and writes a file of any kind: a PDF summary, a spreadsheet, a customer's form. This tutorial
+adds a tool to a project, exports a report with it, stops a slow tool, reads the message of a
+tool that fails, and exports from <em>Search Results</em>. Exporting never changes the report: its
+results, comments and verdicts are written as they were issued, nothing is run again.</p>
+<p>You need a project with at least one saved report (see <a href="lesson-06.html">Generate a report</a>). The
+tool used here is the PDF summary example of the AI kit, in its <code>examples/pdf_summary_tool</code>
+folder.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Look at a report tool's folder and its <code>schema.json</code>.</li>
+<li>Add the tool to the project in <em>Project Configuration</em>.</li>
+<li>Export a report with it: choose the format, fill in its arguments, choose where the file goes.</li>
+<li>Allow the program the first time it runs.</li>
+<li>Stop a slow tool, and read the message of a tool that fails.</li>
+<li>Export from <em>Search Results</em>, as an HTML page.</li>
+</ol>
+<h2>1. A report tool's folder</h2>
+<p>A report tool is a folder. It holds the program that runs (its <strong>entry</strong>, here
+<code>pdf_summary.py</code>), any files of its own, and a <code>schema.json</code> that describes it:</p>
+<ul>
+<li><code>kind</code>: <code>&quot;tool&quot;</code>;</li>
+<li><code>package_id</code>, <code>package_version</code> and <code>title</code>: the tool's id, version and the name the lists show;</li>
+<li><code>description</code>: what it writes, shown under its name;</li>
+<li><code>entry</code>: the program to run (a <code>.py</code> runs with Procedo's own Python; an <code>.exe</code> runs as it is);</li>
+<li><code>output</code>: the kind of file it writes, here <code>.pdf</code>;</li>
+<li><code>arguments</code>: what you fill in at each export. Here a <strong>Title</strong> (text, required), a <strong>Font size</strong>
+(number), the <strong>Paper</strong> (a choice), three yes/no boxes (<strong>Show comments</strong>, <strong>Show readings</strong>,
+<strong>Show pictures</strong>) and a <strong>Logo</strong> (a picture file).</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/28/tool-files.webp" alt="The pdf_summary_tool folder: the files pdf_summary.py and schema.json, and the schema.json text with kind tool, title PDF summary, entry pdf_summary.py, output .pdf and the list of arguments" /></p>
+<p>Check a tool you write with <code>procedo-kit report-tool check &lt;folder&gt;</code> until it prints <code>OK:</code>.
+Every key and every argument type is described in the help topic
+<a href="help-report_tools.html">Report tools</a>, with how the program gets the report's data and the
+arguments. The AI kit's <code>new-report-tool</code> skill can write one with you.</p>
+<h2>2. Add the tool to the project</h2>
+<p>Click <strong>Project</strong>, then <strong>Project Configuration…</strong>, and open the <strong>Reports and exports</strong> page.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/project-menu.webp" alt="The Project menu open, Project Configuration… ringed" /></p>
+<p>In the <strong>Report</strong> card, click <strong>Add…</strong> and choose the tool's folder (here
+<code>pdf_summary_tool</code>), then <strong>Choose</strong>. The folder is copied into the project, so it travels with
+the project to every PC that opens it. Before copying, Procedo checks the tool as <code>procedo-kit report-tool check</code> does: a
+tool whose command cannot be built is not added, and the window <em>Not added</em> says why, with the
+file and the line.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/add-folder.webp" alt="The Select Report Package Folder window in the AI kit's examples folder, with the pdf_summary_tool folder and the Choose button" /></p>
+<p>The tool is listed with the HTML templates, marked <code>· tool</code>: <em>PDF summary — v1.0.0 [Project] ·
+tool</em>. The <strong>★ presentation</strong> mark is on the HTML template that <strong>Generate report</strong> shows and
+that the report's own page uses (<strong>Set as presentation</strong> changes it). Every line of the card is
+also a format for Export report.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/reports-page.webp" alt="The Report card of Reports and exports: HTML report — v1.0.0 [Procedo] · HTML ★ presentation, and PDF summary — v1.0.0 [Project] · tool, with Add… ringed" /></p>
+<p>Nothing is written to the project until you click <strong>Apply</strong> at the bottom right.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/apply.webp" alt="The bottom of Project Configuration: 1 page changed — nothing is written until Apply, and the Apply button ringed" /></p>
+<h2>3. Export a report with the tool</h2>
+<p>Click <strong>View reports</strong> in Bench's header (or <em>Reports › View Reports…</em>). In the <strong>Report
+Browser</strong>, select the report, then click <strong>Export report…</strong> at the bottom.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/report-browser.webp" alt="The Report Browser: the board AX-2210, the report of rev A SN-0001, its page with Overall: FAIL*, and the Export report… button ringed" /></p>
+<p>The <strong>Export report</strong> window names the report and its board. <strong>Format</strong> lists every HTML template
+and every report tool this PC sees, each with its version, where it comes from and its kind (<code>HTML</code>
+or <code>tool</code>). Under the list, a line says what the format makes and which file it writes.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/formats.webp" alt="The Format list open in Export report: Broken example, HTML report, PDF summary and Slow demo, each with its version, origin and kind" /></p>
+<p>The video picks <strong>PDF summary</strong>. Its <strong>Arguments</strong> appear, as its <code>schema.json</code> declares them:
+<strong>Title</strong> (marked <code>*</code>: it must be filled in), <strong>Font size</strong>, <strong>Paper</strong>, the three boxes, and
+<strong>Logo</strong> with <strong>Browse…</strong> and <strong>Clear</strong>. A muted line under each field is the author's help. The
+video types the title <code>Demo Board summary</code> and picks a logo picture.</p>
+<p><strong>Save as</strong> is the file to write: it starts in your <em>Documents</em> folder (or the folder this format
+saved into last), named after the report. Change it with <strong>Browse…</strong>. Then click <strong>Export</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/export-dialog.webp" alt="The Export report window for PDF summary: Title Demo Board summary, Font size 10, Paper A4, Show comments, readings and pictures ticked, the Logo path, Save as in Documents, and the Export button ringed" /></p>
+<p>The line at the bottom says <em>Runs as a separate program: Stop ends it.</em></p>
+<h2>4. Allow the program the first time</h2>
+<p>A report tool is a program: it runs with your rights on this PC and can read, change or send your
+files. So the first time it is about to run on this PC, Procedo asks <strong>Run a program from a
+package?</strong>. The window names the tool, its version and where it comes from, and shows the exact
+command, with your arguments in it. Click <strong>Run it</strong> if you trust where it comes from; <strong>Cancel</strong>
+runs nothing and brings the Export report window back as you filled it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/run-it.webp" alt="Run a program from a package?: PDF summary 1.0.0 (from: project Demo_Board) is a program, the full command line, Asked once for this version; asked again if its files change, and the Run it button ringed" /></p>
+<p>The answer is kept for exactly this version and these files: a new version, or a changed file,
+asks again.</p>
+<p>The tool runs as a separate program, on a copy of the report's data: Procedo waits for it and
+never freezes. When it ends, its file opens (a PDF, a spreadsheet, a page and other documents
+open at once). Here the PDF shows the logo, the board, the overall verdict and each test; the <code>*</code>
+marks a verdict the operator changed.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/pdf.webp" alt="The PDF the tool wrote: Demo Board summary with the logo, AX-2210 rev A · SN-0001, Overall: FAIL*, the table of tests with verdicts and comments, and each test's readings with limits" /></p>
+<p>The line beside the buttons of the Report Browser says where the file was saved: <em>Saved … in
+Documents.</em> <strong>Show in folder</strong> opens its folder with the file selected.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/saved.webp" alt="The Report Browser's buttons and the line Saved AX-2210_revA_SN-0001_test_report_….pdf in Documents, with Show in folder ringed" /></p>
+<h2>5. A slow tool, and a tool that fails</h2>
+<p>A tool may take its time; there is no time limit. The video exports with <strong>Slow demo</strong>, a tool
+made to take long. While it runs, a small window counts the time. <strong>Stop</strong> ends the program and
+every program it started.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/slow-stop.webp" alt="The wait window: Running Slow demo... 0:05, with the Stop button ringed" /></p>
+<p>The line then says <em>Stopped: nothing was saved.</em> A file already at <em>Save as</em> stays as it was.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/stopped.webp" alt="The Report Browser's buttons and the line Stopped: nothing was saved." /></p>
+<p>When a tool fails, nothing is saved either. Procedo shows the last lines the program wrote, which
+usually say what went wrong. Here <strong>Broken example</strong> looked for a field the report does not have.
+<strong>Copy</strong> puts the whole message on the clipboard, to send to the tool's author.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/failure.webp" alt="The failure message, shown on purpose by the Broken example tool: Broken example failed (exit code 2). Nothing was saved., the last lines it wrote, The file at Save as, if there was one, is unchanged., with the Copy button ringed" /></p>
+<h2>6. Export from Search Results, as an HTML page</h2>
+<p><strong>Export report…</strong> is also in <em>Search Results</em>. Click <strong>Reports</strong>, then <strong>Search Results…</strong>,
+click <strong>Search</strong>, then right-click a report's row (its <strong>Kind</strong> is <code>report</code>) and choose <strong>Export
+report…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/reports-menu.webp" alt="The Reports menu open, Search Results… ringed" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/search-context.webp" alt="Search Results with the report row right-clicked: the menu Open and Export report…, Export report… ringed" /></p>
+<p>This time the video picks the <strong>HTML report</strong> format. No program runs and nothing is asked:
+Procedo draws the page itself from the report's data. <strong>Save as</strong> ends in <code>.html</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/html-format.webp" alt="Export report with the Format HTML report — v1.0.0 [Procedo] · HTML, Writes a .html page, its pictures inside., and Save as ending in .html" /></p>
+<h2>What you see after</h2>
+<p>The page opens; it is the same as the report's own page.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/html-page.webp" alt="The exported HTML page: Test Report, generated date, scenario, board AX-2210 rev A, serial SN-0001, operator, Overall: FAIL* and the comment" /></p>
+<p>In <em>Search Results</em>, the status line at the bottom says where the file was saved, with <strong>Show in
+folder</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/28/status-saved.webp" alt="Search Results after the export: the status line Saved AX-2210_revA_SN-0001_test_report_….html in Documents. Show in folder, ringed" /></p>
+<p>Your program, any format: the report's data is its input.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Export stays greyed.</strong> A required argument is empty: point at <strong>Export</strong>, its tooltip says
+what is missing (for example <em>Fill in Title first.</em>).</li>
+<li><strong>&quot;&lt;tool&gt; failed (exit code N). Nothing was saved.&quot;</strong> The program stopped with an error. Read
+the last lines it wrote, <strong>Copy</strong> them and send them to the tool's author.</li>
+<li><strong>&quot;&lt;tool&gt; ended without writing a file.&quot;</strong> The program ended well but wrote no file at the path
+it was given.</li>
+<li><strong>A <em>Not added</em> window after Add….</strong> The tool's <code>schema.json</code> or its program does not pass
+the check (its entry missing, an argument badly declared). The window names the file and the
+line: fix it, run <code>procedo-kit report-tool check</code> on the folder, then <strong>Add…</strong> again.</li>
+<li><strong>&quot;Replace r.html?&quot;</strong> A file of that name is already at <em>Save as</em>. <strong>No</strong> is the default: choose
+another name, or <strong>Yes</strong> to replace it.</li>
+<li><strong>The tool asks again whether to run it.</strong> Its version or one of its files changed: Procedo asks
+again for every new content.</li>
+<li><strong>No report format is installed.</strong> The built-in Procedo package is switched off and nothing else
+is installed: switch Procedo on in <em>Packages</em>, or install a format from <em>Packages › Library…</em>.</li>
+</ul>
+<h2>Next</h2>
+<p>The help topic <a href="help-report_tools.html">Report tools</a> says how to write a tool: every key of
+<code>schema.json</code>, how the program is run and what it reads. <a href="help-reports.html#export-a-report">Reports and
+evidence</a> describes the Export report window. To change
+the HTML report page itself, see <a href="lesson-24.html">Use your own document templates</a>.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

@@ -19,7 +19,7 @@ window's list on the left.</p>
 for your Windows account, for both applications. The window behind it stays usable. A start that
 opens a project or a test at once (from the command line, or Studio opened from Bench) does not
 ask: the next ordinary start does.</p>
-<p><img loading="lazy" decoding="async" src="help/images/getting-started/licence-window.webp" alt="The How will you use Procedo? window: Personal use: free, Professional use: free trial with Add a licence file…, then Cancel and OK" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/licence-window.webp" alt="The How will you use Procedo? window at the first start: Personal use: free with Buy me a coffee, Professional use: free trial with See prices on the website and Add a licence file…, then Read the licence text…, Decide later and Continue" /></p>
 <ul>
 <li><strong>Personal use: free</strong>: for yourself, outside any paid work. There is no time limit and nothing
 to register. <strong>Buy me a coffee</strong> opens a web page; it is entirely optional.</li>
@@ -33,8 +33,10 @@ window comes back at a later start, at most once a week. Change your answer at a
 <p>Procedo works the same in every case: nothing is ever blocked. Procedo never sends your choice or
 your licence, and no report, export or result says anything of them. After some time on the free
 trial, a bar under the header thanks you for trying Procedo and says that professional use needs a
-licence. It shows at such an ordinary start only, at most once a week; <strong>Close</strong>, or starting a
-test, hides it. Notices come one at a time: news of a newer Procedo waits until you close this
+licence, with <strong>Buy a licence…</strong> (it opens the website) and <strong>Close</strong>. It shows at such an
+ordinary start only, at most once a week; <strong>Close</strong>, or starting a test, hides it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/trial-bar.webp" alt="The bar under the header: Thank you for trying Procedo. Professional use needs a licence. Everything keeps working in the meantime. Then Buy a licence… and Close" /></p>
+<p>Notices come one at a time: news of a newer Procedo waits until you close this
 window or this bar. None of them shows over a test that is already running.</p>
 <h2 id="first-steps">First steps</h2>
 <p>These steps take you from an empty window to a report. Each one names the menu to use and shows
@@ -48,6 +50,7 @@ kept in the same place unless you choose another (see the tutorial
 <a href="lesson-01.html">Create a project</a>). <em>File › Open Project…</em> opens a project folder.
 <em>File › Open Project from Server…</em> makes this PC's working copy of a project kept on a server
 or in the database. <em>File › Open Recent</em> lists the last 10 projects. See <a href="help-project_structure.html">Project structure</a>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/new-project.webp" alt="The New Project window: 1 Name and place (Parent folder), 2 Starting point (Template, Bundle, Configuration name), 3 Board (Part numbers, ODB++ file, Create an empty starter test), 4 Where results are kept (Same place as the project unticked, Storage, Evidence folder, Check access), then Cancel and Create project" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/file-menu.webp" alt="The File menu: New Project…, Open Project…, Open Project from Server…, Open Recent, Import Project from Zip…, Export Project to Zip…, Close Project, Settings…" /></p>
 </li>
 <li>
@@ -58,6 +61,7 @@ bundle the tests use (the instrument drivers and rules), the evidence folder whe
 and the rest of the project's settings. Nothing is written until you click <strong>Apply</strong>. See
 <a href="help-packages.html">Packages and bundles</a> and <a href="help-config_structure.html">Configuration system</a>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/project-configuration.webp" alt="The Project configuration window on its Info page: Name, Folder, Part number(s), Version, Author, Description, with Cancel and Apply" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/evidence-page.webp" alt="The Project configuration window on its Evidence page: where this project's results are kept with Check access, Move or copy the evidence (To, Folder, Browse…, Copy evidence…, Move evidence…), and Pictures and files of a run" /></p>
 </li>
 <li>
 <p><strong>Configure the equipment.</strong> <em>Bench › Configure Equipment…</em> opens <strong>Equipment
@@ -89,9 +93,10 @@ between tests). Click it to open the Bench menu.</p>
 <li>
 <p><strong>Name the board and the operator.</strong> In the header, choose the board's <strong>Part number</strong> and
 <strong>Revision</strong>, then type or scan its serial number in <strong>Serial</strong>, and choose yourself in
-<strong>Operator</strong> (the list ends with <strong>Manage operators…</strong>, to add a name the first time). All of
-them are needed to run tests and to make a report: a board is its part number, its revision
-and its serial. On a web server that keeps its own users or boards, pick the operator and the
+<strong>Operator</strong> (the list ends with <strong>Manage operators…</strong>, to add a name the first time). A board
+is its part number, its revision and its serial: results and reports are filed under it.
+<strong>▶ Run</strong> waits until an operator is chosen, a serial is typed or <em>No serial</em> (at the top of the
+Serial list) is picked, and every field marked with <code>*</code> is filled. On a web server that keeps its own users or boards, pick the operator and the
 board from its lists (<em>Test execution and results</em>, Operator and board from the server).</p>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/serial-operator.webp" alt="The header: Part number AX-2210, Revision A, Serial SN-0001, and the Operator list open with Alex and Manage operators…" /></p>
 </li>
@@ -140,117 +145,208 @@ copy…</strong>, <strong>Export report…</strong> and <strong>Delete</strong>.
 to share them in a package, see <a href="help-extending.html">Extending Procedo</a>.</p>
 <h2 id="concepts">Concepts</h2>
 <ul>
-<li><strong>Project</strong>: a folder holding the tests (one folder each under <code>tests/</code>), the
-scenarios, the test groups and the project's configuration. Results and reports
-are not kept inside it but in its evidence folder.</li>
-<li><strong>Evidence folder</strong>: where a project's results and reports go, one folder per
+<li>
+<p><strong>Project</strong>: a folder holding the tests (one folder each under <code>tests/</code>), the
+scenarios, the test groups, the project's configuration and, in <code>functions/</code>, what its tests
+share: Python functions and phases, and text sequences (groups of text steps a test calls with
+one <code>Call</code> line; see <em>Sequences</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic). Results and reports are not
+kept inside it but in its evidence folder.</p>
+</li>
+<li>
+<p><strong>Evidence folder</strong>: where a project's results and reports go, one folder per
 board serial number. It can be a local folder, a shared folder, a server or the
 evidence database set in <em>File › Settings… › Database</em> (beside which a place for files,
 the database's or the project's own, keeps the runs' pictures and files); it is set in
-<em>Project › Project Configuration…</em> on the <strong>Evidence</strong> page. Results still waiting to be
-sent there are listed by <em>Reports › Waiting Uploads…</em>.</li>
-<li><strong>Test</strong>: one folder under <code>tests/</code>. A test is written either as a text
-procedure or as Python code (OpenHTF); the list marks it <strong>TXT</strong> or <strong>HTF</strong>.</li>
-<li><strong>Test group</strong>: a folder in the Tests list to keep tests in order. The ⋯ button
+<em>Project › Project Configuration…</em> on the <strong>Evidence</strong> page (pictured in step 2 above).
+Results still waiting to be sent there are listed by <em>Reports › Waiting Uploads…</em> (see
+<a href="#reports">Reports</a>).</p>
+</li>
+<li>
+<p><strong>Test</strong>: one folder under <code>tests/</code>. A test is written either as a text
+procedure or as Python code (OpenHTF); the list marks it <strong>TXT</strong> or <strong>HTF</strong>.</p>
+</li>
+<li>
+<p><strong>Test group</strong>: a folder in the Tests list to keep tests in order. The ⋯ button
 beside the scenario list has <strong>New group…</strong>; right-click a group or a test for the
-rest, or drag rows between groups.</li>
-<li><strong>Scenario</strong>: a named selection of tests, saved, loaded and deleted from the ⋯
-button beside the scenario list.</li>
-<li><strong>Bundle</strong>: the fixed set of instrument drivers, rules and workflow defaults a
+rest, or drag rows between groups.</p>
+</li>
+<li>
+<p><strong>Scenario</strong>: a named selection of tests, saved, loaded and deleted from the ⋯
+button beside the scenario list.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/scenario-button.webp" alt="The ⋯ button beside the scenario list, ringed, and its menu: Save Selection as Scenario…, Load Scenario from File…, Delete Scenario…, New group…" /></p>
+</li>
+<li>
+<p><strong>Bundle</strong>: the fixed set of instrument drivers, rules and workflow defaults a
 project uses, named <code>id@version</code>. Open <em>Packages › Library…</em> and select
 <strong>On this PC</strong> to see the bundles available locally. Select one and click
-<strong>Import into this project</strong> to change the project's bundle.</li>
-<li><strong>Package</strong>: a folder that supplies what the app offers: capabilities (an
+<strong>Import into this project</strong> to change the project's bundle.</p>
+</li>
+<li>
+<p><strong>Package</strong>: a folder that supplies what the app offers: capabilities (an
 equipment family's rules and drivers), configuration templates, report and
 export templates, skills, wizards and tools. Builtin packages come with the app,
 <em>Local</em> holds the loose items of this PC, and others are imported in <em>Packages ›
 Library… › Package Sources…</em>. A bundle carries the capabilities of the packages switched on
-when it was built. See <a href="help-packages.html">Packages and bundles</a>.</li>
-<li><strong>Configuration template</strong>: a reusable starting point for a project's
-configuration, chosen when a project is created or applied later.</li>
-<li><strong>Equipment</strong>: the bench's instruments: VISA instruments (power supplies,
-oscilloscopes, electronic loads…) and serial devices. The equipment types
-available, and the fields each one shows, come from the project's bundle.</li>
+when it was built. See <a href="help-packages.html">Packages and bundles</a>.</p>
+</li>
+<li>
+<p><strong>Configuration template</strong>: a reusable starting point for a project's
+configuration, chosen when a project is created or applied later.</p>
+</li>
+<li>
+<p><strong>Equipment</strong>: the bench's instruments: VISA instruments (power supplies,
+oscilloscopes, electronic loads…), serial devices, Bluetooth LE boards, devices reached
+by a connection their pack declares, and devices set by hand only (no address: Bench tells
+the operator what to set). The equipment types available, and the fields each one shows,
+come from the project's bundle. See <a href="help-equipment.html">Equipment and devices</a>.</p>
+</li>
 </ul>
 <h2 id="configuration-templates-and-the-project">Configuration: templates and the project</h2>
 <ul>
-<li><strong>Configuration Templates</strong> (<em>Project › Configuration Templates…</em>, a window
-titled <strong>Configuration Templates</strong>): <strong>New…</strong>, <strong>Import zip…</strong>, and for the selected
-template <strong>Set as default</strong>, <strong>Copy…</strong>, <strong>Rename…</strong>, <strong>Export zip…</strong> and
+<li>
+<p><strong>Configuration Templates</strong> (<em>Project › Configuration Templates…</em>, a window
+titled <strong>Configuration Templates</strong>): <strong>New…</strong> and <strong>Import zip…</strong> at the top of the list; the
+<strong>⋯</strong> button of a template has <strong>Set as default</strong>, <strong>Copy…</strong>, <strong>Rename…</strong>, <strong>Export zip…</strong> and
 <strong>Delete</strong>; <strong>Save the open project as a template…</strong> makes a template from the
-project. A template needs the bundle it names. If it is missing, import it
-first from <em>Packages › Library…</em> on <strong>On this PC</strong>.</li>
-<li><strong>Project Configuration</strong> (<em>Project › Project Configuration…</em>): the open
+project; <strong>Server Library…</strong> fetches templates from the server. On the right, the selected
+template's pages, the same as Project Configuration's. A template needs the bundle it names.
+If it is missing, import it first from <em>Packages › Library…</em> on <strong>On this PC</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/configuration-templates.webp" alt="The Configuration templates window: New… and Import zip…, the templates App base (default) and Lab_setup, the ⋯ button of Lab_setup ringed with its menu Set as default, Copy…, Rename…, Export zip…, Delete; the template's Reports and exports page on the right; Save the open project as a template…, Server Library…, Close and Save" /></p>
+</li>
+<li>
+<p><strong>Project Configuration</strong> (<em>Project › Project Configuration…</em>): the open
 project's settings, in pages: <strong>Info</strong>, <strong>Runs</strong>, <strong>Run fields</strong>, <strong>Bundle</strong>,
 <strong>AI assistant</strong>, <strong>Reports and exports</strong>, <strong>Imaging</strong> and <strong>Evidence</strong>. Changes
 are kept aside and written only when you click <strong>Apply</strong>. <strong>Apply a configuration
 template…</strong> at the top fills the pages from a template. The <strong>Bundle</strong> page
 shows the project's bundle; its <strong>Change…</strong> imports another one from this PC's
-library, as <em>Packages › Library…</em> › <strong>Import into this project</strong> does.</li>
+library, as <em>Packages › Library…</em> › <strong>Import into this project</strong> does, and <strong>Check Bundle
+Conformance…</strong> opens a read-only report that checks each pack of the bundle against what
+Procedo needs from a pack, one requirement per row, with its status and details.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/bundle-page.webp" alt="The Project configuration window on its Bundle page: the bundle baseline 0.1.0 with its packs, Change…, Check Bundle Conformance… (ringed) and Reinstall…, then what Studio's AI may change, section by section" /></p>
+</li>
 </ul>
 <h2 id="menus">Menus</h2>
 <h3 id="file">File</h3>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/file-menu.webp" alt="The File menu: New Project…, Open Project…, Open Project from Server…, Open Recent, Import Project from Zip…, Export Project to Zip…, Close Project, Settings…" /></p>
 <ul>
-<li><strong>New Project…</strong> creates a project: in a folder, on one of this PC's servers or in its
+<li>
+<p><strong>New Project…</strong> creates a project: in a folder, on one of this PC's servers or in its
 database. Its results go to the same place (<strong>Same place as the project</strong>, ticked to
 start with) or to a place you choose. <strong>Create an empty starter test</strong> adds <code>empty_test</code>,
 a test with no step, generated and declared in sync as Studio's <strong>Parse + Generate</strong> does:
 it runs and passes. When
 it cannot be generated, New Project says so and the test has no script until it is generated
-in Studio.</li>
-<li><strong>Open Project…</strong> opens a project folder.</li>
-<li><strong>Open Project from Server…</strong> lists the projects on every server and in the database,
-makes this PC's working copy of the one picked and opens it.</li>
-<li><strong>Open Recent</strong> lists the last 10 projects opened, the newest first. A moved project is
-listed at its new place only.</li>
-<li><strong>Import Project from Zip…</strong> puts a project zip at a place, as New Project makes a project, or
+in Studio.</p>
+</li>
+<li>
+<p><strong>Open Project…</strong> opens a project folder.</p>
+</li>
+<li>
+<p><strong>Open Project from Server…</strong> lists the projects on every server and in the database,
+makes this PC's working copy of the one picked and opens it. With no server and no database
+set, the line under the list says where to add one.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/open-from-server.webp" alt="The Open project from server window: Search a project, the server filter All servers, the PROJECT and SERVER columns, the line saying no server or database is set on this PC, Cancel and Open" /></p>
+</li>
+<li>
+<p><strong>Open Recent</strong> lists the last 10 projects opened, the newest first. A moved project is
+listed at its new place only.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/open-recent.webp" alt="The File menu with Open Recent ringed and its list open: /srv/Projects/Demo_Board" /></p>
+</li>
+<li>
+<p><strong>Import Project from Zip…</strong> puts a project zip at a place, as New Project makes a project, or
 adds to the project already there the results it does not have, and lists them (see the
-<a href="help-project_structure.html">Project structure</a> topic, <em>Import Project from Zip</em>). Always enabled.</li>
-<li><strong>Export Project to Zip…</strong> writes the open project, with its results or without, to one zip
+<a href="help-project_structure.html">Project structure</a> topic, <em>Import Project from Zip</em>). Always enabled.</p>
+<p><img loading="lazy" decoding="async" src="help/images/project-structure/zip-import.webp" alt="The Import project from zip window: 1 Zip (Zip file, Browse…), 2 Import as (Same project or A copy), 3 Name and place, 4 Where results are kept; the steps after the first wait for a zip; Cancel and Import project" /></p>
+</li>
+<li>
+<p><strong>Export Project to Zip…</strong> writes the open project, with its results or without, to one zip
 file, to take it where this PC has no link (see the <a href="help-project_structure.html">Project structure</a> topic, <em>Export Project
-to Zip</em>). Greyed while no project is open.</li>
-<li><strong>Close Project</strong>.</li>
-<li><strong>Settings…</strong> opens the application settings (see <a href="#settings">Settings</a>).</li>
+to Zip</em>). Greyed while no project is open.</p>
+<p><img loading="lazy" decoding="async" src="help/images/project-structure/zip-export.webp" alt="The Export project to zip window: Project, Contents with Include results ticked, Save as with Browse…, What goes in (project, results, from, size), Cancel and Export" /></p>
+</li>
+<li>
+<p><strong>Close Project</strong>.</p>
+</li>
+<li>
+<p><strong>Settings…</strong> opens the application settings (see <a href="#settings">Settings</a>).</p>
+</li>
 </ul>
 <h3 id="project">Project</h3>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/project-menu.webp" alt="The Project menu: Project Configuration…, Configuration Templates…, Export Procedures…, Refresh (F5), Move or Copy Project…, Re-point Project…" /></p>
 <ul>
-<li><strong>Project Configuration…</strong>: the open project's settings. On <strong>Bundle</strong>,
-<strong>Check Bundle Conformance…</strong> opens a read-only report for the active bundle.</li>
-<li><strong>Configuration Templates…</strong>: the templates of this PC (the window above).</li>
-<li><strong>Export Procedures…</strong>: the tests you tick in its window as a Word or Markdown
-document (see <a href="help-ui_tips.html">Tips and shortcuts</a> and <a href="help-word_export.html">Word export workflow</a>).</li>
-<li><strong>Refresh</strong> (F5): reads the project again from its folder. Useful on a shared
-folder that does not report changes.</li>
-<li><strong>Move or Copy Project…</strong>: moves or copies the project to another folder; the
-project is closed first and opened again at its new place.</li>
-<li><strong>Re-point Project…</strong>: for a working copy whose project moved on the server.</li>
+<li>
+<p><strong>Project Configuration…</strong>: the open project's settings. On <strong>Bundle</strong>,
+<strong>Check Bundle Conformance…</strong> opens a read-only report for the active bundle.</p>
+</li>
+<li>
+<p><strong>Configuration Templates…</strong>: the templates of this PC (the window above).</p>
+</li>
+<li>
+<p><strong>Export Procedures…</strong>: the tests you tick in its window as a Word or Markdown
+document (see <a href="help-ui_tips.html">Tips and shortcuts</a> and <a href="help-word_export.html">Word export workflow</a>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/export-procedures.webp" alt="The Export procedures window: the formats Markdown summary and Word report (default), Set as project default, More formats: Server Library…, the tests with All and None and the Scenario list; Step text with Readable text and Wording…; Save as with Folder and File name; the Word document's fields" /></p>
+</li>
+<li>
+<p><strong>Refresh</strong> (F5): reads the project again from its folder. Useful on a shared
+folder that does not report changes.</p>
+</li>
+<li>
+<p><strong>Move or Copy Project…</strong>: moves or copies the project to another folder, a server or the
+database; the project is closed first and opened again at its new place (see <em>Moving or
+copying a project</em> in the <a href="help-project_structure.html">Project structure</a> topic).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/move-or-copy.webp" alt="The Move or copy project window: Action (Move the project or Copy as a new project), To (A folder or A server), Folder with Browse…, What will happen, Cancel and Move project" /></p>
+</li>
+<li>
+<p><strong>Re-point Project…</strong>: points a project on a server at the server's new address, its
+folders there unchanged (see <em>Re-pointing a project</em> in the <a href="help-project_structure.html">Project structure</a> topic).
+Greyed while no project is open. For a project that does not live on a server and keeps its
+evidence in its own folder, a message says there is nothing to re-point.</p>
+</li>
 </ul>
 <p>While a test runs, <strong>Project Configuration…</strong>, <strong>Refresh</strong>, <strong>Move or Copy
 Project…</strong> and <strong>Re-point Project…</strong> are greyed.</p>
 <h3 id="bench">Bench</h3>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/bench-menu.webp" alt="The Bench menu: Start Bench Session…, End Session, Restart Bench Session, Configure Equipment…, Equipment Self-Test…, Sandbox…" /></p>
 <ul>
-<li><strong>Start Bench Session…</strong>, <strong>End Session</strong>, <strong>Restart Bench Session</strong>: hold the
-instruments open across tests (see <a href="help-bench_sessions.html">Bench sessions</a>).</li>
-<li><strong>Configure Equipment…</strong>: the instruments' addresses and settings.</li>
-<li><strong>Equipment Self-Test…</strong>: checks that each instrument answers.</li>
-<li><strong>Sandbox…</strong>: a scratch page of steps, written with the completion Procedo
+<li>
+<p><strong>Start Bench Session…</strong>, <strong>End Session</strong>, <strong>Restart Bench Session</strong>: hold the
+instruments open across tests (see <a href="help-bench_sessions.html">Bench sessions</a>).</p>
+</li>
+<li>
+<p><strong>Configure Equipment…</strong>: the instruments' addresses and settings.</p>
+</li>
+<li>
+<p><strong>Equipment Self-Test…</strong>: checks that each instrument answers.</p>
+</li>
+<li>
+<p><strong>Sandbox…</strong>: a scratch page of steps, written with the completion Procedo
 Studio has and checked while you type; kept on this PC, never recorded (see
-<a href="help-sandbox.html">Sandbox</a>).</li>
+<a href="help-sandbox.html">Sandbox</a>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/sandbox.webp" alt="The Sandbox window of Demo_Board: Disconnected and Connect at the top, the Steps editor with its Equipment, Steps and Expected sections, the Values column, the Console, Open a test… and Close" /></p>
+</li>
 </ul>
 <p>While a test runs, <strong>Configure Equipment…</strong> and <strong>Equipment Self-Test…</strong> are
 greyed.</p>
 <h3 id="packages">Packages</h3>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/packages-menu.webp" alt="The Packages menu: Library…, Create Package…" /></p>
 <ul>
-<li><strong>Library…</strong>: opens on <strong>On this PC</strong>. Use <strong>On the server</strong> to browse the
-server library. <strong>Package Sources…</strong> on this PC opens the Packages window
-to enable, import, clone or remove packages. The <strong>Bundles</strong> tab has
-<strong>Install from file…</strong> and <strong>Build bundle…</strong>.</li>
-<li><strong>Create Package…</strong>: puts a configuration and the content it uses into one
-archive to hand to another PC, where <strong>Import archive…</strong> takes it in.</li>
+<li>
+<p><strong>Library…</strong>: opens on <strong>On this PC</strong>. Use <strong>On the server</strong> to browse the
+server library. Its tabs are <strong>Bundles</strong>, <strong>Configuration templates</strong>, <strong>Reports</strong>,
+<strong>Export templates</strong> and <strong>Wording sets</strong>. On the Bundles tab, select a bundle version, then
+<strong>Import into this project</strong>. <strong>Install from file…</strong> and <strong>Build bundle…</strong> are at the top.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/library.webp" alt="The Library window on On this PC, Bundles tab: the bundles baseline and demo_bench with their versions, demo_bench 1.0.0 selected with its packs, Install, SHA, Self-test and Folder, Import into this project; Install from file…, Build bundle… and Package Sources… at the top" /></p>
+<p><strong>Package Sources…</strong> opens the <strong>Packages</strong> window: each package with its <strong>On</strong> tick, its
+source and version, and what it contains; <strong>Import folder…</strong>, <strong>Import archive…</strong>, <strong>Clone
+from git…</strong>, <strong>Remove</strong> and <strong>Open folder</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/package-sources.webp" alt="The Packages window: the packages labscpi, Procedo and Local, each ticked On, with their source and version; labscpi selected with what it contains; Import folder…, Import archive…, Clone from git…, Remove labscpi and Close" /></p>
+</li>
+<li>
+<p><strong>Create Package…</strong>: puts a configuration and the content it uses into one
+archive to hand to another PC, where <strong>Import archive…</strong> takes it in.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/create-package.webp" alt="The Create Package window: Bundle local content into a package, Seed from config, the local packages to list, the Output file with Browse…, Create and Close" /></p>
+</li>
 </ul>
 <h3 id="test">Test</h3>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/test-menu.webp" alt="The Test menu: Details…, Edit…, Run Interactively…, Rename…, Open Procedo Studio…, Studio launch settings…" /></p>
@@ -270,33 +366,64 @@ Studio</em>).</li>
 Procedo Studio…</strong> stay greyed until Studio is set up, and while a Studio starts.</p>
 <p>Right-click a test for <strong>Edit in Procedo Studio</strong>, <strong>Show Details…</strong>, <strong>Run
 version…</strong>, <strong>Open in Sandbox</strong> (a test written as text: its steps in the
-Sandbox, see <a href="help-sandbox.html">Sandbox</a>), <strong>Rename Test…</strong>, <strong>Move to group</strong> and <strong>New group from
-selected…</strong>. Right-click a group for
+Sandbox, see <a href="help-sandbox.html">Sandbox</a>), <strong>Rename Test…</strong>, <strong>Move to group</strong> and <strong>New group with this
+test…</strong> (<strong>New group from the 3 ticked tests…</strong> when you right-click one of several ticked
+tests).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/test-right-click.webp" alt="The Tests list with load_regulation right-clicked: Edit in Procedo Studio, Show Details…, Run version…, Open in Sandbox, Rename Test…, Move to group, New group with this test…" /></p>
+<p>Right-click a group for
 <strong>Run group</strong>, <strong>New sub-group…</strong>, <strong>Rename group…</strong>, <strong>Delete group…</strong>, <strong>Expand
 all</strong> and <strong>Collapse all</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/group-right-click.webp" alt="The group Power right-clicked: Run group, New sub-group…, Rename group…, Delete group…, Expand all, Collapse all" /></p>
 <h3 id="reports">Reports</h3>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/reports-menu.webp" alt="The Reports menu: Generate Report…, View Reports…, Search Results…, Waiting Uploads…, Evidence Trash…" /></p>
 <ul>
-<li><strong>Generate Report…</strong>: the Generate Report window for the ticked tests (none
-ticked: the highlighted test).</li>
-<li><strong>View Reports…</strong>: the <strong>Report Browser</strong>: the project's reports for every
-board, to open in the browser, open their folder or delete.</li>
-<li><strong>Search Results…</strong>: finds runs and reports of every project this PC has opened,
+<li>
+<p><strong>Generate Report…</strong>: the Generate Report window for the ticked tests (none
+ticked: the highlighted test).</p>
+</li>
+<li>
+<p><strong>View Reports…</strong>: the <strong>Report Browser</strong>: the project's reports for every
+board, to open in the browser, open their folder or delete.</p>
+</li>
+<li>
+<p><strong>Search Results…</strong>: finds runs and reports of every project this PC has opened,
 wherever its evidence is kept (a folder or a share, a database, a web server, an
 FTPS or SFTP folder), by board, test, verdict and date, and in a database or on a
-web server also by operator, bench and a measurement. No project needs to be open.</li>
-<li><strong>Waiting Uploads…</strong>: results and reports kept on this PC until their evidence
-folder takes them, for every project.</li>
+web server also by operator, bench and a measurement. No project needs to be open.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/search-results.webp" alt="The Search results window: Projects, Part number, Board, Test, Verdict, From and To, Operator, Bench, Measurement, the Search button, and the columns of the runs found" /></p>
+</li>
+<li>
+<p><strong>Waiting Uploads…</strong>: results and reports kept on this PC until their evidence
+folder takes them, for every project (<strong>This project</strong> or <strong>All projects</strong>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/waiting-uploads.webp" alt="The Waiting uploads window: This project or All projects, Show set-aside items, the list of what waits with its project, test, board, kind, attempts and last error, the details of the selected item, Close" /></p>
+</li>
+<li>
+<p><strong>Evidence Trash…</strong>: the runs and reports of the open project that were deleted, kept 90
+days, to restore or delete for good (see <em>Evidence Trash</em> in the <a href="help-reports.html">Reports and evidence</a>
+topic).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/evidence-trash.webp" alt="The Evidence trash window, empty: the columns Deleted, By, Reason, What, Board · test, Gone for good, and the buttons Restore, Show in Explorer, Copy details, Delete for good…, Close" /></p>
+</li>
 </ul>
 <h3 id="help">Help</h3>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/help-menu.webp" alt="The Help menu: Documentation… (F1), Log, Buy me a coffee…, About…" /></p>
 <ul>
-<li><strong>Documentation…</strong> (F1): this window.</li>
-<li><strong>Log</strong>: what Bench did, as it happens (see <em>The log</em> below).</li>
-<li><strong>Buy me a coffee…</strong> opens a web page in your browser; entirely optional. Not shown once a
-licence is added.</li>
-<li><strong>About…</strong>: Bench's version and your use of Procedo (personal, professional, and whom it is
-licensed to). <strong>Licence…</strong> opens <em>File › Settings… ›</em> <strong>Licence</strong>.</li>
+<li>
+<p><strong>Documentation…</strong> (F1): this window. <strong>Ask</strong>, beside its search field, opens a column where
+an AI answers your question from these pages (see <a href="help-ui_tips.html">Tips and shortcuts</a>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/ui-tips/help-ask.webp" alt="The Help window: the topics on the left, Getting started in the middle, the Ask button ringed and its column Ask the help with Clear, the question field and Send" /></p>
+</li>
+<li>
+<p><strong>Log</strong>: what Bench did, as it happens (see <em>The log</em> below).</p>
+</li>
+<li>
+<p><strong>Buy me a coffee…</strong> opens a web page in your browser; entirely optional. Not shown once a
+licence is added.</p>
+</li>
+<li>
+<p><strong>About…</strong>: Bench's version and your use of Procedo (personal, professional, and whom it is
+licensed to). <strong>Licence…</strong> opens <em>File › Settings… ›</em> <strong>Licence</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/about.webp" alt="The About Procedo Bench window: the version, Personal use (free), Licence… and OK" /></p>
+</li>
 </ul>
 <p>Scenarios have no menu: <strong>Save Selection as Scenario…</strong>, <strong>Load Scenario from
 File…</strong>, <strong>Delete Scenario…</strong> and <strong>New group…</strong> are on the ⋯ button beside the
@@ -362,6 +489,7 @@ server, the content of files. A server's refusal keeps its sentence, at most 300
 characters, any secret in it hidden.</p>
 <p><em>Help › Log</em> opens the <strong>Log</strong> window beside Bench's window. It shows the log as it is
 written, the newest line at the bottom:</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/log-window.webp" alt="The Log window of Procedo Bench: the chips All and Problems with their counts, Server, Sync and Runs, Search the log, the Follow switch, Copy and Open folder; at the bottom, bench.log · 0 lines today and Kept: the last 3 files of 1 MB" /></p>
 <ul>
 <li>The list follows the new lines while <strong>Follow</strong> is on. Scrolling up turns it off, so
 the line you read stays put; a <strong>N new lines ↓</strong> button then counts the lines that
@@ -381,7 +509,9 @@ line's time. The window holds the last 20 000 lines of a long log and says so th
 <p>When an error is logged while the Log window is closed (from Bench's start on), Bench's
 bottom line says <strong>1 error: see the log</strong> in red; the count goes up with each one, up to
 <strong>99+</strong>, a failure that goes on counting once. Clicking it opens
-the Log window; opening the window clears it. A wait is not an error: it is logged as a
+the Log window; opening the window clears it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/error-line.webp" alt="The right end of Bench's bottom line: 1 error: see the log, in red, beside Ready" /></p>
+<p>A wait is not an error: it is logged as a
 warning. An upload waits while its evidence folder does not answer or is not there; it shows
 as the amber &quot;… pending upload&quot; line, red once an upload was refused and set aside (see
 <em>Waiting Uploads</em> in the <a href="help-reports.html">Reports and evidence</a> topic). A project on a server waits, offline,
@@ -427,8 +557,9 @@ says <em>Checking access to</em> and the server's name, then <em>Gives up at 30 
 the answer then shows under the button; a check still running at 30 s is given up and says it
 did not answer. Each server keeps its own sign-in, edited below
 (<strong>Manage saved sign-ins…</strong> when no server is set). The libraries are on the first server
-of the list.
-<strong>Credentials…</strong> beside a project's <strong>Files</strong> rows, while they say the sign-in of their
+of the list.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings-server.webp" alt="The Settings window on its Server page after Add server…: the list of servers (New server, FTPS server), Add server… and Remove; under New server: Name, Server type, Host, Port, Base path on the server, User, Advanced connection settings and Check access; Cancel and Save" /></p>
+<p><strong>Credentials…</strong> beside a project's <strong>Files</strong> rows, while they say the sign-in of their
 FTPS or SFTP server is missing on this PC, opens this page on that server, its saved
 sign-ins shown.</p>
 <ul>
@@ -472,7 +603,7 @@ those shown. Saving another password or other settings closes the connections op
 former ones, in Bench and in Studio; a transfer under way finishes first.</li>
 <li>A web server's token belongs to its address: http or https, port and path. A project that
 still names the http address of a server you now have as https finds no sign-in there:
-choose <strong>Project ▸ Re-point Project…</strong>. Its uploads wait meanwhile, and those of the other
+choose <em>Project › Re-point Project…</em>. Its uploads wait meanwhile, and those of the other
 projects on that server go on.</li>
 <li>The saved password or token serves the user it was saved for: saving another <strong>User</strong>
 without typing a password forgets it, and <strong>Test sign-in</strong> does not use it. What you type
@@ -486,7 +617,7 @@ a project folder stays behind too, whether a sign-in uses it or not: it is never
 exported or synced with the project, and <strong>Save sign-in</strong> says so. Better keep it in your
 own <code>.ssh</code> folder. <strong>Remove</strong> forgets the sign-in and closes what is connected with it, in
 Bench and in Studio. Saving another way of signing in, or another key file, forgets the
-password or passphrase saved before. A PuTTY key (.ppk) cannot be used: open it in PuTTYgen, use <em>Conversions ▸ Export OpenSSH key</em>, then pick that file.</li>
+password or passphrase saved before. A PuTTY key (.ppk) cannot be used: open it in PuTTYgen, use <em>Conversions › Export OpenSSH key</em>, then pick that file.</li>
 <li><strong>Host key</strong>: the SFTP server's key once confirmed on this PC, and the day. The first
 <strong>Test sign-in</strong> stops at a key this PC has never seen and shows it (its type and its
 <code>SHA256:…</code> fingerprint, with <strong>Copy</strong>): compare it with the fingerprint the server's
@@ -554,6 +685,7 @@ the place of their results and of the project itself (New Project's Location, Op
 from Server…, Move or Copy Project…). A project keeps its own copy of the address, so
 changing it here moves no project. Leave every field empty for no database; <strong>Save</strong>
 refuses an address with a Host but no Database name, or the reverse.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings-database.webp" alt="The Settings window on its Database page: Evidence database, Host, Port (5432), Database (procedo), Advanced connection settings, and the Database sign-in box with User, Password, Save sign-in, Remove and Test sign-in" /></p>
 <ul>
 <li><strong>Host</strong>, <strong>Port</strong> (5432 when empty) and <strong>Database</strong>; <strong>Advanced connection
 settings</strong> holds the <strong>CA bundle</strong> and <strong>Plain TCP</strong>. The connection is always
@@ -609,6 +741,7 @@ Configuration › Evidence</em> (the <strong>Files</strong> row, see the <a href
 </li>
 <li>
 <p><strong>Storage</strong>:</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings-storage.webp" alt="The Settings window on its Storage page: Evidence (Station name, Default evidence folder with Browse…, This computer) and Python environments (Keep on this PC, Disk used with Measure and Clean up now)" /></p>
 <ul>
 <li><em>Evidence</em>: <strong>Station name</strong> (written in every result made on this PC; empty
 means the computer's name), <strong>Default evidence folder</strong> (the parent folder a new
@@ -626,10 +759,13 @@ environments</em>.</li>
 <li>
 <p><strong>Studio launcher</strong>: where Studio is and how it starts. The same page opens from
 <em>Test › Studio launch settings…</em>; see <a href="help-procedo_studio.html">Procedo Studio</a>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings-studio-launcher.webp" alt="The Settings window on its Studio launcher page: Location with Browse… and Auto-detect, Launch command, the placeholders it may hold, and Test configuration" /></p>
 </li>
 <li>
 <p><strong>Licence</strong>: your use of Procedo, kept for your Windows account and the same in Bench and Studio.
 Its buttons act at once; <strong>Save</strong> and <strong>Cancel</strong> change nothing of it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings-licence.webp" alt="The Settings window on its Licence page for personal use: Use: Personal use (free) with Change…, Buy me a coffee, and Read the licence text…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings-licence-trial.webp" alt="The Licence page on the professional free trial: Use: Professional use: free trial with Change…; Licence file: None added, with Add a licence file… and Buy a licence…" /></p>
 <ul>
 <li><strong>Change…</strong> opens the window of the first start again (see
 <a href="#personal-or-professional-use">Personal or professional use</a>). A licence added before is kept

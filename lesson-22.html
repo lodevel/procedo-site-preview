@@ -24,7 +24,230 @@
       <a href="lesson-21.html">Add an instrument with the AI Kit</a><a href="lesson-22.html" aria-current="page">Choose an integration method</a><a href="lesson-23.html">Install a package from a colleague</a><a href="lesson-24.html">Use your own document templates</a><a href="lesson-25.html">Connect to a project server</a><a href="lesson-26.html">Build an instrument pack by hand</a><a href="lesson-28.html">Export a report, and your own report tool</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>A new instrument came in and Procedo does not drive it yet. Whatever you have for it, an AI can
+add it for you with the AI kit's skill <strong>add-instrument</strong>: the maker's driver (a Python library,
+or a C or .NET library (DLL) that the maker's software installs), or no driver at all, only the
+instrument's programming manual (for an instrument that speaks SCPI). The AI chooses with you
+how to integrate it, writes the files, checks them, tries the instrument when it can reach it,
+and ends with a <strong>verdict</strong> that says what was verified and how.</p>
+<p>This tutorial goes through five cases, to show each way and each verdict:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What we have</th>
+<th>Way</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. A power supply LabSCPI does not know</td>
+<td>its programming manual; the supply on the network, nothing wired</td>
+<td>the model added to a <strong>local copy of LabSCPI</strong></td>
+<td>SUCCESS</td>
+</tr>
+<tr>
+<td>2. A second model of the same maker</td>
+<td>the same manual; a board wired to it, with limits</td>
+<td>the same local copy</td>
+<td>SUCCESS</td>
+</tr>
+<tr>
+<td>3. A relay matrix in another lab</td>
+<td>only its manual; not reachable</td>
+<td>a <strong>separate pack</strong>, with a driver written from the manual</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>4. A fan controller with its own protocol</td>
+<td>no driver, no source code</td>
+<td>none possible</td>
+<td>FAILED</td>
+</tr>
+<tr>
+<td>5. A request that is not an instrument</td>
+<td>nothing</td>
+<td>none</td>
+<td>FAILED</td>
+</tr>
+</tbody>
+</table>
+<p><strong>LabSCPI</strong> is the equipment pack that comes with Procedo: it drives many power supplies,
+electronic loads, oscilloscopes and signal generators that speak SCPI. A model it knows needs no
+work. For one it does not know well, the AI can add the model to a local copy of LabSCPI (way A):
+tests then use LabSCPI's usual steps. For any other instrument, or one with many functions of its
+own, it writes a separate pack around the driver (way B, the subject of
+<a href="lesson-21.html">Add an instrument with the AI Kit</a>).</p>
+<p>You need Procedo Bench with a project (the tutorials use <em>Demo_Board</em>), what you have for the
+instrument (driver, DLL or manual), and <strong>OpenCode</strong>, the AI assistant started in a terminal,
+installed and given an AI model (help topic <a href="help-add_instrument.html">Adding an instrument</a>,
+<em>With the AI</em>, points 1 and 2).</p>
+<h2>What you will do</h2>
+<ol>
+<li>Check whether LabSCPI already drives the instrument (Equipment Self-Test).</li>
+<li>Start OpenCode in Procedo's folder and ask for the instrument.</li>
+<li>Answer the AI's questions.</li>
+<li>Allow its first command to the instrument.</li>
+<li>Read its verdict.</li>
+<li>Build a bundle with the local copy and import it into the project.</li>
+<li>Run the Self-Test again.</li>
+</ol>
+<p>Then cases 2 to 5, more quickly.</p>
+<h2>1. Is the instrument already supported?</h2>
+<p>The new supply, a <em>Quellor QPS-3005</em>, is on the network, with nothing wired to its outputs. In
+Bench, click <strong>Bench</strong>, then <strong>Equipment Self-Test…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/bench-menu.webp" alt="The Bench menu open: Start Bench Session…, End Session, Restart Bench Session, Configure Equipment…, and Equipment Self-Test… ringed" /></p>
+<p>In the <strong>Equipment self-test</strong> window, type the instrument's address in the box at the top
+(here <code>TCPIP0::192.168.1.14::5025::SOCKET</code>) or click it in <strong>Devices on this PC</strong> after
+<strong>Scan</strong>. Choose its <strong>Instrument</strong> type (<em>Power Supply</em>) and a <strong>Channel</strong>, then click
+<strong>Quick test (*IDN?)</strong>. The console shows its identity: <code>QUELLOR,QPS-3005,…</code>. The supply
+answers.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/quick-test.webp" alt="The Equipment self-test window: address, Instrument Power Supply, Channel 1, Quick test (*IDN?) ringed, and the console with the Quick Test Results: Identity QUELLOR,QPS-3005" /></p>
+<p>Then click <strong>Run full self-test</strong> (with nothing wired to the instrument: it switches an output
+on). Here it fails: every command is refused with an instrument error. LabSCPI does not know this
+maker, so it uses its <strong>generic driver</strong>, whose way of choosing an output this supply refuses.
+The console says which adapter LabSCPI picked; a <em>generic adapter</em>, failed commands or missing
+features mean LabSCPI does not know the model well.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/full-self-test-fails.webp" alt="The console after Run full self-test: output_on, set_current, set_max_current and set_voltage each failed with SCPIError, Instrument error -113 Undefined header" /></p>
+<h2>2. Ask the AI</h2>
+<p>Open a terminal in <strong>Procedo's folder</strong> and start <code>opencode</code> there. Always from there: that is how
+it finds the AI kit's skills (here <em>add-instrument</em>), and the rule that makes it ask you before
+it touches an instrument. The help topic <a href="help-add_instrument.html">Adding an instrument</a>
+(<em>What you need</em>) says how to find that folder.</p>
+<p>Tell it what you have: the skill, the model, where its driver or manual is, and what the
+Self-Test said. The video types:</p>
+<p><code>Add our new Quellor QPS-3005 power supply with the add-instrument skill. Bench's Equipment Self-Test does not know it: it falls back to the generic driver. Its programming manual is /srv/home/Documents/Received/QPS_programming_manual.txt.</code></p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/opencode-request.webp" alt="OpenCode, a new session, with the request: add the Quellor QPS-3005 power supply with the add-instrument skill, its programming manual's path" /></p>
+<p>With a Python driver, give its folder or file instead. With only the maker's DLL, give the DLL's
+path and its header or manual. With neither driver nor manual for a SCPI instrument, the AI looks
+for the manual on the maker's website, and uses one only after you say it is the right one.</p>
+<p>The AI first reads the skill and the manual, and finds why the Self-Test fails: the generic
+driver selects an output with a command this supply refuses.</p>
+<h2>3. Answer its questions</h2>
+<p>It asks only what the files do not say, in one numbered list: which way (a local LabSCPI copy, or
+a separate pack), the other model of the same manual too or not, can it reach the instrument and
+at which address, is anything wired to it, and within which limits it may test it. The list of
+operations is only asked for a separate pack.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/start-questions.webp" alt="The AI's start questions: 1. which path, (a) LabSCPI extension or (b) separate pack; 2. the operations list for (b); 3. the QPS-6010 sibling; 4. reachable from this PC, at which address; 5. anything wired to its outputs; 6. if wired, within which limits" /></p>
+<p>Answer in plain words. Here: reachable at its address, nothing wired to its outputs, a LabSCPI
+extension. An extension covers every operation of a power supply anyway.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/our-answers.webp" alt="Our answer: It is reachable from this PC at TCPIP0::192.168.1.14::5025::SOCKET. Nothing is wired to its outputs. Make it a LabSCPI extension." /></p>
+<p>The AI then makes a local copy of LabSCPI, <strong>LabSCPI (local)</strong>, and adds an adapter for the maker
+and one for the model. The built-in LabSCPI is not touched. It runs the driver's tests and fixes
+what fails on its own (here a bug in the fake supply it wrote for its own tests): the whole
+suite passes.</p>
+<h2>4. Allow its first command to the instrument</h2>
+<p>Before its first command to the supply, the AI asks once more whether the wiring is still the
+same (it may have changed). Confirm. Then OpenCode asks you for permission to run its
+<strong>checkpoint</strong>, the command that unlocks the instrument for it, and shows what it says is
+wired (here <code>--case nothing-wired</code>).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/allow-once.webp" alt="Permission required: procedo-kit instrument checkpoint &quot;TCPIP0::192.168.1.14::5025::SOCKET&quot; --case nothing-wired, with Allow once and Reject" /></p>
+<p>Read it. When it is right, choose <strong>Allow once</strong>; when not, <strong>Reject</strong> and say why. Never
+<strong>Allow always</strong>: later checkpoints would then pass without asking you.</p>
+<p>On the real supply, it tries every operation and compares the replies with the manual, down to
+the manual's own example value. At the end, both outputs are off and every setting is at zero.</p>
+<h2>5. Read its verdict</h2>
+<p>Its report lists what was checked, the operations this model does not have (they answer <em>not
+supported</em>, as expected), and the verdict:</p>
+<ul>
+<li><strong>SUCCESS</strong>: every check passes and every operation it tried did what the driver or the
+manual says.</li>
+<li><strong>PARTIAL</strong>: the checks pass, but some commands were not tried on the instrument, or some
+operations do not work. It lists which.</li>
+<li><strong>FAILED</strong>: nothing to build on, or checks still failing after its fixes. It says what is
+missing, and removes what it made.</li>
+</ul>
+<p>Here: <strong>SUCCESS</strong>, every operation checked on the supply itself. Below it, what comes next in
+Bench: a bundle with the local copy.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/verdict-success.webp" alt="The AI's summary: driver tests passed, pack check green, leftover settings none, and Verdict: SUCCESS, every operation verified on the real instrument" /></p>
+<p>The AI never builds a bundle: that is your part.</p>
+<h2>6. Build a bundle with the local copy</h2>
+<p>A project runs only what is in its <strong>bundle</strong>. To give it the extended LabSCPI, click
+<strong>Packages</strong>, then <strong>Library…</strong>, and in the Library (<strong>Bundles</strong> tab) click <strong>Build bundle…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/packages-menu.webp" alt="The Packages menu open, Library… ringed" /></p>
+<p>In <strong>Capabilities</strong>, <code>labscpi_pack</code> is now offered twice: by the built-in <em>LabSCPI</em> and by
+<em>LabSCPI (local)</em>, marked <em>In two packages: pick one, or neither</em>. A bundle takes one: tick the
+<strong>LabSCPI (local)</strong> row and leave the built-in one unticked. Keep the other packs your tests
+need (here <code>ctrl_pack</code>, the board's controller).</p>
+<p>Keep the project's <strong>Bundle ID</strong> (here <code>baseline</code>) and give a new <strong>Bundle Version</strong> (here
+<code>0.2.0</code>), so the previous version stays in the library. Click <strong>Build Bundle</strong>, wait until the
+build is complete, then <strong>Close</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/build-bundle.webp" alt="Build Bundle: Bundle ID baseline, Bundle Version 0.2.0 (ringed); Capabilities ctrl_pack ticked, labscpi_pack from labscpi unticked, labscpi_pack from LabSCPI (local) ticked (ringed) with In two packages: pick one, or neither; the build log" /></p>
+<p>In the Library, select the new version, <strong>baseline 0.2.0</strong> (its details say <em>Built from …
+LabSCPI (local)</em>), then click <strong>Import into this project</strong> and answer <strong>Yes</strong> to replace the
+project's bundle.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/library-new-version.webp" alt="The Library: baseline 0.2.0 selected (ringed), built from Procedo, Local and LabSCPI (local); Import into this project ringed" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/bundle-imported.webp" alt="Bundle Imported: Imported baseline@0.2.0 into the project and set up its venv" /></p>
+<h2>7. Run the Self-Test again</h2>
+<p><em>Bench › Equipment Self-Test…</em> again, on the same supply, <strong>Run full self-test</strong>. Now LabSCPI
+knows it: <em>Working: 8/8</em>, the list of working commands, and one unsupported command, <em>Setting max
+current not supported on this model</em>, as its manual says. No feature is claimed. <strong>Runs in</strong>, at
+the top, shows the project's environment.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/self-test-after.webp" alt="The Equipment self-test after the import: Commands Working 8/8, the working commands, Unsupported commands set_max_current, and the Features list" /></p>
+<p>The supply is ready: give it its address in <em>Bench › Configure Equipment…</em> (see
+<a href="lesson-03.html">Set up your instruments</a>) and write tests with LabSCPI's usual power-supply
+steps.</p>
+<h2>Case 2: a second model, with a board wired to it</h2>
+<p>The other model in the same manual, the <em>QPS-6010</em>, has a board wired to output 1. Ask the same
+way:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/second-request.webp" alt="The request: add the second Quellor model, the QPS-6010, with the add-instrument skill, same programming manual" /></p>
+<p>The AI finds the local copy already there, with the QPS-3005 in it. It is a LabSCPI extension, so
+there is no operations list: it asks only about the identity, reaching it, the wiring, the
+limits, and whether to add it to the existing copy (advised) or make another.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/second-questions.webp" alt="The AI's plan for the QPS-6010 and its questions: identity, reachable, wiring, limits, and path (add it to the existing labscpi-local copy)" /></p>
+<p>The answer gives the limits: a board wired to output 1, tests in place up to 5 V and 0.5 A, in
+the same local copy. Before its first command the AI asks again whether the board is still wired
+and the limits the same; then the checkpoint carries those limits, and OpenCode asks again:
+<strong>Allow once</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/second-allow-once.webp" alt="Permission required: procedo-kit instrument checkpoint &quot;TCPIP0::192.168.1.14::5026::SOCKET&quot; --case wired-allowed --limits &quot;at most 5 V and 0.5 A, output 1 only&quot;, with Allow once and Reject" /></p>
+<p>On the supply it stays within the limits (4.8 V and 0.4 A on output 1, the board drawing its
+current). Verdict: <strong>SUCCESS</strong>, within the limits throughout. Then build and import a new bundle
+version, as in step 6.</p>
+<h2>Case 3: only a manual, and the instrument not reachable</h2>
+<p>A relay matrix in another lab, not reachable from this PC, with only its programming manual. There
+is no driver: the AI will write one from the manual, in a <strong>separate pack</strong>. So it lists the
+operations it read in the manual, numbered, says whether any is dangerous (calibration, factory
+reset, firmware, saved setups and network settings are left out unless you name them), and asks:
+all, or which to leave out?</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/relay-operations.webp" alt="The AI's list of operations read in the manual (close, open, open every crosspoint, read states, error queue, wait), its questions, and our answer: not reachable, in the other lab; a separate pack is fine; the operations: all" /></p>
+<p>The driver and the pack pass their checks in simulation, with no operation left out. Verdict:
+<strong>PARTIAL</strong>: not reachable, so nothing was sent to the matrix. Once it is reachable, it can be
+tried for real. An instrument you cannot reach is normal: the verdict says what was not tried.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/verdict-partial.webp" alt="The AI's verification list (pack check green, pack test green, driver tests passed against a fake instrument) and Verdict: PARTIAL, not reachable from this PC, every operation verified in simulation only" /></p>
+<h2>Cases 4 and 5: when nothing can be built</h2>
+<p>A fan controller with its own protocol, and neither a driver nor its source code: the AI stops at
+once. Verdict: <strong>FAILED</strong>. It says why (no driver to wrap, and a manual alone can only give a
+driver for a SCPI instrument) and what would unblock it: the maker's driver or the source code.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/verdict-failed-protocol.webp" alt="Verdict: FAILED, custom serial protocol, neither a driver nor its source code; no instrument contact; send the driver or its source code" /></p>
+<p>A request that makes no sense, such as <em>the team's mood</em>, is refused too: <strong>FAILED</strong>, a mood is
+not an instrument. It suggests real devices instead.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/22/verdict-failed-request.webp" alt="FAILED: the team's mood is not a thing this skill can add" /></p>
+<h2>What you see after</h2>
+<ul>
+<li><em>Packages › Library… › Package Sources…</em> lists <strong>LabSCPI (local)</strong>, with both new models.</li>
+<li>The project runs on the new bundle version: the footer shows <code>Bundle: baseline@0.2.0</code>.</li>
+<li>The Equipment Self-Test recognises the supply: <em>Working: 8/8</em>.</li>
+<li>Every case ends with a verdict (SUCCESS, PARTIAL or FAILED), what was verified, and how.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Build Bundle is greyed and says <em>Keep one labscpi_pack to build.</em></strong> Both <code>labscpi_pack</code> rows
+are ticked: untick the built-in <em>LabSCPI</em> one.</li>
+<li><strong>The new model does not show in the project.</strong> The project still runs on its old bundle: build
+a new version with the local copy and import it.</li>
+<li><strong>OpenCode does not find the skill, or never asks before touching the instrument.</strong> It was not
+started in Procedo's folder. Close it, go to that folder, start it again.</li>
+<li><strong>The AI asks about the wiring again.</strong> It always asks before its first command, in each new
+session: the wiring may have changed. Answer what is wired now.</li>
+<li><strong>A step says <em>not supported on this model</em> while a test runs.</strong> The model has no such
+operation, as its manual says: expected.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-23.html">Install a package from a colleague</a> adds packs and bundles you receive as files.
+The help topic <a href="help-add_instrument.html">Adding an instrument</a> describes every way step by step,
+with the AI and by hand, and <a href="help-packages.html">Packages and bundles</a> describes bundles.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

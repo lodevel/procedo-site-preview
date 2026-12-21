@@ -24,7 +24,157 @@
       <a href="lesson-21.html">Add an instrument with the AI Kit</a><a href="lesson-22.html">Choose an integration method</a><a href="lesson-23.html">Install a package from a colleague</a><a href="lesson-24.html">Use your own document templates</a><a href="lesson-25.html" aria-current="page">Connect to a project server</a><a href="lesson-26.html">Build an instrument pack by hand</a><a href="lesson-28.html">Export a report, and your own report tool</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Procedo can keep its projects, results and reports on a <strong>web server</strong>: then every bench works
+on the same projects and files its runs in one place. The server can be your own program, in
+any language and over any database, as long as it follows the <strong>Procedo server contract</strong>.</p>
+<p>Procedo's AI kit holds a <strong>server kit</strong> for this: the contract a server follows, a
+<strong>reference server</strong> (a complete example server), and the <strong>tests</strong> that check a server. This
+tutorial:</p>
+<ol>
+<li>starts the reference server on this PC and runs the kit's tests against it;</li>
+<li>connects Bench to that server;</li>
+<li>creates a project on the server, runs a test, and finds the run on the server.</li>
+</ol>
+<p>You need Procedo Bench, Python 3.10 to 3.13, and two terminals. The kit is the folder
+<code>ai_kit/server</code> in Procedo's installation folder (copy it to a folder you can write in first;
+the help topic <a href="help-servers.html">Your own server</a> also says where to download it on its own).
+In that folder, prepare it once:</p>
+<pre><code>python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+</code></pre>
+<p>(In PowerShell, write <code>.venv\Scripts\python.exe</code> in place of <code>.venv/bin/python</code>.)</p>
+<h2>What you will do</h2>
+<ol>
+<li>Start the reference server.</li>
+<li>Run the kit's tests against it.</li>
+<li>Add the server in Bench's settings.</li>
+<li>Sign in and test the sign-in.</li>
+<li>Create a project on the server.</li>
+<li>Run a test and find its result on the server.</li>
+<li>For your own server: the contract and <code>coverage.md</code>.</li>
+</ol>
+<h2>1. Start the reference server</h2>
+<p>In the first terminal, in the kit's folder, start the reference server on this PC:</p>
+<pre><code>.venv/bin/python serve_reference.py --port 8765 --prefix /procedo/ | tee kit.env
+</code></pre>
+<p>It prints its address (<code>PROCEDO_KIT_SERVER=http://127.0.0.1:8765/procedo/</code>) and the tokens of
+its test logins, one <code>NAME=value</code> per line. The tests need them, and Bench needs the bench
+token. <code>| tee kit.env</code> also saves these lines in the file <code>kit.env</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/reference-server.webp" alt="Terminal 1 in ai_kit/server: serve_reference.py started, printing PROCEDO_KIT_SERVER=http://127.0.0.1:8765/procedo/ and the tokens PROCEDO_KIT_BENCH_TOKEN=kit-bench, PROCEDO_KIT_MANAGER_TOKEN=kit-manager and others" /></p>
+<p>The reference server listens on this PC only (<code>127.0.0.1</code>) and keeps everything in memory: it
+is gone when you stop it with Ctrl+C.</p>
+<h2>2. Run the kit's tests</h2>
+<p>In the second terminal, in the same folder, read those lines in, then run the tests:</p>
+<pre><code>export $(cat kit.env)
+.venv/bin/python -m pytest
+</code></pre>
+<p>(In PowerShell, set each line with <code>$env:NAME = &quot;value&quot;</code>.) The run has about four hundred
+cases. Most store data through Procedo's own client, read it back as a second bench would, and
+compare. Here none fails: <em>403 passed, 15 skipped</em>. A skipped case needs the kit's own server or
+an option, and says why in its line.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/kit-tests-result.webp" alt="Terminal 2: the short test summary with the SKIPPED lines and their reasons, and the last line 403 passed, 15 skipped, 79 deselected" /></p>
+<h2>3. Add the server in Bench</h2>
+<p>In Bench, click <strong>File</strong>, then <strong>Settings…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/file-settings.webp" alt="The File menu open, Settings… ringed at the bottom" /></p>
+<p>Choose the page <strong>Server</strong>. The <strong>Servers</strong> list shows the servers this PC knows. Click
+<strong>Add server…</strong>: a new row appears, and its fields below.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/add-server.webp" alt="Settings, page Server: the Servers list, Add server… ringed, and the fields of a new server" /></p>
+<ul>
+<li><strong>Name</strong>: the name Bench shows for this server, here <code>Lab server</code>.</li>
+<li><strong>Server type</strong>: choose <strong>Web server</strong>, a server that follows the contract. (The other
+types, <em>FTPS server</em> and <em>SFTP server</em>, are plain file servers reached by FTPS or SFTP: they
+ask for a host, a port, a folder and a user instead.)</li>
+<li><strong>Server address</strong>: the address the reference server printed,
+<code>http://127.0.0.1:8765/procedo/</code> (Bench adds <code>api/v1/</code> itself).</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/25/server-type-address.webp" alt="The new server: Name Lab server, Server type Web server (ringed), Server address being typed" /></p>
+<p>This test server speaks plain HTTP, on this PC only. Click <strong>Advanced connection settings</strong>
+to open them: <strong>TLS</strong> is <em>on</em> and <strong>Plain HTTP</strong> is <em>off</em>, as a real server needs.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/advanced-settings.webp" alt="The advanced connection settings: TLS on and Plain HTTP (sends the token and all evidence in clear) off, ringed; CA bundle (optional), Accept any certificate, Timeout (s), Proxy" /></p>
+<p>For the reference server, set <strong>TLS</strong> to <em>off</em>, then <strong>Plain HTTP</strong> to <em>on</em>. A real server uses
+<code>https</code>: keep TLS on and Plain HTTP off. The other fields are for real servers: <strong>CA bundle</strong>
+(the certificate file of a private authority), <strong>Accept any certificate</strong> (to try a server
+whose certificate is not trusted yet), <strong>Timeout (s)</strong> and <strong>Proxy</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/plain-http.webp" alt="TLS set to off, and the Plain HTTP list open with off and on (ringed)" /></p>
+<h2>4. Sign in</h2>
+<p>Under <strong>Server sign-in</strong>, paste the bench login's token in <strong>Token:</strong>, here <code>kit-bench</code> (the
+<code>PROCEDO_KIT_BENCH_TOKEN</code> the reference server printed), then click <strong>Save sign-in</strong>. Then
+click <strong>Test sign-in</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/token.webp" alt="Server sign-in: the Token field filled in, Save sign-in and Test sign-in ringed" /></p>
+<p>The server answers under the buttons: it is reachable, and the last line says who is signed in,
+<em>Signed in as bench (bench, publisher)</em>: the login <code>bench</code>, with the roles <em>bench</em> (to push
+runs) and <em>publisher</em> (to publish to the library). Click <strong>Save</strong> at the bottom of the Settings
+window.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/signed-in.webp" alt="The answer to Test sign-in: Reachable yes, List ok, then Signed in as bench (bench, publisher), ringed; Save ringed at the bottom" /></p>
+<h2>5. Create a project on the server</h2>
+<p>Click <strong>File</strong>, then <strong>New Project…</strong> (the tutorial <a href="lesson-01.html">Create a project</a> explains
+each field). Type the name, here <code>Power_Board</code>, and in <strong>Location</strong> choose the server,
+<em>Lab server</em>. The window says where the project goes and what this PC does: the project is made
+on the server, and this PC keeps a working copy of it, pulled when the project opens and pushed
+as you save. <strong>Check access</strong> checks that this PC can reach the server.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/new-project-server.webp" alt="New Project: Name Power_Board, Location Lab server (ringed), the server's address and the note that this PC keeps a working copy; Starting point with the bundle; Board" /></p>
+<p>Type the board's part number (the video types <code>PB-100</code>). Leave <strong>Create an empty starter test</strong>
+ticked, then click <strong>Create project</strong>. The project opens; the footer says <em>Project: synced</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/project-synced.webp" alt="The Bench footer: Bundle lab_bench@1.0.0 and Project: synced" /></p>
+<h2>6. Run a test and find the result on the server</h2>
+<p>Fill in the board: <strong>Revision</strong> <code>A</code>, <strong>Serial</strong> <code>SN-0001</code>. The <strong>Operator</strong> list comes from
+the server's own list of users: choose <em>Alice Martin</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/operator-list.webp" alt="The Bench header of Power_Board: Part number PB-100, Revision A, Serial SN-0001, and the Operator list open with the server's users (ringed)" /></p>
+<p>The starter test <code>empty_test</code> has no step: it simply passes, which is enough to see where a
+result goes. New Project declares it in sync when it makes it, so Bench runs it at once (a test
+you write is declared in sync by <strong>Parse + Generate</strong> in Studio). Tick it and click <strong>Run 1 test</strong>. The run ends with <em>Run complete, 1 test · 1
+passed</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/run-complete.webp" alt="Run complete: 1 test, 1 passed, the terminal with Test empty_test finished (bench session: PASS); Run 1 test ringed" /></p>
+<p>Did the run reach the server? Click <strong>Reports</strong>, then <strong>Search Results…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/reports-menu.webp" alt="The Reports menu open: Generate Report…, View Reports…, Search Results… (ringed), Waiting Uploads…, Evidence Trash…" /></p>
+<p>Leave the filters as they are and click <strong>Search</strong>: Search asks the server. Here is the run:
+project <em>Power_Board</em>, board <em>PB-100 rev A · SN-0001</em>, test <em>empty_test</em>, verdict <strong>PASS</strong>,
+kept on the server.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/search-results.webp" alt="Search results: the filters (Projects Power_Board, Part number, Board, Test, Verdict, dates, Operator, Bench, Measurement), Search, and one row: Power_Board, PB-100 rev A SN-0001, empty_test, run, PASS" /></p>
+<h2>7. Your own server</h2>
+<p>To use your own server, with your own database behind it, follow the contract in the kit,
+<code>procedo_server_contract.md</code> (start with its §0: what a server must do, may do, and chooses).
+No language or database is imposed. Then run the same tests against your server: set
+<code>PROCEDO_KIT_SERVER</code> to its address and <code>PROCEDO_KIT_BENCH_TOKEN</code> and
+<code>PROCEDO_KIT_MANAGER_TOKEN</code> to two of its logins, then run <code>.venv/bin/python -m pytest -rs</code>
+(<code>-rs</code> lists the skipped cases and why).</p>
+<p>When a case fails, the kit's file <code>coverage.md</code> says which rule of the contract it checks: it
+lists each rule, with the tests that fail when a server breaks it, each rule linked to its
+place in the contract.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/25/coverage.webp" alt="coverage.md open: the rules table, each row a rule of the contract (2.1 two methods, 2.2 unknown fields kept…), its status COVERED and the kit's tests that check it" /></p>
+<p>When every case passes, Procedo can use your server: projects, results and reports.</p>
+<h2>What you see after</h2>
+<ul>
+<li><em>File › Settings… › Server</em> lists <em>Lab server</em>, a <em>Web server</em>, with its address.</li>
+<li>The project <em>Power_Board</em> is on the server; the footer of Bench says <em>Project: synced</em>.</li>
+<li><em>Reports › Search Results…</em> finds its runs on the server.</li>
+</ul>
+<h2>Common problems</h2>
+<p>When <strong>Test sign-in</strong> fails, the server's answer says why:</p>
+<ul>
+<li><strong>No answer</strong> (refused, timed out, a TLS error): check the address, its port and scheme,
+and the certificate (a private authority: its file in <strong>CA bundle</strong>; or <strong>Accept any
+certificate</strong> to try). For a test server on this PC, set TLS <em>off</em> and Plain HTTP <em>on</em>.</li>
+<li><strong>An answer from something else</strong> (a proxy's page, a redirect): the address reaches
+another program. Check the prefix and the proxy's route. Bench follows no redirect: give it
+the final address.</li>
+<li><strong>401</strong>: the token is wrong, expired or revoked. Paste it again and click <strong>Save sign-in</strong>.</li>
+<li><strong>403</strong>: this login may not use this server.</li>
+<li><strong>A feature is greyed</strong> although the sign-in works: the server does not offer the calls of
+that feature, or the login lacks the role it needs (<em>bench</em>, <em>publisher</em> or <em>manager</em>). The
+greyed entry says which.</li>
+<li><strong>New Project cannot make the project on the server</strong>: the server must offer project
+creation; New Project says why in a red line.</li>
+<li><strong>The kit stops before any case</strong>: it could not read the server's <code>/info</code>. Its first lines
+say why: check <code>PROCEDO_KIT_SERVER</code> (without <code>api/v1</code>) and the token.</li>
+<li><strong>The reference server's data is gone</strong>: it keeps its records in memory only. Start it again,
+then add its projects again.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-26.html">Build an instrument pack by hand</a> writes an equipment pack file by file. The
+help topic <a href="help-servers.html">Your own server</a> lists what a server implements and every option
+of the kit.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

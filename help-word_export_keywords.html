@@ -47,6 +47,7 @@ Such a folder is found in three places:</p>
 </tr>
 </tbody>
 </table></div>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/exports-card.webp" alt="The Exports card of the Reports and exports page (Project › Project Configuration…): Markdown summary — v1.1.0 (Procedo) and Word report — v2.3.0 (Procedo) ★, with Set as default, Remove, To library… and Add…" /></p>
 <p>Procedo brings two: <strong>Word report</strong> (<code>builtin_word_export</code>: its <code>.docx</code>, <code>schema.json</code> and
 <code>extract.py</code>) and <strong>Markdown summary</strong> (<code>builtin_markdown_summary</code>: <code>summary.md.j2</code> and
 <code>schema.json</code>). They are read-only. To get their files, make an editable copy (<em>Start from a
@@ -85,16 +86,28 @@ Bench</strong> (<em>Checking in Bench</em> below), fixing what a message names.<
 </ol>
 <h3 id="start-from-a-copy-of-a-built-in-format">Start from a copy of a built-in format</h3>
 <ol>
-<li>In Bench (or Studio) open <strong>Packages › Library…</strong>, select <strong>On this PC</strong>, then the
-<strong>Export templates</strong> tab. <em>Word report</em> and <em>Markdown summary</em> are listed as &quot;Delivered
-with Procedo · read-only&quot;.</li>
-<li>Select one and click <strong>Copy to Local…</strong>. Give the copy its id (letters, digits, <code>.</code>, <code>_</code>
-and <code>-</code>; <code>builtin_word_export_copy</code> is offered). The copy's <code>schema.json</code> takes that id
-as its <code>package_id</code>; every other file (the template, <code>extract.py</code>) is copied as it is.</li>
-<li>Open the copy's folder: <strong>Package Sources…</strong> (in the Library window), select <strong>Local</strong>,
-<strong>Open folder</strong>, then <code>exports\&lt;id&gt;\&lt;version&gt;\</code>.</li>
-<li>Change <code>title</code> in its <code>schema.json</code> (the copy keeps the original's title, so two cards
-would read the same), then its fields and its template.</li>
+<li>
+<p>In Bench (or Studio) open <strong>Packages › Library…</strong>, select <strong>On this PC</strong>, then the
+<strong>Export templates</strong> tab. <em>Word report</em> (<code>builtin_word_export</code>) and <em>Markdown summary</em>
+(<code>builtin_markdown_summary</code>) are listed, from &quot;Delivered with Procedo · read-only&quot;; the line
+under the list says that the selected one comes with a package and is read-only.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/library-export-templates.webp" alt="The Library window, On this PC, Export templates tab: builtin_markdown_summary and builtin_word_export, delivered with Procedo; builtin_word_export selected, the line under the list says it is read-only and that Copy to Local… makes an editable copy; Copy to Local… ringed, Package Sources… at the top right" /></p>
+</li>
+<li>
+<p>Select one and click <strong>Copy to Local…</strong>. Give the copy its id (letters, digits, <code>.</code>, <code>_</code>
+and <code>-</code>; <code>builtin_word_export_copy</code> is offered), then <strong>OK</strong>. The copy's <code>schema.json</code> takes
+that id as its <code>package_id</code>; every other file (the template, <code>extract.py</code>) is copied as it is.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/copy-to-local.webp" alt="The Copy to Local question: builtin_word_export is read-only. Name of the editable copy in the Local library, with builtin_word_export_copy, OK and Cancel" /></p>
+</li>
+<li>
+<p>Open the copy's folder: <strong>Package Sources…</strong> (top right of the Library window) opens the
+<em>Packages</em> window; select <strong>Local</strong>, <strong>Open folder</strong>, then <code>exports\&lt;id&gt;\&lt;version&gt;\</code>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/package-sources.webp" alt="The Packages window: the rows Procedo and Local (Your loose items · packages/local), Local selected; on the right what it contains, and Open folder ringed" /></p>
+</li>
+<li>
+<p>Change <code>title</code> in its <code>schema.json</code> (the copy keeps the original's title, so two cards
+would read the same), then its fields and its template.</p>
+</li>
 </ol>
 <p>The copy is a format of every project on this PC at once, labelled <em>Local</em>: it needs no
 <strong>Add…</strong>. The template file and <code>extract.py</code> are read again at each export and each import;
@@ -274,6 +287,7 @@ copy in <code>config/templates/exports/&lt;folder&gt;/</code>).</p>
 <li>
 <p><strong>Export</strong>: <strong>Project › Export Procedures…</strong>, select its card, tick a few tests. The
 <strong>Preview</strong> shows the template as it is. Fill in the form, <strong>Export</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/export-window.webp" alt="The Export procedures window: the format cards and the Tests list on the left, Step text, Save as and the Word form in the middle, the template's preview on the right, Cancel and Export at the bottom" /></p>
 </li>
 <li>
 <p><strong>Read the result</strong>. Word: open the <code>.docx</code>; check the title (type a value such as
@@ -284,6 +298,7 @@ punctuation (<code>*</code>, <code>|</code>).</p>
 project whose tests are in groups (each group's heading must show), and, for pictures, a
 board archive on the project's <em>Imaging</em> page, a step that names a component, and
 <strong>Include board images</strong> ticked on the Settings page (the picture must show).</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/settings-page.webp" alt="The Settings page of the Word form: Images with Include board images and Convert images to JPEG (smaller file); Tests with Write tests in alphabetical order and Show test titles in headings" /></p>
 </li>
 <li>
 <p><strong>The details come back</strong>: open <strong>Export Procedures…</strong> again with the same folder and file
@@ -296,6 +311,9 @@ name: the form opens with what you typed (it read the <code>.meta.json</code> be
 with its new text; a field the document does not hold keeps its value; the message lists
 the warnings. The first run asks <strong>Run a program from a package?</strong>: <strong>Run it</strong> (the package
 brings a program). Try one document of each layout the importer reads.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/fill-from.webp" alt="The Fill from menu open on the Word form: Load manifest… and Import from document…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/run-program.webp" alt="The Run a program from a package? question for a project's format: the program extract.py, the command that will run, Asked once for this version; asked again if its files change, Run it and Cancel" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/imported.webp" alt="The Word form after Import from document…: the fields read from the document tinted green" /></p>
 </li>
 </ol>
 <p>The format is ready when every field shows in the document, the details come back (step 4),
@@ -373,6 +391,7 @@ and, with an importer, each layout it reads gives its fields back (step 5).</p>
 </tr>
 </tbody>
 </table></div>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/nothing-exported.webp" alt="The Nothing Exported message: None of the chosen tests can be exported: no document was written, then Written in Python, with no written procedure: power_on_check" /></p>
 <p>A field of the form that stays empty in the document is a <code>{{ key }}</code> that differs from the
 field's <code>key</code> (<code>{{ Title }}</code> for <code>title</code>): a variable the template does not know writes
 nothing, without a message: check each key against the form's.</p>
@@ -962,6 +981,7 @@ page of <strong>Project › Project Configuration…</strong>). To use another t
 package to the project (<em>Reports and exports</em> › <strong>Add…</strong>): it becomes a card.</p>
 <p>If the package's template file is missing, the export stops with <em>Template Not
 Found</em>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/formats.webp" alt="The Format column of the Export procedures window: the cards Markdown summary and Word report (default, selected), Set as project default and More formats: Server Library…" /></p>
 <hr />
 <h2 id="docxtpl-syntax-primer">docxtpl Syntax Primer</h2>
 <p>Unlike HTML Jinja2, <code>docxtpl</code> uses <strong>Word paragraph text</strong> as the template
@@ -1289,6 +1309,8 @@ re-export (the form's <em>Add Row</em> fills Date with today's date).</p>
 </tr>
 </tbody>
 </table></div>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/scenario.webp" alt="The Tests column of the Export window with the scenario Power picked: Not in this project: inrush_current under it, and the scenario's tests ticked" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/step-text.webp" alt="Step text in the Export window: Readable text ticked, Step language French, and Wording…" /></p>
 <h3 id="test-groups-inside-for-section-in-sections">Test Groups (inside <code>{% for section in sections %}</code>)</h3>
 <p>A project can organise its tests in nested groups (Bench's test list). <code>sections</code> hands the
 template one entry per group that holds tests, parents before their sub-groups, then one for the
@@ -1461,7 +1483,7 @@ Heading 4 for deeper groups) with its count, then the tests as usual. Loop examp
 <tr>
 <td><code>step.idx</code></td>
 <td>string</td>
-<td>Canonical step number, or empty for macro rows like <code>@TABLE</code> / <code>@FOR</code></td>
+<td>Canonical step number, or empty for macro rows like <code>@TABLE</code> / <code>@FOR</code>. A call of a text sequence is a row of its own whose <code>idx</code> is its range (<code>&quot;6-9&quot;</code>) and whose <code>text</code> is the call's line as written (<code>Call power.power_up(…)</code>, never a sentence); the sequence's steps follow it, with their numbers in the test (<code>&quot;6&quot;</code> to <code>&quot;9&quot;</code>)</td>
 </tr>
 <tr>
 <td><code>step.text</code></td>
@@ -1471,7 +1493,7 @@ Heading 4 for deeper groups) with its count, then the tests as usual. Loop examp
 <tr>
 <td><code>step.depth</code></td>
 <td>int</td>
-<td>0 for a line outside any block, 1 inside a block (<code>@FOR</code>, <code>@IF</code>, …), 2 inside a block of that block, and so on</td>
+<td>0 for a line outside any block, 1 inside a block (<code>@FOR</code>, <code>@IF</code>, …), 2 inside a block of that block, and so on. The steps of a sequence call are one more than the call's row</td>
 </tr>
 <tr>
 <td><code>step.media</code></td>
@@ -1493,7 +1515,7 @@ Heading 4 for deeper groups) with its count, then the tests as usual. Loop examp
 <tr>
 <td><code>cond.text</code></td>
 <td>string</td>
-<td>Success condition text</td>
+<td>Success condition text. A check of a text sequence the test calls is written once, as the call binds it: <code>power_up: {Vin} in [4.75, 5.25] V · steps 6-9</code></td>
 </tr>
 <tr>
 <td><code>cond.depth</code></td>
@@ -1649,7 +1671,8 @@ not every line of it can be written (only <code>idx</code>/<code>heading</code>/
 <li><code>requirement</code>, <code>description</code> — metadata strings (may be empty)</li>
 <li><code>equipment_lines</code> — pre-formatted equipment strings, one per item</li>
 <li><code>steps</code> — list of <code>{idx, text, depth}</code>; <code>idx</code> is the canonical step number
-and is empty for <code>@</code>-macro lines; <code>text</code> is ready to write (as <code>step.text</code> above: with
+and is empty for <code>@</code>-macro lines (a sequence call's row: its range, <code>6-9</code>, its steps after it
+one level deeper, as <code>step.idx</code> above); <code>text</code> is ready to write (as <code>step.text</code> above: with
 <em>Readable text</em>, a loop's value in italics and Markdown's own characters escaped);
 <code>depth</code> as <code>step.depth</code> above</li>
 <li><code>expected</code> — list of <code>{text, depth}</code> success conditions</li>
@@ -1686,6 +1709,7 @@ Markdown format's form in the Export window is only <strong>Save as</strong> (<s
 folder, as for Word). With
 <code>fields: []</code> the export runs without any form and only <code>tests</code>, <code>sections</code>, <code>scenario</code> and
 <code>steps_as_sentences</code> are available. The Markdown form has no <strong>Fill from ▾</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/markdown-format.webp" alt="The Export window with the Markdown summary card selected: Step text, then Save as only, with the file name test_procedures_summary.md" /></p>
 <p>A complete Markdown export, a folder holding these two files. <code>schema.json</code>:</p>
 <pre><code class="language-json">{
   &quot;$schema&quot;: &quot;report-schema-v1&quot;,

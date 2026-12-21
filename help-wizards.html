@@ -47,6 +47,17 @@ and use the same two checks, <code>procedo-kit wizard check</code> and <code>pro
 </tr>
 </tbody>
 </table></div>
+<p>Studio shows them in two menus of its own. <strong>Skills</strong> opens the Skill chat window
+(<em>Skill chat…</em>, which also says how many skills it found), the folder of this PC's own
+skills (<em>Open skills folder…</em>) and the page on writing a skill (<em>How to write a skill…</em>).
+<strong>Wizards</strong> has one entry, <em>Choose a wizard…</em>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/skills-menu.webp" alt="Studio's Skills menu: Skill chat… (3 skills), Open skills folder…, How to write a skill…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/wizards-menu.webp" alt="Studio's Wizards menu open, its one entry Choose a wizard… ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/skill-chat.webp" alt="The Skill chat window running a skill: the Skill list at the top right, the Conversation, the Context to push tabs, the three tool boxes, Run skill and Send, and Close and Insert into procedure at the bottom" /></p>
+<p>A wizard is a window of its own, with pages. The <em>Power Regulator test wizard</em> that comes
+with Procedo finds the board's power ICs, builds one scope test for each one ticked, and
+adds the tests to the project when you validate them:</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/power-regulator-wizard.webp" alt="Page 3 of the Power Regulator test wizard, Build the tests: the common instructions for all builds, the tool boxes, Build checked, the ICs U3 and U4, the test built for U3 with Validate and Abandon, the AI's conversation, and Back, Next and Cancel" /></p>
 <p>A working copy of all three is the example package <code>ai_kit/examples/hello_package/</code> in
 the installed version's folder (<code>versions\&lt;version&gt;-&lt;build&gt;\</code> in Procedo's installation folder; the <code>Examples:</code> line of <code>procedo-kit help</code> gives the path of its <code>ai_kit\examples</code>). Copy it and
 change it. The video tutorial <em>Use wizards and skills</em> shows the wizard and the skill that
@@ -93,40 +104,62 @@ loaded</strong>: after changing a wizard's module, close Studio and start it aga
 an imported package is taken when Studio restarts its AI server, which it does by itself when a
 package is imported again, switched or updated with other tool code (<em>When the AI server
 restarts by itself</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic); for a tool of Local edited in place, click
-<strong>Restart server</strong> in a chat (or start Studio again).</p>
+<strong>Restart server</strong> (or start Studio again). It is the round-arrow button at the right end of
+a chat's buttons (its tooltip: <em>Restart the AI server for every chat…</em>), and the first entry
+of the menu of the AI button at the top of Studio's window, left of <strong>Export</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/skill-chat-buttons.webp" alt="The bottom of the Skill chat window: the tool boxes, the message box, Run skill and Send, then the stop, trash and round-arrow buttons, the round arrow (Restart server) ringed; under them Close and Insert into procedure" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/server-menu.webp" alt="The AI button at the top of Studio's window (here LLM off, as no AI is set up on this PC) with its menu open: Restart server (ringed) and LLM settings…" /></p>
 <h2 id="step-by-step-by-hand">Step by step, by hand</h2>
 <p>These are the steps of the <code>new-studio-wizard</code> skill, with the same commands.</p>
 <ol>
-<li><strong>Choose the kind</strong>, the smallest that does the job: a <em>skill</em> when the result is a draft
+<li>
+<p><strong>Choose the kind</strong>, the smallest that does the job: a <em>skill</em> when the result is a draft
 the engineer reads and inserts; a <em>tool</em> for an exact answer the AI calls instead of
 guessing (a tool is only called by a skill or a wizard naming it); a <em>wizard</em> for a window
 that writes into the project or drives chats in stages. What a wizard can do is the <code>api</code>
-table of section 3: anything it lacks is out of reach (<em>Versioning</em>).</li>
-<li><strong>Write down the design</strong> before any code: for a wizard each field, what it refuses and the
+table of section 3: anything it lacks is out of reach (<em>Versioning</em>).</p>
+</li>
+<li>
+<p><strong>Write down the design</strong> before any code: for a wizard each field, what it refuses and the
 message shown, what OK does (the <code>api</code> calls in order) and the exact text it writes for one
 sample input; for a skill its frontmatter and the outline of its prompt; for a tool its
-server and tool names, its <code>inputSchema</code>, the text it returns and its error texts.</li>
-<li><strong>Copy the example</strong> <code>ai_kit/examples/hello_package/</code> to where it will live (a folder of your
+server and tool names, its <code>inputSchema</code>, the text it returns and its error texts.</p>
+</li>
+<li>
+<p><strong>Copy the example</strong> <code>ai_kit/examples/hello_package/</code> to where it will live (a folder of your
 own, or its kind folders into <code>packages/local/</code>), then rename everything: each item folder (its
 id); in a wizard's <code>SKILL.md</code> its <code>flow</code>, <code>launch</code> and <code>wizard-label</code>; the module folder
 <code>_hello_wizard</code> (to <code>_</code> and the wizard's id: a name of its own, importable nowhere else); the
 dialog's class; in a tool <code>server</code> in <code>tools.json</code> and <code>SERVER_NAME</code> in <code>tools.py</code>, and the tool
-names; in a skill naming the tool, its <code>mcp_tools</code>; <code>id</code> and <code>name</code> in <code>package.json</code>.</li>
-<li><strong>Write the design</strong>, keeping the rules of <em>Rules that break silently</em> (section 3).</li>
-<li><strong>Check it</strong>: <code>procedo-kit wizard check &quot;&lt;package folder&gt;&quot;</code> (<em>Checking with procedo-kit</em>
-below). Fix every <code>ERROR</code> line and run it again until it ends with <code>0 error(s)</code>.</li>
-<li><strong>Test it</strong> (a wizard or a tool; a package of chat skills only has nothing to test here,
+names; in a skill naming the tool, its <code>mcp_tools</code>; <code>id</code> and <code>name</code> in <code>package.json</code>.</p>
+</li>
+<li>
+<p><strong>Write the design</strong>, keeping the rules of <em>Rules that break silently</em> (section 3).</p>
+</li>
+<li>
+<p><strong>Check it</strong>: <code>procedo-kit wizard check &quot;&lt;package folder&gt;&quot;</code> (<em>Checking with procedo-kit</em>
+below). Fix every <code>ERROR</code> line and run it again until it ends with <code>0 error(s)</code>.</p>
+</li>
+<li>
+<p><strong>Test it</strong> (a wizard or a tool; a package of chat skills only has nothing to test here,
 its skills are tried in Studio): put pytest tests in the package's <code>tests/</code> folder and run
 <code>procedo-kit wizard test &quot;&lt;package folder&gt;&quot;</code>: the sample input of step 2 gives the approved
 text, a refused name keeps what was there, a switched project writes nothing, each tool
 handler returns the approved text (<em>Test it without Studio</em>, section 3, and the end of
-section 2).</li>
-<li><strong>Load it into Studio</strong> (section 4): Local items are there at once; a package of your own:
-<em>Packages › Library… › Package Sources… › Import folder…</em>, and again after each change.</li>
-<li><strong>Try it in Studio</strong>: <em>Wizards › Choose a wizard…</em> lists <code>&lt;wizard-label&gt; — &lt;package name&gt;</code>,
+section 2).</p>
+</li>
+<li>
+<p><strong>Load it into Studio</strong> (section 4): Local items are there at once; a package of your own:
+<em>Packages › Library… › Package Sources… › Import folder…</em>, and again after each change.</p>
+</li>
+<li>
+<p><strong>Try it in Studio</strong>: <em>Wizards › Choose a wizard…</em> lists <code>&lt;wizard-label&gt; — &lt;package name&gt;</code>,
 the line <code>wizard check</code> printed; the Skill chat's picker lists
 <code>&lt;name&gt; · v&lt;version&gt; — &lt;package name&gt;</code>. An AI chat in a wizard, and what a skill's AI
-answers, can only be tried there.</li>
+answers, can only be tried there.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/wizard-chooser.webp" alt="The Wizards window, Choose a wizard to run:, its list open: Hello wizard… — Hello example and Power Regulator test wizard… — Procedo" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/skill-picker.webp" alt="The Skill chat window's Skill list open: Hello skill · v0.1.0 — Hello example, My first skill · v0.1.0 — Local, Power Regulator test builder · v0.11.19 — Procedo" /></p>
+</li>
 </ol>
 <p><strong>With the AI.</strong> Start OpenCode from the folder holding <code>ai_kit</code> (two levels above the <code>Examples:</code>
 path of <code>procedo-kit help</code>) and ask, naming the skill:
@@ -384,15 +417,23 @@ app is refactored. The API is the contract for wizard code. Its Python is Studio
 <h3 id="rules-that-break-silently">Rules that break silently</h3>
 <p>What Studio takes without a word and that breaks later, on another PC or in a bundle:</p>
 <ul>
-<li><strong>Imports</strong>: the standard library, PySide6 and the wizard's own module folder only. An import
+<li>
+<p><strong>Imports</strong>: the standard library, PySide6 and the wizard's own module folder only. An import
 of <code>procedo</code> works on the PC that wrote it and breaks in every bundle copy. To name the API's
-types, import them only under <code>if TYPE_CHECKING:</code>.</li>
-<li><strong>The module folder's name</strong> (<code>_hello_wizard</code>) is imported by that name: give each wizard its
-own, never a name another wizard or an installed Python package has.</li>
-<li><strong>The entry</strong>: a class is built as <code>Entry(api, parent=main_window)</code>, so its <code>__init__</code> is
-<code>__init__(self, api, parent=None)</code>, and it is a <code>QDialog</code> (Studio waits for its <code>finished</code>).</li>
-<li><strong>Test names and refusals</strong>: <code>create_test_folder(name)</code> checks the name with the rules of
-Studio's <em>New test</em> window and raises <code>RuntimeError</code> with Studio's sentence for one it refuses.
+types, import them only under <code>if TYPE_CHECKING:</code>.</p>
+</li>
+<li>
+<p><strong>The module folder's name</strong> (<code>_hello_wizard</code>) is imported by that name: give each wizard its
+own, never a name another wizard or an installed Python package has.</p>
+</li>
+<li>
+<p><strong>The entry</strong>: a class is built as <code>Entry(api, parent=main_window)</code>, so its <code>__init__</code> is
+<code>__init__(self, api, parent=None)</code>, and it is a <code>QDialog</code> (Studio waits for its <code>finished</code>).</p>
+</li>
+<li>
+<p><strong>Test names and refusals</strong>: <code>create_test_folder(name)</code> checks the name with the rules of
+Studio's <em>New test</em> window (<strong>+ New test…</strong> under Studio's test list: its <em>Test folder
+name</em> field) and raises <code>RuntimeError</code> with Studio's sentence for one it refuses.
 One difference: the window drops the spaces around what you type before it checks; the API
 takes the name as given, so a name ending with a space is refused. Strip the typed name
 first. It refuses a blank name (<code>A test needs a name.</code>), control characters, <code>&lt; &gt; : &quot; / \ | ? *</code>, a Windows device
@@ -401,15 +442,23 @@ already there (compared as names: either case, an accent typed composed or not).
 call that touches the project's tests in <code>try</code>/<code>except RuntimeError</code> and show the exception's
 text, the dialog staying open: the same covers a project changed since the wizard started and
 a code test, which has no text. The example strips the spaces around the typed name, then
-shows what Studio says.</li>
-<li><strong>Slow members</strong> (<code>load_board</code>, <code>parse_procedure_text</code>, <code>sync_meta_text</code>,
+shows what Studio says.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/new-test-window.webp" alt="Studio's New test window: Test folder name, Written as Text procedure or Python (OpenHTF), Cancel and Create" /></p>
+</li>
+<li>
+<p><strong>Slow members</strong> (<code>load_board</code>, <code>parse_procedure_text</code>, <code>sync_meta_text</code>,
 <code>write_procedure_json</code>) on a click, never in <code>__init__</code>; work that makes several tests inside
-<code>api.wait(work, text, self)</code>.</li>
-<li><strong>AI chats</strong>: call <code>shutdown()</code> on each one before the dialog goes (in its <code>done</code>, which
-every close goes through), and give each its own <code>tab_id</code>.</li>
-<li><strong>What Studio does to a written test</strong>: <code>create_test_folder</code> seeds <code># </code> and the test's name,
+<code>api.wait(work, text, self)</code>.</p>
+</li>
+<li>
+<p><strong>AI chats</strong>: call <code>shutdown()</code> on each one before the dialog goes (in its <code>done</code>, which
+every close goes through), and give each its own <code>tab_id</code>.</p>
+</li>
+<li>
+<p><strong>What Studio does to a written test</strong>: <code>create_test_folder</code> seeds <code># </code> and the test's name,
 and a starter <code>procedure.json</code>; a save rewrites the <code># </code> title line to the folder's name.
-Writing only the text leaves the starter JSON, as a new test made by hand does.</li>
+Writing only the text leaves the starter JSON, as a new test made by hand does.</p>
+</li>
 </ul>
 <h3 id="what-api-offers-api-version-7">What <code>api</code> offers (API version 7)</h3>
 <p>The <code>api</code> your entry receives has these members, and only these. <em>Raises <code>RuntimeError</code></em>: the
@@ -533,7 +582,7 @@ exception's text is a sentence for the user; show it.</p>
 <tr>
 <td><code>with_context</code></td>
 <td><code>False</code></td>
-<td><code>True</code>: the chat shows the context picker (Rules, Documents, Artifacts) as the Skill chat window does. <code>False</code>: no picker; give it a context with <code>set_pushed_context</code>.</td>
+<td><code>True</code>: the chat shows the context picker (<strong>Context to push</strong>, its tabs Rules, Documents, Artifacts) as the Skill chat window does (<em>Context tabs</em> in <a href="help-authoring-a-skill.html">Writing a chat skill</a>). <code>False</code>: no picker; give it a context with <code>set_pushed_context</code>.</td>
 </tr>
 <tr>
 <td><code>parent</code></td>
@@ -604,9 +653,11 @@ exception's text is a sentence for the user; show it.</p>
 </tr>
 </tbody>
 </table></div>
-<p>The field <strong>Wizard sessions</strong> of Studio's <em>File › Settings…</em> (<code>wizard.max_concurrent_sessions</code>)
+<p>The field <strong>Wizard sessions</strong> of Studio's <em>File › Settings…</em> (<code>wizard.max_concurrent_sessions</code>,
+page <strong>LLM backend</strong>, shown when <strong>Backend</strong> is <code>opencode</code>; 1 to 16, 5 at first)
 says how many AI sessions a wizard may run at once: a wizard with many chats sends their turns
 through a <code>dispatch_gate</code> that keeps to it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/settings-wizard-sessions.webp" alt="Studio's Settings, LLM backend page: Startup timeout 60.00 seconds, and Wizard sessions 5 max concurrent (ringed)" /></p>
 <p>The tool choices object (<code>tool_choices</code>) and the tool boxes object (<code>tool_boxes</code>):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -635,7 +686,7 @@ through a <code>dispatch_gate</code> that keeps to it.</p>
 <tr>
 <td><code>row</code></td>
 <td>boxes</td>
-<td>The <code>QHBoxLayout</code> holding the three boxes, with Studio's texts and tooltips: add it to your layout.</td>
+<td>The <code>QHBoxLayout</code> holding the three boxes, with Studio's texts and tooltips (<em>🌐 Web access (search + fetch)</em>, <em>🔧 Project data tools (pull)</em>, <em>💾 Save datasheets</em>, as in the Skill chat window): add it to your layout.</td>
 </tr>
 <tr>
 <td><code>refresh()</code></td>
@@ -834,22 +885,33 @@ and bundles</em>: the <code>id</code> (default: the folder's name) is what two p
 <code>name</code> (default: the <code>id</code>) is what Studio shows beside each item.</p>
 <p>Get it into the app one of two ways:</p>
 <ul>
-<li><em>Packages ▸ Library… ▸ Package Sources… ▸ Import folder…</em> and pick the package folder.
-(Or <em>Clone from git…</em> for a repository, <em>Import archive…</em> for a <code>.zip</code>.) The package is copied
+<li><em>Packages › Library… › Package Sources… › Import folder…</em> and pick the package folder.
+(Or <em>Clone from git…</em> for a repository, <em>Import archive…</em> for a <code>.zip</code>.) In Studio, the
+<strong>Packages</strong> menu has <em>Library…</em>; the Library window has <strong>Package Sources…</strong> at its top
+right, which opens the <strong>Packages</strong> window. The package is copied
 to <code>packages/installed/&lt;id&gt;/</code>: after changing your folder, import it again (the app asks before
 replacing the copy, naming both versions).</li>
 <li>Or drop the kind folders into <code>packages/local/skills/</code>, <code>packages/local/tools/</code>,
 <code>packages/local/wizards/</code>. They become the package named &quot;Local&quot;, read where they are.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/packages-menu.webp" alt="Studio's Packages menu: Library…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/library-buttons.webp" alt="The top right of the Library window: Install from file…, Build bundle…, and Package Sources… (ringed)" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/packages-window.webp" alt="The Packages window: the packages labscpi, Procedo, Local and Hello example with their On box, source and version; Hello example selected, its contents at the right (Wizards hello_wizard, Skills hello_skill, Tools hello_tools); Import folder… (ringed), Import archive…, Clone from git… and Remove Hello example under the list" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/replace-question.webp" alt="The question asked when a package is imported again: Replace Lab extras? Lab extras 1.0.0 is installed. Replace it with 1.1.0? Yes, Cancel" /></p>
 <p>Switching a package on is the decision to trust its code: its tools and wizards run in Studio
-without a question. A package switched off in <em>Package Sources</em> offers none of its items.</p>
-<p>To try the example: import <code>ai_kit/examples/hello_package</code> as a folder. Then choose <em>Wizards ▸
-Choose a wizard…</em>: the list reads <em>Hello wizard… — Hello example</em>; and <em>Skills ▸ Skill chat…</em>
-lists <em>Hello skill · v0.1.0 — Hello example</em>.</p>
+without a question. A package switched off in <em>Package Sources</em> (its <strong>On</strong> box unticked in the
+Packages window) offers none of its items.</p>
+<p>To try the example: import <code>ai_kit/examples/hello_package</code> as a folder. Then choose <em>Wizards ›
+Choose a wizard…</em>: the list reads <em>Hello wizard… — Hello example</em>; and <em>Skills › Skill chat…</em>
+lists <em>Hello skill · v0.1.0 — Hello example</em>. The example wizard asks for a test name and
+creates that test with a first procedure text:</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/hello-wizard.webp" alt="The example wizard's window, Hello wizard: Name of the new test:, a Test name field, OK and Cancel" /></p>
 <p>To give a project its own copy, build a bundle (<em>Packages › Library… › Build bundle…</em>): its
-<strong>Skills</strong> and <strong>Wizards</strong> lists offer the items of the switched-on packages to tick, and every
+<strong>Skills</strong> and <strong>Wizards</strong> lists offer the items of the switched-on packages to tick (each
+labelled with its package; a wizard with several stages with their number), and every
 tool of the switched-on packages is copied in. A project using that bundle keeps those copies,
 listed as <em>Bundle</em>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/build-bundle-lists.webp" alt="The Skills and Wizards lists of the Build Bundle window: dcdc_bringup (Procedo), hello_skill (Hello example), my_first_skill (Local); the wizards dcdc (2 stages) and hello (Hello example), all ticked" /></p>
 <h3 id="provenance-and-references">Provenance and references</h3>
 <p>Every skill and wizard is listed with where it came from, either <strong>Project</strong>, <strong>Bundle</strong>
 or the package's name. Two copies of one id are both shown, each with its provenance. A
@@ -1087,6 +1149,7 @@ failed, and a last line such as <code>3 passed in 0.25s</code>. Its exit code is
 has no <code>tests/</code> folder. <code>wizard test requires pytest in the Procedo environment.</code> (exit code
 2): this Procedo has no pytest (the Windows setup installs it).</p>
 <h2 id="when-something-does-not-show-or-run">When something does not show or run</h2>
+<p>Each message below is shown after the table.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -1107,12 +1170,12 @@ has no <code>tests/</code> folder. <code>wizard test requires pytest in the Proc
 <td><code>procedo-kit wizard check</code>; Studio's <em>Help › Log</em> shows the reason.</td>
 </tr>
 <tr>
-<td><em>Could not launch this wizard:</em> and a reason</td>
+<td><em>Could not launch this wizard:</em> and a reason, in a <em>Wizards</em> message</td>
 <td>The launch failed: the reason is one of the <code>does not launch</code> lines above.</td>
 <td>As above; start Studio again after changing its Python.</td>
 </tr>
 <tr>
-<td><em>No skills found. Use 'Open skills folder…' to add one, or ship one in the built-in library.</em></td>
+<td><em>No skills found. Use 'Open skills folder…' to add one, or ship one in the built-in library.</em> (from the <strong>✦ Skill chat…</strong> button; the Skills menu then shows <em>Skill chat…</em> greyed and <em>(no skills found — add one via 'Open skills folder…')</em>)</td>
 <td>No skill in any switched-on package, the bundle or the project.</td>
 <td>Put the skill in <code>packages/local/skills/&lt;id&gt;/</code>.</td>
 </tr>
@@ -1138,6 +1201,12 @@ has no <code>tests/</code> folder. <code>wizard test requires pytest in the Proc
 </tr>
 </tbody>
 </table></div>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/no-wizard-found.webp" alt="The Wizards menu with Choose a wizard… greyed (ringed) and its tooltip: No wizard found: a switched-on package or the project's bundle adds one." /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/could-not-launch.webp" alt="The Wizards message: Could not launch this wizard: could not load '_broken_wizard.dialog:BrokenDialog': No module named '_broken_wizard.dialog'. If it was just installed, rebuild and re-apply the bundle. OK" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/no-skills-found.webp" alt="The Skills message: No skills found. Use 'Open skills folder…' to add one, or ship one in the built-in library. OK" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/authoring-a-skill/skills-none.webp" alt="The Skills menu with no skill: Skill chat… greyed, (no skills found — add one via 'Open skills folder…'), Open skills folder…, How to write a skill…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/insert-no-test-open.webp" alt="The No test open message: Open or create a test first — the draft is inserted into the open test's procedure. OK" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wizards/help-menu-log.webp" alt="Studio's Help menu with Log ringed: the window it opens shows what Studio did, a skipped skill or wizard with its reason" /></p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

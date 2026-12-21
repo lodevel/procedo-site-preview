@@ -24,7 +24,209 @@
       <a href="lesson-11.html">Write a test with the assistant</a><a href="lesson-12.html">Write more advanced tests</a><a href="lesson-13.html">Work with OpenHTF</a><a href="lesson-14.html" aria-current="page">Reuse functions and phases</a><a href="lesson-15.html">Use wizards and skills</a><a href="lesson-16.html">Release a test version</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Some work comes back in many tests: power the board up, read an output, turn readings into a
+percentage. Procedo lets you write it <strong>once in the project</strong> and call it from every text test
+with one <code>Call</code> line. There are three kinds of these reusable pieces:</p>
+<ul>
+<li>a <strong>function</strong>: a Python calculation that returns one or more values (no instrument needed);</li>
+<li>a <strong>phase</strong>: Python written as an OpenHTF phase; it drives instruments and takes readings,
+each with its limit;</li>
+<li>a <strong>sequence</strong>: a group of text steps, written like a test, that a test calls over a range
+of step numbers.</li>
+</ul>
+<p>All three live in the project's <code>functions/</code> folder and are listed in Procedo Studio's
+<strong>Functions</strong> tab. This tutorial writes a function and a phase, uses both in the text test
+<em>Ripple in percent</em>, runs it in Bench and makes its report. A short section then shows the
+same work done with a sequence.</p>
+<p>You need the project of the earlier tutorials, open in Procedo Studio, with a bundle that ships
+OpenHTF (every bundle does). To ask the Assistant to write a phase, Studio's AI must be set
+up (see the help topic <a href="help-procedo_studio.html">Procedo Studio</a>); you can also write the
+phase by hand.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open the <strong>Functions</strong> tab and look at a phase.</li>
+<li>Write a function with <strong>+ New…</strong>, then save it.</li>
+<li>Write a phase with <strong>+ New…</strong> and the <strong>Assistant</strong>.</li>
+<li>Call the phase and the functions from a text test, then <strong>Parse + Generate</strong>.</li>
+<li>Run the test in Bench and make its report.</li>
+<li>Copy, rename or delete a function from its card.</li>
+<li>Do the same with a sequence of text steps.</li>
+</ol>
+<h2>1. The Functions tab</h2>
+<p>In Studio's Workspace column, click the <strong>Functions</strong> tab (beside <strong>Tests</strong>). It lists the
+project's functions, phases and sequences, grouped by file. <strong>Search functions…</strong> filters the
+list by name, title or description, and <strong>+ New…</strong> at the bottom writes a new one.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/functions-tab.webp" alt="Studio's Workspace column with the Functions tab ringed: the phase Power up of functions/board.py, the functions ripple and deviations of functions/calc.py, and the + New… button" /></p>
+<p>Each card shows:</p>
+<ul>
+<li>its kind, <strong>PHASE</strong>, <strong>FUNCTION</strong> or <strong>SEQUENCE</strong>, and its title;</li>
+<li>the line a text test writes to call it, for example <code>Call board.power_up(supply=…, mcu=…, voltage=5.0 V)</code>;</li>
+<li>its description;</li>
+<li>for a phase, its <strong>Slots</strong> (each instrument it uses, with the type it needs) and its
+<strong>Readings</strong> with their limits;</li>
+<li>how many tests use it (<em>used by 1 test</em>, or <em>not used</em>).</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/14/phase-card.webp" alt="The card of the phase Power up: PHASE, its Call line, its description, Slots supply: PSU · mcu: CTRL, Readings Iin ≤ 0.5 A, used by 1 test" /></p>
+<p><em>Power up</em> is a phase: it drives instruments and takes readings. Click its card to open its
+file in the editor. A phase is Python written as an OpenHTF phase: its instruments
+(<code>@htf.plug</code>), its readings and their limits (<code>@htf.measures</code>), then what it does.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/phase-code.webp" alt="functions/board.py open in Studio's editor: the phase Power up with its PhaseOptions, its measurement Iin with a limit, its plugs and its steps" /></p>
+<h2>2. Write a function</h2>
+<p>A function makes a calculation and returns one or more values. Click <strong>+ New…</strong>. The window
+<strong>New function, phase or sequence</strong> opens.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/new-function.webp" alt="The New function, phase or sequence window: Kind with Phase, Function (ringed) and Sequence; Name ripple; Function ripple; File Existing or New functions/" /></p>
+<ul>
+<li><strong>Kind</strong>: choose <strong>Function (a calculation)</strong>.</li>
+<li><strong>Name</strong>: <code>ripple</code>. <strong>Function</strong> is filled from the name; the line under it says what a
+text test will write to call it (<code>Call calc.ripple(…)</code>).</li>
+<li><strong>File</strong>: <strong>Existing</strong> adds it to a file already in <code>functions/</code>; <strong>New</strong> makes a new file.
+The video picks <strong>New</strong> and types <code>calc</code>, which makes <code>functions/calc.py</code>. A file is called
+by its name: <code>calc.ripple</code>.</li>
+</ul>
+<p>Click <strong>Create</strong>. Studio writes a starter in the file: the function, its description and what
+it returns. Nothing is written to disk until you save.</p>
+<p>Complete it. The video's <code>ripple</code> returns three values: the ripple in percent, then the
+output's lowest and highest voltage. Under it, a second function, <code>deviations</code>, takes a list
+and returns a list, as its <code>-&gt; list[float]</code> says: each value's deviation, in percent of the
+nominal. Click <strong>Save</strong> to write the file.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/function-code.webp" alt="functions/calc.py in the editor, Modified: the functions ripple and deviations, with the Save button ringed" /></p>
+<p>Their cards appear in the list. Each shows the line a text test writes to call it: <code>ripple</code>'s
+ends in <code>as {n}, {n}, {n}</code> (three values), <code>deviations</code>' in <code>as {n..m}</code> (a list: a range of
+readings).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/function-cards.webp" alt="The cards of the functions ripple and deviations, each with FUNCTION, its Call line and its description" /></p>
+<h2>3. Write a phase with the Assistant</h2>
+<p>Click <strong>+ New…</strong> again. Choose <strong>Phase (drives instruments, takes readings)</strong>, name it
+<code>Check output</code>, and put it in a new file, <code>power</code>. Click <strong>Create</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/new-phase.webp" alt="The New function, phase or sequence window with Phase ringed and the name Check output" /></p>
+<p>Studio writes a starter phase: one instrument, one reading with its limit, one sub-step. On
+the right, open the <strong>Assistant</strong> and say what the phase must do. The video types: <em>Switch
+the supply on at 12 V, wait 1 s, measure the output with the load, limit 5 V ±2 %.</em> Then
+<strong>Send</strong>. The Assistant reads the starter and the instruments the project can drive, then
+answers with a short explanation and a <strong>Proposal</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/assistant.webp" alt="The starter phase in the editor and, on the right, the Assistant panel with its Chat tab and the request being typed above Send" /></p>
+<p>Open the proposal with <strong>View diff…</strong>: the window <strong>Review the proposed changes</strong> shows the
+starter (<strong>Original</strong>) beside the proposal (<strong>Proposed</strong>): the supply and the load, 12 V,
+the wait, the output read and its limit. Accept it (<strong>Accept changes</strong> puts it in the
+editor), then click <strong>Save</strong>. <strong>Reject</strong> leaves the file as it was.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/review-changes.webp" alt="The Review the proposed changes window: the original starter phase on the left, the proposed Check output phase on the right, the unified diff below" /></p>
+<p>The phase's card then lists its instruments under <strong>Slots</strong> (<code>psu: PSU · eload: ELOAD</code>) and
+its reading with its limit under <strong>Readings</strong> (<code>Reading 4.9 … 5.1</code>).</p>
+<h2>4. Call them from a text test</h2>
+<p>Open the text test <em>Ripple in percent</em> (<code>ripple_percent</code>) in the <strong>Text</strong> view. Its scope
+already reads the output's ripple as <code>{1}</code>.</p>
+<p>After step 2, start a new line and type <code>Call</code> and a space. A list opens: every function,
+phase and sequence of the project, each with its kind. On the right, the one chosen: what it
+takes, what it reads with its limit, and its file. <strong>↑</strong> and <strong>↓</strong> choose, <strong>Enter</strong> writes
+the step, <strong>Esc</strong> closes the list.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/call-list.webp" alt="The Call list open under a new line Call: PHASE board.power_up, FUNCTION calc.ripple, FUNCTION calc.deviations, PHASE power.check_output, SEQUENCE rails.power_up, with the chosen one's details on the right" /></p>
+<p>Choose the phase <code>power.check_output</code> and press <strong>Enter</strong>. Studio writes its step with its
+instruments, the supply <code>PSU1</code> and the load <code>ELOAD1</code>, and binds its reading to the next free
+number: <code>Call power.check_output(psu=PSU1, eload=ELOAD1) as Reading={2}.</code> The phase's limit
+comes with it, under <code>## Expected</code>: <code>{2} in [4.9, 5.1]</code>. The whole phase runs as one step.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/phase-step.webp" alt="The test's text: step 3 Call power.check_output(psu=PSU1, eload=ELOAD1) as Reading={2}, and under Expected the line {2} in [4.9, 5.1]" /></p>
+<p>Click <strong>Renumber steps</strong> to put the step numbers in order again.</p>
+<p>At the end of the steps, type <code>Call </code> again and choose <code>calc.ripple</code>. <strong>Tab</strong> goes from one
+value to fill to the next: the ripple <code>{1}</code>, then the output <code>{2}</code>. Its three results go to
+the next free readings, <code>{3}</code>, <code>{4}</code> and <code>{5}</code>.</p>
+<p>Then <code>Call calc.deviations</code>: the list <code>{4..5}</code> (the lowest and highest voltage) and the
+nominal, <code>5</code>. It returns a list, so its reading is a range from <code>{6}</code>; <strong>Tab</strong> goes to the
+range's end, where you type <code>7</code> for two values. A list in, <code>{4..5}</code>; a list out, <code>{6..7}</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/function-calls.webp" alt="The test's text with steps 7 and 8: Call calc.ripple(vpp={1}, vdc={2}) as {3}, {4}, {5} and Call calc.deviations(values={4..5}, nominal=5) as {6..7}; Renumber steps ringed" /></p>
+<p>Under <code>## Expected</code>, write the limits: the ripple at most 1 percent (<code>{3} &lt;= 1</code>) and each
+deviation within 2 percent (<code>{6..7} in [-2, 2]</code>). Then click <strong>Parse + Generate</strong>: the test is
+made, <strong>All in sync</strong>, ready to run in Bench.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/parse-generate.webp" alt="The finished text with its Expected lines, All in sync in the header, and the Parse + Generate button ringed" /></p>
+<h2>5. Run it in Bench, then the report</h2>
+<p>In Bench, enter the board's serial (the video uses <code>SN-0007</code>), select <em>Ripple in percent</em> and
+click <strong>Run interactively</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/bench-test.webp" alt="Procedo Bench with Ripple in percent (ripple_percent) selected and the Run interactively button ringed" /></p>
+<p>The interactive window shows every value. <strong>Run continuously</strong> runs the steps one after the
+other; it stops at the step that asks you to connect the probe: connect it, then <strong>Next</strong>. The
+phase runs as one step: the output, read as <code>{2}</code>, 4.995 V. <code>ripple</code> returns its three values
+(about 0.45 %, then about 4.98 V and 5.01 V), and <code>deviations</code> its list of two. The <strong>Values</strong>
+tab lists every reading with its verdict: both readings of the list pass (−0.324 % and
++0.124 %). Click <strong>Finish &amp; Save</strong> to save the result: PASS.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/run-interactively.webp" alt="The Interactive Execution window of ripple_percent: Finished — PASS, the steps with the PHASE Check output, the run log, and the Values tab with each reading; Finish &amp; Save and Values ringed" /></p>
+<p>Then click <strong>Generate report</strong>. The report keeps each value with its limit and its verdict,
+both readings of the list too.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/report.webp" alt="The Details table of the report: {1} &lt;= 50 mV, {2} in [4.9, 5.1], {3} &lt;= 1, {6} and {7} in [-2, 2], each PASS; the Generate report button ringed" /></p>
+<h2>6. Copy, rename or delete from the card</h2>
+<p>Back in Studio's <strong>Functions</strong> tab, the selected card (and the card under the mouse) shows its
+buttons. The card also says how many tests use it: here, one.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/card-buttons.webp" alt="The card of the function ripple, used by 1 test, with its buttons Copy line (ringed), Edit, Rename… and Delete" /></p>
+<ul>
+<li><strong>Copy line</strong> copies its <code>Call</code> line, to paste in a test.</li>
+<li><strong>Edit</strong> opens its file at the function.</li>
+<li><strong>Rename…</strong> changes its name and the <code>Call</code> lines of the tests that use it. The window asks
+the <strong>New name</strong> and lists the <strong>Tests to update</strong>, ticked, with their step numbers (here
+<em>ripple_percent, step 7</em>). <strong>Rename</strong> stays greyed until you type a new name. A test you
+untick keeps the old line, which then finds no function: fix it by hand. Renaming a sequence
+also lists the sequences that call it.</li>
+<li><strong>Delete</strong> removes the function from its file. When tests use it, Studio lists them first:
+they cannot run until fixed.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/14/rename.webp" alt="The Rename calc.ripple window: New name ripple, Tests to update with ripple_percent step 7 ticked, Cancel and a greyed Rename" /></p>
+<p>The video keeps the name: <strong>Cancel</strong>.</p>
+<h2>7. The same with a sequence of text steps</h2>
+<p>When the repeated work is a few ordinary text steps (set the supply, switch it on, measure),
+write it as a <strong>sequence</strong>: no Python. In <strong>+ New…</strong>, choose <strong>Sequence (text steps, written
+like a test)</strong>. A sequence asks a <strong>Folder</strong> in place of a file: <code>rails</code> makes
+<code>functions/rails/check_rail.md</code>, called <code>rails.check_rail</code>. The line under <strong>Function</strong> says a
+test calls it over a range, one number per step of the sequence (<code>6-11. Call rails.check_rail(…)</code>).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/new-sequence.webp" alt="The New function, phase or sequence window with Sequence ringed, the name check_rail, Folder Existing functions/rails/ and the file functions/rails/check_rail.md" /></p>
+<p>Studio writes a starter with every section. The pictures below show another sequence of the
+project, <code>rails.power_up</code>, once written. A sequence is written like a test:</p>
+<ul>
+<li><code>## Title</code> and <code>## Description</code>: what its card and the <strong>Call</strong> list show;</li>
+<li><code>## Equipment</code>: its instrument <strong>slots</strong>, <code>supply : psu</code>, used in its steps as <code>${supply}</code>;</li>
+<li><code>## Parameters</code>: its values with their defaults, <code>vset = 12 V</code>, used as <code>${vset}</code>;</li>
+<li><code>## Steps</code>: its steps, numbered from 1; its readings are <strong>named</strong>, <code>{Vin}</code>, never numbered;</li>
+<li><code>## Expected</code>: its checks, applied at every call.</li>
+</ul>
+<p>It opens in the code view with the <strong>SEQUENCE</strong> label. It has no <strong>Parse + Generate</strong>: once you
+stop typing, Studio checks it and says so beside <strong>Renumber steps</strong>: <em>✓ No problems found ·
+5 steps · a call takes 5 numbers</em>, and who uses it. Its card shows <strong>SEQUENCE</strong>, its <strong>Steps</strong>,
+<strong>Slots</strong>, <strong>Values</strong> and <strong>Readings</strong>, with the same buttons as a function.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/sequence-editor.webp" alt="Studio with the sequence rails.power_up open: the SEQUENCE label in the header, its text with Title, Description, Equipment supply : psu, Parameters vset = 12 V, five steps and two Expected lines; its card in the Functions tab with Steps, Slots, Values and Readings; the check No problems found · 5 steps · a call takes 5 numbers" /></p>
+<p>In a text test, the <strong>Call</strong> list offers the sequence with its <strong>SEQUENCE</strong> label (see the
+picture in step 4). <strong>Enter</strong> writes the call over the range of numbers it takes (here 3-7, the
+range shown in pink) and binds each reading by name to the next free number:
+<code>Vin={8} V, Iin={9} A</code>. Then click <strong>Renumber steps</strong> to put the steps after it in order: the
+next one becomes 8. Readings keep their numbers.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/14/sequence-call.webp" alt="The test's text with the line 3-7. Call rails.power_up(supply=PSU1, vset=12 V) as Vin={8} V, Iin={9} A, the next steps numbered from 8, No findings, and the Renumber steps button ringed" /></p>
+<p>When the run reaches it, the sequence's steps run as the test's own steps 3 to 7, and its
+checks judge its readings. When you later save a sequence that tests use, <strong>Save</strong> opens <strong>Save
+and update</strong>: it lists those tests and moves their step numbers to match. A release of a test keeps its own copy of
+the sequence. All the details are in the help topic
+<a href="help-procedo_studio.html#sequences">Procedo Studio › Sequences</a>.</p>
+<h2>What you see after</h2>
+<ul>
+<li>The project's <code>functions/</code> folder holds <code>calc.py</code> (the functions <code>ripple</code> and <code>deviations</code>)
+and <code>power.py</code> (the phase <code>check_output</code>), and their cards are in the <strong>Functions</strong> tab, each
+<em>used by 1 test</em>.</li>
+<li><em>Ripple in percent</em> calls the phase and both functions, is in sync, and has a PASS result
+with its report in Bench.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>The Call list does not show a new function.</strong> The list is read again each time the view is
+shown. Save the file of <code>functions/</code>, then come back to the test.</li>
+<li><strong>A step shows <em>Unknown function</em>.</strong> The function was renamed or deleted and this test kept
+the old line. Write the new name, or call another function.</li>
+<li><strong>A test is <em>Not in sync</em> after you saved a file of <code>functions/</code>.</strong> Saving changes what each
+test using it runs. Studio lists those tests in <strong>Declare in sync</strong>: review them and click
+<strong>Declare in sync</strong>, or use <strong>Parse + Generate</strong> on each.</li>
+<li><strong>A list is bound to one reading</strong> (<code>as {6}</code>) <strong>or a range end is still <code>…</code>.</strong> Studio flags
+the line and <strong>Parse + Generate</strong> refuses it: write the range, <code>as {6..7}</code>.</li>
+<li><strong><em>functions/signal.py would hide Python's own <code>signal</code> module</em>.</strong> Pick another file name: a
+file of <code>functions/</code> may not be named like one of Python's modules.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-15.html">Use wizards and skills</a> lets the AI write whole tests from the board. The help
+topic <a href="help-procedo_studio.html#functions-and-phases">Procedo Studio</a> describes the
+<strong>Functions</strong> tab, the <strong>Call</strong> list and sequences in full; the topic
+<a href="help-test_execution.html#a-sequence-step">Test execution</a> shows how a sequence step runs.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

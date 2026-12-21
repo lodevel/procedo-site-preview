@@ -9,11 +9,27 @@
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#which-sentence-a-line-gets">Which sentence a line gets</a><a href="#the-list">The list</a><a href="#changing-a-sentence">Changing a sentence</a><a href="#after-a-new-bundle">After a new bundle</a><a href="#where-it-is-saved">Where it is saved</a><a href="#sharing-your-sentences">Sharing your sentences</a><a href="#languages">Languages</a><a href="#with-an-assistant">With an assistant</a></nav></details></aside>
-        <article class="prose"><div class="eyebrow">Documentation</div><h1>Sentences in exports</h1><p>An export with <strong>Readable text</strong> writes each step and each Expected line as a
-sentence, in the language you picked: <code>Set PSU1 CH1 voltage = 5.0 V</code> becomes
-<em>Set PSU1, channel 1, to 5 V</em>. The <strong>Wording</strong> window shows these sentences and
-lets you change them. It opens from <strong>Wording…</strong> in the export windows of Bench
-and of Studio.</p>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Sentences in exports</h1><p>An export with <strong>Readable text</strong> writes each step and each Expected line as a sentence, in the
+language you picked: <code>Set PSU1 CH1 voltage = 5.0 V</code> becomes <em>Set the voltage of PSU1, channel 1,
+to 5 V</em>. The instrument packs and Procedo bring these sentences. The <strong>Wording</strong> window shows
+them and lets you change them, add a language, or share your sentences with colleagues.</p>
+<p>It opens from <strong>Wording…</strong> in the export windows:</p>
+<ul>
+<li>
+<p>in Bench, <em>Project › Export Procedures…</em>, in <strong>Step text</strong> at the top (see the <em>Word export
+workflow</em> topic);</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/wording-link.webp" alt="Step text in Bench's Export procedures window: Readable text, Step language English and the Wording… link, ringed" /></p>
+</li>
+<li>
+<p>in Studio, <em>File › Export › Procedure to Word…</em> (or <strong>Export ▾</strong> in the header), in <strong>Step
+text</strong> at the top of its form.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/studio-word.webp" alt="Studio's Export procedures — Word report window: Step text with Readable text, Step language and Wording… (ringed), then Save as and the Document page" /></p>
+</li>
+</ul>
+<p>The window's title line says how many of the steps this project uses have a sentence in the
+language shown (<em>· 16 of 17 steps used here have a sentence in English</em>). On the left, the list of
+lines; on the right, the sentence of the line you pick. <strong>Close</strong> closes the window.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/wording-window.webp" alt="The Wording window: Language English, Add a language…, Remove language…, Show Used in this project, Copy for an assistant, Paste the answer and To library… at the top; the list Test line, Text in the document, From on the left; the Sentence of the picked line on the right; Close at the bottom" /></p>
 <h2 id="which-sentence-a-line-gets">Which sentence a line gets</h2>
 <p>For each line, the first of these that fits:</p>
 <ol>
@@ -23,19 +39,25 @@ and of Studio.</p>
 </ol>
 <p>The set a project uses is:</p>
 <ul>
-<li>the one the project names: <em>This project's sentences</em>, the copy made by <strong>For
-this project only</strong>, or a set shared under a name (the project's own first, then
-the one on this PC, in Local or in a package);</li>
+<li>the one the project names: <em>This project's sentences</em>, the copy made by <strong>For this project
+only</strong>, or a set shared under a name (the project's own first, then the one on this PC, in Local
+or in a package);</li>
 <li>when it names none: this PC's own sentences, <em>My sentences</em>.</li>
 </ul>
-<p>When the project names a set that this PC does not have, the window says which.
-The export then uses the pack's sentences, and nothing can be saved until the set
-is here. <strong>Server Library…</strong> beside that message gets it from the server.</p>
 <p>So a step without a sentence is never lost: the document shows the test's line.</p>
+<p>The steps of a text sequence that a test calls are lines of that test: they are in the list, and
+get their sentences, like the test's own steps. The call's own line (<code>6-9. Call power.power_up(…)</code>)
+and the sequence's checks, written as the call binds them (<code>power_up: {Vin} in [4.75, 5.25] V · steps 6-9</code>), stay as written.</p>
+<p>When the project names a set that this PC does not have, the window says which, in a yellow line
+under the bar. The export then uses the pack's sentences, and nothing can be saved until the set
+is here. <strong>Server Library…</strong> beside that message gets it from the server.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/missing-set.webp" alt="The Wording window of a project that names the set team_sentences: the yellow line This project uses the wording set team_sentences, which this PC does not have. Get it from Server Library…, or choose another one…, Until then, nothing can be saved here, and Server Library… ringed at its end" /></p>
 <h2 id="the-list">The list</h2>
-<p><strong>Show</strong> picks the lines: <strong>Used in this project</strong>, <strong>All steps</strong> (those this
-project uses come first), <strong>To write</strong>, <strong>Needs a look</strong>. The <strong>From</strong> column
-says whose sentence the document shows:</p>
+<p><strong>Show</strong> picks the lines: <strong>Used in this project</strong>, <strong>All steps</strong> (those this project uses come
+first), <strong>To write</strong>, <strong>Needs a look</strong> (with how many).</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/show-list.webp" alt="The Show list open: Used in this project, All steps, To write and Needs a look (1)" /></p>
+<p>Each row has the <strong>Test line</strong>, the <strong>Text in the document</strong> and, under <strong>From</strong>, whose sentence
+the document shows:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -74,101 +96,133 @@ says whose sentence the document shows:</p>
 </tr>
 </tbody>
 </table></div>
-<p>The last two use the pack's sentence, or the test's line, until you change them.
-<em>Not used here</em> marks a step no test of this project uses.</p>
+<p>The last two use the pack's sentence, or the test's line, until you change them; they are listed
+under <strong>Needs a look</strong>. <em>Not used here</em> marks a step no test of this project uses.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/needs-look.webp" alt="Show set to Needs a look (1): the line Wait 1.0 s, its text Wait 1 s, and Not for this project's pack in red under From" /></p>
 <h2 id="changing-a-sentence">Changing a sentence</h2>
-<p>Pick a line and type in <strong>Sentence</strong>. The names in braces, such as <code>{channel}</code>,
-are the values of the step: the buttons under the sentence insert them. Put
-<code>[</code> and <code>]</code> around a value that not every step has, with the words that go with
-it: <code>Operator: {text}[, record as {ref}]</code>.</p>
-<p>Some steps also have <strong>words</strong> (what the document says for <code>ON</code> and for <code>OFF</code>)
-and <strong>options</strong> (one phrase each, with <code>{value}</code> where the value goes). An
-emptied field uses the pack's word again. They go with your sentence: changing a
-word of a pack's step saves the pack's sentence as yours, with that word.</p>
-<p>Under <strong>In this project</strong>, lines of your tests stand beside what the document
-will say. A value that is left out turns its button red, and the sentence cannot
-be saved. <strong>Save</strong> checks every line of the project that uses the step, not only
-the ones shown.</p>
-<p><strong>What the check cannot see:</strong> it sees that <code>5 V</code> is in the sentence. It does not
-see that &quot;on&quot; was written &quot;off&quot;. Compare the test's line and the document's line
-before you save.</p>
-<p>When a step of the pack changed and one of its values has a new name, a
-<strong>Proposal</strong> shows your sentence with the new name. It is a guess: <strong>Use this</strong>
-puts it in the sentence, and nothing changes until you save it.</p>
-<p><strong>Reset</strong> drops what you typed; pressed again, it takes out your sentence and the
-pack's is used again. Your other sentences stay. The words and options of the step
-go with its last sentence. A sentence whose step is not in the pack has <strong>Delete</strong>
-instead. Both act where the choice above them says: with <strong>For this project only</strong>,
-the project gets its copy without the sentence, and your sentence stays for all your
-other projects. The line beside the button says what it does and where, before you
-press it.</p>
-<p>What you type is kept while you look at other lines. Choosing another language,
-removing one or closing asks first when something is not saved.</p>
+<p>Pick a line and type in <strong>Sentence</strong>. The names in braces, such as <code>{channel}</code>, are the values of
+the step: the buttons under the sentence (<strong>+ {device}</strong>, <strong>+ {channel}</strong>…) insert them. Put <code>[</code>
+and <code>]</code> around a value that not every step has, with the words that go with it:
+<code>Operator: {text}[, record as {ref}]</code>.</p>
+<p>Under <strong>In this project</strong>, lines of your tests (with the test and the step number) stand beside
+what the document will say. As you type, the check under the buttons says <strong>Every value is
+there.</strong>, and <strong>Save</strong> can be pressed.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/sentence.webp" alt="The Sentence of Set current: Limit the current of {device}, channel {channel}, to {amps}; the buttons + {device}, + {channel}, + {amps}; the green line Every value is there.; In this project: load_regulation step 2 and supply_current step 3 with their new text; For all my projects chosen; Reset drops what you typed.; Reset and Save" /></p>
+<p>A value that is left out turns its button red, and the sentence cannot be saved: the red line says
+which value is missing. <strong>Save</strong> checks every line of the project that uses the step, not only the
+ones shown.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/missing-value.webp" alt="The same sentence without {amps}: the button + {amps} red, and the red line {amps} missing: the document would not say it. It cannot be saved like this.; the lines of the project show — and Save is greyed" /></p>
+<p><strong>What the check cannot see:</strong> it sees that <code>5 V</code> is in the sentence. It does not see that &quot;on&quot; was
+written &quot;off&quot;. Compare the test's line and the document's line before you save.</p>
+<p>A line with no sentence yet (<em>To write</em>) shows <em>In English:</em> and the English sentence (or <em>The
+step:</em> and the step's form) with <strong>Start from it</strong>, which puts that text in <strong>Sentence</strong> for you to
+translate.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/french-to-write.webp" alt="A French line to write: No sentence yet: the document shows the test's own text., The step: Measure {device} temperature as {ref} with Start from it, and the list of the steps To write in French" /></p>
+<h3 id="words-and-options">Words and options</h3>
+<p>Some steps also have <strong>words</strong> (what the document says for <code>ON</code> and for <code>OFF</code>, under <em>Words of
+{on}</em>) and <strong>options</strong> (one phrase each, with <code>{value}</code> where the value goes, under <em>Options</em>).
+An emptied field uses the pack's word again. They go with your sentence: changing a word of a
+pack's step saves the pack's sentence as yours, with that word.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/words.webp" alt="The Sentence of Set output: {on} the output of {device}, channel {channel}, and under Words of {on} the fields ON = Switch on and OFF = Switch off" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/options.webp" alt="The Sentence of Configure channel: Set channel CH{channel} of {device}: {options}, and the fields of Words of {coupling} (AC, DC, GND) and Words of {enabled} (on = shown, off = hidden)" /></p>
+<h3 id="proposal">Proposal</h3>
+<p>When a step of the pack changed and one of its values has a new name, a <strong>Proposal</strong> shows your
+sentence with the new name. It is a guess: <strong>Use this</strong> puts it in the sentence, and nothing changes
+until you save it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/proposal.webp" alt="A sentence of this PC that does not fit: Not for this project's pack: {delay}: not a value of this step; the Proposal card, a guess, not used until you save it, with Pause {duration} and Use this ringed; the sentence Pause {delay} below" /></p>
+<h3 id="reset-and-delete">Reset and Delete</h3>
+<p><strong>Reset</strong> drops what you typed; pressed again, it takes out your sentence and the pack's is used
+again. Your other sentences stay. The words and options of the step go with its last sentence.
+Under a sentence of yours, a line gives the pack's sentence (<em>The pack's sentence: …</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/own-sentence.webp" alt="One of this PC's sentences, Set {device}, channel {channel}, to {volts}: the lines of the project, The pack's sentence: Set the voltage of {device}, channel {channel}, to {volts}, the choice For all my projects / For this project only, the line Reset takes this sentence out of this PC, for all your projects., and Reset ringed" /></p>
+<p>A sentence whose step is not in the pack has <strong>Delete</strong> instead (<em>This project's pack does not have
+this step, or not in this form: nothing uses the sentence here.</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/delete.webp" alt="A sentence whose step the pack does not have: the yellow line This project's pack does not have this step, or not in this form: nothing uses the sentence here., NOT USED IN THIS PROJECT, and Delete takes this sentence out of this PC, for all your projects. with Delete ringed" /></p>
+<p>Both act where the choice above them says: with <strong>For this project only</strong>, the project gets its copy
+without the sentence, and your sentence stays for all your other projects. The line beside the
+button says what it does and where, before you press it.</p>
+<p>What you type is kept while you look at other lines (the list shows <em>(not saved)</em> after its
+text). Choosing another language, removing one or closing asks first when something is not saved.</p>
 <h2 id="after-a-new-bundle">After a new bundle</h2>
-<p>A new bundle may change the steps of its packs. After an import, a <em>Change…</em>, a
-<em>Restore original…</em> or an applied configuration template, the app looks at the
-sentences the project uses, in every language, and says how many do not fit the steps
-of the bundle. <strong>Review now</strong> opens this window on them, in the first language that has
-one; <strong>Later</strong> leaves them, and they stay under <strong>Needs a look</strong>. When all fit, or the
-bundle is the one the project had already (the same version with the same content),
-nothing is asked. From <em>Project
-Configuration</em>, it asks once that window is closed.</p>
-<p>A sentence of this PC whose step is not in this project's pack is not counted: it is
-there for another project's. You find it under <strong>All steps</strong>.</p>
+<p>A new bundle may change the steps of its packs. After an import, a <strong>Change…</strong> or a <strong>Restore
+original…</strong> on the <em>Bundle</em> page of <em>Project › Project Configuration…</em>, or an applied configuration
+template, the app looks at the sentences the project uses, in every language, and says how many do
+not fit the steps of the bundle. <strong>Review now</strong> opens this window on them, in the first language
+that has one; <strong>Later</strong> leaves them, and they stay under <strong>Needs a look</strong>. When all fit, or the
+bundle is the one the project had already (the same version with the same content), nothing is
+asked. From <em>Project Configuration</em>, it asks once that window is closed.</p>
+<p>A sentence of this PC whose step is not in this project's pack is not counted: it is there for
+another project's. You find it under <strong>All steps</strong>.</p>
 <h2 id="where-it-is-saved">Where it is saved</h2>
+<p>The choice under the sentence says where <strong>Save</strong>, <strong>Reset</strong> and <strong>Delete</strong> act:</p>
 <ul>
-<li><strong>For all my projects</strong> (chosen first): on this PC, for every project that uses
-this PC's sentences.</li>
-<li><strong>For this project only</strong>: the project gets its own copy of the sentences it uses,
-called <em>This project's sentences</em>, and uses that copy from then on. Whoever opens
-the project gets the same document.</li>
+<li><strong>For all my projects</strong> (chosen first): on this PC, for every project that uses this PC's
+sentences.</li>
+<li><strong>For this project only</strong>: the project gets its own copy of the sentences it uses, called <em>This
+project's sentences</em>, and uses that copy from then on. Whoever opens the project gets the same
+document.</li>
 </ul>
-<p>A save, a <strong>Reset</strong> or a language added or removed goes in the set the window shows,
-on top of what its files hold at that moment. When the project was given another set
-meanwhile, in Studio for example, nothing is written: the window says so and shows
-the sentences used now, with what you typed. Press the button again to save it there.</p>
-<p>To go back to this PC's: <em>Project › Project Configuration… › Reports and exports</em>,
-<strong>Set as default</strong> on <em>My sentences</em>. The project's copy stays in that list, not
-used. The next change that would put a new copy in its place asks first, and the old
-one stays until the new one is complete.</p>
-<p>A project that has its own sentences, or uses those of a package, saves in the
-project only; the window says so. So does any project while the <strong>Local</strong> package
-is switched off.</p>
+<p>A save, a <strong>Reset</strong> or a language added or removed goes in the set the window shows, on top of what
+its files hold at that moment. When the project was given another set meanwhile, in Studio for
+example, nothing is written: the window says so and shows the sentences used now, with what you
+typed. Press the button again to save it there.</p>
+<p>To go back to this PC's: <em>Project › Project Configuration… › Reports and exports</em>, select <em>My
+sentences</em> in the <strong>Wording</strong> list, <strong>Set as default</strong>, then <strong>Apply</strong>. The project's copy stays in
+that list, not used. The next change that would put a new copy in its place asks first, and the
+old one stays until the new one is complete.</p>
+<p>A project that has its own sentences, or uses those of a package, saves in the project only; the
+window says so in the line under the bar. So does any project while the <strong>Local</strong> package is
+switched off.</p>
 <h2 id="sharing-your-sentences">Sharing your sentences</h2>
-<p>A wording set is your sentences under a name, so that other people and other
-projects can use them. Working alone you need none: your own sentences already
-serve all your projects.</p>
+<p>A wording set is your sentences under a name, so that other people and other projects can use
+them. Working alone you need none: your own sentences already serve all your projects.</p>
 <ol>
-<li><strong>Wording…</strong>: write your sentences and save them.</li>
-<li><strong>To library…</strong>, in that window: give a name. A copy of the saved sentences,
-every language in it, goes to this PC's library, and you are asked whether to
-publish it to your server too.</li>
-<li><em>Project › Project Configuration… › Reports and exports</em>, <strong>Wording</strong> list: pick
-the set, <strong>Set as default</strong>. The project uses it, on every PC that has the set.
-Until then it goes on with your own sentences.</li>
+<li>
+<p><strong>Wording…</strong>: write your sentences and save them.</p>
+</li>
+<li>
+<p><strong>To library…</strong>, in that window: give a name, then <strong>To library</strong>. A copy of the saved
+sentences, every language in it, goes to this PC's library, and you are asked whether to publish
+it to your server too.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/to-library.webp" alt="The To library window: A copy of the sentences saved here, to use in other projects: English., the Name field (Lab sentences 2), Version 1.0.0, Cancel and To library" /></p>
+</li>
+<li>
+<p><em>Project › Project Configuration… › Reports and exports</em>, <strong>Wording</strong> list: pick the set, <strong>Set
+as default</strong>, then <strong>Apply</strong>. The project uses it, on every PC that has the set. Until then it
+goes on with your own sentences.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/reports-wording.webp" alt="The Wording card of the Reports and exports page: Lab sentences — v1.0.0 (Local) selected, My sentences — v1.0.0 (Local) ★, with Set as default (ringed), Remove, To library… and Add…, and Server Library… under the card" /></p>
+</li>
 </ol>
-<p>A name that a set has already, on this PC or on the server, is refused, so one
-person's sentences never replace another's. With the name of a set you shared from
-this PC before, the copy is its next version (1.0.0, then 1.0.1). A set you shared on
-this PC only has no claim on the server: if somebody published that name there
-meanwhile, choose another.</p>
-<p>In the <strong>Wording</strong> list:</p>
+<p>A name that a set has already, on this PC or on the server, is refused, so one person's sentences
+never replace another's. With the name of a set you shared from this PC before, the copy is its next
+version (1.0.0, then 1.0.1). A set you shared on this PC only has no claim on the server: if somebody
+published that name there meanwhile, choose another.</p>
+<p>In the <strong>Wording</strong> list (the set in use is marked ★):</p>
 <ul>
-<li>A line under the list says which set the project names; <strong>Stop using it</strong> goes back
-to each PC's own sentences, as <strong>Set as default</strong> on <em>My sentences</em> does.</li>
-<li><strong>Add…</strong> copies the set picked in the list into the project, so that it travels with
-it. With none picked, it asks for the folder of a set (below).</li>
-<li><strong>Remove</strong> deletes a set of the project (a <code>[Project]</code> row).</li>
-<li><strong>To library…</strong> shares a set of the project, as in step 2.</li>
-<li><strong>Server Library…</strong> under the lists shows the sets on the server: <strong>Download</strong>
-brings one here.</li>
+<li>
+<p>A line under the list says which set the project names when this PC does not have it; <strong>Stop
+using it</strong> goes back to each PC's own sentences, as <strong>Set as default</strong> on <em>My sentences</em> does.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/named-missing.webp" alt="The Wording card when the project names a set this PC does not have: the yellow line This project uses the wording set team_sentences, which this PC does not have: get it from Server Library…, or choose another one., and Stop using it ringed" /></p>
+</li>
+<li>
+<p><strong>Add…</strong> copies the set picked in the list into the project, so that it travels with it. With none
+picked, it asks for the folder of a set (below).</p>
+</li>
+<li>
+<p><strong>Remove</strong> deletes a set of the project (a <code>[Project]</code> row).</p>
+</li>
+<li>
+<p><strong>To library…</strong> shares a set of the project, as in step 2.</p>
+</li>
+<li>
+<p><strong>Server Library…</strong> under the lists shows the sets on the server: <strong>Download</strong> brings one here.</p>
+</li>
 </ul>
 <h3 id="the-folder-of-a-set">The folder of a set</h3>
-<p><strong>To library…</strong> makes it; you never have to write one by hand. It holds a
-<code>schema.json</code> and one <code>wording.&lt;language&gt;.json</code> per language, with only the sentences
-you wrote. A set is found in a project's <code>config/templates/wording/&lt;folder&gt;/</code>, in
-this PC's library <code>packages/local/wording/&lt;id&gt;/&lt;version&gt;/</code>, and in the <code>wording/</code>
-folder of every switched-on package.</p>
+<p><strong>To library…</strong> makes it; you never have to write one by hand. It holds a <code>schema.json</code> and one
+<code>wording.&lt;language&gt;.json</code> per language, with only the sentences you wrote. A set is found in a
+project's <code>config/templates/wording/&lt;folder&gt;/</code>, in this PC's library
+<code>packages/local/wording/&lt;id&gt;/&lt;version&gt;/</code>, and in the <code>wording/</code> folder of every switched-on package.</p>
 <p><code>schema.json</code>, for example:</p>
 <pre><code class="language-json">{
   &quot;package_id&quot;: &quot;lab_sentences&quot;,
@@ -225,14 +279,13 @@ folder of every switched-on package.</p>
 </tr>
 </tbody>
 </table></div>
-<p>A folder whose <code>schema.json</code> does not read, has another <code>kind</code>, or an empty
-<code>package_id</code> or <code>package_version</code>, is not a set: it is left out of the lists.</p>
-<p>The language files are named <code>wording.</code> + the language's code, two or three lower case
-letters, + <code>.json</code> (<code>wording.en.json</code>, <code>wording.fra.json</code>). Any other file of the folder
-is not read. A language with no file has no sentence yet; a file that does not read, or
-is not in the shape below, is refused with its name, and the window saves nothing over
-it. A key written twice anywhere in a file (a step, a word, an option) is refused too,
-so that no sentence is lost in silence.</p>
+<p>A folder whose <code>schema.json</code> does not read, has another <code>kind</code>, or an empty <code>package_id</code> or
+<code>package_version</code>, is not a set: it is left out of the lists.</p>
+<p>The language files are named <code>wording.</code> + the language's code, two or three lower case letters, +
+<code>.json</code> (<code>wording.en.json</code>, <code>wording.fra.json</code>). Any other file of the folder is not read. A
+language with no file has no sentence yet; a file that does not read, or is not in the shape below,
+is refused with its name, and the window saves nothing over it. A key written twice anywhere in a
+file (a step, a word, an option) is refused too, so that no sentence is lost in silence.</p>
 <p><code>wording.en.json</code>, a step of the pack a line:</p>
 <pre><code class="language-json">{
   &quot;Op_wait&quot;: {&quot;text&quot;: [&quot;Let it settle for {duration}&quot;]},
@@ -247,8 +300,8 @@ so that no sentence is lost in silence.</p>
   }
 }
 </code></pre>
-<p>With the signal generator's pack, its lines become (what the set leaves out, or leaves
-blank, is the pack's):</p>
+<p>With the signal generator's pack, its lines become (what the set leaves out, or leaves blank, is the
+pack's):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -271,8 +324,8 @@ blank, is the pack's):</p>
 </tr>
 </tbody>
 </table></div>
-<p>Each key of the file is a step's name, as the pack writes it (<code>Op_&lt;pack&gt;_&lt;step&gt;</code>;
-Procedo's own steps <code>Op_wait</code>, <code>Op_connect</code>…). Its value holds:</p>
+<p>Each key of the file is a step's name, as the pack writes it (<code>Op_&lt;pack&gt;_&lt;step&gt;</code>; Procedo's own
+steps <code>Op_wait</code>, <code>Op_connect</code>…). Its value holds:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -326,13 +379,13 @@ Procedo's own steps <code>Op_wait</code>, <code>Op_connect</code>…). Its value
 </tr>
 </tbody>
 </table></div>
-<p>The file is read in two steps. Reading it checks only that each step's value is an object
-whose <code>text</code> is a list and whose <code>words</code> and <code>options</code> are objects. Then the steps with no
-<code>text</code> are left out: such a step says nothing, whatever else it holds, and the document uses
-the pack's sentence. The others are checked against the shape above, any other key refused
-(the export and the window name the file), then each sentence against its step.
-Write one sentence per variant: the first one that fits is used. A step name the pack does
-not have is kept but used nowhere; the window lists it with <strong>Delete</strong>.</p>
+<p>The file is read in two steps. Reading it checks only that each step's value is an object whose
+<code>text</code> is a list and whose <code>words</code> and <code>options</code> are objects. Then the steps with no <code>text</code> are left
+out: such a step says nothing, whatever else it holds, and the document uses the pack's sentence.
+The others are checked against the shape above, any other key refused (the export and the window
+name the file), then each sentence against its step. Write one sentence per variant: the first one
+that fits is used. A step name the pack does not have is kept but used nowhere; the window lists it
+with <strong>Delete</strong>.</p>
 <h3 id="what-an-assistants-answer-may-hold">What an assistant's answer may hold</h3>
 <p><strong>Paste the answer</strong> reads the same shape, with these differences:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -375,20 +428,41 @@ not have is kept but used nowhere; the window lists it with <strong>Delete</stro
 </table></div>
 <p>What the answer gives is saved in the language file's shape, after the check.</p>
 <h2 id="languages">Languages</h2>
-<p><strong>Add a language…</strong> adds an empty language; its steps are then <em>To write</em>.
-<strong>Remove language…</strong> takes out your sentences in the language shown. It first says
-from where, how many sentences, words and phrases, and what stays: the pack's
-sentences, and any other copy.</p>
+<p><strong>Language</strong> (top left) picks the language shown. <strong>Add a language…</strong> adds an empty language: pick
+it in the list, choose where it is kept (<strong>For all my projects</strong> or <strong>For this project only</strong>), then
+<strong>Add</strong>. Its steps are then <em>To write</em>, and nothing has to be written at once: a step without a
+sentence shows the test's own text.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/add-language.webp" alt="The Add a language window: the Language list, the note Nothing to write at once: a step without a sentence shows the test's own text., For all my projects / For this project only, Cancel and Add" /></p>
+<p><strong>Remove language…</strong> takes out your sentences in the language shown. It first says from where, how
+many sentences, words and phrases, and what stays: the pack's sentences, and any other copy.
+<strong>Remove</strong> removes them; <strong>Cancel</strong> keeps them. It is greyed when you have no sentence of your own in
+that language.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/remove-language.webp" alt="The Remove language question: Remove your 3 sentences in English from this PC, for all your projects? The packs' English sentences stay. A copy in a project or in a server library stays., with Remove and Cancel" /></p>
 <h2 id="with-an-assistant">With an assistant</h2>
 <ol>
-<li><strong>Copy for an assistant</strong> gives a text with the sentences to write. Paste it
-to the assistant of your choice.</li>
-<li><strong>Paste the answer</strong> checks the answer and shows the lines of your tests that it
-changes, beside the new text, with each word it changes. A sentence that changes
-no line of the project says so. Those that do not fit come first, with the reason.</li>
-<li>Compare the lines, then <strong>Save</strong>. <strong>Back</strong> returns to the text you pasted, to
-correct it. Nothing is saved before, and the refused
-sentences never are.</li>
+<li>
+<p><strong>Copy for an assistant</strong> gives a text with the sentences to write, the instructions for the
+assistant at its top. <strong>Copy</strong> puts it on the clipboard (<em>Copied.</em>). Paste it to the assistant of
+your choice.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/copy-assistant.webp" alt="The Copy for an assistant window: 7 sentences. Paste this text to the assistant of your choice., the text with its instructions and the steps to write as JSON, then Close and Copy" /></p>
+</li>
+<li>
+<p><strong>Paste the answer</strong> opens a window: paste the assistant's answer, then <strong>Check the sentences</strong>.
+Each sentence is checked; one that leaves out a value is refused. Nothing is saved yet.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/paste-answer.webp" alt="The Paste the answer window: Each sentence is checked; one that leaves out a value is refused. Nothing is saved yet., the answer pasted with words before its JSON, Cancel and Check the sentences" /></p>
+</li>
+<li>
+<p>The window then shows how many sentences are to save and how many are refused. Those that do not
+fit come first, in red, with the reason. Then the lines of your tests that each sentence changes,
+beside the new text, with each word it changes. A sentence that changes no line of the project
+says so.</p>
+</li>
+<li>
+<p>Compare the lines, choose where to save (<strong>For all my projects</strong> or <strong>For this project only</strong>),
+then <strong>Save</strong> (<em>Save 1 sentence</em>). <strong>Back</strong> returns to the text you pasted, to correct it.
+<strong>Cancel</strong> saves nothing. Nothing is saved before, and the refused sentences never are.</p>
+<p><img loading="lazy" decoding="async" src="help/images/wording/paste-checked.webp" alt="The checked answer: 1 to save, 1 refused; in red Set {device} relay {relay} = {on} Refused: {on} missing: the document would not say it.; then Measure CTRL1 temperature as {101} beside its new French text; Compare the lines: the check sees the values, not the meaning.; For all my projects; Cancel, Back and Save 1 sentence" /></p>
+</li>
 </ol>
 
         <a class="return" href="#main">Back to top</a></article></div></main>

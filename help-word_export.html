@@ -9,106 +9,142 @@
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#export-procedures">Export Procedures</a><a href="#the-word-form">The Word form</a><a href="#the-manifest-metajson">The manifest ( .meta.json )</a><a href="#board-images">Board images</a><a href="#template-selection">Template selection</a></nav></details></aside>
-        <article class="prose"><div class="eyebrow">Documentation</div><h1>Word export workflow</h1><p>This page covers exporting test procedures to a Word (<code>.docx</code>) document: the
-Export Procedures window (its tests, scenario and preview), the Word form and its
-settings, and the manifest that keeps the document's details between exports.</p>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Word export workflow</h1><p>This page shows how to turn your test procedures into a Word (<code>.docx</code>) document, to have them
+read, reviewed or approved. You use one window, <strong>Export Procedures</strong>. In it you choose the
+format, the tests and how the steps are written, then fill in the document's details (title,
+authors, revision history…). Procedo keeps these details in a small file beside the document, the
+<em>manifest</em>, so the next export starts from them.</p>
+<p>What you need: an open project with at least one test written as text (a test written in Python
+has no written procedure to export). Word is not needed to export; with Word on the PC, the window
+also shows the template's pages.</p>
+<p>The video tutorials <em>Export procedures for review</em> (<a href="lesson-07.html">lesson 7</a>: this window, the
+form, <strong>Import from document…</strong>) and <em>Use your own document templates</em> (<a href="lesson-24.html">lesson 24</a>:
+a format of your own, added on the <em>Reports and exports</em> page and set as the project's default)
+show the same steps.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/word-document.webp" alt="A Word document made by the export, seen in Word: the title page with Demo Board, TEST PROCEDURES, CUSTOMER: EXAMPLE LABS (a project's own format with a Customer field), then the rows Perform, Control and Approve with their functions and names" /></p>
 <h2 id="export-procedures">Export Procedures</h2>
-<p>Choose <strong>Project › Export Procedures…</strong>. The tests to export are chosen in the
-window itself: the checks in the main window's test list are not used. The
-<em>Export procedures</em> window shows, beside its title, how many tests are ticked
-(&quot;· 5 of 8 tests&quot;):</p>
+<p>Choose <strong>Project › Export Procedures…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/project-menu.webp" alt="The Project menu open, Export Procedures… ringed" /></p>
+<p>The <em>Export procedures</em> window opens. Beside its title it says how many tests are ticked
+(<em>· 5 of 6 tests</em>). It has three columns: the format and the tests on the left, the step text and
+the format's form in the middle, the preview on the right. The tests to export are chosen in this
+window: the ticks in the main window's test list are not used.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/export-window.webp" alt="The Export procedures window: on the left the formats Markdown summary and Word report (default) and the Tests list; in the middle Step text, Save as and the Document page of the Word form; on the right the preview of the template, Page 1 of 7; Cancel and Export at the bottom" /></p>
+<h3 id="format">Format</h3>
+<p><strong>Format</strong> (top left) has one card per export format: its name, then its kind, version and where
+it comes from (<em>Procedo</em>, <em>Project</em>, <em>Local</em> or a package's name). The project's default format is
+marked <strong>default</strong> and selected when the window opens. With no default set, that is the built-in
+<em>Word report</em> format.</p>
 <ul>
-<li><strong>Format</strong> (left): one card per export package, with its kind, version and
-source. The project's default (none set: the builtin Word report) is marked
-&quot;default&quot; and selected. Tick
-<strong>Set as project default</strong> to make the selected format the project's default
-when you click <strong>Export</strong>. <strong>More formats: Server Library…</strong> downloads more.</li>
-<li><strong>Tests</strong> (left, below): every test of the project, in its groups. Tick the
-tests to export; a group's box ticks all its tests. <strong>All</strong> and <strong>None</strong> tick
-every test or none. The first time, every test is ticked; after that the window
-opens on the tests of your last export of this project, on this PC.</li>
-<li><strong>Scenario</strong> (above the tests): <em>(No scenario)</em> or one of the project's
-scenarios. Picking a scenario ticks exactly its tests. A test the scenario
-names that the project no longer has is said under the list (&quot;Not in this
-project: …&quot;). Ticking a test by hand, or <strong>All</strong> / <strong>None</strong>, sets the list back
-to <em>(No scenario)</em>. The picked scenario's name is the templates'
-<code>{{ scenario }}</code> (see the <em>Word export keywords</em> topic).</li>
-<li><strong>Step text</strong> (middle, at the top): how the steps and the Expected lines are
-written, see below.</li>
-<li>The selected format's form (middle, below). For a Word format such as the built-in
-<em>Word report</em>, it is the Word form described below.</li>
-<li><strong>Preview</strong> (right): the selected format's template, see below. <strong>Show preview</strong>
-beside the title hides or shows it; this PC remembers your choice.</li>
+<li>Tick <strong>Set as project default</strong> to make the selected format the project's default when you
+click <strong>Export</strong>.</li>
+<li><strong>More formats: Server Library…</strong> opens the Library on this PC and on the server, to get more
+formats. When it closes, the list of formats is read again.</li>
 </ul>
-<p><strong>Export</strong> builds the document (it needs one test ticked at least); <strong>Cancel</strong>
-closes the window.</p>
-<p>A test is exported whole or not at all. A test is left out when it is a code test
-(written in Python, it has no written procedure), when its <code>procedure.json</code> cannot
-be read, when the project's engine did not give its steps, or when one of its steps
-or Expected lines cannot be written. The message at the end of the export names
-these tests and says why:</p>
-<ul>
-<li>A Word document leaves them out (<em>&quot;Not in the document:&quot;</em>).</li>
-<li>The built-in Markdown summary has their name with the reason, without the procedure
-(<em>&quot;Procedures left out:&quot;</em>).</li>
-<li>When none of the ticked tests can be exported, no document is written
-(<strong>Nothing Exported</strong>).</li>
-</ul>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/formats.webp" alt="The Format column: the cards Markdown summary (markdown · 1.1.0 · Procedo) and Word report (docx · 2.3.0 · Procedo, default, selected), then Set as project default and More formats: Server Library…" /></p>
+<p>A Markdown format has no Word form: its form is only <strong>Save as</strong> (<strong>Folder</strong>, <strong>File name</strong>,
+<code>test_procedures_summary.md</code> by default). When it declares document fields, they are asked in a
+small form after <strong>Export</strong> (see <em>Markdown Template Variables</em> in the <em>Word export keywords</em>
+topic).</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/markdown-format.webp" alt="The window with the Markdown summary card selected: Step text, then Save as with its folder and the file name test_procedures_summary.md" /></p>
+<h3 id="tests-and-scenario">Tests and scenario</h3>
+<p><strong>Tests</strong> (left, below the formats) lists every test of the project, in its groups. Tick the tests
+to export; a group's box ticks all its tests. <strong>All</strong> and <strong>None</strong> tick every test or none. The
+first time, every test is ticked. After that, the window opens on the tests of your last export
+of this project, on this PC.</p>
+<p><strong>Scenario</strong> (above the tests) is <em>(No scenario)</em> or one of the project's scenarios. Picking a
+scenario ticks exactly its tests. A test the scenario names that the project no longer has is
+named under the list (<em>Not in this project: …</em>). Ticking a test by hand, or <strong>All</strong> / <strong>None</strong>,
+sets the list back to <em>(No scenario)</em>. The picked scenario's name is the templates'
+<code>{{ scenario }}</code> (see the <em>Word export keywords</em> topic): the built-in <em>Word report</em> writes it under
+the title.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/scenario.webp" alt="The Tests column with the scenario Power picked: the warning line Not in this project: inrush_current under it, and only load_regulation and supply_current ticked" /></p>
 <h3 id="step-text">Step text</h3>
+<p><strong>Step text</strong> (middle, at the top) says how each step and each Expected line is written.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/step-text.webp" alt="Step text: Readable text ticked, Step language French, and the Wording… link" /></p>
 <ul>
-<li><strong>Readable text</strong> (ticked): the document has sentences instead of the test's own
-lines: &quot;Répéter pour v = 1 à 5 :&quot; for <code>@FOR v IN 1..5</code>. A block's lines stand
-under it, and a loop's value stands between stars (<code>*v* V</code>; a Markdown viewer
-shows it in italics). What was typed by hand in a step stays as typed. Untick it
-to have the lines exactly as the tests have them.</li>
-<li><strong>Step language</strong>: the languages of the project's bundle and those of your own
-sentences. The first time English; after that, the language of this project's
-last export in the same format, on this PC.</li>
-<li><strong>Wording…</strong>: the window where you read, write and correct these sentences; see
-the <a href="help-wording.html">Sentences in exports</a> topic. When you close it, <strong>Step language</strong> is the
-language you last added or saved a sentence in.</li>
+<li><strong>Readable text</strong> (ticked): the document has sentences instead of the test's own lines:
+<code>Set PSU1 CH1 voltage = 5.0 V</code> becomes <em>Set the voltage of PSU1, channel 1, to 5 V</em>, and
+<code>@FOR v IN 1..5</code> becomes &quot;Répéter pour v = 1 à 5 :&quot; in French. A block's lines stand under it,
+and a loop's value stands between stars (<code>*v* V</code>; a Markdown viewer shows it in italics). What
+was typed by hand in a step stays as typed. Untick it to have the lines exactly as the tests
+have them.</li>
+<li><strong>Step language</strong>: the languages of the project's bundle and those of your own sentences. The
+first time, English; after that, the language of this project's last export in the same format,
+on this PC.</li>
+<li><strong>Wording…</strong>: the window where you read, write and correct these sentences; see the <em>Sentences
+in exports</em> topic. When you close it, <strong>Step language</strong> is the language you last added or saved
+a sentence in.</li>
 </ul>
-<p>A line with no sentence in the language is written as the test has it: it never
-stops the export. The message at the end of the export says what to look at:</p>
+<p>A test that calls a text sequence (a <code>Call</code> line with a range of steps, such as
+<code>6-9. Call power.power_up(…)</code>) is written with the call's line as the test has it, numbered with
+its range (<code>6-9</code>), and the sequence's steps under it, one level in, with their numbers in the
+test (6 to 9). With <strong>Readable text</strong>, those steps get their sentences like the test's own steps;
+the call's line stays as written. In the Expected lines, each check of the sequence is written
+once, as the call binds it: <code>power_up: {Vin} in [4.75, 5.25] V · steps 6-9</code>.</p>
+<p>A line with no sentence in the language is written as the test has it: it never stops the export.
+The message at the end of the export says what to look at (see <em>After Export</em> below).</p>
+<p>Read the document before you send it: the app checks that a sentence has every value of its step,
+not that it says the right thing.</p>
+<h3 id="preview">Preview</h3>
+<p><strong>Preview</strong> (right) shows the selected format's template file as it is, page by page, with its
+<code>{{ fields }}</code> where your data will go. <strong>‹</strong> and <strong>›</strong> turn the pages. <strong>Show preview</strong>, at the
+top right of the window, hides or shows the pane; this PC remembers your choice.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/preview.webp" alt="The preview pane on page 2 of 7: the template's revision table with its {{ fields }}, the ‹ and › buttons and the note Made by this PC from the template file, kept until the template changes. Nothing is saved to the project." /></p>
+<ul>
+<li>A Word template is shown as Word draws it. The first time, Word on this PC makes the pages in
+the background (<em>Making the preview…</em>; Word stays invisible). They are kept in this PC's app
+data until the template file changes, so the next time they show at once. Nothing is saved to
+the project.</li>
+<li>A Markdown template shows its text.</li>
+<li>On a PC without Word, a simpler drawing: the template's headings, text and tables, without
+logos, headers or page layout. The same drawing shows, with its own note, when Word could not
+make the pages.</li>
+<li>The window stays usable while the preview is made: <strong>Export</strong> never waits for it, and closing
+the window stops it.</li>
+</ul>
+<h3 id="export">Export</h3>
+<p><strong>Export</strong> builds the document (it needs one test ticked at least); <strong>Cancel</strong> closes the window.</p>
+<p>A test is exported whole or not at all. A test is left out when it is a code test (written in
+Python, it has no written procedure), when its <code>procedure.json</code> cannot be read, when the
+project's engine did not give its steps, or when one of its steps or Expected lines cannot be
+written.</p>
+<h3 id="after-export">After Export</h3>
+<p>The message at the end of the export says where the document is (and, outside the project's
+<code>exports</code> folder, where its manifest is) and names the tests left out, with the reason:</p>
+<ul>
+<li>A Word document leaves them out (<em>Not in the document:</em>).</li>
+<li>The built-in Markdown summary has their name with the reason, without the procedure
+(<em>Procedures left out:</em>).</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/export-done.webp" alt="The Word Document Generated message: Document saved to …/evidence/exports/test_procedures_fr.docx, Sidecar metadata saved to … test_procedures_fr.docx.meta.json, Not in the document: Written in Python, with no written procedure: power_on_check, and 1 line has no French sentence that can be used: the test's own text is there; Open Wording… ringed, and OK" /></p>
+<p>With <strong>Readable text</strong>, the same message says what to look at in the sentences:</p>
 <ul>
 <li><em>&quot;3 lines have no French sentence that can be used: the test's own text is there.&quot;</em></li>
-<li>Sentences of yours that do not fit their step in this project's pack: they were
-not used. <strong>Open Wording…</strong> in the message opens the window on them.</li>
-<li>A file or a folder of your sentences that cannot be read, with its name and what is
-wrong: none of your sentences was used. The file is left as it is.</li>
-<li>A wording set this project uses and this PC does not have: its sentences were not
-used.</li>
+<li>Sentences of yours that do not fit their step in this project's pack: they were not used.</li>
+<li>A file or a folder of your sentences that cannot be read, with its name and what is wrong: none
+of your sentences was used. The file is left as it is.</li>
+<li>A wording set this project uses and this PC does not have: its sentences were not used.</li>
 </ul>
-<p>Where one of your sentences was not used, the line has the pack's sentence in that
-language, or the test's own text when there is none.</p>
-<p>Read the document before you send it: the app checks that a sentence has every
-value of its step, not that it says the right thing.</p>
-<h3 id="preview">Preview</h3>
-<p>The preview shows the template file as it is, page by page, with its
-<code>{{ fields }}</code> where your data will go. <strong>‹</strong> and <strong>›</strong> turn the pages.</p>
-<ul>
-<li>A Word template is shown as Word draws it. The first time, Word on this PC
-makes the pages in the background (&quot;Making the preview…&quot;; Word stays
-invisible). They are kept in this PC's app data until the template file
-changes, so the next time they show at once. Nothing is saved to the project.</li>
-<li>A Markdown template shows its text.</li>
-<li>On a PC without Word, a simpler drawing: the template's headings, text and
-tables, without logos, headers or page layout. The same drawing shows, with
-its own note, when Word could not make the pages.</li>
-<li>The window stays usable while the preview is made: <strong>Export</strong> never waits for
-it, and closing the window stops it.</li>
-</ul>
+<p><strong>Open Wording…</strong> in the message (shown when a line has no sentence or one of yours does not fit)
+opens the <em>Wording</em> window on those lines. Where one of your sentences was not used, the line has
+the pack's sentence in that language, or the test's own text when there is none.</p>
+<p>When none of the ticked tests can be exported, no document is written: <strong>Nothing Exported</strong> says
+so and names them.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/nothing-exported.webp" alt="The Nothing Exported message: None of the chosen tests can be exported: no document was written, then Written in Python, with no written procedure: power_on_check" /></p>
 <h2 id="the-word-form">The Word form</h2>
-<p>At the top, <strong>Save as</strong>: <strong>Folder</strong> (with <strong>Browse…</strong>) and <strong>File name</strong>
-(<code>test_procedures_summary.docx</code> by default). The default folder is the project's
-<code>exports</code> folder in the evidence folder: a document saved there is kept as
-evidence of the project. Any other folder gets a plain file. An existing file is
-only overwritten after you confirm.</p>
-<p>Below it, three pages (<strong>Document</strong>, <strong>Settings</strong>, <strong>JSON</strong>) and the <strong>Fill from ▾</strong>
-button.</p>
+<p>With a Word format selected, the middle of the window is the Word form. At the top, <strong>Save as</strong>:
+<strong>Folder</strong> (with <strong>Browse…</strong>) and <strong>File name</strong> (<code>test_procedures_summary.docx</code> by default). The
+default folder is the project's <code>exports</code> folder in the evidence folder: a document saved there
+is kept as evidence of the project. Any other folder gets a plain file.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/save-as.webp" alt="Save as: Folder /srv/Projects/Demo_Board/evidence/exports with Browse…, and File name test_procedures_summary.docx" /></p>
+<p>An existing file is only overwritten after you confirm (<strong>Overwrite?</strong>, <strong>Yes</strong> / <strong>No</strong>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/overwrite.webp" alt="The Overwrite? question: test_procedures_summary.docx already exists in the exports folder. Overwrite it? with Yes and No" /></p>
+<p>Below it, three pages (<strong>Document</strong>, <strong>Settings</strong>, <strong>JSON</strong>) and the <strong>Fill from ▾</strong> button.</p>
 <h3 id="document">Document</h3>
-<p>The document's details, in groups. The fields come from the export package; the
-built-in <em>Word report</em> has:</p>
+<p>The document's details, in groups. The fields come from the export format; the built-in <em>Word
+report</em> has:</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/document-page.webp" alt="The Document page of the Word form: the Document Header group with Title, Project, Document Reference, Revision, Date (DD/MM/YYYY) and Status" /></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -159,12 +195,14 @@ built-in <em>Word report</em> has:</p>
 </tr>
 </tbody>
 </table></div>
-<p>Every text box accepts line breaks (Enter): the box grows with its lines and the
-document keeps them. In a table, the row grows too; Tab or a click elsewhere leaves
-the cell. Tables have <strong>Add Row</strong> / <strong>Remove Row</strong>; <strong>Add Row</strong> fills the Revision History
-Date with today's date. The Definitions list has a text field with <strong>Add</strong> and
-<strong>Remove</strong>.</p>
+<p>Every text box accepts line breaks (Enter): the box grows with its lines and the document keeps
+them. In a table, the row grows too; Tab or a click elsewhere leaves the cell. Tables have <strong>Add
+Row</strong> / <strong>Remove Row</strong>; <strong>Add Row</strong> fills the Revision History Date with today's date.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/tables.webp" alt="The Revision History table (Version, Date, Modified Pages, Description) with Add Row and Remove Row, and the Applicable Documents table below" /></p>
+<p>The Definitions list has a text field with <strong>Add</strong> and <strong>Remove</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/definitions.webp" alt="The end of the Document page: Add Row and Remove Row under the last table, then the Definitions list with the field New definition…, Add and Remove" /></p>
 <h3 id="settings">Settings</h3>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/settings-page.webp" alt="The Settings page: Images with Include board images and Convert images to JPEG (smaller file), greyed; Tests with Write tests in alphabetical order and Show test titles in headings, ticked" /></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -175,7 +213,7 @@ Date with today's date. The Definitions list has a text field with <strong>Add</
 <tbody>
 <tr>
 <td><strong>Images</strong> › <strong>Include board images</strong></td>
-<td>Puts the board pictures of each step and Expected line in the document (generating the missing ones first; see below). Off by default</td>
+<td>Puts the board pictures of each step and Expected line in the document (generating the missing ones first; see <em>Board images</em> below). Off by default</td>
 </tr>
 <tr>
 <td><strong>Images</strong> › <strong>Convert images to JPEG (smaller file)</strong></td>
@@ -193,101 +231,124 @@ Date with today's date. The Definitions list has a text field with <strong>Add</
 </table></div>
 <p>These settings are saved in the manifest with the document's details.</p>
 <h3 id="json">JSON</h3>
-<p>The document's details as raw JSON. Changes are applied to the Document page
-when you switch pages; invalid JSON is reported under the editor and you cannot
-leave the page (or export) until it is fixed.</p>
+<p>The document's details as raw JSON. Changes are applied to the Document page when you switch
+pages. Text that is not JSON, or a value that does not fit the form, is refused: the message
+<strong>Invalid JSON</strong> says why, the reason stays under the editor, and you cannot leave the page (or
+export) until it is fixed.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/json-page.webp" alt="The JSON page: the details as JSON, &quot;project&quot;: Demo Board typed without its quotes, and under the editor in red Invalid JSON: Expecting value: line 3 column 14 (char 30)" /></p>
 <h3 id="fill-from">Fill from ▾</h3>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/fill-from.webp" alt="The Fill from menu open on the Word form: Load manifest… and Import from document…" /></p>
 <ul>
-<li><strong>Load manifest…</strong>: loads a saved manifest (<code>.meta.json</code>): its details, its
-settings, and the folder and file name of the document it belongs to. A manifest
-written by another package (or another version) warns that unknown fields are
-dropped and new ones start blank.</li>
-<li><strong>Import from document…</strong>: reads the details back from an exported (possibly
-hand-edited) <code>.docx</code>. Only the fields found are replaced; they are tinted in the
-form (&quot;Imported from document&quot;) and a summary lists what was imported, what was
-not found and any warnings. It needs the package to include a document importer,
-an <code>extract.py</code> beside its <code>schema.json</code> (the built-in <em>Word report</em> has one; how to
-write one is in <em>Reading values back from a document</em> in the <em>Word export
-keywords</em> topic). A format without one says <em>No Importer</em>.
-<ul>
-<li>The importer is the one of the format selected, at that version, never another
-package's with the same id. It is a program: it runs as a separate program, from a
-copy of the package, never inside Procedo.</li>
-<li>The first time a package's importer runs on this PC, <strong>Run a program from a
-package?</strong> asks first and shows the command that will run (<em>Programs a package
-runs</em> in the <em>Packages</em> topic). <strong>Cancel</strong> runs nothing, not even the importer's
-first line, and the form stays as it was. The built-in <em>Word report</em> is never asked
-about.</li>
-<li>While it reads, a wait says &quot;Reading the document with &lt;format&gt;…&quot; and counts the
-time: the window takes no input but never freezes, and there is no time limit.
-<strong>Stop</strong> ends the importer and everything it started; the form stays exactly as it
-was. A program Windows starts on the importer's behalf (Word through COM) is not one
-the importer started: Stop may leave it running.</li>
-<li>If the importer fails, <em>Import Failed</em> says so with its exit code (&quot;Nothing was
-imported.&quot;) and shows the last 30 lines it wrote (at most its last 16 KB); <strong>Copy</strong> puts them on the
-clipboard. An importer that answers something else than its values and warnings
-gives &quot;The importer gave no usable answer&quot;, with the reason. The form stays as it
-was in both cases.</li>
+<li><strong>Load manifest…</strong>: loads a saved manifest (<code>.meta.json</code>): its details, its settings, and the
+folder and file name of the document it belongs to. A manifest written by another format (or
+another version) warns that unknown fields are dropped and new ones start blank.</li>
+<li><strong>Import from document…</strong>: reads the details back from an exported (possibly hand-edited)
+<code>.docx</code>. Only the fields found are replaced; they are tinted in the form (&quot;Imported from
+document&quot;) and a summary lists what was imported, what was not found and any warnings. It needs
+the format to include a document importer, an <code>extract.py</code> beside its <code>schema.json</code> (the
+built-in <em>Word report</em> has one; how to write one is in <em>Reading values back from a document</em> in
+the <em>Word export keywords</em> topic). A format without one says <strong>No Importer</strong>.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/imported.webp" alt="The Word form after Import from document…: the fields Title, Project, Customer, Document Reference, Revision and Date tinted green with the values read from the document" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/import-summary.webp" alt="The Import from Document summary: Imported 16 field(s) from test_procedures_reviewed.docx, with their names, and OK" /></p>
+<p>How the importer runs:</p>
+<ul>
+<li>
+<p>The importer is the one of the format selected, at that version, never another format's with
+the same id. It is a program: it runs as a separate program, from a copy of the format's folder,
+never inside Procedo.</p>
+</li>
+<li>
+<p>The first time a format's importer runs on this PC, <strong>Run a program from a package?</strong> asks first
+and shows the command that will run (<em>Programs a package runs</em> in the <em>Packages</em> topic). <strong>Run
+it</strong> runs it. <strong>Cancel</strong> runs nothing, not even the importer's first line, and the form stays as
+it was. The built-in <em>Word report</em> is never asked about.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/run-program.webp" alt="The Run a program from a package? question: Our Word report 1.0.0 (from: project Demo_Board) brings a program that reads the document: extract.py, the command that will run, Asked once for this version; asked again if its files change, then Run it and Cancel" /></p>
+</li>
+<li>
+<p>While it reads, a wait says &quot;Reading the document with &lt;format&gt;…&quot; and counts the time: the
+window takes no input but never freezes, and there is no time limit. <strong>Stop</strong> ends the importer
+and everything it started; the form stays exactly as it was. A program Windows starts on the
+importer's behalf (Word through COM) is not one the importer started: Stop may leave it running.</p>
+</li>
+<li>
+<p>If the importer cannot be prepared (its folder cannot be copied), <strong>Import Failed</strong> says <em>The
+importer of &lt;format&gt; could not be prepared</em>, with the reason.</p>
+</li>
+<li>
+<p>If the importer fails, <strong>Import Failed</strong> says so with its exit code (&quot;Nothing was imported.&quot;) and
+shows the last 30 lines it wrote (at most its last 16 KB); <strong>Copy</strong> puts them on the clipboard.
+An importer that answers something else than its values and warnings gives &quot;The importer gave no
+usable answer&quot;, with the reason. The form stays as it was in both cases.</p>
 </li>
 </ul>
 <h2 id="the-manifest-metajson">The manifest (<code>.meta.json</code>)</h2>
-<p>Each exported document is paired with a manifest named after it,
-<code>&lt;document&gt;.docx.meta.json</code> (for example <code>test_procedures_summary.docx.meta.json</code>).
-It keeps the Document page's details, the Settings page's choices and which
-package wrote it, so you enter authors, controllers and revision history once.</p>
-<p>When the Export Procedures window opens, the Word form loads the manifest of the
-document in the default folder under the default file name, if there is one: a
-re-export resumes where you left off. Each format's form does the same when you
-first select it. A manifest written by another format (another id, or the same id from
-another place: the project's copy and a <em>Local</em> copy are two formats) is not loaded:
-that form starts from the format's defaults, as for a first export, with no
-message (one written by another version of the same package is loaded). To use
-it anyway, or for another document, use
-<strong>Fill from ▾ › Load manifest…</strong>.</p>
-<p>On every export, the tests' content (steps, Expected lines, equipment) is read
-again from the procedures; only the details come from the manifest. Nothing is
-added to the revision history for you: add a row with <strong>Add Row</strong>.</p>
+<p>Each exported document is paired with a manifest named after it, <code>&lt;document&gt;.docx.meta.json</code> (for
+example <code>test_procedures_summary.docx.meta.json</code>). It keeps the Document page's details, the
+Settings page's choices and which format wrote it, so you enter authors, controllers and revision
+history once.</p>
+<p>When the Export Procedures window opens, the Word form loads the manifest of the document in the
+default folder under the default file name, if there is one: a re-export resumes where you left
+off. Each format's form does the same when you first select it. A manifest written by another
+format (another id, or the same id from another place: the project's copy and a <em>Local</em> copy are
+two formats) is not loaded: that form starts from the format's defaults, as for a first export,
+with no message (one written by another version of the same format is loaded). To use it anyway,
+or for another document, use <strong>Fill from ▾ › Load manifest…</strong>.</p>
+<p>On every export, the tests' content (steps, Expected lines, equipment) is read again from the
+procedures; only the details come from the manifest. Nothing is added to the revision history for
+you: add a row with <strong>Add Row</strong>.</p>
 <h2 id="board-images">Board images</h2>
-<p>With <strong>Include board images</strong> ticked, the export first renders every board
-picture the steps and Expected lines refer to that is not already cached. This
-uses the project's ODB archive (<code>.tgz</code>: the one set on the <em>Imaging</em> page of
-<strong>Project › Project Configuration…</strong>, or the first found in the project folder when none
-is set) and can take up to a minute the first
-time; <strong>Cancel</strong> stops it and the export goes on.</p>
+<p>With <strong>Include board images</strong> ticked (Settings page), the export first renders every board picture
+the steps and Expected lines refer to that is not already kept. This uses the project's ODB++
+archive (<code>.tgz</code>): the one set on the <em>Imaging</em> page of <strong>Project › Project Configuration…</strong>, or the
+first found in the project folder when none is set. It can take up to a minute the first time;
+<strong>Cancel</strong> stops it and the export goes on.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/imaging-page.webp" alt="The Imaging page of Project Configuration: Board with ODB++ archive (blank = the first .tgz found in the project folder) and Browse…, Hidden net prefixes, and the Board images settings" /></p>
 <ul>
-<li>Pictures are cached in this PC's folder for the project (<code>.media_cache/</code>, see
-the <a href="help-project_structure.html">Project structure</a> topic), not in the project.</li>
-<li>Without an ODB archive or the rendering tool, no picture is generated. When the
-archive set is missing or cannot be read, a message names it; no other board's
-pictures are used.</li>
+<li>Pictures are kept in this PC's folder for the project (<code>.media_cache/</code>, see the <em>Project
+structure</em> topic), not in the project.</li>
+<li>Without an ODB++ archive or the rendering tool, no picture is generated. When the archive set is
+missing or cannot be read, a message names it; no other board's pictures are used.</li>
 <li>A picture that is still missing appears in the document as the text
 &quot;⚠ Image not found: P4 pin 3&quot;; the document is still created.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/word-board-images.webp" alt="A page of the Word document: the test supply_current with its requirement, equipment and steps, the first step followed by its two board pictures" /></p>
 <h2 id="template-selection">Template selection</h2>
-<p>Word templates ship inside export packages (a folder with the template and its
-<code>schema.json</code>; see the <a href="help-packages.html">Packages and bundles</a> topic). The template used is the
-one of the format card picked in the Export Procedures window.</p>
-<p>To use another template, add it to the project as a format: on the <em>Reports and
-exports</em> page of <strong>Project › Project Configuration…</strong>, <strong>Add…</strong> on the
-<strong>Exports</strong> card copies in a template folder (its <code>.docx</code> and its
-<code>schema.json</code>). It then shows as a card in the Export Procedures window.</p>
-<p>The project's default format is set with <strong>Set as project default</strong> in that
-window, or on the same <em>Reports and exports</em> page (<strong>Exports</strong> card, <strong>Set as
-default</strong>).</p>
-<p>To make your own format, start from an editable copy of a built-in one: <strong>Packages ›
-Library…</strong>, <strong>On this PC</strong>, <strong>Export templates</strong> tab, select <em>Word report</em> (or <em>Markdown
-summary</em>), <strong>Copy to Local…</strong>. The copy is a format of every project on this PC at once,
-labelled <em>Local</em>; <strong>Package Sources… › Local › Open folder</strong> opens its files
-(<code>exports\&lt;id&gt;\&lt;version&gt;\</code>).</p>
+<p>Word templates come inside export formats: a folder with the template and its <code>schema.json</code> (see
+the <a href="help-packages.html">Packages and bundles</a> topic). The template used is the one of the format card picked in the
+Export Procedures window.</p>
+<p>To use another template, add it to the project as a format: on the <em>Reports and exports</em> page of
+<strong>Project › Project Configuration…</strong>, <strong>Add…</strong> on the <strong>Exports</strong> card copies in a template folder
+(its <code>.docx</code> and its <code>schema.json</code>). It then shows as a card in the Export Procedures window.</p>
+<p>The project's default format is set with <strong>Set as project default</strong> in the Export Procedures
+window, or on the same <em>Reports and exports</em> page: select it on the <strong>Exports</strong> card, <strong>Set as
+default</strong> (it is marked ★), then <strong>Apply</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/exports-card.webp" alt="The Exports card of the Reports and exports page: Markdown summary — v1.1.0 (Procedo) and Word report — v2.3.0 (Procedo) ★, with Set as default (ringed), Remove, To library… and Add…" /></p>
+<p>To make your own format, start from an editable copy of a built-in one:</p>
+<ol>
+<li>
+<p><strong>Packages › Library…</strong>, <strong>On this PC</strong>, <strong>Export templates</strong> tab.</p>
+</li>
+<li>
+<p>Select <em>Word report</em> (<code>builtin_word_export</code>) or <em>Markdown summary</em> (<code>builtin_markdown_summary</code>),
+then <strong>Copy to Local…</strong>. The line under the list says that the format comes with Procedo and is
+read-only.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/library-export-templates.webp" alt="The Library window, On this PC, Export templates tab: builtin_markdown_summary and builtin_word_export, delivered with Procedo; builtin_word_export selected, the line under the list says it is read-only and that Copy to Local… makes an editable copy; Copy to Local… ringed, Package Sources… at the top right" /></p>
+</li>
+<li>
+<p>Give the copy its name (<code>builtin_word_export_copy</code> is offered), then <strong>OK</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/copy-to-local.webp" alt="The Copy to Local question: builtin_word_export is read-only. Name of the editable copy in the Local library, with builtin_word_export_copy, OK and Cancel" /></p>
+</li>
+</ol>
+<p>The copy is a format of every project on this PC at once, labelled <em>Local</em>. To open its files:
+<strong>Package Sources…</strong> (top right of the Library window) opens the <em>Packages</em> window; select
+<strong>Local</strong>, then <strong>Open folder</strong>, and go to <code>exports\&lt;id&gt;\&lt;version&gt;\</code>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/package-sources.webp" alt="The Packages window: the rows Procedo and Local (Your loose items · packages/local), Local selected; on the right what it contains, and Open folder ringed" /></p>
 <p>How to write a template, every key of its <code>schema.json</code> with the form's fields it makes, the
-optional <code>extract.py</code> that <strong>Import from document…</strong> runs, how to check a format in Bench and
-what each message means are in the <em>Word export keywords</em> topic (<em>Authoring and checking a
-package</em>). The AI kit's procedure export skill (<code>ai_kit/skills/new-procedure-export/</code>) writes
-one with an AI, following the same steps.</p>
-<p>Video tutorials: <em>Export procedures for review</em> (this window, the form, <strong>Import from
-document…</strong>) and <em>Use your own document templates</em> (a format of your own, added on the
-<em>Reports and exports</em> page and set as the project's default).</p>
+optional <code>extract.py</code> that <strong>Import from document…</strong> runs, how to check a format in Bench and what
+each message means are in the <em>Word export keywords</em> topic (<em>Authoring and checking a package</em>).
+The AI kit's procedure export skill (<code>ai_kit/skills/new-procedure-export/</code>) writes one with an AI,
+following the same steps.</p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

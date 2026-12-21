@@ -24,7 +24,183 @@
       <a href="lesson-01.html">Create a project</a><a href="lesson-02.html" aria-current="page">Write your first test</a><a href="lesson-03.html">Set up your instruments</a><a href="lesson-04.html">Run your tests</a><a href="lesson-05.html">Check your results</a><a href="lesson-06.html">Generate a report</a><a href="lesson-07.html">Export procedures for review</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>A <strong>test</strong> is a list of steps that Procedo runs on a board: connect it, power it, measure,
+and decide whether the board passes. Tests are written in <strong>Procedo Studio</strong>. This tutorial
+writes the first test of the demo project, <em>supply current</em>: it powers the board at 5 V,
+measures the current it draws and passes when that current is at most 0.5 A.</p>
+<p>You need the project made in <a href="lesson-01.html">Create a project</a>, opened in Procedo Bench. The
+board's ODB++ file is used to find the connector, but a test can be written without it. No
+instrument is needed to write a test: instruments are set up in the next tutorial.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open Procedo Studio from Bench.</li>
+<li>Make a new test and give it a title.</li>
+<li>Add the steps as boxes: connect, set the voltage, switch the output on, wait, measure.</li>
+<li>Find where to connect the supply in the <strong>Board netlist</strong> tab.</li>
+<li>Say when the test passes, in <strong>Expected</strong>, and save.</li>
+<li>See the same test as text, add a step by typing, and click <strong>Parse + Generate</strong>.</li>
+</ol>
+<h2>1. Open Procedo Studio</h2>
+<p>When a project has no test, Bench's <strong>Tests</strong> pane says <em>No tests in this project yet</em> and
+offers <strong>Open Procedo Studio…</strong>. Click it. The same command is in Bench's menu bar:
+<em>Test › Open Procedo Studio…</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/open-studio.webp" alt="Bench's Tests pane with no test: No tests in this project yet, and the Open Procedo Studio… button ringed" /></p>
+<p>Studio opens on the same project. On the left, the <strong>Tests</strong> list is empty for now.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/studio-empty.webp" alt="Procedo Studio with no test open: the empty Tests (0) list, and the + New test… button ringed at the bottom left" /></p>
+<h2>2. Make a new test</h2>
+<p>Click <strong>+ New test…</strong> at the bottom of the Tests list. The <strong>New test</strong> window opens.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/new-test.webp" alt="The New test window: Test folder name supply_current, Written as Text procedure (chosen) or Python (OpenHTF), and the Create button ringed" /></p>
+<ul>
+<li><strong>Test folder name</strong>: the test's name, which is also its folder's name. The video types
+<code>supply_current</code>.</li>
+<li><strong>Written as</strong>: <strong>Text procedure</strong> writes the test as plain sentences: no programming is
+needed. <strong>Python (OpenHTF)</strong> writes it as Python code (see <a href="lesson-13.html">Work with OpenHTF</a>).
+Keep <strong>Text procedure</strong>.</li>
+</ul>
+<p>Click <strong>Create</strong>. The test is listed on the left, marked <strong>Draft</strong>, and it opens in the
+<strong>Boxes</strong> view: each step of the test is one box.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/test-opened.webp" alt="The new test open in the Boxes view: supply_current in the Tests list, empty STEPS and EXPECTED, the Add boxes panel on the right, and the Edit… link ringed on the Equipment line" /></p>
+<p>Before the steps, say what the test is for. Click <strong>Edit…</strong> at the right of the <strong>Equipment</strong>
+line. The <strong>Test card</strong> opens above the boxes (<strong>Hide</strong> closes it again). Type a <strong>Title</strong> that
+everyone understands: the video types <code>Supply current</code>. <strong>Description</strong>, <strong>Requirement</strong> and
+<strong>Author</strong> are optional.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/test-card.webp" alt="The Test card: Title Supply current, then Description, Requirement, Author and Equipment with + Add instrument" /></p>
+<h2>3. The steps a test can use</h2>
+<p>On the right, the <strong>Add boxes</strong> tab lists every step a test can use, sorted by kind of
+instrument: <strong>POWER SUPPLY</strong>, <strong>ELECTRONIC LOAD</strong>, <strong>MULTIMETER</strong>, <strong>OPERATOR</strong>, <strong>WIRING AND
+TIMING</strong> and more. <strong>Search boxes</strong> finds a step by its name. <strong>Adds to</strong> says where a new box
+goes: in <strong>Steps</strong> or in <strong>Expected</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/add-boxes.webp" alt="The Add boxes tab: Search boxes, Adds to Steps or Expected, and the POWER SUPPLY steps (Set voltage, Set current, Set output, Measure voltage, Measure current…)" /></p>
+<p>There are two ways to add a box:</p>
+<ul>
+<li><strong>Double-click</strong> a step (or select it and press Enter): the box is added after the selected
+box, or first in <strong>Steps</strong> when no box is selected. The line at the bottom of the panel says
+where it will go.</li>
+<li><strong>Drag</strong> the step to where you want it in the list.</li>
+</ul>
+<p>The first step is for the operator: connect the power supply to the board. In <strong>WIRING AND
+TIMING</strong>, double-click <strong>Connect</strong>. The box is added, and its settings open in the middle
+column, <strong>Selected box</strong>. The 👤 sign on the box means the operator does this step by hand.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/connect-added.webp" alt="Connect double-clicked in WIRING AND TIMING: the Connect box is step 1, and Selected box shows its Wiring field still empty" /></p>
+<h2>4. Find where to connect, in the Board netlist</h2>
+<p>Where does the supply go? Click the <strong>Board netlist</strong> tab. It reads the project's ODB++ file
+and lists every <strong>component</strong> of the board and every <strong>net</strong> (every signal).</p>
+<ul>
+<li>Type in the search field to find a component. The supply goes to connector J1: type <code>J1</code>,
+open <strong>J1</strong> to see its pins, and click <strong>pin 2</strong>. Its net is <strong>VIN</strong>, the 5 V input.</li>
+<li>The <strong>Board image</strong> under the list shows where the pin is, with a red cross on it. The
+operator sees the same kind of picture during the test. <strong>Full view…</strong> shows it larger.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/02/netlist-j1.webp" alt="The Board netlist tab: search J1, Components tab with J1 (top) open, pin 1 GND and pin 2 VIN selected, and the Board image of J1 pin 2 with a red cross" /></p>
+<p>You can also start from a signal. Click <strong>Nets</strong> and type <code>VIN</code>: Studio lists every place this
+signal goes, and J1 pin 2 is one of them. <strong>Show auto nets (Net*)</strong> also lists the nets whose
+names the layout software made up; they are hidden at first. A double-click on a row copies its
+name.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/netlist-vin.webp" alt="The Nets tab, search VIN: VIN with 6 pins, among them C1 pin 1, C2 pin 1 and J1 pin 2" /></p>
+<p>Now write the connection in the <strong>Wiring</strong> field of the Connect box, as the operator will read
+it: <code>PSU1 CH1 + to J1 pin 2 (5V_IN), - to J1 pin 1 (GND)</code>. Studio recognises every component
+you write, with or without its pin, and shows the operator where it is on the board during the
+run. The name in parentheses is only a label for the operator.</p>
+<p>Under the settings, <strong>Line written</strong> shows the line of text this box writes.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/connect-wiring.webp" alt="The Connect box with its Wiring filled: PSU1 CH1 + to J1 pin 2 (5V_IN), - to J1 pin 1 (GND), and the line written for step 1" /></p>
+<h2>5. Power the board and measure</h2>
+<p><strong>Set the voltage.</strong> Go back to <strong>Add boxes</strong>. In <strong>POWER SUPPLY</strong>, double-click <strong>Set
+voltage</strong>. Its settings are <strong>Instrument</strong> (<code>PSU1</code>), <strong>Channel</strong> (<code>1</code>) and <strong>Voltage</strong>: type
+<code>5</code> for 5 V. The <strong>Equipment</strong> line at the top now shows <strong>PSU1 Power Supply</strong>: Studio declares
+an instrument as soon as a step uses it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/set-voltage.webp" alt="The Set voltage box as step 2, with Selected box: Instrument PSU1, Channel 1, Voltage 5.0 V, and the Equipment line showing PSU1 Power Supply" /></p>
+<p><strong>Measure the current.</strong> Drag <strong>Measure current</strong> from the panel to just under the last step.
+While you drag, a blue line shows where the box will land. The measure gets a number in braces,
+<code>{1}</code>: it is the <strong>name of the reading</strong>, used in a moment by the limit.</p>
+<p><strong>Wait.</strong> The board needs a moment to start before it is measured. Double-click <strong>Wait</strong> (in
+WIRING AND TIMING): it is added after the selected box, here after Measure current, and waits
+1 s. To put it before the measure, drag it up: the blue line shows where it goes.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/drag-line.webp" alt="Dragging the Wait box up: a blue line between Set voltage and Measure current shows where it lands" /></p>
+<p><strong>Switch the output on.</strong> Nothing comes out of the supply until its output is on, and that
+step must come right after Set voltage. Click the <strong>Set voltage</strong> box first, then
+double-click <strong>Set output</strong>: it lands right after the selected box, with <strong>Output</strong> <code>ON</code>.
+The steps after it are numbered again by themselves.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/set-output.webp" alt="Set output double-clicked after Set voltage: the steps are now Connect, Set voltage, Set output, Wait, Measure current → {1}, and Set output's settings show Output ON" /></p>
+<h2>6. Say when the test passes, and save</h2>
+<p>The pass conditions go in <strong>Expected</strong>. In <strong>Add boxes</strong>, set <strong>Adds to</strong> to <strong>Expected</strong>: the
+panel now lists the checks (<strong>Less than</strong>, <strong>At most</strong>, <strong>More than</strong>, <strong>At least</strong>, <strong>Equal</strong>,
+<strong>Range</strong>, <strong>Tolerance</strong>…). The current must be at most half an amp: double-click <strong>At most</strong>.</p>
+<p>The check box has the reading <code>{1}</code> already chosen, since it is the only one. In its <strong>Line</strong>,
+replace the limit with <code>0.5 A</code>. As you type, Studio suggests the unit: press Enter to take it.
+The line reads <code>{1} &lt;= 0.5 A</code>, and the Measure current box shows <strong>≤ 0.5 A</strong> on its right.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/expected-at-most.webp" alt="The Expected check {1} ≤ 0.5 A selected, with its Reading, Limit and Line; At most ringed in the Add boxes list, and Save ringed at the top right" /></p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/unit-suggestion.webp" alt="The Line field with {1} &lt;= 0.5 A typed, and the unit A offered in a small list" /></p>
+<p>The test is written. Click <strong>Save</strong> at the top right (or press Ctrl+S). In the Boxes view,
+Save also makes the files that Bench runs, so the test is ready to run.</p>
+<h2>7. The same test, as text</h2>
+<p>Click <strong>Text</strong> in the switch beside the test's name. It is the same test, written in plain
+sentences: the <strong>Title</strong>, the <strong>Equipment</strong> Studio declared, the numbered <strong>Steps</strong> and the
+<strong>Expected</strong> line. The pill <strong>✓ All in sync</strong> says that the text and the files Bench runs agree.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/text-view.webp" alt="The Text view of supply_current: the Text switch ringed, All in sync, and the text with Title, Meta, Equipment (PSU1), Steps 1 to 5 and Expected {1} &lt;= 0.5 A" /></p>
+<p>Add a safety: the supply must never give more than 1 A. Start a new line after step 2 and type
+<code>Set PSU1</code> followed by a space. With <strong>Autocomplete</strong> on (the switch at the top right of the
+text), Studio lists everything PSU1 can set. <strong>Ctrl+Space</strong> after an instrument opens the same list anywhere on
+the line.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/autocomplete.webp" alt="The autocompletion list after &quot;Set PSU1 &quot;: CH… voltage = … V, CH… current = … A, CH… output = ON | OFF, CH… ovp, CH… ocp, CH… max_current" /></p>
+<p>Type the first letters of <code>current</code> and press Enter: the whole step is written. <strong>Tab</strong> goes
+to the next value to fill, here the current: type <code>1 A</code>.</p>
+<p>About a second after you stop typing, Studio updates PSU1's line in <code>## Equipment</code> by itself
+(it now holds <code>max_current=1.0 A</code>). A blue line under the text says so: <em>Equipment: PSU1
+updated. Ctrl+Z takes it back.</em></p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/equipment-updated.webp" alt="The text after the new step: two steps numbered 3, PSU1's Equipment line with max_current=1.0 A, and the blue line Equipment: PSU1 updated. Ctrl+Z takes it back." /></p>
+<p>Two steps now have the number 3. Click <strong>Renumber steps</strong> at the bottom: the steps are
+numbered 1 to 6 again.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/renumber.webp" alt="After Renumber steps (ringed): steps 1 to 6, and Needs regeneration beside Parse + Generate" /></p>
+<p>After any change in the text, the bottom bar says <strong>Needs regeneration</strong>. Click
+<strong>Parse + Generate</strong>: it checks the text, then saves it and makes the program that runs the
+test. If the text has an error, nothing is written and Studio shows what to fix.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/02/parse-generate.webp" alt="After Parse + Generate (ringed): the text saved, and the pill All in sync ringed at the top" /></p>
+<h2>What you see after</h2>
+<ul>
+<li>
+<p>The test is in Studio's Tests list, marked <strong>Draft</strong>: it has never been released (see
+<a href="lesson-16.html">Release a test version</a>). Bench lists it in its Tests pane too.</p>
+</li>
+<li>
+<p>The header says <strong>✓ All in sync</strong>: Bench can run the test.</p>
+</li>
+<li>
+<p>Its text has six steps and one check:</p>
+<pre><code>## Equipment
+PSU1 : psu channels=[{1, max_voltage=5.0 V, max_current=1.0 A}]
+
+## Steps
+1. Connect PSU1 CH1 + to J1 pin 2 (5V_IN), - to J1 pin 1 (GND).
+2. Set PSU1 CH1 voltage = 5 V.
+3. Set PSU1 CH1 current = 1 A.
+4. Set PSU1 CH1 output = ON.
+5. Wait 1 s.
+6. Measure PSU1 CH1 current as {1}.
+
+## Expected
+{1} &lt;= 0.5 A
+</code></pre>
+</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>A red wavy line under part of a step.</strong> The text check found an error on that line: point
+at the wave to read why. The text card's header counts the errors and warnings, and the
+<strong>Findings</strong> tab of the Assistant lists them.</li>
+<li><strong>Parse + Generate refuses.</strong> It never writes a test that has an error or a warning: the
+window it shows lists what to fix. Fix the lines and click it again.</li>
+<li><strong>No list opens after <code>Set PSU1 </code>.</strong> The instrument must be in <code>## Equipment</code>, and
+<strong>Autocomplete</strong> must be on. <strong>Ctrl+Space</strong> opens the list by hand.</li>
+<li><strong>The Board netlist tab is empty.</strong> The project has no ODB++ file. Choose one in
+Bench, <em>Project › Project Configuration… › Imaging › ODB++ archive</em>, or write the wiring without it.</li>
+<li><strong>A box landed in the wrong place.</strong> Drag it where it belongs, or use <strong>↶ Undo</strong> above the
+boxes.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-03.html">Set up your instruments</a> tells Bench which instruments are on the bench and
+where to find them. The help topic <a href="help-procedo_studio.html#the-boxes-view">Procedo Studio</a>
+describes the Boxes view and the Text view in full.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

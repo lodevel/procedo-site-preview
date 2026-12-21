@@ -9,13 +9,16 @@
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-you-set-up-equipment">Where you set up equipment</a><a href="#each-pc-keeps-its-own-addresses">Each PC keeps its own addresses</a><a href="#while-a-test-runs">While a test runs</a><a href="#configure-equipment-window">Configure Equipment window</a><a href="#test-details-equipment-tab">Test details: Equipment tab</a><a href="#equipment-self-test-window">Equipment Self-Test window</a><a href="#equipment-profiles">Equipment profiles</a><a href="#equipment-detection-patterns">Equipment detection patterns</a></nav></details></aside>
-        <article class="prose"><div class="eyebrow">Documentation</div><h1>Equipment and devices</h1><p>This page covers the instruments your tests use — VISA instruments (power
-supplies, loads, scopes, multimeters), serial-connected devices and
-Bluetooth LE boards: where you set their addresses and Manual / Remote
-control, how to find them on the bench, and how to check them.</p>
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Equipment and devices</h1><p>This page covers the instruments your tests use: VISA instruments (power
+supplies, loads, scopes, multimeters), serial devices, Bluetooth LE boards,
+devices a pack connects its own way (an IP address and a device number, for
+example) and instruments the operator drives by hand. It says where you set
+their addresses and Manual / Remote control, how to find them on the bench,
+and how to check them.</p>
 <h2 id="where-you-set-up-equipment">Where you set up equipment</h2>
 <ul>
-<li><strong>The main window's Equipment card</strong> — for the selected test, one row per
+<li>
+<p><strong>The main window's Equipment card</strong> — for the selected test, one row per
 instrument: a dot (green: an address is set, amber: not set, grey: not set,
 but the instrument is on Manual and needs none), its name, what
 this test needs from it, and a <strong>✋ Manual | 📶 Remote</strong> switch. A click on
@@ -28,14 +31,28 @@ instrument's pack declaration is not read yet, its dot is grey and says
 <em>Pack declaration not read yet.</em> (nothing is said of its address until it
 is); one the test's procedure.json does not declare says <em>This device is not
 declared in procedure.json.</em>
-<strong>Addresses &amp; settings…</strong> opens Configure Equipment.</li>
-<li><strong>Bench › Configure Equipment…</strong> — every instrument of the project, with
-its address for all its tests or test by test (below).</li>
-<li><strong>Test › Details…</strong>, <strong>Equipment</strong> tab — the instruments of one test (below).</li>
-<li><strong>✎ Change address…</strong> on a row of the Start Bench Session screen — see the
-<a href="help-bench_sessions.html">Bench sessions</a> topic.</li>
-<li><strong>Bench › Equipment Self-Test…</strong> — check an instrument on its own (below).</li>
+<strong>Addresses &amp; settings…</strong> opens Configure Equipment.</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/equipment-card.webp" alt="The main window's Equipment card for the test load_regulation: ELOAD1 and PSU1 with what the test needs from each, the Manual | Remote switch on each row, and Addresses &amp; settings… at the top right, both ringed" /></p>
+</li>
+<li>
+<p><strong>Bench › Configure Equipment…</strong> — every instrument of the project, with
+its address for all its tests or test by test (below).</p>
+</li>
+<li>
+<p><strong>Test › Details…</strong>, <strong>Equipment</strong> tab — the instruments of one test (below).</p>
+</li>
+<li>
+<p><strong>✎ Change address…</strong> on a row of the Start Bench Session screen — see the
+<a href="help-bench_sessions.html">Bench sessions</a> topic.</p>
+</li>
+<li>
+<p><strong>Bench › Equipment Self-Test…</strong> — check an instrument on its own (below).</p>
+</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/bench-menu.webp" alt="The Bench menu: Start Bench Session…, End Session, Restart Bench Session, Configure Equipment…, Equipment Self-Test…, Sandbox…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/test-menu.webp" alt="The Test menu: Details…, Edit…, Run Interactively…, Rename…, Open Procedo Studio…, Studio launch settings…" /></p>
+<p>The <strong>✎</strong> button of a row of the Start Bench Session screen opens <strong>Change Address</strong>:</p>
+<p><img loading="lazy" decoding="async" src="help/images/bench-sessions/change-address.webp" alt="The Change Address window: the new address for TCPIP0::192.168.1.10::5025::SOCKET, the choice Apply to all usages of this endpoint (4), OK and Cancel" /></p>
 <h2 id="each-pc-keeps-its-own-addresses">Each PC keeps its own addresses</h2>
 <p>An instrument's <strong>address</strong> (VISA address, serial port, baud rate) and its
 <strong>Manual / Remote</strong> setting belong to the bench PC, test by test. Two benches
@@ -154,6 +171,7 @@ again while the window is open brings that window to the front instead of openin
 second one.
 When the project's equipment could not be read, the header says why after
 <em>could not be read</em>, and a <strong>Read again</strong> button (shown only then) reads it again.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/equipment-configuration.webp" alt="The Equipment Configuration window: the instruments on the left, CTRL1 selected with its For every test card, the instruments found during the scan under the list, the Per test card, and Scan devices at the top right" /></p>
 <h3 id="instrument-list">Instrument list</h3>
 <p>The left list groups the instruments under a heading per category (from the
 instrument's profile, for example <em>Power Supplies</em>, <em>Loads</em>, <em>Scopes</em>). Each
@@ -162,7 +180,9 @@ row shows a dot (green: an address is set, amber: none), the instrument's
 <code>· N tests differ</code> when some tests have their own address, and <code>· N no address yet</code> when some tests have none yet; a test with no address yet does not differ)
 and how many tests use it. An instrument without an address that every test has
 on <strong>Manual</strong> needs none: its dot is grey and its row says
-<code>manual · nothing to set</code>. While an instrument's pack declaration is not read
+<code>manual · nothing to set</code>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/instrument-list.webp" alt="The instrument list under Controllers, Loads and Power supplies: CTRL1 on COM7, ELOAD1, PSU1 with &quot;1 test differs&quot; and 5 tests, PSU2 with &quot;manual · nothing to set&quot;" />
+While an instrument's pack declaration is not read
 yet, its dot is grey and its row says <em>Pack declaration not read yet.</em> instead
 of an address (<em>This device is not declared in procedure.json.</em> for one no
 procedure.json declares).</p>
@@ -205,6 +225,7 @@ meanwhile in the form is dropped. An instrument no procedure.json declares
 (its constants are in a test.py only) shows the same, with <em>This device is
 not declared in procedure.json.</em>: declare it in the test to set it.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/for-every-test.webp" alt="The For every test card of PSU1: Connection type VISA with Open terminal…, Drive Manual | Remote, VISA address &quot;(varies - enter new value)&quot; with None and the mark this PC, Timeout and Channels marked project, Test connection, the type list Power Supply, Channel, Test capabilities…, Connection, and Apply to 5 tests" /></p>
 <p>How the fields work:</p>
 <ul>
 <li><strong>Address</strong> — choose an address found by the scan from the dropdown, or
@@ -239,6 +260,7 @@ an output (a PSU voltage) survives between steps;</li>
 <li><strong>Per step — reconnect each op</strong> — connect, run and disconnect for each
 operation.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/connection-policy.webp" alt="The Connection list open: Auto — per session (default), Per session — held open all run, Per step — reconnect each op" /></p>
 <p>It is saved as soon as you choose it, for this instrument in every test of
 the project (it is the project's, not this PC's). <em>Per session</em> also locks
 the instrument's row checked on the Start Bench Session screen — see the
@@ -266,6 +288,7 @@ any save (here, <strong>Apply to N tests</strong> or <strong>Use for</strong>) t
 project again; the instrument list waits for that read (after several saves in a
 row, for the read after the last one), so the next instrument you click shows
 what was saved.</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/per-test.webp" alt="The Per test card of PSU1: one row per test with its address, the mark ● own on Fan speed (another address), Remote under Control, what each test needs, and Details…" /></p>
 <p>An instrument with a connection of its pack's own shows, as text, each test's
 values of every setting its pack keeps on this PC (for example <code>10.0.0.40 · 3</code>,
 its IP address and device number): tests with all of them equal use one
@@ -297,6 +320,7 @@ which instruments already use its address. Select a device, then:</p>
 address in that instrument's address field and applies it to all its tests;</li>
 <li><strong>Copy address</strong> puts it on the clipboard.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/found-during-scan.webp" alt="The Found during scan list: four VISA instruments with their maker, model and serial, the serial port COM7, Rescan at the top, and the buttons Use for PSU1 and Copy address ringed" /></p>
 <p>The scan's addresses are also offered in every address dropdown. An instrument
 with a connection of its pack's own, or a manual-only one, takes no scanned
 address: it has no <strong>Use for</strong> button.</p>
@@ -310,6 +334,7 @@ while it is open and unlock it when closing). It runs behind a short wait. It sa
 pack declares no identity, or the instrument, its address and the step that
 failed (<code>❌ PSU1 at … could not be opened: step 2 of 2, initialize(): …</code>).
 An instrument whose pack declaration is not read yet has no Test connection.</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/test-connection-answer.webp" alt="The answer of Test connection: PSU1 answered: RIGOL TECHNOLOGIES,DP832,… (opened: connect(), initialize(), identity, closed)" /></p>
 <p><strong>During a bench session</strong> Test connection is never refused: for any
 instrument of the session, held or opened step by step (a connection of its
 pack's own included), it asks the identity through the session's own
@@ -318,9 +343,11 @@ that connection, it waits with <strong>Cancel</strong>. While a lost session's r
 has not confirmed the bench safe, its instruments are refused (see the
 <a href="help-bench_sessions.html">Bench sessions</a> topic).</p>
 <p>A labscpi power supply, electronic load or oscilloscope with a VISA
-connection also has the labscpi capability test: its type (<em>Power Supply</em>,
-<em>Oscilloscope</em>, <em>Electronic Load</em>, the one the tests declare), a
-<strong>Channel</strong>, then <strong>Test capabilities…</strong> (it needs labscpi in the
+connection also has the labscpi capability test, on the same line as <strong>Test
+connection</strong> (see the For every test picture above): a type list (<em>Power Supply</em>,
+<em>Oscilloscope</em>, <em>Electronic Load</em>, <em>Signal Generator</em>: the same four types as in
+Equipment Self-Test), set at first to the type the tests declare, a
+<strong>Channel</strong> (1 to 4), then <strong>Test capabilities…</strong> (it needs labscpi in the
 application environment; it stays off, showing <code>Checking labscpi…</code> on
 hover, while that is checked). It is unavailable while a bench session runs.
 Other instruments do not show these controls.</p>
@@ -377,6 +404,7 @@ connection</em>), with this test's values; during a bench session it goes
 through the session's connection.
 <strong>Revert</strong> puts every row back to its saved value; <strong>Apply</strong> saves the edited
 rows for this test only (an emptied address must be set to <strong>None</strong> instead).</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/details-equipment-tab.webp" alt="The Test Details window of load_regulation on its Equipment tab: ELOAD1 and PSU1 with what the test needs, their address, None and Manual | Remote; under them Scan devices, Test connection, &quot;Changes apply to this test only.&quot;, Revert and Apply" /></p>
 <h2 id="equipment-self-test-window">Equipment Self-Test window</h2>
 <p><em>Bench › Equipment Self-Test…</em></p>
 <p>A diagnostic window to check an instrument outside any test. <strong>Devices on
@@ -391,6 +419,14 @@ closes, a BLE device connects or disconnects, or a command is sent, the window
 takes no click; after a moment a small window says what it waits for. A BLE
 connect gives up after about 13 s; <strong>Cancel</strong> in its small window stops
 waiting (a device that connects later is disconnected at once).</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-devices.webp" alt="The Equipment Self-Test window after a scan: Devices on this PC lists four VISA instruments, the serial port COM7 and the Bluetooth device DemoNode-01; in the middle the VISA, Serial and BLE tabs, the address, Instrument, Channel, Timeout, Quick test (*IDN?), Run full self-test, Stop, the console and its command line with Send; History on the right" /></p>
+<p>On <strong>Serial</strong>, choose the port (<strong>Refresh</strong> lists the ports again), the <strong>Baud</strong> and the
+line settings (<strong>Data</strong>, <strong>Parity</strong>, <strong>Stop</strong>, <strong>EOL</strong>), then click <strong>Open port</strong> (it then
+reads <strong>Close port</strong>). Type a line under the console and press Enter or <strong>Send</strong>:</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-serial.webp" alt="The Serial tab: port COM7 open at 115200 baud, the Close port button, and the board's answer to gpio in the console" /></p>
+<p>On <strong>BLE</strong>, pick the device (<strong>Scan</strong> looks for devices again), then click <strong>Connect</strong> (it
+then reads <strong>Disconnect</strong>):</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-ble.webp" alt="The BLE tab: the device DemoNode-01 connected, the Disconnect button, and the lines batt? and led 1 with their answers in the console" /></p>
 <p><strong>Open terminal…</strong> in Configure Equipment opens this window on that
 instrument's transport, its address filled in. An address written
 <code>ble:&lt;name&gt;</code> (a serial board reached over Bluetooth, for example) opens the
@@ -406,6 +442,7 @@ procedure uses the session's connection, a line waits with <strong>Cancel</stron
 the session is lost on a line, it is made safe and ended, and the console
 says so (see the <a href="help-bench_sessions.html">Bench sessions</a> topic). Any other address is reached
 directly, as without a session.</p>
+<p><img loading="lazy" decoding="async" src="help/images/bench-sessions/self-test-through-session.webp" alt="The banner over the VISA transport during a bench session: Through the bench session: one line and its reply. The full self-test is unavailable during a bench session." /></p>
 <h3 id="runs-in">Runs in</h3>
 <p><strong>Runs in</strong> (in the header) chooses the Python environment the tests run in:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -432,6 +469,7 @@ environment (a bundle's local LabSCPI copy shows its own, such as
 when it is not available in that environment, or when the project has no
 environment yet (hover for the details); <code>Checking labscpi…</code> while it is
 looked up. <strong>Run full self-test</strong> needs labscpi.</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-runs-in.webp" alt="Runs in, set to Project environment (Demo_Board), and the label ✓ labscpi 0.1.0" /></p>
 <h3 id="instrument-channel-timeout">Instrument, Channel, Timeout</h3>
 <p>Pick the <strong>Instrument</strong> type (<em>Power Supply</em>, <em>Oscilloscope</em>, <em>Electronic
 Load</em>, <em>Signal Generator</em>) and the <strong>Channel</strong> (1–4). <strong>Timeout</strong> (1–60 s, 2 s by default) is the
@@ -439,6 +477,7 @@ time allowed for each command, for the self-test, the Quick test and Send.</p>
 <h3 id="quick-test">Quick test</h3>
 <p>Click <strong>Quick test (*IDN?)</strong> to send one identification query. The result shows the
 address, the identity, the timeout and the time.</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-quick.webp" alt="After Quick test (*IDN?): the console shows the address, the identity RIGOL TECHNOLOGIES,DP832,…, the timeout and the time; the History lists the quick test" /></p>
 <h3 id="full-self-test">Full self-test</h3>
 <p><strong>Run full self-test</strong> runs the labscpi capability scan (it can take several
 minutes). Disconnect the DUT before running a signal generator self-test.
@@ -458,6 +497,8 @@ vs. total counts</li>
 <code>oscilloscope: generic adapter (maker 'X' not known)</code> for a maker it does
 not know. To add a model LabSCPI does not know, see the <a href="help-add_instrument.html">Adding an instrument</a>
 topic.</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-running.webp" alt="A full self-test running: the console shows the adapter the driver picked and each command tried with its time" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-report.webp" alt="The self-test report: labscpi version, identity, adapter, Working 9/9 with the list of commands, and the Features; the History on the right lists each try" /></p>
 <p><strong>■ Stop</strong> stops listening to the running self-test: the self-test itself is
 never killed midway (it switches outputs on and off), so it runs to its end,
 and <strong>Run full self-test</strong>, <strong>Quick test</strong> and <strong>Send</strong> stay off until it has
@@ -467,6 +508,7 @@ runs asks you to <strong>Wait</strong> or <strong>Quit anyway</strong>.</p>
 <p>Type any SCPI command in the line under the console and click <strong>Send</strong> (or
 press Enter). A query (ending with <code>?</code>) shows the response; any other command
 says it was sent.</p>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-command.webp" alt="The command MEAS:VOLT? typed under the console, with Send; the console shows its answer, and the earlier tries are in the History" /></p>
 <h3 id="history">History</h3>
 <p>Each passed Quick test, each completed self-test and each command that got
 through is added to the <strong>History</strong> with its time (hover for the date and the
@@ -500,6 +542,7 @@ projects.</li>
 and subtype. Edit one from <em>Project › Project Configuration… › Bundle</em>,
 <strong>Equipment profiles</strong>, <strong>Edit</strong> on its row.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/bundle-profiles-patterns.webp" alt="The Bundle page of Project configuration: the bundle baseline 0.1.0 with Change…, Check Bundle Conformance… and Reinstall…; the Equipment profiles card unfolded (subtype, driver, equipment type, an Edit button per row, View full content…) and the Equipment patterns card (baud, channels, timeout, each with Edit)" /></p>
 <h2 id="equipment-detection-patterns">Equipment detection patterns</h2>
 <p>A declared instrument's settings are read by the names its pack declares
 (<code>&lt;ID&gt;_&lt;SETTING&gt;</code>, and <code>&lt;ID&gt;_REMOTE</code> for its Manual / Remote switch). Patterns are
@@ -539,7 +582,10 @@ effect when you click <strong>Apply</strong> in Project Configuration</li>
 <li><strong>Reset to default</strong> — remove the override so the bundle's pattern applies</li>
 <li><strong>Cancel</strong> — close without changing anything</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/equipment/pattern-edit.webp" alt="The Edit pattern — baud window: the entry as JSON (regex, description, flags), the line &quot;Status: using bundle default (no project override yet)&quot;, Reset to default, Cancel and Save" /></p>
 <p><strong>View full content…</strong> shows every bundle pattern, read-only.</p>
+<p><strong>Apply</strong> is at the bottom right of Project configuration:</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/project-configuration.webp" alt="The Project configuration window with its pages on the left and Cancel and Apply at the bottom right" /></p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

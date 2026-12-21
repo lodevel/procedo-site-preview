@@ -24,7 +24,121 @@
       <a href="lesson-08.html">Debug a test step by step</a><a href="lesson-09.html" aria-current="page">Check an instrument connection</a><a href="lesson-10.html">Keep a bench session open</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Before a test uses an instrument, you may want to know two things: does it answer, and does the
+driver really support it? The <strong>Equipment Self-Test</strong> window answers both, outside any test. It
+also gives you a console to talk to any instrument by hand: a VISA instrument, a serial port or a
+Bluetooth device.</p>
+<p>You need Procedo Bench with a project open, and the instruments plugged into this PC. No test
+is needed.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open <strong>Equipment Self-Test</strong> and scan this PC.</li>
+<li>Ask an instrument who it is with <strong>Quick test</strong>.</li>
+<li>Check what the driver does with it: <strong>Run full self-test</strong>.</li>
+<li>Type commands by hand: VISA, serial, Bluetooth.</li>
+<li>Find your tries in <strong>History</strong> and export a result.</li>
+</ol>
+<h2>1. Open Equipment Self-Test and scan</h2>
+<p>In Bench, click <strong>Bench</strong>, then <strong>Equipment Self-Test…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/bench-menu.webp" alt="The Bench menu open: Start Bench Session…, End Session, Restart Bench Session, Configure Equipment…, and Equipment Self-Test… ringed" /></p>
+<p>The <strong>Equipment self-test</strong> window opens. Click <strong>Scan</strong> (top of the left part; <strong>Rescan</strong> does
+it again later). <strong>Devices on this PC</strong> lists everything plugged into this PC, with its name:
+the VISA instruments (by network or USB), the serial ports and the Bluetooth LE devices.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/self-test-window.webp" alt="The Equipment self-test window: Devices on this PC on the left, the VISA, Serial and BLE tabs, Instrument, Channel and Timeout, the Console in the middle and the History on the right" /></p>
+<p>The header also shows <strong>Runs in</strong>: the Python environment the self-test uses (here the
+project's), and beside it the version of LabSCPI it found there (<code>✓ labscpi 0.1.0</code>).</p>
+<h2>2. Quick test: who answers?</h2>
+<p>Click a device in the list: its address fills in the field above the console. The video clicks
+the first power supply.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/devices.webp" alt="Devices on this PC: VISA instruments with their address and name (two RIGOL DP832, an EA-EL EL9000, a RIGOL MSO2072A), the first one ringed; SERIAL PORTS COM7; BLUETOOTH LE DemoNode-01" /></p>
+<p>Click <strong>Quick test (*IDN?)</strong>. It sends the identification question that every SCPI instrument
+answers. The console shows the address, the identity, the timeout and the time: a Rigol DP832
+answers.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/quick-test.webp" alt="The VISA tab with the address TCPIP0::192.168.1.10::INSTR, Instrument Power Supply, Channel 1, Timeout 2 s, Quick test (*IDN?) ringed; the console shows the Quick Test Results with Identity RIGOL TECHNOLOGIES,DP832" /></p>
+<h2>3. Full self-test: does the driver support it?</h2>
+<p>The instrument answers, but does the driver know how to drive it? <strong>Run full self-test</strong> tries
+every command the driver has for this kind of instrument. Set its settings first:</p>
+<ul>
+<li><strong>Instrument</strong>: the type of instrument. It must be the right one: here <em>Power Supply</em>. The
+others are <em>Oscilloscope</em>, <em>Electronic Load</em> and <em>Signal Generator</em>.</li>
+<li><strong>Channel</strong>: the output tested (1 to 4).</li>
+<li><strong>Timeout</strong>: how long to wait for each answer (1 to 60 s, 2 s to start with).</li>
+</ul>
+<p>The full self-test checks <strong>LabSCPI</strong>, the driver library that comes with Procedo. It does not
+test an instrument driven by another pack.</p>
+<p><strong>Unplug the board first</strong>: the self-test switches the selected output on for a moment.</p>
+<p>Click <strong>Run full self-test</strong>. The console shows each command as it is tried. It first says which
+adapter the driver chose: it recognised a Rigol and uses its Rigol adapter, not a generic one.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/self-test-run.webp" alt="The full self-test running: the console lists power supply: adapter RigolAdapter (RIGOL TECHNOLOGIES, DP832), then each command, OK, with its time; Run full self-test is ringed" /></p>
+<p>At the end, the report: here all nine commands work, and the supply's features (over-current
+and over-voltage protection, remote sense, tracking…) are there. A command that fails, or a
+feature that is missing, would be listed here too.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/self-test-report.webp" alt="The Equipment Self-Test Results: labscpi version, the identity, Adapter RigolAdapter, Commands Working 9/9 with the list, and the Features list" /></p>
+<p>A self-test can take several minutes. <strong>■ Stop</strong> stops following it, but the self-test itself
+always runs to its end, so that it never leaves an output on.</p>
+<h2>4. Talk to an instrument by hand</h2>
+<h3>A VISA instrument</h3>
+<p>Type any command from the instrument's programming manual in the line under the console, and
+click <strong>Send</strong> (or press Enter). A command ending with <code>?</code> is a question: the console shows the
+answer. Any other command is sent, and the console says so.</p>
+<p>The video asks the voltage the supply measures, <code>MEAS:VOLT?</code>: the answer is 0 V, its output is
+off. It then sets 3.3 V with <code>SOUR:VOLT 3.3</code>, and reads it back with <code>SOUR:VOLT?</code>: the answer
+is 3.3, the command was taken.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/visa-command.webp" alt="The console with the Custom Command Results of MEAS:VOLT? (Response 0.000), SOUR:VOLT 3.3 (sent) and SOUR:VOLT? (Response 3.3); the History lists each command" /></p>
+<h3>A serial port</h3>
+<p>A serial port works the same way. Click <strong>Serial</strong> above the console, choose the port
+(here COM7, the board's microcontroller), check <strong>Baud</strong> and the line settings (<strong>Data</strong>,
+<strong>Parity</strong>, <strong>Stop</strong>, <strong>EOL</strong>), then click <strong>Open port</strong>. The button becomes <strong>Close port</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/serial.webp" alt="The Serial tab: COM7, Baud 115200, Data, Parity, Stop, EOL LF, the Close port button; the console shows opened COM7 @ 115200 and the board's firmware greeting" /></p>
+<p>Type a command and press Enter. The video types <code>gpio</code>: the board's pins answer.</p>
+<h3>A Bluetooth device</h3>
+<p>Click <strong>BLE</strong>, choose the device (here <em>DemoNode-01</em>) and click <strong>Connect</strong>. The console above
+still shows the serial answer to <code>gpio</code>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/ble.webp" alt="The BLE tab: the device DemoNode-01 chosen and the Connect button; the console shows the gpio answer and [closed]" /></p>
+<p>Once connected, the button reads <strong>Disconnect</strong>, and you talk to the device the same way: the
+video asks its battery (<code>batt?</code>, 3.71 V) and switches its LED on (<code>led 1</code>, OK). Each line typed
+and its answer stay in the console.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/ble-connected.webp" alt="The BLE tab connected (Disconnect button): the console shows [connected], batt? answered 3.71 V, led 1 answered OK" /></p>
+<p>The serial port or the Bluetooth link stays open until you close the window or switch to another
+tab.</p>
+<h2>5. History and Export</h2>
+<p>Back on <strong>VISA</strong>: each try stays in the <strong>History</strong> on the right, with its time: the Quick
+test, the self-test, and each command.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/history.webp" alt="The History: TCPIP0::192.168.1.10::INSTR (Quick) 11:30, TCPIP0::192.168.1.10::INSTR 11:30 (the self-test), MEAS:VOLT? 11:31, SOUR:VOLT 3.3 11:31, SOUR:VOLT? 11:31" /></p>
+<p>Click an entry to show its result again: the video clicks the self-test, and its report is back
+in the console. Click <strong>Export…</strong> to save the result shown to a text file, to keep or to send.
+The line at the bottom says where it was saved.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/09/export.webp" alt="The self-test report shown again in the console, Export… ringed at the top of the History, and the line Results exported to psu_selftest.txt" /></p>
+<p><strong>Clear history</strong> removes every entry. The history lasts until you close the window.</p>
+<h2>What you see after</h2>
+<ul>
+<li>You know that the power supply answers (<strong>Quick test</strong>), and what the driver does with it
+(the full self-test: 9 of 9 commands work).</li>
+<li>You have talked to a VISA instrument, a serial board and a Bluetooth device by hand.</li>
+<li>The self-test's report is saved in a text file.</li>
+</ul>
+<p>In short: <strong>Quick test</strong> to see who answers, the full self-test to know what the driver does
+with it, and a console to talk to anything.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>The device is not in the list.</strong> Check its cable or network, and that its driver (VISA,
+USB-serial) is installed on this PC, then click <strong>Rescan</strong>. You can also type an address in
+the field above the console.</li>
+<li><strong>Run full self-test is greyed, or the header says ⚠ no labscpi.</strong> LabSCPI is not in the
+environment chosen in <strong>Runs in</strong>: pick the other environment, or check the project's bundle.
+The full self-test is also unavailable while a bench session runs.</li>
+<li><strong>The self-test fails many commands.</strong> Check that <strong>Instrument</strong> is the right type. If the
+console says a <em>generic adapter</em> was chosen, LabSCPI does not know this model yet: see
+<a href="lesson-21.html">Add an instrument with the AI Kit</a>.</li>
+<li><strong>Quick test gives no answer.</strong> Raise <strong>Timeout</strong>, and check the address.</li>
+<li><strong>The window is greyed.</strong> A test is running: nothing may touch the equipment until it ends.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-10.html">Keep a bench session open</a> keeps the instruments connected between tests.
+Adding a new instrument, or updating a driver: see <a href="lesson-21.html">Add an instrument with the AI
+Kit</a>. The help topic <a href="help-equipment.html">Equipment and devices</a> describes the
+Equipment Self-Test window in full.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

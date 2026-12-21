@@ -14,6 +14,7 @@
 <strong>Procedo server contract</strong> is such a server, in any language, over any database. This page says
 where the contract is, what a server implements, and how to check one with the <strong>server kit</strong>,
 without Procedo's code.</p>
+<p><img loading="lazy" decoding="async" src="help/images/servers/add-server.webp" alt="The Server page of Bench's Settings window: the Servers list with Add server… ringed, a new server's Name, Server type, its address fields and Server sign-in" /></p>
 <h2 id="the-server-kit">The server kit</h2>
 <p>The kit is one folder: in an installed Procedo, <code>ai_kit/server/</code> in the installation folder; on
 its own, the ZIP <code>procedo_server_kit-&lt;version&gt;-&lt;build&gt;.zip</code> (extract it into a new folder), also
@@ -103,11 +104,14 @@ pastes the token in <em>Settings › Server</em> (<strong>Token:</strong>, <stro
 <p>(PowerShell: <code>.venv\Scripts\python.exe</code> in place of <code>.venv/bin/python</code>.) With no variable set, the
 kit starts its reference server for each case and every case passes, except those that run only
 on demand: they are skipped, each saying why. That proves the kit works on your PC.</p>
+<p><img loading="lazy" decoding="async" src="help/images/servers/kit-tests-result.webp" alt="A terminal at the end of a kit run: the skipped cases, each with its reason, then the summary line with the passed and skipped counts" /></p>
 <p><strong>The reference server on its own</strong>, to compare with or to try Bench on, in a second terminal:</p>
 <pre><code>.venv/bin/python serve_reference.py --port 8765 --prefix /procedo/
 </code></pre>
 <p>It prints <code>PROCEDO_KIT_SERVER=http://127.0.0.1:8765/procedo/</code> and the other variables, with the
-tokens of its test logins, one <code>NAME=value</code> per line: set each in the first terminal (<code>export NAME=value</code>; PowerShell <code>$env:NAME = &quot;value&quot;</code>) and the kit runs against it. It stops with Ctrl+C
+tokens of its test logins, one <code>NAME=value</code> per line:</p>
+<p><img loading="lazy" decoding="async" src="help/images/servers/reference-server.webp" alt="A terminal running serve_reference.py --port 8765 --prefix /procedo/: it prints PROCEDO_KIT_SERVER=http://127.0.0.1:8765/procedo/ and the token variables of its test logins" /></p>
+<p>Set each in the first terminal (<code>export NAME=value</code>; PowerShell <code>$env:NAME = &quot;value&quot;</code>) and the kit runs against it. It stops with Ctrl+C
 and keeps its records in memory: they are gone when it stops. Files' bytes go to a temporary
 folder it removes at the end, or to <code>--data &lt;folder&gt;</code>, which it leaves in place (the bytes alone:
 nothing is restored from it on the next start). Its options: <code>--port</code> (8765; <code>0</code> picks a free one), <code>--prefix</code>
@@ -150,13 +154,41 @@ of it; <code>python kit_data.py verify</code> later prints each difference and e
 when nothing changed.</p>
 <h2 id="try-it-with-bench">Try it with Bench</h2>
 <ol>
-<li><em>File › Settings… › Server</em>, <strong>Add server…</strong>: a name, type <em>Web server</em>, your address
-(Bench adds <code>api/v1/</code> itself), the bench login's <strong>Token:</strong>, <strong>Save sign-in</strong>. For the
-reference server on this PC, which speaks plain HTTP, turn TLS off and <em>Plain HTTP</em> on in the
-advanced settings. <strong>Test sign-in</strong>, then <strong>Save</strong>.</li>
-<li><em>File › New Project…</em>, <strong>Location</strong> your server, <strong>Create project</strong>: the project is made on
-the server (your server must offer P11), and this PC works on a copy of it, kept in sync.</li>
-<li>Run a test; <em>Reports › Search Results…</em> finds the run on the server (when it offers search).</li>
+<li>
+<p>In Bench, open <em>File › Settings…</em> and pick the <strong>Server</strong> page. Click <strong>Add server…</strong>. Give the
+server a <strong>Name</strong>, choose <strong>Server type</strong> <em>Web server</em>, and type your address in <strong>Server
+address</strong> (Bench adds <code>api/v1/</code> itself).</p>
+<p><img loading="lazy" decoding="async" src="help/images/servers/server-type-address.webp" alt="The Server page with a new server Lab server: Server type Web server ringed, Server address being typed, Advanced connection settings folded" /></p>
+</li>
+<li>
+<p>The reference server on this PC speaks plain HTTP. Unfold <strong>Advanced connection settings</strong>, set
+<strong>TLS</strong> to <em>off</em> and <strong>Plain HTTP (sends the token and all evidence in clear)</strong> to <em>on</em>. A real
+server keeps TLS on. In the same place: <strong>CA bundle (optional)</strong> (the certificate file of a
+private authority) and <strong>Accept any certificate</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/servers/plain-http.webp" alt="The advanced connection settings of Lab server: TLS off, the Plain HTTP list open on off and on, CA bundle, Accept any certificate, Timeout and Proxy" /></p>
+</li>
+<li>
+<p>Under <strong>Server sign-in</strong>, paste the bench login's token in <strong>Token:</strong> and click <strong>Save sign-in</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/servers/token.webp" alt="Server sign-in: the Token field filled, Save sign-in and Test sign-in ringed" /></p>
+</li>
+<li>
+<p>Click <strong>Test sign-in</strong>: a short report says whether the server is reachable and what this login
+may do, and ends with <em>Signed in as <code>&lt;login&gt;</code> (<code>&lt;roles&gt;</code>)</em>. Then click <strong>Save</strong> at the bottom of
+the window.</p>
+<p><img loading="lazy" decoding="async" src="help/images/servers/signed-in.webp" alt="After Test sign-in: the report Reachable: yes … Signed in as bench (bench, publisher) ringed, and the Save button ringed" /></p>
+</li>
+<li>
+<p><em>File › New Project…</em>: choose your server in <strong>Location</strong>, then <strong>Create project</strong>. The project
+is made on the server (your server must offer P11), and this PC works on a copy of it, kept in
+sync.</p>
+<p><img loading="lazy" decoding="async" src="help/images/servers/new-project-server.webp" alt="The New project window: Location set to Lab server (ringed), the server's address and saved sign-in under it, the Starting point and Board steps, Create project" /></p>
+</li>
+<li>
+<p>Run a test. Then <em>Reports › Search Results…</em>, <strong>Search</strong>: it finds the run on the server (when
+your server offers search).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/reports-menu.webp" alt="The Reports menu: Generate Report…, View Reports…, Search Results…, Waiting Uploads…, Evidence Trash…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/servers/search-results.webp" alt="The Search results window: the filters, Search, and the run of empty_test on board PB-100 rev A SN-0001, PASS" /></p>
+</li>
 </ol>
 <p>When <strong>Test sign-in</strong> fails, what your server answered <code>/info</code> tells why:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -194,7 +226,7 @@ the server (your server must offer P11), and this PC works on a copy of it, kept
 </tbody>
 </table></div>
 <p>The kit's <code>README.md</code>, <em>Try it with the real app</em>, walks through every feature with two PCs, and
-the tutorial video <a href="help-servers.html">Your own server</a> shows these steps.</p>
+the tutorial <a href="lesson-25.html">Connect to a project server</a> shows these steps.</p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

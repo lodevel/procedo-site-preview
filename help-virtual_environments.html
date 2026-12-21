@@ -34,7 +34,7 @@ wheels and its list of required packages, so a bundle rebuilt with new wheels �
 even under the same version number — gets its own environment and can never be
 confused with the old one.</p>
 <p><strong>There is a limit.</strong> <em>File › Settings… › Storage</em>, under <em>Python environments</em>:
-<strong>Keep on this PC</strong> (five by default). Each environment is typically a few hundred
+<strong>Keep on this PC</strong> (five by default, <em>most recent (one per bundle)</em>). Each environment is typically a few hundred
 megabytes, so the pool is bounded: once you go past the limit, the environments
 you have not used for the longest are deleted. Nothing is lost by that — open a
 project whose environment was removed and it is simply built again.</p>
@@ -46,11 +46,16 @@ another window of the app is using. <strong>Reinstall…</strong> (below) has it
 size once you press <strong>Measure</strong>; <strong>Clean up now</strong> applies the limit straight away
 and then shows what remains. Closing Settings meanwhile does not wait for it: the
 clean-up finishes on its own.</p>
-<p><strong>Regular bundles need internet for a fresh environment.</strong> They include OpenHTF
-and its dependencies and download other Python packages at the pinned versions.
-A bundle built with <strong>Self-sufficient</strong> installs its Python packages from its own
-wheels on the platform it was built for. If the <strong>offline</strong> label is amber, choose
-another version or build it again on this PC. Automatic setup of a Python runtime
+<p><img loading="lazy" decoding="async" src="help/images/virtual-environments/settings-environments.webp" alt="The Python environments part of Settings › Storage: Keep on this PC 5, most recent (one per bundle); Disk used 16 environments, 2359 MB, with the Measure and Clean up now buttons ringed" /></p>
+<p><strong>Regular bundles need internet for a fresh environment.</strong> They include OpenHTF,
+pythonnet and their dependencies, and download other Python packages at the pinned versions.
+A bundle built with <strong>Self-sufficient: installs with no internet</strong> (in <em>Packages › Library… ›
+Build bundle…</em>) installs its Python packages from its own wheels on the platform it was built
+for.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/build-offline.webp" alt="The top of the Build Bundle window with Self-sufficient: installs with no internet ticked, and the note under it" /></p>
+<p>The Library marks such a version <strong>offline · Windows</strong> or <strong>offline · Linux</strong>, and its <em>Install</em>
+line says how it installs. If the <strong>offline</strong> label is amber, the bundle cannot install on this
+PC: choose another version or build it again on this PC. Automatic setup of a Python runtime
 this PC does not already have still requires a download.</p>
 <p>The shared Python runtimes are retained separately from the environment pool.
 Cleaning up a bundle environment does not remove the runtime other environments
@@ -65,11 +70,13 @@ one, nothing runs. If a test is running, it is skipped and the footer says
 has finished.</p>
 </li>
 <li>
-<p><strong>Creating a project</strong> (<em>File › New Project…</em>) and <strong>importing a bundle</strong>
+<p><strong>Creating a project</strong> (<em>File › New Project…</em>, its <strong>Bundle</strong> list) and <strong>importing a bundle</strong>
 (<em>Packages › Library… › Import into this project</em>, <em>Change…</em> on the
 <em>Bundle</em> page of <em>Project › Project Configuration…</em>, or <em>Apply a configuration
 template…</em> with a template that names a bundle) do the same thing as part of the action: the bundle is copied into
 the project and its environment is made sure of.</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/new-project-bundle.webp" alt="The Starting point part of the New Project window, its Bundle list ringed: baseline@0.1.0 with its capabilities" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/library-import.webp" alt="The Library's Bundles tab: the version baseline 0.1.0 selected, and its Import into this project button ringed" /></p>
 </li>
 <li>
 <p><strong>Reinstall…</strong> (<em>Project › Project Configuration…</em>, <em>Bundle</em> page) applies the
@@ -77,6 +84,7 @@ dialog's changes, then deletes the environment and builds it again. It is the
 recovery path for an environment that has been corrupted; a changed bundle does
 not need it. Because the environment is shared, other projects on the same
 bundle simply use the rebuilt one.</p>
+<p><img loading="lazy" decoding="async" src="help/images/virtual-environments/config-reinstall.webp" alt="The top of the Bundle page of Project configuration: Apply a configuration template… ringed at the top right; baseline 0.1.0 with the Change… and Reinstall… buttons ringed beside Check Bundle Conformance…" /></p>
 <p>Another window of the app on this computer may be using the environment: most
 often Procedo Studio opened from Bench on the same project, or Bench while you
 reinstall from Studio. When that window only has the project open, or runs the
@@ -106,11 +114,15 @@ start setup again.</p>
 bundle's wheels are not installed here. The app will not fall back to its own
 Python, because the bundle's wheels <strong>are</strong> the grammar and the instrument drivers
 the test was written against — the run would look perfectly normal and be wrong.
-Reopen the project; that builds what it needs.</p>
+Let the bundle install finish, or click <strong>Run</strong> again: Run then sets up the environment
+first. Reopening the project builds it too.</p>
 <p><em>&quot;This project's bundle/ folder is missing: restore it, or apply the project's
 template again.&quot;</em> means the project has no bundle at all, so there are no wheels
 to build an environment from. <strong>Run</strong> and <strong>Run interactively</strong> are greyed and the
-footer reads <code>Bundle: (missing)</code> (the sentence is on its tooltip). Put the
+footer reads <code>Bundle: (missing)</code> (the sentence is on its tooltip) where it reads
+<code>Bundle: id@version</code> for a project that has one:</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/footer-bundle.webp" alt="The footer of Bench with Bundle: baseline@0.1.0 ringed" />
+Put the
 <code>bundle/</code> folder back, or apply the project's template again (<em>Project › Project
 Configuration… › Apply a configuration template…</em>), which imports the bundle it
 names.</p>
@@ -126,9 +138,15 @@ version, wheel count and timestamp of the install that built it.</p>
 <p>The application itself runs from a separate environment (the one that launched
 Procedo Bench). It is <strong>not</strong> populated by any project's bundle, and is never
 touched by the limit above.</p>
-<p>The one exception is <em>Bench › Equipment Self-Test…</em> with no project open: it needs
-labscpi in the app's own environment. <em>Packages › Library… › ⋯ › Set as
-self-test default</em> installs the selected bundle's labscpi wheel there, replacing
+<p>The one exception is <em>Bench › Equipment Self-Test…</em> in the <strong>Application environment</strong>: it
+needs labscpi in the app's own environment. Its <strong>Runs in</strong> list, at the top of the window,
+offers <em>Application environment</em> and, with a project open, <em>Project environment (&lt;project&gt;)</em>
+(chosen by default); beside it, the labscpi it finds (<em>✓ labscpi 0.1.0</em>), its detail on hover.
+With no project open, only the Application environment is offered.</p>
+<p><img loading="lazy" decoding="async" src="help/images/virtual-environments/selftest-runs-in.webp" alt="The header of the Equipment self-test window: Runs in, the list set to Project environment (Demo_Board), and ✓ labscpi 0.1.0, ringed" /></p>
+<p><em>Packages › Library…</em>, select a bundle version, then <strong>⋯ › Set as self-test default</strong>:</p>
+<p><img loading="lazy" decoding="async" src="help/images/packages/library-more.webp" alt="The ⋯ button of the Library's bundle pane ringed, its menu open: Set as self-test default, Export zip…, Delete…" /></p>
+<p>After asking, it installs the selected bundle's labscpi wheel there, replacing
 any labscpi installed before. The Self-Test window then shows labscpi as
 <em>available in application environment from bundle id@version</em>.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>

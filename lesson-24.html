@@ -24,7 +24,147 @@
       <a href="lesson-21.html">Add an instrument with the AI Kit</a><a href="lesson-22.html">Choose an integration method</a><a href="lesson-23.html">Install a package from a colleague</a><a href="lesson-24.html" aria-current="page">Use your own document templates</a><a href="lesson-25.html">Connect to a project server</a><a href="lesson-26.html">Build an instrument pack by hand</a><a href="lesson-28.html">Export a report, and your own report tool</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Procedo writes two kinds of document from your project: the <strong>export of your test procedures</strong>
+(<em>Project › Export Procedures…</em>, for example a Word document to send for review) and the
+<strong>test report</strong> of a board (<em>Generate report</em>). Both are drawn from templates. This tutorial
+gives both documents your own look, here a lab's logo and a title block, in two parts:</p>
+<ol>
+<li>An AI writes the two templates with the AI kit, in a terminal.</li>
+<li>In Bench, you add them to the project, make them the ones the project uses, and use them.</li>
+</ol>
+<p>You can also write a template yourself, without the AI: part 2 is the same.</p>
+<p>You need Procedo Bench with a project that has tests and at least one run (the tutorials use
+<em>Demo_Board</em>), your logo as an image file, and, for part 1, <strong>OpenCode</strong>, the AI assistant
+started in a terminal (how to install it and give it an AI model: help topic
+<a href="help-add_instrument.html">Adding an instrument</a>, <em>With the AI</em>, points 1 and 2).</p>
+<h2>What you will do</h2>
+<ol>
+<li>Ask the AI for a Word export of your procedures.</li>
+<li>Read its result and its verdict.</li>
+<li>Ask it for an HTML report template.</li>
+<li>In Bench, add the export and make it the project's default.</li>
+<li>Add the report template and make it the presentation template.</li>
+<li>Export your procedures with the new format.</li>
+<li>Generate a report with the new template.</li>
+</ol>
+<h2>1. Ask for a Word export</h2>
+<p>Open a Command Prompt in <strong>Procedo's folder</strong> and start <code>opencode</code> there, always from that
+folder: that is where it finds the AI kit's skills (here <strong>new-procedure-export</strong>). The
+help topic <a href="help-add_instrument.html">Adding an instrument</a> (<em>What you need</em>) says how to find
+that folder.</p>
+<p>Tell the AI what you want, naming the skill, the folder to write in, your logo and the fields
+of the title block. The video types:</p>
+<p><code>With the new-procedure-export skill, make a Word procedure export in the folder /opt/templates/lab_export, with our logo /opt/brand/demo_lab_logo.png and a title block: title, document number, revision, author and date. No import from Word documents.</code></p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/opencode-request.webp" alt="OpenCode in a terminal, a new session, with the request for a Word procedure export with a logo and a title block" /></p>
+<p>The AI reads the skill, then the built-in Word export, its model. It writes an <strong>export
+package</strong>: a folder with a <code>schema.json</code> (what the format is and the fields of its form) and the
+Word template (<code>.docx</code>), with your logo inside. It then checks the result with the app's own
+code and fixes what fails, on its own.</p>
+<h2>2. Its result and its verdict</h2>
+<p>At the end it lists each file it made and what it is: here <code>package.json</code> (the package's name),
+a <code>README.md</code>, and in <code>exports/demo_lab_word_export/</code> the <code>schema.json</code> (five fields for the
+title block: title, document number, revision, author, date) and the Word template with the
+logo.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/word-export-files.webp" alt="The AI's table of files: package.json, README.md, the export's schema.json with its five title-block fields, and the Word template with the logo embedded" /></p>
+<p>Then it says what to do in Bench, and gives its verdict. Here it is <strong>PARTIAL</strong>: every check
+passed, but it cannot open Bench, so seeing the export there is your part (steps 4 and 6).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/verdict-partial.webp" alt="The AI's list of steps to do in Bench (Project Configuration, Reports and exports, Add…; Export Procedures…), then Verdict: PARTIAL and why" /></p>
+<h2>3. Ask for an HTML report template</h2>
+<p>In the same session, ask for the report: the video types</p>
+<p><code>Now an HTML report template in the folder /opt/templates/lab_report, with the same logo, from ai_kit/reference/report_keywords.md: the board's serial number, the verdict, and each test with its measurements.</code></p>
+<p><code>report_keywords.md</code> is the kit's list of everything a report can show (the help topic
+<a href="help-report_keywords.html">HTML Report Template Keywords</a> is the same list). The AI starts
+from the built-in report template, puts the logo inside the template file (so the report file
+stays whole on its own) and checks the page by drawing it with the sample report the AI kit
+ships. Its result says what the drawn page holds: the logo, the serial number, the verdict,
+and each test with its measurements.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/report-template-checked.webp" alt="The AI's result for the report template: the page drawn by the app's own code from the AI kit's sample report, with the logo, serial number, verdict and each test's measurements" /></p>
+<p><strong>Without the AI</strong>, a template is a folder holding its <code>schema.json</code> and its template file
+(the <code>.docx</code> for a Word export, the HTML file for a report). The easiest start is a copy of a
+built-in one: <em>Packages › Library…</em>, tab <strong>Export templates</strong> (or <strong>Reports</strong>), select it,
+<strong>Copy to Local…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/library-reports.webp" alt="The Library's Reports tab: the built-in builtin_html_report and its buttons Add…, Publish, Copy to Local…, Refresh" /></p>
+<p>Before adding it, the AI kit checks it the way Bench will, in a terminal:
+<code>procedo-kit export check --draw &lt;out folder&gt; &lt;template folder&gt;</code> draws a Word export with the
+kit's sample, and <code>procedo-kit report-template draw &lt;template folder&gt; &lt;report.json&gt;</code> draws a
+report's page, each naming any template error with its file and line. (The AI in the video
+says no such command exists for export packages: it was filmed before <code>procedo-kit export check</code> was added.)</p>
+<p>The help topics
+<a href="help-word_export_keywords.html">Word Export Template Keywords</a> and
+<a href="help-report_keywords.html">HTML Report Template Keywords</a> describe every field and keyword.</p>
+<h2>4. Add the export and make it the default</h2>
+<p>Back in Bench, with your project open, click <strong>Project</strong>, then <strong>Project Configuration…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/project-menu.webp" alt="The Project menu open: Project Configuration… ringed, then Configuration Templates…, Export Procedures…, Refresh, Move or Copy Project…, Re-point Project…" /></p>
+<p>Choose the page <strong>Reports and exports</strong>. It has three cards: <strong>Report</strong> (the report's page and
+its other formats), <strong>Exports</strong> (the formats of <em>Project › Export Procedures</em>) and
+<strong>Wording</strong> (the sentences of exported steps).</p>
+<p>On the <strong>Exports</strong> card, click <strong>Add…</strong>. A folder window opens: choose the export's folder,
+the one that holds its <code>schema.json</code> (here <code>exports/demo_lab_word_export</code> in
+<code>/opt/templates/lab_export</code>), then <strong>Choose</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/exports-add.webp" alt="Project Configuration, Reports and exports: Add… of the Exports card ringed, and the Select Export Package Folder window showing demo_lab_word_export" /></p>
+<p>Procedo checks the template before adding it (one that does not draw is not added, and a
+<em>Not added</em> window says why). The format is then in the project, with its version:
+<em>Demo Lab procedures — v1.0.0 [Project]</em>. <strong>Add…</strong> copies the folder into the project, so
+the format goes with the project to other PCs.</p>
+<p>Select it and click <strong>Set as default</strong>: the ★ moves to it. The ★ marks the format the
+project uses unless you choose another.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/set-as-default.webp" alt="The Exports card: Demo Lab procedures v1.0.0 [Project] with the ★ (ringed), Markdown summary and Word report below, and Set as default ringed" /></p>
+<h2>5. Add the report template and make it the presentation</h2>
+<p>Do the same on the <strong>Report</strong> card: <strong>Add…</strong>, choose the report template's folder (the one with
+its <code>schema.json</code>), <strong>Choose</strong>. Select the new row, <em>Demo Lab report — v1.0.0 [Project] · HTML</em>,
+and click <strong>Set as presentation</strong>. It turns bold with <em>★ presentation</em>.</p>
+<p>The <strong>presentation template</strong> is the one the <em>Generate report</em> window draws its preview with,
+and the one the report's own page is drawn with.</p>
+<p>Both new templates now carry the star. Click <strong>Apply</strong>: nothing is written to the project
+before <strong>Apply</strong> (the line at the bottom left says how many pages changed).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/set-as-presentation.webp" alt="The Reports and exports page: Demo Lab report v1.0.0 [Project] ★ presentation in the Report card, Demo Lab procedures ★ in the Exports card; Set as presentation and Apply ringed" /></p>
+<h2>6. Export your procedures</h2>
+<p>Click <strong>Project</strong>, then <strong>Export Procedures…</strong>. Your format is chosen, marked <em>default</em>, because
+it is the project's default.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/export-procedures.webp" alt="The Export procedures window: the Demo Lab procedures format (default) ringed, Step text, Save as, the Title block form filled in, the template preview on the right, and Export ringed" /></p>
+<ul>
+<li><strong>Format</strong> (left): one card per format, with its kind, version and where it comes from.
+Below, the <strong>Tests</strong> to export, all ticked.</li>
+<li><strong>Preview</strong> (right): the template as Word draws it: the logo, the title block, and the words
+between braces, such as <code>{{ title }}</code>, that Procedo fills in.</li>
+<li><strong>Save as</strong> (middle): the folder and the file name of the document.</li>
+<li>The form (middle, <strong>Document</strong> tab) is the format's own: here the <strong>Title block</strong> asks for
+<strong>Title</strong>, <strong>Document number</strong>, <strong>Revision</strong>, <strong>Author</strong> and <strong>Date</strong>, the five fields the
+AI wrote in <code>schema.json</code>.</li>
+</ul>
+<p>Fill in the form, then click <strong>Export</strong>. The document opens in Word: the logo, the title block
+filled in, then the procedures, test after test.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/word-result.webp" alt="The exported document in Word: the Demo Lab logo, the title Demo Board test procedures, and the title block with Document number LAB-TP-0001, Revision A, Author, Date" /></p>
+<h2>7. Generate a report</h2>
+<p>Click <strong>Generate report</strong> in the Bench header (the board's part number, revision and serial
+filled in). The preview is drawn with your template: the logo, the serial number, the verdict,
+then each test with its measurements.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/24/generate-report.webp" alt="The Generate Report window: Board, Serial, File name, Folder and Template on the left; on the right the preview with the Demo Lab logo, Test report, Serial number SN-0001, Overall PASS and each test's measurements; Generate report ringed" /></p>
+<p>Click <strong>Generate report</strong> to write it. To use another template for one report only, pick it
+with <strong>Template › Browse…</strong> in this window.</p>
+<h2>What you see after</h2>
+<ul>
+<li><em>Project › Project Configuration… › Reports and exports</em> lists your report template with
+<em>★ presentation</em> and your export with the ★.</li>
+<li><em>Project › Export Procedures…</em> opens on your format, with its form.</li>
+<li><em>Generate report</em> draws every report with your template.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>The AI's verdict is PARTIAL.</strong> It is normal for this task: the AI cannot open Bench. Do
+steps 4 to 7, and tell the AI what you see if something is wrong.</li>
+<li><strong>A <em>Not added</em> window after Add….</strong> The template does not draw (its file missing, a tag
+left open, a filter that does not exist). The window says which file and line. Fix it, or
+ask the AI to, then <strong>Add…</strong> again. A keyword the report does not give is no error: it
+writes nothing.</li>
+<li><strong>The new templates are not used.</strong> Click <strong>Apply</strong> before closing Project Configuration.
+The ★ must be on your rows.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-25.html">Connect to a project server</a> keeps projects and results on a server. The help
+topics <a href="help-word_export.html">Word export workflow</a> and
+<a href="help-reports.html">Reports and evidence</a> describe the two windows in full.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

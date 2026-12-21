@@ -10,10 +10,13 @@
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#which-way">Which way</a><a href="#what-you-need">What you need</a><a href="#with-the-ai">With the AI</a><a href="#a-model-in-a-local-labscpi-copy-by-hand">A model in a local LabSCPI copy, by hand</a><a href="#a-new-pack-by-hand">A new pack, by hand</a><a href="#trying-it-on-the-instrument">Trying it on the instrument</a><a href="#trying-it-without-the-instrument">Trying it without the instrument</a><a href="#finishing-what-to-note">Finishing: what to note</a><a href="#using-it-in-a-project">Using it in a project</a><a href="#common-problems">Common problems</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Adding an instrument</h1><p>Procedo drives an instrument through a <strong>pack</strong> (in the menus, a <strong>capability</strong>): it links the
-instrument's driver, the Python code that talks to it, to the steps a test writes. LabSCPI, the
-pack that comes with Procedo, already drives many power supplies, electronic loads,
-oscilloscopes and signal generators. This page says how to add an instrument Procedo does not
-drive yet, step by step, in each of the four ways:</p>
+steps a test writes to the instrument's <strong>driver</strong>, whatever form the driver takes. The maker
+may give a Python library, a C or .NET library (a DLL its software installs), or no driver at
+all: then the SCPI commands of the instrument's programming manual are the driver, and a small
+one is written from them. Each of these is a normal starting point, and this page covers each.
+LabSCPI, the pack that comes with Procedo, already drives many power supplies, electronic
+loads, oscilloscopes and signal generators. This page says how to add an instrument Procedo
+does not drive yet, step by step, in each of the four ways:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -29,7 +32,7 @@ drive yet, step by step, in each of the four ways:</p>
 <td><a href="#a-model-in-a-local-labscpi-copy-by-hand">A model in a local LabSCPI copy, by hand</a></td>
 </tr>
 <tr>
-<td><strong>B. Write a pack around the instrument's driver</strong></td>
+<td><strong>B. Write a pack around the instrument's driver</strong> (a Python library, a maker's DLL, or a driver written from the manual)</td>
 <td><a href="#with-the-ai">With the AI</a></td>
 <td><a href="#a-new-pack-by-hand">A new pack, by hand</a></td>
 </tr>
@@ -46,14 +49,30 @@ your package library, you build a bundle with it and import the bundle into your
 <a href="lesson-03.html">Set up your instruments</a> (its address in a project).</p>
 <h2 id="which-way">Which way</h2>
 <p>First see whether LabSCPI already drives the instrument (a supply, load, oscilloscope or signal
-generator on VISA): <em>Bench › Equipment Self-Test…</em>, click the instrument in <strong>Devices on this
-PC</strong>, <strong>Quick test (*IDN?)</strong>, choose its <strong>Instrument</strong> type and a <strong>Channel</strong>, then <strong>Run full
-self-test</strong> (disconnect the board first: it switches an output on). The console says which adapter LabSCPI
-picked. A model it knows works with no change. <code>generic adapter (maker 'X' not known)</code>, failed
-commands or missing features mean LabSCPI does not know the model well; a known maker's
-adapter with no model of its own may still work, as the report's working and failed commands
-say (see the <em>Equipment and
-devices</em> topic, <em>Equipment Self-Test window</em>).</p>
+generator on VISA). Open <em>Bench › Equipment Self-Test…</em>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/bench-menu.webp" alt="The Bench menu: Start Bench Session…, End Session, Restart Bench Session, Configure Equipment…, Equipment Self-Test…, Sandbox…" /></p>
+<p>In the <strong>Equipment self-test</strong> window:</p>
+<ol>
+<li>
+<p>Click the instrument in <strong>Devices on this PC</strong> (on the left; <strong>Scan</strong> looks for instruments
+again), or type its address in the field at the top.</p>
+</li>
+<li>
+<p>Click <strong>Quick test (*IDN?)</strong>. The console shows the instrument's identity, its <code>*IDN?</code>
+reply: maker, model, serial number and firmware.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/selftest-quick-test.webp" alt="The Equipment self-test window after Quick test (*IDN?): the console shows the identity QUELLOR,QPS-3005,QL00012,1.04; the Quick test (*IDN?) button is ringed" /></p>
+</li>
+<li>
+<p>Choose its <strong>Instrument</strong> type and a <strong>Channel</strong>, then click <strong>Run full self-test</strong>.
+Disconnect the board first: the self-test switches an output on.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/selftest-generic-fails.webp" alt="The Equipment self-test window after Run full self-test on a supply LabSCPI does not know: the console lists commands that failed with &quot;Undefined header&quot;; the Run full self-test button is ringed" /></p>
+</li>
+</ol>
+<p>The console says which adapter LabSCPI picked (the report's <strong>Adapter</strong> line). A model it knows
+works with no change. <code>generic adapter (maker 'X' not known)</code>, failed commands or missing
+features mean LabSCPI does not know the model well. A known maker's adapter with no model of
+its own may still work, as the report's working and failed commands say (see the <em>Equipment
+and devices</em> topic, <em>Equipment Self-Test window</em>).</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -68,23 +87,23 @@ devices</em> topic, <em>Equipment Self-Test window</em>).</p>
 </tr>
 <tr>
 <td>The same kinds, but not speaking SCPI (a maker's own protocol)</td>
-<td><strong>B</strong>, around its driver</td>
+<td><strong>B</strong>, around its driver (a Python library, or the maker's DLL)</td>
 </tr>
 <tr>
 <td>Any other kind (a relay box, a chamber, a meter, a board controller…)</td>
-<td><strong>B</strong>, around its driver; for a SCPI instrument with no driver, B with a driver written from its manual</td>
+<td><strong>B</strong>, around its driver, whatever it is: a Python library, the maker's DLL, or, for a SCPI instrument, a small driver written from its programming manual</td>
 </tr>
 <tr>
 <td>A device the operator sets by hand only, never by the PC</td>
 <td><strong>B</strong>, a manual-only pack</td>
 </tr>
 <tr>
-<td>Only the maker's library (a C or .NET DLL its software installs), no Python driver, and the instrument does not speak SCPI (a SCPI one: the rows above, from its programming manual), or you want the library's own functions</td>
-<td><strong>B</strong>, around a small Python wrapper of it you write (<a href="#only-the-makers-library-a-dll">Only the maker's library</a>)</td>
+<td>A maker's library (a C or .NET DLL its software installs) is the driver: the instrument does not speak SCPI, or you want the library's own functions (a SCPI instrument can also be driven from its programming manual, as the rows above say)</td>
+<td><strong>B</strong>, around a small Python wrapper of the library that you write (<a href="#only-the-makers-library-a-dll">Only the maker's library</a>)</td>
 </tr>
 <tr>
-<td>Not SCPI, and no driver, nor its source code, nor the maker's library</td>
-<td>Neither: ask the maker for the driver</td>
+<td>Not SCPI, and no driver of any kind: no Python library, no source code, no maker's DLL</td>
+<td>Neither: ask the maker for a driver</td>
 </tr>
 </tbody>
 </table></div>
@@ -98,11 +117,15 @@ change a pack the AI made.</p>
 <p>Procedo installed, and a project to try the instrument in.</p>
 </li>
 <li>
-<p><strong>The driver</strong> (way B): the maker's Python driver, as a project folder (with its
-<code>pyproject.toml</code>), a package folder (with its <code>__init__.py</code>), one <code>.py</code> file, a folder of
-<code>.py</code> files, or a wheel (<code>.whl</code>: see <em>A driver that comes as a wheel</em>). Without
-a driver, for a SCPI instrument: its <strong>programming manual</strong>; with only the maker's library (a
-DLL), its header or manual (see <em>Only the maker's library</em>).</p>
+<p><strong>What the instrument's driver is made of</strong> (way B), one of these:</p>
+<ul>
+<li>a <strong>Python library</strong>: a project folder (with its <code>pyproject.toml</code>), a package folder (with
+its <code>__init__.py</code>), one <code>.py</code> file, a folder of <code>.py</code> files, or a wheel (<code>.whl</code>: see <em>A
+driver that comes as a wheel</em>);</li>
+<li>a <strong>maker's library</strong>, a C or .NET DLL its software installs: with its header file (<code>.h</code>)
+or its manual (see <em>Only the maker's library</em>);</li>
+<li><strong>no driver</strong>, for a SCPI instrument: its <strong>programming manual</strong> (see <em>No driver yet</em>).</li>
+</ul>
 </li>
 <li>
 <p>An internet connection: the checks install the driver's Python packages.</p>
@@ -146,7 +169,8 @@ with <code>npm i -g opencode-ai</code>, which needs Node.js from https://nodejs.
 OpenCode's own install page says, https://opencode.ai/docs/) and give it an AI model: start <code>opencode</code>, type
 <code>/connect</code> and follow its questions, or run <code>opencode auth login</code> (see
 https://opencode.ai/docs/). The OpenCode you start yourself uses OpenCode's own settings, not
-those of Studio's <strong>LLM backend</strong> page.</p>
+those of Studio's <strong>LLM backend</strong> page (Studio's <em>File › Settings…</em>), which serve Studio itself.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/studio-llm-backend.webp" alt="Procedo Studio's Settings window on its LLM backend page: Backend and Request timeout, with Cancel and Save" /></p>
 </li>
 <li>
 <p><strong>Start it from Procedo's folder</strong>, always: there it finds the skill, and its
@@ -155,9 +179,11 @@ Prompt, after the <code>PATH</code> line of <em>What you need</em> (so that the 
 <pre><code>cd /d &quot;C:\Users\you\AppData\Local\Programs\Procedo\versions\0.1.3-1&quot;
 opencode
 </code></pre>
-<p>(the <code>cd</code> line with your Procedo's folder, as <code>procedo-kit help</code> printed it). A source folder
-has no <code>opencode.json</code>: there OpenCode does not ask, and only the AI's own question about the
-wiring stands before its first command.</p>
+<p>(the <code>cd</code> line with your Procedo's folder, as <code>procedo-kit help</code> printed it). OpenCode opens
+with its prompt; the folder it runs in shows under it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/opencode-start.webp" alt="OpenCode just started: its logo, the empty prompt, and under it the folder it was started in, Procedo's folder, ringed" /></p>
+<p>A source folder has no <code>opencode.json</code>: there OpenCode does not ask, and only the AI's own
+question about the wiring stands before its first command.</p>
 </li>
 <li>
 <p><strong>Tell it what you have</strong>, naming the skill, the instrument and where its files are. For
@@ -183,6 +209,8 @@ maximum current, which outputs may switch on);</li>
 leave out?&quot;. Dangerous ones (calibration, factory reset, firmware, saving to the
 instrument's memory, network settings) are left out unless you name them.</li>
 </ul>
+<p>Type your answers at OpenCode's prompt, in plain words, as you would to a colleague.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/opencode-questions.webp" alt="OpenCode showing the AI's numbered questions: is the DL-1 reachable from this PC and at which address, is anything wired to its input, may it be tested in place and within which limits, a separate pack or a LabSCPI extension" /></p>
 </li>
 <li>
 <p><strong>Before its first command</strong> to the instrument, it asks you again whether the wiring is
@@ -191,6 +219,7 @@ wired, answer <strong>Allow once</strong> when it is right, <strong>Reject</stro
 OpenCode 1 never answer <strong>Allow always</strong> nor use auto mode: later checkpoints would then pass
 without asking you (see <a href="help-equipment.html">Equipment and devices</a>, <em>Checking the connection</em>, on this lock). An
 instrument not reachable from this PC is normal: it is then tried in simulation only.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/opencode-permission.webp" alt="OpenCode's Permission required box: the procedo-kit instrument checkpoint command with its address and --case nothing-wired, and the choices Allow once (ringed) and Reject" /></p>
 </li>
 <li>
 <p><strong>Read its verdict.</strong></p>
@@ -204,6 +233,9 @@ the instrument, or some operations do not work: it lists which.</li>
 fixes, or no operation working on the instrument: it says what is missing, removes what it
 made and puts back a pack it had changed (a LabSCPI copy it added a model to).</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/opencode-success.webp" alt="OpenCode's end of work for a load around its Python driver, reached and nothing wired: Verdict: SUCCESS, every operation verified on the instrument, PACK CHECK: GREEN, PACK TEST: GREEN" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/opencode-partial.webp" alt="OpenCode's end of work for a relay matrix written from its manual and not reachable from this PC: Verdict PARTIAL, every operation verified in simulation only, none tried on the real instrument" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/opencode-failed.webp" alt="OpenCode's end of work for a fan controller with its own serial protocol and neither a driver nor its source code: Verdict: FAILED, nothing made, and what would unblock it" /></p>
 <p>It also lists each file it made. A new pack is in
 <code>%LOCALAPPDATA%\Procedo\packages\local\capabilities\&lt;pack&gt;\</code>; a local LabSCPI copy in
 <code>%LOCALAPPDATA%\Procedo\packages\installed\&lt;id&gt;\</code> (for example <code>labscpi-local</code>, shown as
@@ -413,7 +445,8 @@ switching an output off, and never where the contract says the call does nothing
 <code>set_mode</code>).</li>
 <li><code>channel_count</code>: the model's number of outputs, for a supply and a signal generator. At the end
 of a code test LabSCPI switches each of them off; at the end of a text test, the outputs listed
-in the instrument's <strong>Channels</strong> (<em>Configure Equipment</em>, <code>1</code> by default).</li>
+in the instrument's <strong>Channels</strong> field (<em>Bench › Configure Equipment…</em>, <code>1</code> by default; the
+picture in <a href="#trying-it-without-the-instrument">Trying it without the instrument</a> shows it).</li>
 <li>Keep the methods' names, arguments, units (volts, amps, seconds) and channel numbers (from 1)
 as the contract says: the pack's steps call them.</li>
 <li><code>startup()</code> runs once the adapter is chosen (some adapters lock the front panel there),
@@ -810,20 +843,36 @@ only the methods its contract lists; or build the bundle first and use the Equip
 (point 5 below).</p>
 <h3 id="5-build-the-bundle-and-check-it">5. Build the bundle and check it</h3>
 <ol>
-<li>Open <em>Packages › Library… › Package Sources…</em>: <em>LabSCPI (local)</em> is listed (the window reads
-the packages again).</li>
-<li>Build a bundle with the copy and import it into your project, as
+<li>
+<p>Open <em>Packages › Library…</em>, then <strong>Package Sources…</strong> at the top right of the <strong>Library</strong>
+window. The <strong>Packages</strong> window lists <em>LabSCPI (local)</em>, its source <em>Copied folder</em> (the
+window reads the packages again).</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/packages-local-copy.webp" alt="The Packages window: labscpi and Procedo (Ships with the app), Local (Your loose items), and LabSCPI (local) (Copied folder) selected, its contents on the right: Capabilities labscpi_pack" /></p>
+<p>Under the list, the window also notes <em>Capability labscpi_pack is in labscpi and LabSCPI
+(local): switch one off.</em> Both stay offered to <strong>Build Bundle</strong>, where you tick one (point 2);
+the note only says that two packages hold the same pack.</p>
+</li>
+<li>
+<p>Build a bundle with the copy and import it into your project, as
 <a href="#using-it-in-a-project">Using it in a project</a> says: in <strong>Capabilities</strong>, <code>labscpi_pack</code>
-now has two rows. Tick the one whose package is <em>LabSCPI (local)</em>, leave the <em>LabSCPI</em> one
-unticked.</li>
-<li><em>Bench › Equipment Self-Test…</em>: <strong>Runs in</strong> your project's environment shows
-<code>✓ labscpi 0.1.0+local.1</code>. With nothing wired to the instrument, <strong>Run full self-test</strong>: the
-console and the report's <strong>Adapter</strong> name your adapter, and the report lists the commands
-that work, those that failed and those the model does not support. It gives no values: read
-them in the window's <strong>Custom SCPI commands</strong> (the line under the console: type a query such
-as <code>MEAS:VOLT?</code>, then <strong>Send</strong>; see <a href="help-equipment.html">Equipment and devices</a>; it opens the instrument with
-PyVISA's settings, so not a serial one needing others), or with the script of point 4, and
-compare them with the manual. The self-test leaves its last settings on the instrument.</li>
+now has two rows, with the note <em>In two packages: pick one, or neither.</em> Tick the one whose
+package is <em>LabSCPI (local)</em>, leave the <em>labscpi</em> one unticked.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/build-bundle-local-copy.webp" alt="The Build Bundle window's Capabilities: ctrl_pack ticked, labscpi_pack from labscpi unticked, labscpi_pack from LabSCPI (local) ticked, with the note In two packages: pick one, or neither." /></p>
+</li>
+<li>
+<p><em>Bench › Equipment Self-Test…</em>: <strong>Runs in</strong>, at the top right, shows your project's
+environment and the LabSCPI version in it, <code>✓ labscpi 0.1.0+local.1</code>. With nothing wired to
+the instrument, <strong>Run full self-test</strong>: the console and the report's <strong>Adapter</strong> name your
+adapter, and the report lists the commands that work, those that failed and those the model
+does not support.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/selftest-local-copy.webp" alt="The Equipment self-test window after Run full self-test with the local copy: Runs in Project environment (Demo_Board) at the top, and in the console Commands: Working: 8/8, the working commands, the unsupported set_max_current, and the features" /></p>
+<p>The self-test gives no values: read them with the command line under the console (its
+placeholder says <em>Command, e.g. SYST:ERR?</em>): type a query such as <code>MEAS:VOLT?</code>, then <strong>Send</strong>
+(see <em>Custom SCPI commands</em> in <a href="help-equipment.html">Equipment and devices</a>). It opens the instrument with
+PyVISA's settings, so not a serial one needing others. Or read them with the script of
+point 4. Compare them with the manual. The self-test leaves its last settings on the
+instrument.</p>
+</li>
 </ol>
 <p>To try it with no project open, choose the bundle in the Library, <strong>⋯ › Set as self-test
 default</strong> (see <a href="help-packages.html">Packages and bundles</a>), then start Bench again and check the version beside
@@ -1048,7 +1097,7 @@ Never add a type to the built-in LabSCPI: way A is for that.</p>
 asked to switch it off at the end), and no driver keys (<code>driver_source</code>, <code>driver_call</code>,
 <code>connection</code>, <code>create</code>, <code>open</code>, <code>reset</code>, <code>close</code>, <code>raw</code>, <code>identify</code>, <code>set_timeout</code>). Each step:
 <code>op</code>, <code>kind</code>, <code>fields</code> (a measure: its <code>unit</code>), no <code>method</code>. Then from point 6 on. In Bench the
-device needs no address, <strong>Apply</strong> or <strong>Test connection</strong>: run the test, Bench asks for each
+device needs no address, no <strong>Apply to … tests</strong> and no <strong>Test connection</strong>: run the test, Bench asks for each
 step.</p>
 <h3 id="a-driver-that-connects-when-it-is-built">A driver that connects when it is built</h3>
 <p>When the driver's constructor already opens the instrument, or a function builds it without
@@ -1084,10 +1133,10 @@ the driver is imported means it is missing there.</li>
 driver itself in <code>dependencies</code> beside its copy in <code>lib\</code>.</li>
 </ul>
 <h3 id="only-the-makers-library-a-dll">Only the maker's library (a DLL)</h3>
-<p>Some makers give no Python driver, only a <strong>library</strong> their own software installs on the PC: a
+<p>Some makers give their driver as a <strong>library</strong> their own software installs on the PC: a
 <strong>C library</strong> (a classic DLL, one that exports C functions, described by a header file <code>.h</code> and/or
-the manual) or a <strong>.NET library</strong> (a .NET DLL, of classes for C# or VB.NET). You then write the driver yourself: a small
-Python <strong>wrapper</strong> that loads the library and calls it, then the pack around the wrapper as in
+the manual) or a <strong>.NET library</strong> (a .NET DLL, of classes for C# or VB.NET). The pack reaches it through a
+small Python <strong>wrapper</strong> you write, which loads the library and calls it, then the pack around the wrapper as in
 <em>From a draft</em>. The AI does the same [the skill's <code>paths\maker_library.md</code>]. An instrument that
 speaks SCPI is better driven by its SCPI commands (see <em>Which way</em>), unless you want functions only
 the library has. A test that only reads a value or two through the DLL, with no instrument steps,
@@ -1383,18 +1432,25 @@ holds the copy's driver.</li>
 <p>Tell anyone sharing the bench which settings the try left on the instrument.</p>
 <h2 id="trying-it-without-the-instrument">Trying it without the instrument</h2>
 <ul>
-<li><strong>The checks</strong>: <code>procedo-kit pack check</code> writes a sample line of each step, and runs the
+<li>
+<p><strong>The checks</strong>: <code>procedo-kit pack check</code> writes a sample line of each step, and runs the
 worked test, against a stand-in of the driver (nothing connects): a call to a method the
 driver lacks, or with argument names or a number of arguments it does not take, is found;
 the method's own code does not run, so a value it refuses, or what the instrument answers, is
 not. <code>pack check --show-calls</code> prints each step of the worked test with the call the driver
 gets. A LabSCPI adapter is tested with its family's fake
-instrument (above).</li>
-<li><strong>Manual</strong>: in <em>Bench › Configure Equipment…</em>, set the instrument's <strong>Drive</strong> to <strong>Manual</strong>
-(shown when the pack declares both drive modes): a test runs with no instrument, Bench asks
-you to do each step and to type each reading.</li>
-<li><strong>A simulator</strong>: the AI kit's <code>examples\demoload_driver\demoload_simulator.cmd</code> plays the
-DemoLoad on this PC (see <a href="help-instrument_packs.html">Instrument packs</a>, <em>Trying it without the instrument</em>).</li>
+instrument (above).</p>
+</li>
+<li>
+<p><strong>Manual</strong>: in <em>Bench › Configure Equipment…</em>, select the instrument and set its <strong>Drive</strong>
+to <strong>Manual</strong> (shown when the pack declares both drive modes), then apply: a test runs with
+no instrument, Bench asks you to do each step and to type each reading.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/configure-equipment-supply.webp" alt="The Equipment window for the supply PSU1: the Drive switch Manual or Remote ringed, then VISA address, Timeout (ms), Channels, Test connection and Apply to 5 tests" /></p>
+</li>
+<li>
+<p><strong>A simulator</strong>: the AI kit's <code>examples\demoload_driver\demoload_simulator.cmd</code> plays the
+DemoLoad on this PC (see <a href="help-instrument_packs.html">Instrument packs</a>, <em>Trying it without the instrument</em>).</p>
+</li>
 </ul>
 <h2 id="finishing-what-to-note">Finishing: what to note</h2>
 <p>What the AI reports at the end, for you to note yourself:</p>
@@ -1429,25 +1485,65 @@ backup back, or delete a new pack from <code>%LOCALAPPDATA%\Procedo\packages\loc
 <p>A project runs on its <strong>bundle</strong> only: a pack you add or change reaches a project once you
 build a bundle with it and import that bundle (see <a href="help-packages.html">Packages and bundles</a>).</p>
 <ol>
-<li><em>Packages › Library… › Build bundle…</em> (on <em>On this PC</em>, <em>Bundles</em> tab). In <strong>Capabilities</strong>,
-tick your pack (or your LabSCPI copy's <code>labscpi_pack</code> row) and the others your tests need.
-Keep the project's bundle id with a new <strong>Bundle Version</strong> (<code>baseline</code>, <code>0.2.0</code>), so the
-previous one stays in the library. <strong>Build Bundle</strong>, and wait for <strong>Build Complete</strong>: <strong>OK</strong>,
-then <strong>Close</strong> (the Library lists the new version once the builder is closed).</li>
-<li>Select the new version in the list, <strong>Import into this project</strong>, and say <strong>Yes</strong> to replace
-the project's bundle. The footer then shows <code>Bundle: baseline@0.2.0</code>.</li>
-<li><em>Project › Project Configuration… › Bundle › Check Bundle Conformance…</em>: every row of your pack
-green.</li>
-<li>In Studio, open the project and write a test with the instrument: the pack's worked test
-(<code>examples\…_demo.md</code> in its rules folder) is a whole one to start from; or a new test with,
-under <code>## Equipment</code>, <code>DEMOLOAD1 : demoload</code> and, under <code>## Steps</code>, <code>Set DEMOLOAD1</code> and a
-space: the list offers the pack's steps. Then <strong>Parse + Generate</strong>.</li>
-<li>In <em>Bench › Configure Equipment…</em>, give the instrument its address, <strong>Apply</strong>, then
-<strong>Test connection</strong> (see <a href="help-equipment.html">Equipment and devices</a>). Run the test.</li>
+<li>
+<p>Open <em>Packages › Library…</em>. On <strong>On this PC</strong>, <strong>Bundles</strong> tab, click <strong>Build bundle…</strong> at
+the top right.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/library-build-bundle-button.webp" alt="The Library window's header: On this PC and On the server, the Server list, and the buttons Install from file…, Build bundle… (ringed) and Package Sources…" /></p>
+</li>
+<li>
+<p>In the <strong>Build Bundle</strong> window, under <strong>Capabilities</strong>, tick your pack (or your LabSCPI
+copy's <code>labscpi_pack</code> row) and the others your tests need. Keep the project's bundle id in
+<strong>Bundle ID</strong> (<code>baseline</code>) with a new <strong>Bundle Version</strong> (<code>0.2.0</code>), so the previous one stays
+in the library. Click <strong>Build Bundle</strong>, and wait for <strong>Build Complete</strong>: <strong>OK</strong>, then
+<strong>Close</strong> (the Library lists the new version once the builder is closed).</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/build-bundle.webp" alt="The Build Bundle window: Bundle ID baseline, Bundle Version 0.2.0, Target, the Capabilities ctrl_pack, demoload_pack (the new pack) and labscpi_pack ticked, Skills, Build log, and the Build Bundle button ringed" /></p>
+</li>
+<li>
+<p>Select the new version in the Library's list and click <strong>Import into this project</strong>. Under
+the buttons, the line <em>⋯ = Set as self-test default · Export zip… · Delete…</em> says what the
+<strong>⋯</strong> button holds.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/library-import.webp" alt="The Library window: baseline 0.2.0 selected in the list, its details on the right (its packs, Built from, Wheels, Install, SHA, Self-test, Folder) and the Import into this project button ringed" /></p>
+<p>The <strong>Replace Project Bundle</strong> window asks <em>Replace it with <code>baseline@0.2.0</code> from the
+library?</em>: click <strong>Yes</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/replace-bundle.webp" alt="The Replace Project Bundle window: The project already has a bundle at its folder, Replace it with baseline@0.2.0 from the library?, with Yes ringed and No" /></p>
+<p>The footer of Bench's window then shows <code>Bundle: baseline@0.2.0</code>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/footer-bundle.webp" alt="Bench's footer: Project, Configuration, ODB file, and Bundle: baseline@0.2.0 ringed" /></p>
+</li>
+<li>
+<p>Open <em>Project › Project Configuration…</em>, page <strong>Bundle</strong>, and click <strong>Check Bundle
+Conformance…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/bundle-page.webp" alt="The Project configuration window on its Bundle page: the bundle baseline 0.1.0 and its packs, with the buttons Change…, Check Bundle Conformance… (ringed) and Reinstall…" /></p>
+<p>The <strong>Bundle Conformance</strong> window lists each pack's requirements: every row of your pack
+must show ✓.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/bundle-conformance.webp" alt="The Bundle Conformance window: the labscpi_pack rows (sample lines, generated tests, rules docs, examples), each with a ✓" /></p>
+</li>
+<li>
+<p>In Studio, open the project and write a test with the instrument. The pack's worked test
+(<code>examples\…_demo.md</code> in its rules folder) is a whole one to start from. Or click
+<strong>+ New test…</strong> under the tests list: give its <strong>Test folder name</strong>, keep <strong>Text procedure</strong>
+under <strong>Written as</strong>, and click <strong>Create</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/studio-new-test.webp" alt="Studio's New test window: Test folder name, Written as Text procedure or Python (OpenHTF), Cancel and Create; the + New test… button ringed under the tests list" /></p>
+<p>Under <code>## Equipment</code>, write <code>DEMOLOAD1 : demoload</code>; under <code>## Steps</code>, write <code>Set DEMOLOAD1</code>
+and a space: the list offers the pack's steps.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/studio-step-completion.webp" alt="Studio's Text view of a new test: Meta pins demoload_pack, Equipment DEMOLOAD1 : demoload, and under Steps the line 1. Set DEMOLOAD1 with the list offering current = … A" /></p>
+<p>Then click <strong>Parse + Generate</strong>, at the bottom of the Text view.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/studio-parse-generate.webp" alt="Studio's Text view with four steps of the new load (set current, switch input on, measure voltage, switch input off) and the Parse + Generate button ringed" /></p>
+</li>
+<li>
+<p>In <em>Bench › Configure Equipment…</em>, select the instrument on the left, give its address
+(<strong>VISA address</strong> for a VISA instrument), and click the apply button at the bottom of
+<strong>For every test</strong>: it says how many tests it changes, <strong>Apply to 1 test</strong> or <strong>Apply to 5
+tests</strong>. Then click <strong>Test connection</strong> (see <a href="help-equipment.html">Equipment and devices</a>). Run the test.</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/configure-equipment-load.webp" alt="The Equipment window for DEMOLOAD1: Connection type VISA, Drive Manual or Remote, VISA address, Timeout, Test connection (ringed), Connection, and Apply to 1 test (ringed)" /></p>
+</li>
 </ol>
-<p><strong>To another PC</strong>: a pack of the Local package travels with <em>Packages › Create Package…</em> (tick it
-under <em>Local packages</em>); a LabSCPI copy as a zip of its folder (<code>installed\labscpi-local</code>),
-imported there with <em>Package Sources… › Import archive…</em>. A built bundle travels by
+<p><strong>To another PC</strong>: a pack of the Local package travels with <em>Packages › Create Package…</em>: in the
+<strong>Create Package</strong> window, tick it under <em>Local packages (à la carte)</em>, choose the <strong>Output</strong>
+file, then <strong>Create</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/packages-menu.webp" alt="The Packages menu: Library… and Create Package…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/create-package.webp" alt="The Create Package window: Seed from config, the tree Local packages (à la carte) ringed with the capabilities ctrl_pack and demoload_pack, the Output file, Create and Close" /></p>
+<p>A LabSCPI copy travels as a zip of its folder (<code>installed\labscpi-local</code>), imported there with
+<strong>Import archive…</strong> in the <strong>Packages</strong> window (<em>Package Sources…</em>). A built bundle travels by
 <strong>⋯ › Export zip…</strong> in the Library, or by your server.</p>
 <h2 id="common-problems">Common problems</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -1467,12 +1563,17 @@ imported there with <em>Package Sources… › Import archive…</em>. A built b
 <tr>
 <td><code>Keep one labscpi_pack to build.</code>, <strong>Build Bundle</strong> greyed</td>
 <td>Build Bundle</td>
-<td>Both <code>labscpi_pack</code> rows are ticked: untick the built-in <em>LabSCPI</em> one</td>
+<td>Both <code>labscpi_pack</code> rows are ticked (each says <em>Only one labscpi_pack can go in the bundle.</em>): untick the built-in <em>labscpi</em> one</td>
 </tr>
 <tr>
 <td><code>Package id &quot;labscpi&quot; is used by … and …: only … is read.</code></td>
 <td>Package Sources</td>
 <td>The copy's <code>package.json</code> still says <code>&quot;id&quot;: &quot;labscpi&quot;</code>: give it its own id</td>
+</tr>
+<tr>
+<td><code>Capability &lt;pack&gt; is in &lt;packages&gt;: switch one off.</code> (here <em>Capability labscpi_pack is in labscpi and LabSCPI (local)…</em>)</td>
+<td>Package Sources</td>
+<td>Two packages hold the same pack: expected with a local LabSCPI copy. Tick one of the two rows in <strong>Build Bundle</strong></td>
 </tr>
 <tr>
 <td><code>CLASH</code> lines naming <code>packages\builtin\labscpi</code></td>
@@ -1575,17 +1676,14 @@ imported there with <em>Package Sources… › Import archive…</em>. A built b
 <td>The project still runs on its old bundle: build a new version and import it</td>
 </tr>
 <tr>
-<td><code>This project's bundle is older than this app needs…</code></td>
-<td>Opening a project</td>
-<td>Build the bundle again and import it (see <a href="help-packages.html">Packages and bundles</a>)</td>
-</tr>
-<tr>
 <td>A refusal naming a checkpoint, in Bench</td>
 <td>Bench started from OpenCode</td>
 <td>The AI's instrument lock: let the AI ask its checkpoint, or start Bench from its shortcut (see <a href="help-equipment.html">Equipment and devices</a>)</td>
 </tr>
 </tbody>
 </table></div>
+<p>The two <code>labscpi_pack</code> rows ticked together, in the <strong>Build Bundle</strong> window:</p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/build-bundle-both-ticked.webp" alt="The Build Bundle window with both labscpi_pack rows ticked and shown in red, each saying Only one labscpi_pack can go in the bundle., and beside the greyed Build Bundle button: Keep one labscpi_pack to build." /></p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

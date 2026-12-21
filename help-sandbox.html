@@ -15,6 +15,8 @@ completion, and they are checked while you type. Nothing done in the Sandbox
 is recorded: no report, no result. Open it with <strong>Bench › Sandbox…</strong> (a
 project must be open). It has one window per project, which you can keep open
 beside the main window.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/bench-sandbox-menu.webp" alt="The Bench menu open, Sandbox… ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/sandbox-window.webp" alt="The Sandbox window: in the header Disconnected, Connect and the run buttons (Run line Ctrl+Enter, Run selection, Run all, Stop, All outputs off); the EQUIPMENT strip with a chip for PSU1 and ELOAD1; the Steps card with Equipment, Steps and Expected; the Values and Console cards on the right; Open a test…, Convert to test… and Close in the footer" /></p>
 <p>To try a test's steps, open them in the Sandbox (<strong>Open a test…</strong>). When the
 steps do what you want, make a test of them (<strong>Convert to test…</strong>).</p>
 <h2 id="writing-steps">Writing steps</h2>
@@ -31,12 +33,15 @@ step's own <em>N.</em> after a directive.</li>
 <li><strong>Expected</strong>, below the steps, holds the limits of the values the steps
 read. You can edit its lines, or type the first one under its heading.</li>
 </ul>
+<p>Under the editor, a line recalls the margin's clicks (breakpoint, auto-pass, run) and the
+colours of the dots (ran, pass, fail): see <em>Breakpoints, auto-pass and dots</em>.</p>
 <p>Completion works as in Procedo Studio. Type a few letters and pick a sentence
 with ↑ ↓ and Enter, or press Ctrl+Space. Then Tab moves from one value to the
 next. When you pick an instrument that is not declared yet, the Sandbox
 declares it under <strong>Equipment</strong>, and the list stays open. Each instrument's
 line declares a maximum that covers every value the steps set on it, a loop's
 values too.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/completion.webp" alt="Completion in the Sandbox: after &quot;2. Set PSU1&quot; the list offers PSU1's sentences (CH. voltage = … V, CH. current = … A, CH. output = ON | OFF, …)" /></p>
 <p>The headings and the Equipment lines cannot be typed over, pasted over or cut.
 The footer says so when you try. Undo (Ctrl+Z) and Redo (Ctrl+Y) go one of your
 edits at a time; an Equipment line the Sandbox wrote for that edit goes and
@@ -53,9 +58,12 @@ the steps were last checked and how many errors they have, for example <em>Steps
 checked 2 s ago · 1 error</em>. While you type, it says <em>Checking the steps…</em>, and also while
 the completion list is open on the only line with errors (those are not counted yet, so it
 never says <em>no error</em> then).</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/line-error.webp" alt="A typo on line 3 (&quot;curent&quot;): a red wave under it, the message &quot;Line 3: current is missing or wrong after Set PSU1 CH1, for example: Set PSU1 CH1 current = 1 A&quot; under the editor, and the footer &quot;Steps checked 1 s ago · 1 error&quot;" /></p>
 <p>The run buttons show what holds them back in their tooltip: <em>Wait for the steps
-to be checked</em>, <em>Fix line N first</em>, <em>Write a step first</em> (the Steps part is
-empty: nothing to run, nothing to make a test of) or <em>Wait for the run to end</em>.</p>
+to be checked</em>, <em>Fix line N first</em>, <em>Fix the error under the steps first</em> (an error
+that is not on one line), <em>Write a step first</em> (the Steps part is
+empty: nothing to run, nothing to make a test of) or <em>Wait for the run to end</em>.
+<strong>Run line</strong> with the cursor on no step says <em>Put the cursor on a step first</em> in the footer.</p>
 <h2 id="connecting-and-running-a-line">Connecting and running a line</h2>
 <p><strong>Connect</strong> reserves this PC's bench for the Sandbox. The header then says
 <em>● Connected — reserving the bench</em>. While the Sandbox is connected, Bench's
@@ -65,6 +73,8 @@ Session…</strong> is greyed and the bench badge reads <strong>● Sandbox conn
 Connect is refused while the bench is latched UNSAFE, while something else holds
 the bench, or while a chip says <em>pick an address</em>: pick one first, or set the
 instrument to <strong>Manual</strong>. Nothing runs while a chip says so.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/connected.webp" alt="The Sandbox header once connected: Connected — reserving the bench and Disconnect, both ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/bench-while-connected.webp" alt="Bench's header while the Sandbox is connected: the badge Sandbox connected, Run and Run interactively greyed, all three ringed" /></p>
 <p><strong>▶ Run line</strong> (or <strong>Ctrl+Enter</strong>) runs the step the cursor is on, once the
 steps check with no error. You can also point at a step in the margin and click
 the <strong>▶</strong> that shows right of its number. A line that opens or closes a block (a
@@ -77,6 +87,7 @@ is not read yet, a failure, a branch the readings did not take), the reason
 shows under the editor. A line inside a loop no turn of which has run yet asks
 which turn to run it at: pick the turn above the console and click <strong>Run at
 this turn</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/run-at-this-turn.webp" alt="A step inside a @FOR loop run before any turn: above the console &quot;Line 7: no turn of this loop ran yet. Run the line at which turn?&quot;, the turn list (i = 0, v = 5) and Run at this turn, ringed; under the editor &quot;No turn of the loop on line 7 ran yet: choose the turn to run.&quot;" /></p>
 <h2 id="run-selection-run-all-and-continue">Run selection, Run all and Continue</h2>
 <p><strong>▶ Run selection</strong> runs the step lines you selected, in order (it is greyed
 until you select lines: <em>Select the lines to run first</em>). A selection must hold
@@ -84,6 +95,8 @@ each block it touches whole: a selection that holds an @FOR, @IF or @DO line
 without its whole block, even that line alone, runs nothing. The message under
 the editor names the block, and <strong>Select lines a–b</strong> selects the whole block for
 you. To run a block from its first line, use <strong>▶ Run line</strong> there instead.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/selection-cuts-block.webp" alt="Run selection on the @FOR line alone: the message under the editor &quot;The selection cuts the @FOR block (lines 7–10) in two. Select the whole block, or only lines inside it.&quot; with the button Select lines 7–10; the footer says Run selection refused: select whole blocks" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/run-selection.webp" alt="Lines 2 to 4 selected and run with Run selection (ringed): their dots, the console lines, and the footer Ran lines 2–4" /></p>
 <p><strong>▶ Run all</strong> runs every step from the top. It starts from no value: values read
 by earlier runs are not used (the Values card and the dots are cleared), so a
 branch never follows an old reading. Run
@@ -91,7 +104,9 @@ line and Run selection use the values read before.</p>
 <p>When a run stops at a breakpoint, <strong>▶ Run all</strong> reads <strong>▶ Continue</strong>, and the
 message under the editor offers <strong>▶ Continue</strong> too. Continue goes on from the
 line it stopped before, with the values read since (Run line still works
-meanwhile). An edit, a change in the equipment strip, Stop, All outputs off or a
+meanwhile).</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/paused-continue.webp" alt="A run paused at the breakpoint of line 7: Run all now reads Continue (ringed), and the message under the editor says Paused before line 7 (breakpoint), with its own Continue button" />
+An edit, a change in the equipment strip, Stop, All outputs off or a
 bundle change ends the pause:
 the next Run all starts from the top.</p>
 <h2 id="breakpoints-auto-pass-and-dots">Breakpoints, auto-pass and dots</h2>
@@ -102,6 +117,7 @@ it. Each click goes to the next mark:</p>
 <li><strong>⏩</strong> <em>auto-pass</em>: an operator step passes without asking you.</li>
 <li>no mark.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/marks.webp" alt="The margin: the auto-pass mark ⏩ on line 1 and a red breakpoint on line 7 (the @FOR line)" /></p>
 <p>Run all, Continue, Run selection and Run line on a block's first line (@FOR,
 @IF, @DO) stop at a breakpoint; Run line on one step never does. A mark stays
 with its step when you add or remove lines above it, and goes when you delete
@@ -114,15 +130,23 @@ ran, green <strong>●</strong> passed, red <strong>●</strong> failed. A line 
 blue dot marks the line running now. Each line's dot shows as soon as the line
 ends, while the run goes on; a line run at several turns of a loop shows its
 worst. A dot goes when you edit its line.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/dots.webp" alt="The dots after Run all and Continue: grey on the lines that ran, green on line 5 whose reading passed" /></p>
 <h2 id="when-a-run-stops">When a run stops</h2>
 <p>The message under the editor says why a run stopped, with what you can do:</p>
 <ul>
-<li><strong>A value is missing</strong>, for example <em>Line 7 needs {3}. {3} comes from line 4:
+<li>
+<p><strong>A value is missing</strong>, for example <em>Line 7 needs {3}. {3} comes from line 4:
 run it first.</em> <strong>Run line 4</strong> runs the line that reads it. <strong>Type a value for
-{3}…</strong> keeps a value you type instead (not for a value a Call makes): it shows
-in the Values card at once. Then run your line again.</li>
-<li><strong>Paused at a breakpoint</strong>: <strong>▶ Continue</strong> goes on.</li>
-<li><strong>The selection cuts a block</strong>: <strong>Select lines a–b</strong> selects the whole block.</li>
+{3}…</strong> keeps a value you type instead (not for a value a Call makes, so it is not
+offered then): it shows in the Values card at once. Then run your line again.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/value-missing.webp" alt="The message under the editor: Line 6 needs {1}. {1} comes from line 5: run it first, and the button Run line 5 (line 5 is a Call, so no Type a value… button)" /></p>
+</li>
+<li>
+<p><strong>Paused at a breakpoint</strong>: <strong>▶ Continue</strong> goes on.</p>
+</li>
+<li>
+<p><strong>The selection cuts a block</strong>: <strong>Select lines a–b</strong> selects the whole block.</p>
+</li>
 </ul>
 <p>The footer says what the run did: <em>Ran line 4 · 120 ms</em>, <em>Ran the @FOR block
 (lines 7–10)</em>, <em>Ran lines 2–5</em>, <em>Paused at line 8 · breakpoint</em>, <em>Stopped</em>.</p>
@@ -131,6 +155,7 @@ in the Values card at once. Then run your line again.</li>
 question a phase asks) shows its question above the console: <strong>Done</strong> or
 <strong>Skip</strong>, or type the value you read and press <strong>Done</strong> (or Enter). A value the
 step cannot take is refused and asked again.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/operator-question.webp" alt="Above the console: Line 1 asks: Connect PSU1 CH1 + to J1 pin 2 (5V_IN), - to J1 pin 1 (GND), with Done and Skip" /></p>
 <h2 id="stop-all-outputs-off-and-disconnect">Stop, All outputs off and Disconnect</h2>
 <ul>
 <li><strong>■ Stop</strong> stops the run: the step in flight finishes (a phase is told to
@@ -144,7 +169,7 @@ says <em>Stopped</em> if a run was going or paused at a breakpoint, else <em>Out
 Sandbox switched on, even for a step you have since deleted. The bench stays
 reserved.</li>
 <li><strong>Disconnect</strong> switches every output off, closes the instruments and gives
-the bench back. Closing the Sandbox, closing the project or quitting Bench
+the bench back (the header then reads <strong>Disconnected</strong>, and the button <strong>Connect</strong>). Closing the Sandbox, closing the project or quitting Bench
 disconnects it the same way. When a step still runs, the close waits for it
 and offers <strong>End the step now</strong>: it ends the step's engine, and its outputs
 are switched off by a fresh one. When the Sandbox's engine does not end, the
@@ -154,6 +179,9 @@ first.</li>
 <p>Stop, All outputs off and Disconnect answer at once, even while the run waits
 for the project's engine to plan its next line; only a step in flight is waited
 for.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/stopped.webp" alt="After Stop (ringed): the console lists the switch-offs and &quot;Outputs off — confirmed&quot;, and the footer says Stopped" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/all-outputs-off.webp" alt="After All outputs off (ringed): the console says each output was switched off and confirmed; the bench stays reserved (Connected — reserving the bench)" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/disconnected.webp" alt="After Disconnect: the header reads Disconnected with Connect (both ringed), the console ends with Disconnected: instruments closed, bench released, and the footer says the bench is free" /></p>
 <p>Stop and All outputs off are never greyed. When nothing is connected, they say
 <em>Nothing is connected</em>. The console and the footer say whether the outputs were
 confirmed off. When they could not be confirmed, the bench is latched UNSAFE
@@ -165,6 +193,7 @@ confirmed off, and their chips show ⚡: an instrument is marked just before the
 command goes out. The Sandbox does not know what each command does, so a
 reading, or a step that switches an output off, counts too. Stop, All outputs
 off and Disconnect clear it once the outputs are confirmed off.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/may-be-live.webp" alt="The header after a step drove PSU1: the amber tag May be live: PSU1 (ringed), and ⚡ on PSU1's chip" /></p>
 <h2 id="when-the-bundle-changes">When the bundle changes</h2>
 <p>When the project's bundle changes while the Sandbox is connected (a bundle
 swapped, installed or pulled), the Sandbox does not run anything more on the
@@ -185,6 +214,7 @@ follows it; when you delete the step, its value no longer links to a line. Type 
 the box above to find a value, a step or a name; click a value to put the cursor
 on its line. Values are kept while their line is unchanged, and are never
 recorded.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/values-card.webp" alt="The Values card: the search box, the phase Check output called on line 5 with its reading, expected range, value 4.995 and PASS, then {2} = -0.005 V read on line 6" /></p>
 <p>The <strong>Console</strong> card shows each line run (its line, ▶ and the step) and the
 steps of a phase it calls, then the switch-offs (what was switched off, then
 whether it was confirmed), each with its time. It does not list the
@@ -192,7 +222,8 @@ instrument commands a step sends. <em>Run all</em>, <em>Continue</em> and <em>�
 line N</em> mark where runs start and stop. <strong>Copy</strong> puts it on the
 clipboard, <strong>Save log…</strong> writes it to a file (not while a line runs; it opens in
 the project's folder, then in the folder you last saved in) and
-<strong>Clear</strong> empties it.</p>
+<strong>Clear</strong> empties it. The Console card, with <strong>Copy</strong>, <strong>Save log…</strong> and <strong>Clear</strong>, shows in
+the pictures above (Stop, All outputs off, Disconnect).</p>
 <h2 id="equipment-strip">Equipment strip</h2>
 <p>Under the header, the <strong>EQUIPMENT</strong> strip has one chip per instrument of the
 Equipment section:</p>
@@ -212,6 +243,8 @@ run, and no address is needed (the address box is greyed). Back on <strong>Remot
 the address it had shows again.</li>
 </ul>
 <p>When <strong>Configure Equipment…</strong> saves new addresses, the chips show them.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/pick-an-address.webp" alt="The EQUIPMENT strip: the chip of PSU1 in amber, saying pick an address, with Remote | Manual; the chip of ELOAD1 with its address" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/address-list.webp" alt="PSU1's address list open: pick an address, the two addresses the project's tests use for PSU1, and Other address…" /></p>
 <h2 id="open-a-test">Open a test</h2>
 <p><strong>Open a test…</strong> in the footer lists the project's tests written as text, by
 group: a code test, or a test with no <code>procedure_text.md</code> (its procedure only),
@@ -220,6 +253,8 @@ Expected lines replace the Sandbox's. You can also right-click a test in
 Bench's list and choose <strong>Open in Sandbox</strong> (greyed for a test with no steps to
 open): the Sandbox opens with its steps. Nothing is asked: Undo (Ctrl+Z) brings
 the previous steps back.</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/open-a-test.webp" alt="The Open a test in the Sandbox window: the project's text tests (board_temperature, fan_speed, load_regulation, output_ripple, supply_current), Cancel and Open" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/open-in-sandbox.webp" alt="A test's right-click menu in Bench's list: Edit in Procedo Studio, Show Details…, Run version…, Open in Sandbox (ringed), Rename Test…, Move to group, New group with this test…" /></p>
 <p>The test itself is not changed. Its title, description and Meta are not copied:
 the Sandbox has its own. The values, the dots, the breakpoints and auto-passes,
 the loops' turns and a pause are cleared. The connection, the console and the
@@ -241,6 +276,7 @@ shows it in Bench's list, and opens it in Procedo Studio to check, generate
 and release it. It never writes over a test: if a test of that name appears
 meanwhile, nothing is made. Procedo Studio must be set up (<em>Test › Studio
 launch settings…</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/sandbox/convert-dialog.webp" alt="The Convert to test window: Test name supply_check, Group (no group), what will be made, Cancel and Convert and open in Studio (ringed)" /></p>
 <p>Addresses are not written in the test: it uses <strong>Configure Equipment…</strong> like
 every test. When you picked an address in the strip that is not the project's,
 the window says so, and the new test keeps it as its own address on this PC, as

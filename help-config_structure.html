@@ -46,6 +46,7 @@ on top of the bundle. See the <a href="help-packages.html">Packages and bundles<
 can name a bundle (<code>bundle: {id, version}</code>): applying the template imports that
 bundle into the project, and <em>Create Package…</em> and <em>Export zip…</em> can carry it
 along. New Project uses the bundle you pick in its <em>Bundle</em> list.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/new-project-template.webp" alt="The New project window: in its Starting point step, the Template list (ringed), the Bundle list and the Configuration name" /></p>
 <h2 id="configjson">config.json</h2>
 <p>All settings live in one <code>config.json</code> with nested sections. A template's looks
 like this:</p>
@@ -229,6 +230,9 @@ a section or a key the app does not know is kept as it is and ignored.</p>
 </tr>
 </tbody>
 </table></div>
+<p>A copy made with <em>Project › Move or Copy Project…</em>, <strong>Copy as a new project</strong>, gets a new
+<code>project_id</code>:</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/copy-as-new-project.webp" alt="The Move or copy project window: Action Move the project or Copy as a new project (ringed), To a folder, its Folder, What will happen, Cancel and Move project" /></p>
 <p>Each section below lists every key it reads. <strong>Type</strong> is the JSON type: a switch is a JSON
 <code>true</code> or <code>false</code>, never the text <code>&quot;false&quot;</code>.</p>
 <h4 id="info">info</h4>
@@ -270,6 +274,7 @@ a section or a key the app does not know is kept as it is and ignored.</p>
 </table></div>
 <p>A value of another type reads as its default. Example:
 <code>{&quot;part_numbers&quot;: [&quot;AX-2210&quot;], &quot;version&quot;: &quot;1.0&quot;, &quot;author&quot;: &quot;&quot;, &quot;description&quot;: &quot;&quot;}</code>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/serial-operator.webp" alt="Bench's header: Part number AX-2210, Revision A, Serial, and the Operator list" /></p>
 <h4 id="origin">origin</h4>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -335,7 +340,7 @@ a section or a key the app does not know is kept as it is and ignored.</p>
 <td><code>what_runs</code></td>
 <td>text</td>
 <td><code>files</code> (default) or <code>latest_release</code></td>
-<td>What Run runs: the test's files (a draft, or the release they equal), or each test's latest release (a test never released runs its draft; a draft runs otherwise only when picked in <em>Run version…</em>).</td>
+<td>What Run runs: the test's files (a draft, or the release they equal), or each test's latest release (a test never released runs its draft; a draft runs otherwise only when picked in <em>Run version…</em>, in a test's right-click menu or in Test Details).</td>
 </tr>
 <tr>
 <td><code>stop_at_first_fail</code></td>
@@ -550,7 +555,10 @@ used as it is.</p>
 </table></div>
 <h4 id="validator_loop">validator_loop</h4>
 <p>Procedo Studio checks the AI's proposed text with the engine and sends it back to the AI with
-the findings, up to a number of times.</p>
+the findings, up to a number of times. Studio's <em>File › Settings… ›</em> <strong>Validator</strong> page edits it
+for the open project (<strong>Enable deterministic validator</strong>, <strong>Correction attempts</strong>), beside
+<strong>Hidden net prefixes</strong> (<code>net_explorer</code>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/studio-validator.webp" alt="Studio's Settings window on its Validator page: Enable deterministic validator ticked, Correction attempts 3, Hidden net prefixes Net" /></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -570,7 +578,7 @@ the findings, up to a number of times.</p>
 <tr>
 <td><code>max_attempts</code></td>
 <td>whole number</td>
-<td><code>3</code> (<em>Validator</em> page: 1 to 10)</td>
+<td><code>3</code> (<em>Validator</em> page, <strong>Correction attempts</strong>: 1 to 10)</td>
 <td>How many times an answer may be sent back. A task's own <code>max_validator_attempts</code> wins over it. Read as a whole number of at least 1; a value that is not a number reads as <code>3</code>.</td>
 </tr>
 <tr>
@@ -771,11 +779,19 @@ bundle's value stays.</li>
 included. A bundle that has a <code>chat_config</code> for a tab replaces the app's whole one for that
 tab.</li>
 </ul>
+<p>Studio shows the <strong>Text</strong> and <strong>Traceability</strong> views; <strong>Text–JSON</strong> and <strong>JSON–Code</strong> show
+only when <em>Show the generated files (procedure.json, test.py) — advanced</em> is ticked in Studio's
+<em>File › Settings… ›</em> <strong>Views</strong>. Their workflows apply in any case.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/studio-views.webp" alt="Procedo Studio with the test fan_speed open: the Text and Traceability views above the editor" /></p>
 <p><strong>Where to edit.</strong> <em>Project › Project Configuration… › AI assistant</em> page:
-pick the <em>Editor tab</em>, then edit tasks and chat. Rows in grey italic
-come from the bundle; editing one makes it a project override. <em>Reset this tab</em>
+pick the <em>Editor tab</em> (the list names each tab by its key: <code>text_only</code>, <code>text_json</code>, <code>json_code</code>,
+<code>traceability</code>), then edit tasks (<strong>Add task</strong>, the task's row) and the <strong>Chat</strong> (<strong>Chat
+enabled</strong>, <strong>System prompt</strong>). Rows in grey italic
+come from the bundle; editing one makes it a project override. <em>Edit…</em> in the <em>Prompt</em> column
+opens the task's prompt. <em>Reset this tab</em>
 removes the tab's overrides. Edits go into the dialog's staged copy; <em>Apply</em>
 writes them to the project.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/ai-assistant-page.webp" alt="The AI assistant page: Editor tab text_only, Reset this tab, the Tasks table with the task review_text_procedure in grey italic, its Edit… (inh.) prompt, Add task, and the Chat card with Chat enabled and its system prompt" /></p>
 <h2 id="section_ownershipjson">section_ownership.json</h2>
 <p>Which sections of a text procedure Procedo Studio's AI may rewrite, and which it must keep as
 written. Three files can say it, each over the one before:</p>
@@ -850,10 +866,18 @@ defaults apply. Write each entry as one of the two forms above.</p>
 <p><em>Project › Project Configuration…</em> edits a staged copy of the project's
 <code>config/</code> folder. Its pages: <em>Info</em>, <em>Runs</em> and <em>Run fields</em> (Project); <em>Bundle</em>
 and <em>AI assistant</em> (Bundle and tools); <em>Reports and exports</em>, <em>Imaging</em> and
-<em>Evidence</em> (Outputs). A page you changed gets a dot, and the footer counts them.
-<strong>Apply</strong> writes everything to the project; <strong>Cancel</strong> discards it. Cancel, Esc and the
+<em>Evidence</em> (Outputs). The top of the window names the project and the template it came from
+(<em>from template …</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/project-configuration.webp" alt="The Project configuration window on its Info page: the pages on the left in three groups, Apply a configuration template… at the top right, Cancel and Apply at the bottom" /></p>
+<p>A page you changed gets a dot, and the footer counts them (<em>1 page changed — nothing is
+written until Apply</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/changed-dot.webp" alt="The page list after a change: a dot after Info" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/changed-footer.webp" alt="The footer after a change: 1 page changed — nothing is written until Apply, with Cancel and Apply" /></p>
+<p><strong>Apply</strong> writes everything to the project; <strong>Cancel</strong> discards it. Cancel, Esc and the
 window's X ask <em>Discard Changes?</em> only when a page changed; with nothing changed the
-window closes at once. <strong>Move evidence…</strong> writes the project's new place itself: once it is
+window closes at once.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/discard-changes.webp" alt="The Discard Changes? question: Any unapplied changes will be lost. Close without applying? Yes and No" /></p>
+<p><strong>Move evidence…</strong> on the <em>Evidence</em> page writes the project's new place itself: once it is
 done, nothing of it waits for <strong>Apply</strong>. Whatever reads or writes the project's files runs in the background:
 opening the window (it copies <code>config/</code>), each page's edits, <em>Change…</em> and the resets, adding
 or removing a report or export package, Check access and Move, Apply and <em>Apply a
@@ -862,12 +886,17 @@ share) a small window says what it is doing (<em>Opening the project's configura
 <em>Saving…</em>, <em>Reading the bundle…</em>, <em>Opening the evidence stores…</em>, <em>Saving the project
 configuration…</em>, <em>Applying the template…</em>…).</p>
 <ul>
-<li>Apply refuses when the project's <code>config/</code> changed on disk while the dialog was
+<li>
+<p>Apply refuses when the project's <code>config/</code> changed on disk while the dialog was
 open (for example a document added or a workflow saved in Procedo Studio): the
-message lists the changed files; close and reopen the dialog.</li>
-<li>Apply fails with <em>A file in the project's config folder is open in another
-program</em> when one is; close it and press Apply again.</li>
-<li><strong>Apply a configuration template…</strong> (top right) replaces the staged
+message lists the changed files; close and reopen the dialog.</p>
+</li>
+<li>
+<p>Apply fails with <em>A file in the project's config folder is open in another
+program</em> when one is; close it and press Apply again.</p>
+</li>
+<li>
+<p><strong>Apply a configuration template…</strong> (top right) replaces the staged
 configuration with a template's: equipment profiles and patterns, workflows,
 imaging settings, templates and default report and export templates; its rule documents too, but only when the
 template has some (the confirmation then warns that the project's own documents
@@ -880,15 +909,32 @@ fails (<em>Bundle Import Failed</em> says why) or you stop it, the configuration
 written and the dialog stays open: <em>Apply</em> again retries it. If the bundle went in but
 writing the configuration is then refused, the bundle stays in the project: closing the
 dialog with <em>Cancel</em> still shows its tests in Bench's list. A bundle you then pick with
-the <em>Bundle</em> page's <em>Change…</em> replaces the template's: Apply imports no other.</li>
-<li>The <strong>Info</strong> page shows the project's <strong>Name</strong> and <strong>Folder</strong> (read-only) and edits
+the <em>Bundle</em> page's <em>Change…</em> replaces the template's: Apply imports no other. The
+pictures of the two boxes are in <em>Applying a template to a project</em> in the <em>Advanced
+configuration</em> topic.</p>
+</li>
+<li>
+<p>The <strong>Info</strong> page shows the project's <strong>Name</strong> and <strong>Folder</strong> (read-only) and edits
 its <strong>Part number(s)</strong> (separated by commas), <strong>Version</strong>, <strong>Author</strong> and
-<strong>Description</strong>: the <code>info</code> section above.</li>
-<li>The <strong>Runs</strong> page has three cards: <strong>What Run runs</strong>, <strong>When a limit fails</strong> (<em>Stop a
+<strong>Description</strong>: the <code>info</code> section above (picture at the top of this section).</p>
+</li>
+<li>
+<p>The <strong>Runs</strong> page has three cards: <strong>What Run runs</strong>, <strong>When a limit fails</strong> (<em>Stop a
 test at its first failed limit</em>, <em>Switch outputs off when a test stops</em>) and <strong>When a
 test fails</strong> (<em>Go on with the next test</em>, <em>Skip the rest of its group</em>, <em>Skip all the
-remaining tests</em>); they are the <code>runs</code> section above.</li>
-<li>The <strong>Bundle</strong> page shows the project's bundle and its capabilities, then the
+remaining tests</em>); they are the <code>runs</code> section above.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/runs-page.webp" alt="The Runs page: What Run runs (The test's files, default; The latest release), When a limit fails (Stop a test at its first failed limit; Switch outputs off when a test stops), When a test fails (Go on with the next test, default; Skip the rest of its group; Skip all the remaining tests)" /></p>
+</li>
+<li>
+<p>The <strong>Run fields</strong> page lists the fields: <strong>Revision</strong>, <strong>Lot</strong>, <strong>Firmware version</strong> and
+<strong>Work order</strong> first, each with when it is entered (<em>Picked in Bench</em>, <em>Once per board</em>, <em>At
+each run</em>, <em>In the report</em>), its <strong>Ask</strong> box and <em>Required</em> or <em>Optional</em>. <strong>+ Add a field</strong>
+adds one of the project's own, whose <em>When</em> you choose. They are the <code>run_fields</code> section
+above.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/run-fields-page.webp" alt="The Run fields page: Revision (Picked in Bench, Ask ticked, Required), Lot, Firmware version and Work order not asked, and + Add a field" /></p>
+</li>
+<li>
+<p>The <strong>Bundle</strong> page shows the project's bundle and its capabilities, then the
 bundle's <strong>Equipment profiles</strong> and <strong>Equipment patterns</strong>. <em>View full
 content…</em> shows all of them, read-only. Each row's <strong>Edit</strong> opens it as JSON:
 <em>Save</em> writes a project override, <em>Reset to default</em> removes it so the
@@ -898,8 +944,13 @@ project</em> does in <em>Packages › Library…</em>: it asks before replacing 
 then sets up its Python environment; the project's configuration and its overrides
 are kept. <strong>Reinstall…</strong> rebuilds the project's Python environment
 (see the <a href="help-virtual_environments.html">Virtual environments</a> topic). <strong>Check Bundle Conformance…</strong> opens a
-read-only report on the bundle (see the <a href="help-packages.html">Packages and bundles</a> topic).</li>
-<li>The Bundle page's <strong>What Studio's AI may change</strong> card says, for each section of a
+read-only report on the bundle (see the <a href="help-packages.html">Packages and bundles</a> topic).</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/bundle-page.webp" alt="The Bundle page: baseline 0.1.0 with its packs, Change…, Check Bundle Conformance… and Reinstall…, the folded Equipment profiles and Equipment patterns cards, and the What Studio's AI may change card" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/bundle-profiles.webp" alt="The Equipment profiles card unfolded: one row per type (dmm, ctrl, psu, eload, scope, siggen), each with Edit, and View full content… ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/profile-edit.webp" alt="The Edit profile window of dmm: the profile as JSON, Status: using bundle default (no project override yet), Reset to default, Cancel and Save" /></p>
+</li>
+<li>
+<p>The Bundle page's <strong>What Studio's AI may change</strong> card says, for each section of a
 test's procedure (<em>Test ID</em>, <em>Title</em>, <em>Description</em>, <em>Meta</em>, <em>Equipment</em>, <em>Steps</em>,
 <em>Expected</em>), what Procedo Studio's AI may do with it when it works on a test: in the
 <strong>With the AI</strong> column, <strong>Kept as you wrote it</strong> (the AI never touches the section)
@@ -908,8 +959,10 @@ changed here: with the standard procedure rules the AI keeps <em>Test ID</em>, <
 <em>Description</em> and <em>Meta</em> as you wrote them and may rewrite <em>Equipment</em>, <em>Steps</em> and
 <em>Expected</em>. A choice the project's <code>config/section_ownership.json</code> sets (<code>parser</code>
 for <em>Kept as you wrote it</em>, <code>llm</code> for <em>The AI may rewrite it</em>) is marked
-<em>overridden in this project</em>; <strong>Reset to the bundle default</strong> drops it.</li>
-<li>When the project's bundle no longer matches its signature (its files were
+<em>overridden in this project</em>; <strong>Reset to the bundle default</strong> drops it.</p>
+</li>
+<li>
+<p>When the project's bundle no longer matches its signature (its files were
 changed by hand, on this PC or on the server), an amber block under the
 bundle's name says <em>Modified: does not match its signature.</em> and lists the
 files that differ from the same bundle on the Library's <strong>On this PC</strong> side
@@ -927,8 +980,10 @@ and, at the next sync, on the server (to its <em>.trash</em>); a box says when i
 done (<em>Restore Complete</em>). When the library does
 not have that bundle and version, the block says so and <strong>Restore original…</strong>
 is greyed: import it in <em>Packages › Library…</em> first. A run records
-whether its bundle was modified (see the <a href="help-reports.html">Reports and evidence</a> topic).</li>
-<li>The <strong>Reports and exports</strong> page lists the report and export templates the
+whether its bundle was modified (see the <a href="help-reports.html">Reports and evidence</a> topic).</p>
+</li>
+<li>
+<p>The <strong>Reports and exports</strong> page lists the report and export templates the
 project can use, each with its version and package; its <strong>Report</strong> card lists the
 report tools with the HTML templates, each row ending with its kind (<code>· HTML</code>,
 <code>· tool</code>). <em>Add…</em> copies a template or report tool folder into the project, <em>Remove</em>
@@ -937,7 +992,31 @@ deletes a project copy, <em>Set as presentation</em> (Report card: an HTML templ
 template in effect is shown bold with ★ (<code>★ presentation</code> in the Report card): the
 project's choice, else the one used without it (see <em>Default templates</em> below). In
 <em>Configuration Templates</em> the page lists the template's own report, report tool and
-export folders: <em>Add…</em> copies one in, <em>Remove</em> deletes it.</li>
+export folders: <em>Add…</em> copies one in, <em>Remove</em> deletes it.
+Each card also has <strong>To library…</strong>: it puts the selected template of this project into this
+PC's library (and on the server, when you ask); a template that Procedo or a package brings
+is shared already, so the button is greyed for it. The <strong>Wording</strong> card lists the wording sets
+the same way (<strong>Set as default</strong> sets <code>default_wording_package</code>; see <a href="help-wording.html">Sentences in
+exports</a>). <strong>Server Library…</strong> under the cards opens the server's library.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/reports-and-exports-page.webp" alt="The Reports and exports page: the Report card (HTML report ★ presentation), the Exports card (Markdown summary, Word report ★), the Wording card, each with Set as presentation or Set as default, Remove, To library… and Add…, and Server Library… under them" /></p>
+</li>
+<li>
+<p>The <strong>Imaging</strong> page: in <strong>Board</strong>, the <strong>ODB++ archive</strong> (<strong>Browse…</strong>) and the <strong>Hidden net
+prefixes</strong>; in <strong>Board images</strong>, <strong>Built-in defaults</strong> or <strong>Custom for this project</strong>, then the
+picture sizes (<strong>Image size</strong>, <strong>Render size</strong>), the <strong>View windows</strong> (<strong>Zoomed</strong>, <strong>Wide</strong>),
+the crosshairs (<strong>Arm length</strong>, <strong>Thickness</strong>) and, folded, <strong>Performance (parallel export,
+workers, batch size)</strong>. They are the <code>odb_archive</code>, <code>net_explorer</code> and <code>image_generator</code>
+sections above.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/imaging-page.webp" alt="The Imaging page: ODB++ archive with Browse…, Hidden net prefixes Net, Board images on Built-in defaults with Image size 1024 px, Render size 4096 px, Zoomed 40 mm, Wide 200 mm, the crosshair sizes, and the folded Performance line" /></p>
+</li>
+<li>
+<p>The <strong>Evidence</strong> page: <strong>Where this project's results are kept</strong> (with <strong>Check access</strong>);
+<strong>Move or copy the evidence</strong> (<strong>To</strong>, <strong>Folder</strong>, <strong>Copy evidence…</strong>, <strong>Move evidence…</strong>); and
+<strong>Pictures and files of a run</strong> (<em>Separate files beside the results</em> or <em>Inside the results
+file</em>, the <code>results</code> section above). Every place and its keys: <a href="#evidence-storage-and-servers-key-by-key">Evidence storage and servers,
+key by key</a>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/evidence-page.webp" alt="The Evidence page: the results kept in the folder /srv/Projects/Demo_Board/evidence with Check access, the Move or copy the evidence card (To Folder, Folder, Copy evidence…, Move evidence…), and Pictures and files of a run" /></p>
+</li>
 </ul>
 <h3 id="equipment-profile-fields">Equipment profile fields</h3>
 <p>Equipment profiles come with the capability that supports the equipment, so you
@@ -1101,22 +1180,37 @@ from the project, which then uses the next choice below. A default naming a temp
 neither the project nor this PC's packages have is kept, and that next choice is
 used.</p>
 <ul>
-<li><strong>HTML report</strong>: a template picked with <em>Browse…</em> on the <em>Template</em> line of
+<li>
+<p><strong>HTML report</strong>: a template picked with <em>Browse…</em> on the <em>Template</em> line of
 <em>Reports › Generate Report…</em> wins; else the project's presentation template; else the
-builtin HTML report; else the first HTML report template found.</li>
-<li><strong>Procedure exports</strong>: <em>Project › Export Procedures…</em> uses the template you
-pick there, preselecting the project's default, else the builtin Word report,
-else the first format of its list. Procedo Studio's <em>Procedure to Word…</em> uses
-the same one when it is a Word template, else the builtin Word report.</li>
-<li><strong>Wording set</strong>: the set named by <code>default_wording_package</code> in <code>origin</code>, the
+built-in <em>HTML report</em>; else the first HTML report template found.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/generate-report.webp" alt="The Generate Report window: Board, Serial, File name, Folder and the Template line with Browse… and Clear on the left, the report's preview on the right" /></p>
+</li>
+<li>
+<p><strong>Procedure exports</strong>: <em>Project › Export Procedures…</em> uses the format you
+pick in its <strong>Format</strong> list, preselecting the project's default (marked <em>default</em>), else the
+built-in <em>Word report</em> export, else the first format of its list. Ticking <strong>Set as project default</strong>
+under the list makes the format picked the project's default when you click <strong>Export</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/export-procedures.webp" alt="The Export procedures window: the Format list (Markdown summary, Word report marked default), Set as project default, the Step text card with Wording… ringed, Save as and the tests" /></p>
+<p>Procedo Studio's <em>File › Export › Procedure to Word…</em> (also under <strong>Export ▾</strong> in its header)
+uses the same one when it is a Word template, else the built-in <em>Word report</em> export.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/studio-export-menu.webp" alt="Procedo Studio's File menu with Export open: Procedure to Markdown… and Procedure to Word… (ringed)" /></p>
+</li>
+<li>
+<p><strong>Wording set</strong>: the set named by <code>default_wording_package</code> in <code>origin</code>, the
 project's own first (<code>project_wording</code> is its copy made by <em>For this project
-only</em>); with no name, this PC's own set, <code>my_wording</code> in Local, which
-serves all your projects; else none.</li>
-<li>When two templates share an id (a project's copy of a packaged one), the
+only</em> in the Wording window, opened by <strong>Wording…</strong> in Export Procedures); with no name, this
+PC's own set, <code>my_wording</code> in Local, which serves all your projects (<em>For all my projects</em>);
+else none.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/wording-this-project.webp" alt="The Wording window: each test line with its text in the document, the sentence being edited on the right, and at its bottom For all my projects or For this project only (ringed)" /></p>
+</li>
+<li>
+<p>When two templates share an id (a project's copy of a packaged one), the
 default's source (<code>default_report_package_source</code>, <code>default_export_package_source</code>)
 says which: the project's own or that package's. With no source, or when that
 package no longer has it (removed, switched off), the project's own is used;
-between two packages, the first package listed in <em>Packages</em>.</li>
+between two packages, the first package listed in <em>Packages</em>.</p>
+</li>
 </ul>
 <h2 id="configuration-priority">Configuration priority</h2>
 <p>All of a project's sections are layered over its bundle (lowest → highest: app
@@ -1164,11 +1258,13 @@ still apply.</li>
 </tbody>
 </table></div>
 <p>No password, token, key file or passphrase is ever in an entry. A sign-in is saved on
-each PC by <em>File › Settings… › Server</em> or <em>› Database</em>, in <code>app_settings.json</code>: encrypted
+each PC by <em>File › Settings… › Server</em> (<strong>Add server…</strong>, then the server's <strong>Server sign-in</strong>;
+see <a href="help-servers.html">Your own server</a>) or <em>› Database</em> (<strong>Database sign-in</strong>), in <code>app_settings.json</code>: encrypted
 for your account on Windows, only base64-encoded on Linux (see <code>evidence_credentials</code> below).
 Once saved, the
 connection settings saved with it (TLS, the plain switches, the CA bundle, the proxy)
 are the ones this PC uses for that server, whatever an entry says.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/settings-server.webp" alt="Bench's Settings window on its Server page: the Servers list (Name, Type, Address), Add server… (ringed), Remove and Manage saved sign-ins…" /></p>
 <h3 id="backends">Backends</h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1509,7 +1605,9 @@ files on an SFTP server:</p>
 }
 </code></pre>
 <h3 id="this-pcs-database-evidence_database">This PC's database: <code>evidence_database</code></h3>
-<p><em>File › Settings… › Database</em>, in <code>app_settings.json</code>. Unlike a project's <code>postgres</code>
+<p><em>File › Settings… › Database</em>, in <code>app_settings.json</code>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/settings-database.webp" alt="The Database page of Bench's Settings: Evidence database with Host, Port 5432, Database procedo, the folded Advanced connection settings, and Database sign-in with User, Password, Save sign-in, Remove and Test sign-in" /></p>
+<p>Unlike a project's <code>postgres</code>
 entry, <code>insecure</code> is a JSON <strong>boolean</strong> here, and the attachments' place is <code>attachment</code>,
 not <code>files</code>:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -1575,6 +1673,7 @@ the one the test's <code>test.py</code> holds. The project keeps what is the sam
 everyone: equipment profiles and patterns, connection policies, timeouts and
 channels. Each instrument's pack says which of its settings is which;
 Configure Equipment marks each field <strong>this PC</strong> or <strong>project</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/equipment-configuration.webp" alt="The Equipment Configuration window: CTRL1 selected, its serial port and baud rate each marked this PC at the right" /></p>
 <p>The format of <code>bench_values.json</code> is in the <a href="help-equipment.html">Equipment and devices</a> topic (<em>Each PC keeps
 its own addresses</em>).</p>
 <h3 id="this-pcs-settings-file-app_settingsjson">This PC's settings file: <code>app_settings.json</code></h3>
@@ -1676,10 +1775,17 @@ items of another type are left out. Write it by hand only while Bench and Studio
 <td><code>self_test_bundle</code></td>
 <td><code>{&quot;id&quot;, &quot;version&quot;, &quot;labscpi_version&quot;}</code></td>
 <td>none</td>
-<td>The bundle set with <em>Set as Self-Test Default</em>, which the Equipment Self-Test window uses.</td>
+<td>The bundle set with <em>Set as self-test default</em> (the Library's ⋯ menu), which the Equipment Self-Test window uses.</td>
 </tr>
 </tbody>
 </table></div>
+<p>The pages of <em>File › Settings…</em> that write these preferences:</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/settings.webp" alt="The Appearance page of Bench's Settings: Theme (Light, Dark, Pride (light), Pride (dark)) and Indicators (Classic pictos, Badges)" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/settings-storage.webp" alt="The Storage page of Bench's Settings: Station name, Default evidence folder with Browse…, This computer BENCH-PC, and Python environments: Keep on this PC 5, Disk used with Measure and Clean up now" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/config-structure/settings-licence.webp" alt="The Licence page of Bench's Settings: Use Personal use (free) with Change…, Buy me a coffee and Read the licence text…" /></p>
+<p>The operators are those of the header's <strong>Operator</strong> list (<strong>Manage operators…</strong>); <strong>Sound
+alert</strong> and <strong>Break on fail</strong> are the boxes of the Interactive Execution window's auto-run:</p>
+<p><img loading="lazy" decoding="async" src="help/images/getting-started/run-interactively.webp" alt="The Interactive Execution window: Previous, Next, the AUTO-RUN buttons, and the Break on fail and Sound alert boxes" /></p>
 <p><strong>What Bench remembers.</strong> History kept beside the preferences; editing it changes only
 what is offered next:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -1696,7 +1802,7 @@ what is offered next:</p>
 <td><code>recent_projects</code></td>
 <td>list of project folders</td>
 <td><code>[]</code></td>
-<td><em>File › Recent</em>, the last 10.</td>
+<td><em>File › Open Recent</em>, the last 10.</td>
 </tr>
 <tr>
 <td><code>serial_history</code></td>
@@ -1720,7 +1826,7 @@ what is offered next:</p>
 <td><code>search_last_part_number</code>, <code>search_last_board</code>, <code>search_last_test</code></td>
 <td>text</td>
 <td><code>&quot;&quot;</code></td>
-<td><em>Search Results</em>' last part number, board and test filters.</td>
+<td><em>Reports › Search Results…</em>' last part number, board and test filters.</td>
 </tr>
 <tr>
 <td><code>bundle_capability_subset</code>, <code>bundle_skill_subset</code></td>
@@ -1834,7 +1940,7 @@ or breaks a sign-in:</p>
 <code>app_settings.json</code>: that one follows a roaming Windows account, and two PCs sharing an
 account are still two stations.</p>
 <ul>
-<li><code>station_name</code>: <em>Settings › Storage › Station name</em>, written in every result made on this
+<li><code>station_name</code>: <em>Settings › Storage › Station name</em> (pictured above), written in every result made on this
 PC. UTF-8 text; spaces around it are dropped. Missing or empty: the computer's name.</li>
 <li><code>machine_id</code>: the identity this PC writes results with (<em>This computer</em>, read-only), made
 once. Never edit or copy it: a PC whose local data was copied from another gets a new one.</li>

@@ -14,6 +14,17 @@ runs the tests; Studio writes them into the same project folder. Studio is a
 separate program with its own window and menus; Bench opens it. This page covers
 opening Studio from Bench, its settings, what Studio offers, and how its menus
 compare with Bench's.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/studio-window.webp" alt="Procedo Studio with a test open: the menus and the header at the top, the Workspace column with the Tests list on the left, the test's text in the middle, the Assistant folded on the right" /></p>
+<p>The window has three columns: the <strong>Workspace</strong> on the left (the <strong>Tests</strong> and <strong>Functions</strong>
+tabs), the open test in the middle, and a side panel on the right (<strong>Assistant</strong>, <strong>Add
+boxes</strong>, <strong>Board netlist</strong>, <strong>Phases</strong>; <strong>«</strong> unfolds it, <strong>»</strong> folds it). The header above
+them names the open test and holds the switches and buttons described below.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/header-left.webp" alt="The left of Studio's header: the test's name and its project, Text | Boxes, the chip Draft, never released, Runs Text | Code and the status pill ✓ All in sync" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/header-right.webp" alt="The right of Studio's header: the server pill ● OpenCode · lab_server/model-27b, Export ▾, ✦ Skill chat…, Release… and Save all" /></p>
+<p>From left to right: <strong>Text | Boxes</strong> (see <em>The Boxes view</em>), the release chip (see <em>Release a
+test</em>), <strong>Runs Text | Code</strong>, the status pill, the server pill (see <em>Studio's AI backend</em>),
+<strong>Export ▾</strong> (the two exports of <em>File › Export</em>), <strong>✦ Skill chat…</strong> (the same as <em>Skills ›
+Skill chat…</em>), <strong>Versions…</strong> once the test has a release, <strong>Release…</strong> and <strong>Save all</strong>.</p>
 <h2 id="opening-studio-from-bench">Opening Studio from Bench</h2>
 <ul>
 <li><em>Test › Open Procedo Studio…</em> opens Studio on the open project. With no project
@@ -21,33 +32,53 @@ open, Studio starts without one.</li>
 <li><em>Test › Edit…</em> opens Studio on the selected test. The same is offered by
 right-clicking a test (<strong>Edit in Procedo Studio</strong>) and by <strong>✎ Edit</strong> in Test
 Details. A code test opens in Studio's code view, a text test in its text views.</li>
-<li>One Studio per project on this PC: when Studio is already open on the project
+</ul>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/bench-test-menu.webp" alt="Bench's Test menu: Details…, Edit…, Run Interactively…, Rename…, then Open Procedo Studio… and Studio launch settings…, the Studio entries ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/bench-right-click.webp" alt="A test right-clicked in Bench's Tests list: Edit in Procedo Studio first, then Show Details…, Run version…, Open in Sandbox, Rename Test…, Move to group, New group with this test…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/bench-edit-button.webp" alt="The top of Bench's Test Details window: the test's name, Not run yet, then ✎ Edit (ringed), Run interactively and Run version…, and the Procedure, Equipment and Results tabs" /></p>
+<ul>
+<li>
+<p>One Studio per project on this PC: when Studio is already open on the project
 (opened from Bench, or switched to it in Studio), Bench does not start a second
 one. That Studio comes to the front and opens the selected test (with <em>Open
 Procedo Studio…</em>, it only comes to the front). If it does not answer (it was
-closed, or it stopped), Bench starts a new one.</li>
-<li>While Studio starts, the bottom line of Bench's window says <strong>Starting Procedo
+closed, or it stopped), Bench starts a new one.</p>
+</li>
+<li>
+<p>While Studio starts, the bottom line of Bench's window says <strong>Starting Procedo
 Studio…</strong> beside the loading bar, and <strong>Edit…</strong>, <strong>✎ Edit</strong>, <strong>Open Procedo
 Studio…</strong> and <strong>Edit in Procedo Studio</strong> are greyed: another click starts
 nothing. They come back once Studio's window is open (<strong>Procedo Studio
 started</strong>), or when it stops before it started (Bench then says why, see <em>When
 Studio does not start</em>). If Studio takes more than a minute, they come back with
 <strong>Procedo Studio is taking long to start</strong>; Bench still reports Studio's start
-or its failure when it comes.</li>
-<li>Studio uses Bench's theme and verdict indicators (<em>File › Settings…</em> ›
-<strong>Appearance</strong>), as they are when Bench opens it.</li>
-<li>What you save in Studio is in the project folder: Bench shows it when it reads
+or its failure when it comes.</p>
+</li>
+<li>
+<p>Studio uses Bench's theme and verdict indicators (<em>File › Settings…</em> ›
+<strong>Appearance</strong>), as they are when Bench opens it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/bench-appearance.webp" alt="Bench's Settings on its Appearance page: Theme (Light, Dark, Pride (light), Pride (dark)) and Indicators (Classic pictos, Badges)" /></p>
+</li>
+<li>
+<p>What you save in Studio is in the project folder: Bench shows it when it reads
 the tests again. On a shared folder that does not report changes, use <em>Project ›
-Refresh</em> (F5).</li>
-<li>A project on a server or on a share has one working copy on this PC, and Bench and
+Refresh</em> (F5).</p>
+</li>
+<li>
+<p>A project on a server or on a share has one working copy on this PC, and Bench and
 Studio both work in it. When a pass of one app brings files from the server, the
 other reads them again at once: Bench reads the tests again and shows <em>Updated from
 the server</em>; Studio reloads the open files and lists the tests again (see <a href="#projects-on-a-server-in-studio">Projects
-on a server in Studio</a>).</li>
-<li>A test renamed in Bench while Studio is open may still show under its old name
-in Studio until Studio reads the project again.</li>
-<li>Renaming a test, in Bench or in Studio, keeps its results and its releases: they
-are kept under the test's hidden id, which a rename does not change.</li>
+on a server in Studio</a>).</p>
+</li>
+<li>
+<p>A test renamed in Bench while Studio is open may still show under its old name
+in Studio until Studio reads the project again.</p>
+</li>
+<li>
+<p>Renaming a test, in Bench or in Studio, keeps its results and its releases: they
+are kept under the test's hidden id, which a rename does not change.</p>
+</li>
 </ul>
 <p><strong>Edit…</strong>, <strong>Open Procedo Studio…</strong> and <strong>Edit in Procedo Studio</strong> are offered only
 once Studio is set up: its location found and the settings below saved. On a new
@@ -55,6 +86,7 @@ PC, open <em>Test › Studio launch settings…</em> and click <strong>Save</str
 greyed, their tooltip says why: Studio not set up, Studio starting, or no test selected.</p>
 <h2 id="settings">Settings</h2>
 <p><em>Test › Studio launch settings…</em> opens <em>File › Settings…</em> on its <strong>Studio launcher</strong> page.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/bench-studio-launcher.webp" alt="Bench's Settings on its Studio launcher page: Location with Browse… and Auto-detect, Launch command with its placeholders, Test configuration, then Cancel and Save" /></p>
 <ul>
 <li>
 <p><strong>Location</strong>: the Procedo Studio folder. <strong>Browse…</strong> picks it; <strong>Auto-detect</strong>
@@ -157,9 +189,27 @@ choice: Studio runs the <code>opencode</code> on the PATH, and the row only says
 When no OpenCode can run, the server pill says <strong>not installed</strong> (or <strong>no WSL</strong>,
 <strong>unsupported version</strong>); its tooltip names each place looked at and the one thing to
 do, such as installing OpenCode for Windows or choosing WSL.</p>
-<p>Set it up in Studio's <em>File › Settings…</em> (pages <strong>LLM backend</strong>, <strong>Skill chat defaults</strong>,
-<strong>Models</strong>, <strong>Views</strong>). Each field is kept in <code>settings.json</code> under its key (see <em>Studio's
-settings files</em> below):</p>
+<p>Set it up in Studio's <em>File › Settings…</em>. Its pages are <strong>LLM backend</strong>, <strong>Skills</strong>,
+<strong>Views</strong>, <strong>Validator</strong> and <strong>Licence</strong>:</p>
+<ul>
+<li><strong>LLM backend</strong>: <strong>Backend</strong> and <strong>Request timeout</strong>, then, under <em>OpenCode server</em>,
+<strong>OpenCode</strong> (with its <strong>Using:</strong> line), <strong>Host · port</strong>, <strong>Model</strong> with <strong>Refresh</strong>,
+<strong>Startup timeout</strong>, <strong>Wizard sessions</strong>, <strong>Config</strong> (<strong>Open…</strong>) and <strong>Server</strong> (<strong>Start
+server</strong>, <strong>Test connection</strong>).</li>
+<li><strong>Skills</strong>: two sections, <em>Skill chat defaults</em> (<strong>Web access on by default</strong>, <strong>Save
+downloaded datasheets by default</strong>, <strong>Project data tools on by default</strong>) and <em>Models</em>
+(<strong>Fold skill into prompt</strong>).</li>
+<li><strong>Views</strong>: <em>Generated files</em> (<strong>Show the generated files (procedure.json, test.py) —
+advanced</strong>).</li>
+<li><strong>Validator</strong> and <strong>Licence</strong>: see <a href="#studios-menus">Studio's menus</a>.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/settings-llm.webp" alt="Studio's Settings on its LLM backend page: Backend opencode, Request timeout, then under OpenCode server the Using: line, Host · port, Model with Refresh, Startup timeout, Wizard sessions, Config with its master.json path and Open…, Server with Start server and Test connection, then Cancel and Save" /></p>
+<p>These pictures were taken on Linux: the <strong>OpenCode</strong> row only says what runs there
+(<em>Using: Linux · OpenCode 1.19.5</em>). On Windows the same row has the <strong>Automatic</strong>, <strong>Windows</strong>
+and <strong>WSL</strong> choice, with <strong>Using:</strong> under it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/settings-skills.webp" alt="Studio's Settings on its Skills page: Skill chat defaults with its three boxes, and Models with Fold skill into prompt" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/settings-views.webp" alt="Studio's Settings on its Views page: Generated files, with Show the generated files (procedure.json, test.py) — advanced, off by default" /></p>
+<p>Each field is kept in <code>settings.json</code> under its key (see <em>Studio's settings files</em> below):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -187,14 +237,14 @@ settings files</em> below):</p>
 </tr>
 <tr>
 <td><code>opencode.host</code></td>
-<td><strong>Host</strong></td>
+<td><strong>Host · port</strong>, first box</td>
 <td><code>localhost</code> or <code>127.x.x.x</code></td>
 <td><code>127.0.0.1</code></td>
-<td>Where the OpenCode server Studio starts listens: this PC only. Another address is refused: whoever reaches the server uses your AI accounts. With <strong>Port</strong>, also where <strong>Refresh</strong> asks for the models while Studio's own server is not running</td>
+<td>Where the OpenCode server Studio starts listens: this PC only. Another address is refused: whoever reaches the server uses your AI accounts. With the port, also where <strong>Refresh</strong> asks for the models while Studio's own server is not running</td>
 </tr>
 <tr>
 <td><code>opencode.port</code></td>
-<td><strong>Port</strong></td>
+<td><strong>Host · port</strong>, second box</td>
 <td>1024 to 65535</td>
 <td><code>4096</code></td>
 <td>Not used to start the server: Studio starts it on a free port the system gives it at each start. While Studio's own server is not running, <strong>Refresh</strong> asks for the models at <strong>Host</strong> and this port</td>
@@ -315,6 +365,11 @@ project does not choose where your requests go. To use a provider written in one
 <code>provider</code> block into <code>master.json</code> yourself, after checking its address (<code>baseURL</code>). If
 you did not write the providers in your <code>master.json</code>, check their addresses too. After
 editing <code>master.json</code>, use <strong>Restart server</strong> (the server pill's menu in the header).</p>
+<p>The server pill shows the server's state, the OpenCode in use and the Model (● <em>OpenCode ·
+lab_server/model-27b</em>, or <em>LLM off</em> when <strong>Backend</strong> is <code>none</code>). A click opens its menu:
+<strong>Restart server</strong>, and <strong>LLM settings…</strong>, which opens <em>File › Settings…</em> on the <strong>LLM
+backend</strong> page.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/server-menu.webp" alt="The server pill in Studio's header, its menu open: Restart server and LLM settings…" /></p>
 <p><strong>A key your own server asks for.</strong> Sign in in OpenCode, or write it in the provider's
 <code>options</code> as <code>&quot;apiKey&quot;</code>. Written there, it stays readable in <code>master.json</code> on this PC, and
 Studio hands it to OpenCode without copying it into another file. To keep it out of
@@ -426,6 +481,7 @@ folder name</strong> and how the test is <strong>Written as</strong>. A test tha
 why (the tests folder out of reach, a file that cannot be written). Studio writes a new test in
 a hidden folder (<code>.&lt;name&gt;.new-…</code>, never listed as a test) and names it only once it is whole:
 a failure leaves no test of that name, so the same name can be tried again.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/new-test.webp" alt="The New test window: Test folder name input_voltage, Written as Text procedure (chosen) or Python (OpenHTF), then Cancel and Create" /></p>
 <ul>
 <li>
 <p><strong>Text procedure</strong>: the procedure written as text (<code>procedure_text.md</code>), from
@@ -434,7 +490,11 @@ test script (<code>test.py</code>). A new one opens with no finding: its <code>#
 holds the packs' versions (Studio keeps it so, as it keeps <code>## Equipment</code>), its other
 sections are empty. Bench can run it automatically or step by step with
 <em>Test › Run Interactively…</em>. Studio's views are <strong>Text</strong> and <strong>Traceability</strong>
-(Ctrl+1 and Ctrl+4). The advanced setting <em>File › Settings…</em> › <strong>Views</strong> › <strong>Show the
+(Ctrl+1 and Ctrl+4). <strong>Traceability</strong> shows each step of <code>procedure.json</code> beside the code
+<code>test.py</code> runs for it (<em>Mapping OK — all steps have code blocks</em>); click a step to jump to
+its code.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/view-traceability.webp" alt="The Traceability view: Mapping OK — all steps have code blocks, the Procedure steps list (6 of 6 mapped) on the left and test.py on the right, Mapping issues None detected at the bottom" /></p>
+<p>The advanced setting <em>File › Settings…</em> › <strong>Views</strong> › <strong>Show the
 generated files</strong> adds <strong>Text–JSON</strong> and <strong>JSON–Code</strong> (Ctrl+2, Ctrl+3), where
 <code>procedure.json</code> and <code>test.py</code> are read-only: see <em>The generated files</em> below.
 <strong>Text</strong>, <strong>Text–JSON</strong> and <strong>JSON–Code</strong> each have their own conversation in the
@@ -455,8 +515,17 @@ with it. Another project opens on empty chats.
 <strong>Text</strong>, <strong>Text–JSON</strong> and <strong>JSON–Code</strong> each send the AI their own choice of rule
 documents, set in the rules picker (<strong>Rules · n of N</strong> in the assistant panel): all
 of them by default.
-Fewer rules use fewer tokens.
-The AI works on the text: its tasks are <strong>Review Text</strong> (in <strong>Text</strong> and <strong>Text–JSON</strong>)
+Fewer rules use fewer tokens.</p>
+<p>The Assistant is the first tab of the side panel (<strong>«</strong> at the right of the window
+unfolds it). It has <strong>Rules · n of N ▾</strong> at its top, the <strong>Chat</strong>, <strong>Findings</strong> and
+<strong>Raw</strong> tabs (<strong>Raw</strong>: the AI's last answers as they came), then under the chat <strong>Board
+data</strong>, <strong>Force: resend all</strong> and <strong>Auto-correct</strong>, the box where you type, <strong>Send</strong>, and
+three small buttons: stop (cancel the request being answered), the bin (start the AI
+session over) and <strong>Compact session</strong>. The context line is at the bottom (see <em>The
+context line</em> above).</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/assistant-panel.webp" alt="The Assistant panel: Rules · 7 of 7, the Chat, Findings and Raw tabs, Board data, Force: resend all and Auto-correct, the message box, Send, the stop, bin and compact buttons, and Context 0 tokens" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/rules-picker.webp" alt="The rules picker open from Rules · n of N: the bundle's rule documents ticked, Add document…, Open folder, OK and Cancel" /></p>
+<p>The AI works on the text: its tasks are <strong>Review Text</strong> (in <strong>Text</strong> and <strong>Text–JSON</strong>)
 and <strong>Review Code</strong> (in <strong>JSON–Code</strong>: a review only, its findings in the chat and the
 <strong>Findings</strong> tab, a fix told as a change of the text), with the chat beside them. Their
 prompts come from the project's bundle, or from its own configuration: a project with no
@@ -494,6 +563,8 @@ included), it leaves the test <strong>Not in sync</strong>: use <strong>⚡ Pars
 the sync) once you have checked them. Turning the setting off while one of these views is
 shown goes to <strong>Text</strong>; nothing is lost (text not yet saved in <strong>Text–JSON</strong> is the same
 file <strong>Text</strong> shows, still not saved).</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/view-text-json.webp" alt="The Text–JSON view: the grey line procedure.json is read-only, the text on the left, procedure.json on the right, and Save Both, Renumber steps, ⚡ Text → JSON and ⚡ Parse + Generate under them" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/view-json-code.webp" alt="The JSON–Code view: the grey line Read-only, procedure.json, the steps list and test.py side by side, and ⚡ Quick Code under them" /></p>
 </li>
 <li>
 <p><strong>Python (OpenHTF)</strong>: the test written directly as code, <code>openhtf/test.py</code>,
@@ -506,6 +577,7 @@ runs it automatically; it has no step-by-step run.</p>
 </ul>
 <p>A name Windows keeps for itself (<code>CON</code>, <code>NUL</code>, <code>COM1</code>…) is refused, with the reason,
 as in Bench: when a test is made, duplicated or renamed.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/new-test-refused.webp" alt="The New test window with the name CON: under it, A test cannot be named CON: Windows keeps that name for itself, and Create greyed" /></p>
 <p>In a text procedure, a comment is a note: a line starting with <code>&gt; </code> in <code>## Steps</code> or
 <code>## Expected</code>. A note is kept in <code>procedure.json</code> and shown to the operator. A <code>#</code>
 comment in <code>## Expected</code> (a whole line, or after a check) is a warning that stops
@@ -526,6 +598,8 @@ text and the file shows saved.
 An equipment line Studio leaves unchanged stays as you wrote it (<code>24 V</code> stays <code>24 V</code>, never
 <code>24.0 V</code>), and a value you raised by hand is kept. A line it adds, or changes, is written
 again whole in the pack's own form, its other values too (<code>max_current=5.0 A</code>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/equipment-added.webp" alt="The end of a test's text: ## Equipment now declares ELOAD1, and the short blue line under the text says Equipment: ELOAD1 added. Ctrl+Z takes it back." /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/step-completion.webp" alt="The completion list open on a step line that starts with CH.: voltage, current, output, ovp, ocp, max_current, each with the values it takes" /></p>
 <p>At the same pause the whole test is checked: its lines, <code>## Expected</code>, the references and
 <code>## Meta</code>. An error the engine places on its line (a value it does not take, a word missing)
 is underlined with a red wave on the faulty piece, and the first one is said under the text
@@ -538,6 +612,9 @@ column, <code>line=38 column=11</code>), and the text card's header says <em>Che
 the number of errors and warnings. Fix it and the wave, the message and the finding go at
 the next pause. Nothing is checked while the Boxes view or another view is shown, or while
 the project has no environment on this PC yet.</p>
+<p>This picture shows an error on purpose: line 21 has a unit the step does not take.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/error-in-text.webp" alt="An error in the text: the faulty value underlined in red on line 21, and the red line under the text Line 21: 'X' is not a unit of Current: one of A, mA, kA, µA, uA" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/findings-tab.webp" alt="The Assistant's Findings tab with 1 error: ERROR, line=21 column=29, the message and its fix hint, with Copy and Clear" /></p>
 <p><strong>Parse + Generate</strong> brings <code>## Equipment</code> and <code>## Meta</code> in step if they are not yet (a
 test never opened since) and checks the test once more, the same whole check: it refuses
 while that check finds anything, an error as a warning, wherever it is (a faulty line, or
@@ -545,6 +622,8 @@ while that check finds anything, an error as a warning, wherever it is (a faulty
 <code>## Equipment</code> and <code>## Meta</code> as Studio brought them (the lines the findings name; one Undo
 takes them back) and no file is written.
 Otherwise it saves the text and the generated JSON and Python together.</p>
+<p>This window shows on purpose what a refused <strong>Parse + Generate</strong> looks like:</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/parse-generate-refused.webp" alt="The window Parse + Generate — findings: Studio's check of the text found these problems: nothing was generated, 1 error STEP_VALUE at line=21 column=29, with its fix hint" /></p>
 <p>Saving a test's files keeps their line endings, and so do renaming and duplicating a
 test (its <code>test.json</code> and the project's <code>config.json</code> too): a file written with
 Windows line endings (CRLF) keeps them, and in a file that mixes both, each line you
@@ -613,11 +692,15 @@ the next <strong>Check</strong>. In the Workspace column a code test's row shows
 <strong>HTF</strong> badge only (no text, JSON or code mark). Phases shared between tests are kept in the files of <code>functions/</code>, listed in the
 <strong>Functions</strong> tab (see <em>Functions and phases</em>). The Assistant does not work on code
 tests.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/code-view.webp" alt="A code test in Studio's code view: openhtf/test.py with Autocomplete, Open in my editor and Save, Check with its results line (Syntax OK, Loads in the bundle's environment, 1 phase, 1 measurement, 1 instrument), and on the right the Phases tab with the Equipment (last Check) line" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/new-code-test.webp" alt="The New test window for a code test: the name fan_code, Written as Python (OpenHTF) chosen" /></p>
 <p>The <strong>Runs</strong> Text | Code switch in Studio's header chooses which version of the test
 Bench runs. Switching converts nothing: a version the test does not have yet is
 started from the example, and the other version is kept as it is, marked
 <em>inactive, not updated</em>. In Bench's Tests list, a test shows <strong>TXT</strong> or <strong>HTF</strong>
 for the version it runs.</p>
+<p>Switching a text test to <strong>Code</strong> asks first:</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/runs-code-ask.webp" alt="The question Start a code version of supply_current? Bench will run the code from now on, not the text steps, with Start code version and Cancel" /></p>
 <p>To copy a test, right-click it in the Workspace column and choose <strong>Duplicate
 Test…</strong>. Type the copy's name (Studio proposes <code>&lt;name&gt;_copy</code>) and click
 <strong>Duplicate</strong>. The copy gets its own id, so its releases and results are its own:
@@ -630,6 +713,12 @@ A test's name cannot start with a dot: a folder of <code>tests/</code> named so 
 New test, Duplicate and <em>Rename Test…</em> check a name as Bench's <em>Rename Test…</em>
 does: it cannot hold <code>&lt; &gt; : &quot; / \ | ? *</code>, and is at most 200 characters. A name
 refused says why; the folder takes the name as typed.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/duplicate-test.webp" alt="The Duplicate test window: A copy of supply_current, Test folder name supply_current_copy, The copy gets its own id. It starts with no releases and no results., Cancel and Duplicate" /></p>
+<p>Right-clicking a test in the Workspace column opens its menu: <strong>Open</strong>, <strong>Mark Procedure In
+Sync</strong>, <strong>Rename Test…</strong>, <strong>Duplicate Test…</strong>, <strong>Delete Test…</strong>, <strong>Move to group</strong>, <strong>New
+group from selected…</strong>. <strong>Mark Procedure In Sync</strong> is greyed while the test is in sync
+already: there is nothing to declare.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/workspace-menu.webp" alt="A test right-clicked in Studio's Tests list: Open, Mark Procedure In Sync (greyed: this test is in sync already), Rename Test…, Duplicate Test…, Delete Test…, Move to group, New group from selected…" /></p>
 <p><strong>+ New group…</strong> in the Workspace column makes a test group, as in Bench.</p>
 <h2 id="the-boxes-view">The Boxes view</h2>
 <p>The <strong>Text | Boxes</strong> switch in the header, beside the test's name, shows a text test
@@ -637,6 +726,7 @@ as boxes: the <strong>Boxes mode</strong>. It is the same file, <code>procedure_
 it at a time, and a change made in the boxes changes the text as typing would (the
 pill beside the switch says <strong>● Modified</strong>). Only the lines of the boxes you change are
 rewritten; every other line stays as you wrote it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/boxes-view.webp" alt="A test in the Boxes view: the Tests list on the left, the equipment line and the boxes in the middle (Steps, an If, a Repeat for each), the form of the selected box beside them, and the Add boxes tab on the right" /></p>
 <p>In the Text mode the header sums up the test in one pill: <strong>✓ All in sync</strong> when the
 text, <code>procedure.json</code> and <code>test.py</code> are saved and the JSON and the code agree, else the
 first thing that is not (<strong>● Text modified</strong>, <strong>○ No JSON yet</strong>, <strong>⇄ Sync unconfirmed ·
@@ -645,6 +735,12 @@ clicking it acknowledges that the JSON and the code agree. Leaving a test out of
 first, and says what was changed: the text alone, saved without <strong>Parse + Generate</strong> (the
 test does not run in Bench until you use it), or <code>procedure.json</code> and <code>test.py</code> one
 without the other. When the change was undone since, it only asks whether the three agree.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/pill-modified.webp" alt="The header of a test just edited: Text | Boxes, Draft, never released, Runs Text | Code, and the pill ● Text modified" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/pill-unconfirmed.webp" alt="The same header once the text is saved without Parse + Generate: the pill ⇄ Sync unconfirmed · acknowledge" /></p>
+<p>The question shown when you leave a test that is out of sync (open another test, or close
+Studio) has three buttons: <strong>They are in sync ✔</strong> declares it in sync, <strong>Continue anyway</strong>
+leaves it as it is, <strong>Go back and review</strong> stays on the test.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/leave-out-of-sync.webp" alt="The window Artifacts Out of Sync: procedure_text.md was changed after procedure.json and test.py were made. Bench does not run the test until you use Parse + Generate., with They are in sync ✓, Continue anyway and Go back and review" /></p>
 <p>Acknowledging (and <strong>Parse + Generate</strong>, which acknowledges what it wrote) <strong>declares the
 test in sync</strong>: Studio writes the hash of each file a run uses into the test's <code>test.json</code>
 (its text, <code>procedure.json</code>, <code>test.py</code> and every <code>functions/</code> file the test uses, also
@@ -662,6 +758,7 @@ test whose files changed since, on this PC or another one, or that was never dec
 <strong>⇄ Sync unconfirmed · acknowledge</strong> here too once its version is read, and the <strong>Not in
 sync</strong> pill in the Tests list of the Workspace column (its tooltip says why). Bench cannot
 declare a test in sync: only Studio does.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/not-in-sync-list.webp" alt="Studio's Tests list: ripple_percent and supply_regulation show the Not in sync pill beside Draft" /></p>
 <p>In the Boxes mode Studio shows only the boxes: the views' switch (Text–JSON, JSON–Code,
 Traceability), the Assistant and File bars, the editor's own header, the status pill,
 the <strong>Runs</strong> switch, the LLM pill and <strong>Skill chat</strong> are hidden. The Assistant stays in
@@ -760,6 +857,7 @@ and are not shown. An error the engine names on an instrument's line (a rating w
 <code>max_voltage=abc V</code>, for an instrument whose pack declares how its lines are written)
 turns that line red, still showing it as written and still editable, the engine's reason
 when you point at it; the other errors of these lines show only as the card's dot.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/test-card.webp" alt="The Test card shown above the boxes: ID, Title, Description, Requirement, Author, and Equipment with PSU1, ELOAD1 and CTRL1, each with its ✕, and + Add instrument; Hide on the equipment line" /></p>
 </li>
 <li>
 <p><strong>Steps</strong> and <strong>Expected</strong> follow, one line per box, top to bottom, each read as a
@@ -773,6 +871,7 @@ own short wording; without it the line says the action's name, then each value i
 named, in order (<code>channel type analog · channel 1 · V/div 0.5 V · offset 0.2 V · coupling DC · enabled ON</code>),
 so two numbers in the same unit are told apart. <strong>If</strong>, <strong>Repeat for each</strong> (↻) and <strong>Repeat</strong> (↻) are a header line with
 their boxes indented under it; ▾ folds one. A finding shows under its box.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/form-block.webp" alt="A block selected in the Boxes view: the Repeat for each header line with its boxes indented under it, an If inside it, and its form on the right (Variable, Values)" /></p>
 </li>
 <li>
 <p><strong>Readings</strong>: click a reading such as <code>{3}</code> to light up the step that measures it
@@ -814,6 +913,7 @@ once the engine has read the test as it is now: just after it opens, Studio says
 wait a moment. Each move is
 one change: <strong>↶ Undo</strong> puts it back. Esc stops a drag; boxes redrawn under a drag
 stop it too, and Studio says so when you let go.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/box-menu.webp" alt="A box right-clicked: Move up Alt+↑, Move down Alt+↓ and Delete" /></p>
 </li>
 <li>
 <p><strong>Conditions</strong> of an If or a Repeat are typed: the field turns green when the engine
@@ -883,6 +983,7 @@ puts a reading at the cursor too. A line no helper can show (a calculation such 
 <code>{5} &lt;= {3} * 2 + 0.8 V</code>, or <code>and</code> / <code>or</code>) is <strong>Custom</strong>: the Line alone, an example
 under it. The engine's unit rules apply (a number added to a reading takes the line's
 unit, a factor of <code>*</code> or <code>/</code> takes none); a missing unit is not refused.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/form-check.webp" alt="A Check selected in Expected: its form says Check, Tolerance (± %), with Reading, Nominal, Margin (%) and the Line with its ✓; the Add boxes tab shows Expected with One reading, Two readings and Several readings" /></p>
 </li>
 <li>
 <p><strong>Add boxes</strong>, a tab of the right-hand panel, is where you add a box. It shows in the
@@ -942,7 +1043,9 @@ goes forward again to the change last undone, and is greyed when there is none (
 new change empties it). Ctrl+Z and Ctrl+Y act on the boxes while the focus is in the
 Boxes view, the Delete key only while it is on the boxes themselves (a box you
 clicked, or the box just added); none of them while you type in a field (the form's,
-the Test card's, a condition) or a list is open: there they are the field's.</p>
+the Test card's, a condition) or a list is open: there they are the field's.
+<img loading="lazy" decoding="async" src="help/images/procedo-studio/form-step.webp" alt="The form of a Set voltage box: Settings with Instrument PSU1, Channel and Voltage ${v} V, and Step 4 Line written: 4. Set PSU1 CH1 voltage = ${v} V." /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/form-measure.webp" alt="The form of a Measure voltage box: Instrument ELOAD1, Channel 1, Reading as {Vout(i)}, and the line it writes" /></p>
 </li>
 <li>
 <p><strong>Copy and paste boxes</strong>: on the boxes (a box you clicked), <strong>Ctrl+C</strong> copies the
@@ -1051,11 +1154,16 @@ rewritten in the Text view, or the test opened again, shows what the engine read
 a line the engine cannot read at all (an action its instrument does not have, an
 instrument not declared) shows its line instead of a form: fix it there or in the Text
 view. A Check the engine cannot read shows its Line alone (Custom): fix it there.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/form-wait.webp" alt="The form of a Wait box: Pause for a time, Settings with Time 1.0 s, How long to wait, and Step 11 Line written: 11. Wait 1 s." /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/form-call.webp" alt="The form of a Call box: ripple, FUNCTION, the Function list (calc.ripple), the values as written (vpp, vdc), the Result with its Outputs, and Step 7 Line written" /></p>
 </li>
 <li>
 <p><strong>Findings</strong> of the engine show on their box (a red or amber dot and the message),
 on the frames around it and in the list under the boxes; click a finding to select
 its box.</p>
+<p>This picture shows a finding on purpose: the Wait box says <code>Wait 2 h</code>, a unit the step
+does not take.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/box-finding.webp" alt="A box with a finding: the Wait box with a red dot and STEP_VALUE 'h' is not a unit of Time under it, its Time field with h outlined in red in the form, and the Findings line under the boxes: 1 error" /></p>
 </li>
 <li>
 <p><strong>Text</strong>, under the form, shows the text read-only, the lines changed since the last
@@ -1105,6 +1213,7 @@ phases: the Python files of <code>functions/</code>, its folders too (<code>func
 is <code>dsp.filters</code>). It is there for text and code tests. It lists the project's text
 sequences too, the <code>.md</code> files of <code>functions/</code> (see <em>Sequences</em> below). <strong>Search functions…</strong>
 filters the list by name, title or description.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/functions-tab.webp" alt="The Functions tab of the Workspace column: Search functions…, then the cards grouped by file: BOARD (functions/board.py) with the PHASE Power up, its Call line, Slots and Readings; CALC (functions/calc.py) with the FUNCTIONs ripple and deviations" /></p>
 <p>The list is grouped by file. Each card shows:</p>
 <ul>
 <li><strong>PHASE</strong> (an OpenHTF phase: it drives instruments and takes readings) or
@@ -1132,12 +1241,18 @@ Rename changes their <code>Call</code> lines with it.</li>
 </ul>
 <p>Click a card to open its file in Studio's editor, at the function. The selected card,
 and the card under the mouse, show their buttons:</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/sequence-card.webp" alt="A selected card with its buttons: ⧉ Copy line, ✎ Edit, Rename… and 🗑 Delete (here a SEQUENCE card, Power the board up, used by 2 tests)" /></p>
 <ul>
-<li><strong>⧉ Copy line</strong> copies the <code>Call …</code> line, to paste in a text test. While a code
+<li>
+<p><strong>⧉ Copy line</strong> copies the <code>Call …</code> line, to paste in a text test. While a code
 test is open it reads <strong>⧉ Copy import</strong> and copies the line a code test imports
-it with.</li>
-<li><strong>✎ Edit</strong> opens its file at the function.</li>
-<li><strong>Rename…</strong> asks the <strong>New name</strong> and the <strong>Tests to update</strong>: the text tests
+it with.</p>
+</li>
+<li>
+<p><strong>✎ Edit</strong> opens its file at the function.</p>
+</li>
+<li>
+<p><strong>Rename…</strong> asks the <strong>New name</strong> and the <strong>Tests to update</strong>: the text tests
 whose <code>Call</code> lines use it, ticked, with their step numbers. Until you type a new
 name, the dialog asks for one and <strong>Rename</strong> stays greyed. Their lines get the
 new name; a test left unticked keeps the old line, which then finds no function:
@@ -1146,8 +1261,11 @@ that imports it is listed too: update its import by hand.
 So is a test whose <code>procedure.json</code> calls it but whose text does not (or that has
 no text): <em>its procedure.json calls it: update by hand</em>.
 A renamed test's text changed, so the Tests list shows it out of sync until you
-Parse and Generate it.</li>
-<li><strong>Saving a file of <code>functions/</code></strong> changes what each test using it runs: those tests are
+Parse and Generate it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/rename-function.webp" alt="The window Rename calc.ripple: New name, Tests to update with ripple_percent step 7 ticked, the help line, Cancel and Rename (greyed until the name changes)" /></p>
+</li>
+<li>
+<p><strong>Saving a file of <code>functions/</code></strong> changes what each test using it runs: those tests are
 no longer in sync, and Bench does not run them. Once saved, Studio lists them in a
 <strong>Declare in sync</strong> window (the file changed, then each test with the <code>functions/</code> files
 changed in it), all ticked: review them, untick any that is not ready, and <strong>Declare in
@@ -1157,11 +1275,17 @@ Procedure In Sync</strong> (right-click it in the Tests list). A test that also 
 change since it was declared is not listed: open it and use <strong>Parse + Generate</strong>. A test
 that changed again while the window was open is not declared: Studio says so, review it
 again. <strong>Rename…</strong> and <strong>🗑 Delete</strong> open the same window for the tests whose only change is
-that file (a code test that imports it, a test left unticked in <em>Tests to update</em>).</li>
-<li><strong>🗑 Delete</strong> removes the function, and its decorators, from its file. When tests
+that file (a code test that imports it, a test left unticked in <em>Tests to update</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/declare-in-sync.webp" alt="The Declare in sync window: functions/calc.py changed: tests now not in sync, the test ripple_percent ticked with functions/calc.py beside it, All and None, then Cancel and Declare in sync" /></p>
+</li>
+<li>
+<p><strong>🗑 Delete</strong> removes the function, and its decorators, from its file. When tests
 use it, Studio says how many and lists them first: after the delete they show the
 error <em>Unknown function</em> and cannot run until fixed. When nothing else is left in
-the file, <strong>Also delete functions/….py</strong> deletes the file too.</li>
+the file, <strong>Also delete functions/….py</strong> deletes the file too.</p>
+<p>The amber line in this window is its message about the tests, shown on purpose:</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/delete-function.webp" alt="The window Delete calc.deviations?: ⚠ 1 test uses it. After the delete they show the error Unknown function calc.deviations and cannot run until fixed., the test ripple_percent step 8, Cancel and Delete" /></p>
+</li>
 </ul>
 <p>Save or discard your changes to the file, or to a test to update, before Rename or
 Delete.</p>
@@ -1176,6 +1300,13 @@ warning line at the top of the list, with the same words. Studio adds a starter 
 its editor: a phase with one instrument slot, one reading with a limit and one
 sub-step; a function with one parameter, its description and its return. Nothing is
 written until you save.</p>
+<p>The window is titled <strong>New function, phase or sequence</strong>. Its <strong>Kind</strong> choices read
+<strong>Phase (drives instruments, takes readings)</strong>, <strong>Function (a calculation)</strong> and <strong>Sequence
+(text steps, written like a test)</strong>; the File is <strong>Existing</strong> (a list of the files of
+<code>functions/</code>) or <strong>New</strong> (<code>functions/</code> then the name to type, <code>.py</code> after it). <strong>Create</strong>
+writes the starter; <strong>Cancel</strong> writes nothing.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/new-phase.webp" alt="The New function, phase or sequence window with Kind Phase: Name Check rail, Function check_rail (Filled from the name. A text test writes: Call board.check_rail(…)), File Existing functions/board.py or New functions/….py, Cancel and Create" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/new-function.webp" alt="The same window with Kind Function: Name ripple_pct, Function ripple_pct, File Existing functions/board.py" /></p>
 <p>Phases run on OpenHTF, which every bundle ships. A file of <code>functions/</code> Studio cannot
 read is shown as a warning line at the top of the list.</p>
 <h3 id="sequences">Sequences</h3>
@@ -1272,6 +1403,10 @@ phase called inside a sequence.</p>
 <p><strong>+ New…</strong> with <strong>Kind</strong> <strong>Sequence (text steps, written like a test)</strong> asks a <strong>Folder</strong> in
 place of a File: <code>power</code> makes <code>functions/power/power_up.md</code>. Its starter has every section,
 the title, a description to write over and one step.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/new-sequence.webp" alt="The same window with Kind Sequence: Name check_rail, Function check_rail (a text test writes 6-11. Call rails.check_rail(…), one number per step of the sequence), Folder Existing functions/rails/ or New functions/…, and The file: functions/rails/check_rail.md" /></p>
+<p><strong>Rename…</strong> on a sequence's card asks the <strong>New name</strong> and lists its tests in <strong>Tests to
+update</strong>, each with the step its call starts at:</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/rename-sequence.webp" alt="The window Rename rails.power_up: New name power_up, Tests to update input_check step 2 and rail_start step 2, both ticked, the help line, then Cancel and Rename (greyed until the name changes)" /></p>
 <p><strong>The sequence's editor.</strong> <strong>✎ Edit</strong> opens the file in the code view, with a test text's
 colours and the <strong>SEQUENCE</strong> label in its header. It has no JSON or code of its own, so it has
 no Parse + Generate and no Check: once you stop typing for a second, Studio checks it as a
@@ -1279,6 +1414,8 @@ call reads it and says so in the action bar: <em>✓ No problems found · 6 step
 numbers</em>, else each problem with its line (<em>✗ Line 19: a sequence's readings are named…</em>).
 Under it, who uses it: <em>Used by EPO, power.full_start (and NESTED through it)</em>. <strong>Renumber
 steps</strong> numbers its steps 1, 2, 3… (a Call's range keeps its width). It is edited as text only.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/sequence-open.webp" alt="A sequence open in Studio: its name rails.power_up with the SEQUENCE label and used by 2 tests in the header, its file in the editor, and the action bar ✓ No problems found · 5 steps · a call takes 5 numbers, Used by input_check, rail_start" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/sequence-edited.webp" alt="The same sequence with a sixth step typed: the file shows ● Modified and the action bar says 6 steps · a call takes 6 numbers" /></p>
 <p><strong>Saving a sequence that tests use.</strong> When no test uses it, <strong>Save</strong> writes the file. When
 tests use it, Save opens <strong>Save and update</strong>: its headline says what changed (<em>6 steps → 7
 steps</em>), then one line per user: each test that calls it, then each sequence that calls it
@@ -1288,14 +1425,20 @@ Saving the sequence takes every test that calls it, directly or not, out of sync
 part of each one's declaration); each test updated is declared in sync again, each one left
 to fix stays <strong>Not in sync</strong>. A sequence file changed outside Studio does the same: its tests
 show <strong>Not in sync</strong> until each is updated (its Call line fixed, then <strong>Parse + Generate</strong>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/save-update.webp" alt="The window Save rails.power_up and update its tests: 5 steps → 6 steps, the lines input_check 2-6 → 2-7 · steps 7-8 → 8-9 and rail_start 2-6 → 2-7 · steps 7 → 8, the note on step numbers and released versions, 2 to update, Cancel and Save and update" /></p>
 <ul>
-<li><strong>Cancel</strong> saves nothing.</li>
-<li><strong>Save and update</strong> saves the sequence, then for each user changes ONLY the step numbers of
+<li>
+<p><strong>Cancel</strong> saves nothing.</p>
+</li>
+<li>
+<p><strong>Save and update</strong> saves the sequence, then for each user changes ONLY the step numbers of
 its text (its Call line's range and the steps after it; its readings keep their numbers) and
 runs Parse + Generate, which declares it in sync again. A wait shows each one (<em>Updating tests… 2 of 5: EPO</em>); <strong>Stop after
 this one</strong> stops after the test running. Parse + Generate here never changes anything else in
-a test's text: a test whose <code># id</code>, Equipment or Meta it would also change is left to you.</li>
-<li>The window then says each line's result: <strong>updated</strong>, or <strong>to fix by hand</strong> with why:
+a test's text: a test whose <code># id</code>, Equipment or Meta it would also change is left to you.</p>
+</li>
+<li>
+<p>The window then says each line's result: <strong>updated</strong>, or <strong>to fix by hand</strong> with why:</p>
 <ul>
 <li>a test whose <code>procedure.json</code> or <code>test.py</code> was changed by hand is not touched: <em>Not touched:
 its procedure.json changed by hand. Fix its Call line (1-2 → 1-3) and the steps after it,
@@ -1321,14 +1464,21 @@ window opened. Fix its Call line (…) and the steps after it, then Parse + Gene
 stopped before it</em>, and what to fix: the sequence is saved, so these still take the old
 range. A test left to fix is <strong>Not in sync</strong>, whatever its files say.</li>
 </ul>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/save-update-done.webp" alt="The window Tests updated: rails.power_up saved: what was done, with input_check and rail_start each marked updated, their new numbers and JSON and code made, 2 updated, Close" /></p>
 </li>
-<li>A released version of a test is never changed: it keeps its own copy of the sequence, as of
+<li>
+<p>A released version of a test is never changed: it keeps its own copy of the sequence, as of
 every file of <code>functions/</code> (see <em>Release a test</em>). Its line says <em>v2 keeps the sequence as it
-was</em>.</li>
-<li>Save or discard your changes to an open test that uses the sequence first: Studio says so.</li>
-<li>A sequence saved that does not read yet (no step left, or a problem) changes no user: each
+was</em>.</p>
+</li>
+<li>
+<p>Save or discard your changes to an open test that uses the sequence first: Studio says so.</p>
+</li>
+<li>
+<p>A sequence saved that does not read yet (no step left, or a problem) changes no user: each
 line says <em>waits: the sequence does not read yet, its numbers stay</em>, then <em>Not touched: the
-sequence does not read yet. Fix it and save it again: its users are updated then.</em></li>
+sequence does not read yet. Fix it and save it again: its users are updated then.</em></p>
+</li>
 </ul>
 <p><strong>Writing a call.</strong> In a text test, the <strong>Call</strong> list (see <em>Autocompletion of Call lines</em>)
 offers the sequences, with the <strong>SEQUENCE</strong> label. Its right side shows its values, slots,
@@ -1337,12 +1487,16 @@ the call over the range it takes (<code>6-11.</code>), each reading bound by nam
 (<code>as Vin={7} V, Iin={8} A</code>), and moves the number of every step after it; a short note at the
 cursor says so: <em>Steps 7-10 are now 12-15 · readings keep their numbers</em>. The range is coloured
 as a step number; hovering over the line shows the sequence.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/call-list.webp" alt="The Call list open on a Call line: the sequence rails.power_up with the SEQUENCE label, and on its right Power the board up, its Call line, its readings with their checks and functions/rails/power_up.md · 5 steps: a call takes 5 numbers" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/call-hover.webp" alt="Hovering over a Call line of a sequence: Power the board up, its description, its slots and values, its readings and functions/rails/power_up.md · 5 steps: a call takes 5 numbers" /></p>
 <p><strong>In Boxes.</strong> A call of a sequence is ONE box, its number column showing the range (<code>6-11</code>).
 Its form edits only its own options: the <strong>Sequence</strong> list offers only sequences (another one
 changes the range, never the box's kind), its slots, values and <strong>Readings, bound by name</strong>.
 <strong>Open sequence ↗</strong> opens its file. <strong>▸</strong> on the box's row (where a step's 👤 sits) unfolds its
 steps under it, greyed and read only (<strong>▾</strong> folds them). A new sequence call is written in the
 Text view.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/boxes-sequence-call.webp" alt="A sequence call in the Boxes view: one box numbered 2-6, Power the board up, supply PSU1, vset 5 V, binding Vin {1} and Iin {2}; its form shows Call of a sequence · steps 2-6 (5 steps), the Sequence list rails.power_up, the supply slot and the values" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/boxes-sequence-unfolded.webp" alt="The same box unfolded with ▾: the sequence's five steps listed under it, greyed" /></p>
 <h3 id="what-a-file-of-functions-holds">What a file of functions/ holds</h3>
 <p>Studio reads the files of <code>functions/</code> without running them. In each <code>.py</code> file (its
 folders too, <code>__pycache__</code> aside):</p>
@@ -1380,12 +1534,12 @@ def efficiency(vin, iin, vout, iout):
 </code></pre>
 <p>A Call step writes each value's unit after it (<code>as {5} mV</code>). When the function declares a unit
 for that value and the step writes another one, or none, the line gets a warning.</p>
-<p>A bundle built for an older version of the app has an engine that lacks what this Studio
-asks of it. Opening the project then says in the footer <em>This project's bundle is older than
-this app needs: rebuild it with Packages › Library › Build bundle…</em>, and Studio's
-checks, its Boxes view and everything else that asks the engine answer the same sentence
-instead of running it. Build the bundle again and import it into the project (see <em>A bundle
-older than the app</em> in <a href="help-packages.html">Packages and bundles</a>).</p>
+<p>When the project's bundle lacks what Studio asks of its engine, the footer says so when the
+project opens (<em>This project's bundle is older than this app needs: rebuild it with Packages ›
+Library › Build bundle…</em>), and Studio's checks, its Boxes view and everything else that asks
+the engine answer the same sentence instead of running it. Build the bundle again with
+<em>Packages › Library › Build bundle…</em> and import it into the project (see <em>Packages and
+bundles</em>).</p>
 <p>In a text test, a phase's <code>test</code> has <code>measurements</code>, <code>logger</code>, <code>attach</code> /
 <code>attach_from_file</code>, <code>state</code> (one for the whole run, the interactive run too) and
 <code>test_record</code>: <code>dut_id</code> (the board's serial number), <code>station_id</code>, <code>start_time_millis</code>
@@ -1528,6 +1682,8 @@ bundle.</p>
 <h2 id="release-a-test">Release a test</h2>
 <p>The chip beside the test's name says what its files are: <strong>v4</strong> (exactly release
 4), <strong>Draft (from v4)</strong> (changed since v4) or <strong>Draft</strong> (never released).</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/released-chip.webp" alt="The header of a test just released: the chip v1 beside Text | Boxes, Runs Text | Code and ✓ All in sync" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/draft-from-chip.webp" alt="The header of the same test changed since: the chip Draft (from v1) and the pill ⇄ Sync unconfirmed · acknowledge" /></p>
 <p><strong>Release…</strong> refuses a test that is not declared in sync (<em>&quot;This test is not in sync: …
 Use Parse + Generate (or acknowledge the sync), then release it.&quot;</em>): a release is in sync
 by construction, so it always runs in Bench. It keeps the test's files as they are now as
@@ -1536,6 +1692,9 @@ its next version, with the
 them makes the test a draft again. It shows
 the number it will take, the files changed since the last release, and a box for
 an optional note (<em>What changed</em>). A release is never changed afterwards.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/release.webp" alt="The Release supply_current window: This becomes v1: the test's text, JSON and code as they are now, kept as they are for good., What changed (optional) with a note typed, Released by: demo on BENCH-PC, Cancel and Release v1" /></p>
+<p>This box shows on purpose what a refused release looks like:</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/release-refused.webp" alt="The Release box: This test is not in sync: procedure_text.md was changed after procedure.json and test.py were made. Use Parse + Generate (or acknowledge the sync), then release it., OK" /></p>
 <p><strong>Released by</strong> names who releases, on which PC: this PC's Windows login name. In the copy
 of a project on a web server that lists its users, it is a list of the server's users
 instead (by name; the login name small and grey in the open list), and the release records
@@ -1550,6 +1709,9 @@ kept (Procedo Bench, <strong>File › Settings… › Server</strong>); a certif
 says why and where its settings are, in Procedo Bench. <strong>Release</strong> then stays greyed.</p>
 <p><strong>Versions…</strong> lists the test's releases, newest first. A renamed test keeps its
 releases, and its next release follows the last one.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/versions.webp" alt="The Versions of supply_current window, Read only: v1 · latest release, its date, demo on BENCH-PC and its note, Close" /></p>
+<p>A release keeps its own copy of every sequence its test calls, as of every file of
+<code>functions/</code> it uses: a sequence changed later never changes a released version.</p>
 <p>Release works in every project: on this PC, on a share, and in the copy of a
 project on an FTPS, SFTP or web server. On a server, the server gives the number. If
 the test changed on the server since your last sync, Release says <em>&quot;This test
@@ -1563,38 +1725,55 @@ Studio</a>).</p>
 the same working copy on this PC (<code>%LOCALAPPDATA%\Procedo\working_copies\…</code>): one
 working copy per project per PC, whichever app made it.</p>
 <ul>
-<li><strong>File › Open Project from Server…</strong> is Bench's window: every project on every
+<li>
+<p><strong>File › Open Project from Server…</strong> is Bench's window: every project on every
 server of this PC, and in its database (<strong>File › Settings… › Database</strong> in Procedo Bench),
 in one list, with a <strong>Server</strong> column, a search box and a server filter. While servers are still answering, the line under the list says which
 (<em>Asking Lab FTPS, Company web server…</em>). <strong>Open</strong> downloads the project into a
-working copy, or opens the copy this PC already has.</li>
-<li><strong>File › New Project…</strong> offers this PC's servers and its database as Bench's does. After
+working copy, or opens the copy this PC already has.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/open-from-server.webp" alt="The Open project from server window on a PC with no server set: Search a project…, All servers, the PROJECT and SERVER columns, the line saying no server or database is set on this PC, Cancel and Open greyed" /></p>
+</li>
+<li>
+<p><strong>File › New Project…</strong> offers this PC's servers and its database as Bench's does. After
 <strong>Create project</strong>, Studio opens the working copy it made, and the <em>Project Created</em> box
 names the place: <em>Project created on Lab FTPS: /bench-projects/PSU-Board. This PC keeps a
 working copy of it.</em>, or <em>Project created in the database (db.lab.local:5432/procedo).
-…</em></li>
-<li><strong>On open</strong>, the working copy is refreshed from the server first: the opening page
+…</em></p>
+</li>
+<li>
+<p><strong>On open</strong>, the working copy is refreshed from the server first: the opening page
 says <em>Refreshing from the server…</em>. <strong>Cancel</strong>, a server that does not answer, or a
 sign-in this PC lacks opens the copy on this PC as it is, marked <em>offline</em>; nothing
 made meanwhile is lost. <em>Open Recent</em> opens a working copy the same way; it lists one
-by the project's name, followed by the server it came from, as Bench does.</li>
-<li><strong>The footer</strong> shows <strong>Project: &lt;state&gt;</strong> after <em>Bundle</em>, with Bench's words and
+by the project's name, followed by the server it came from, as Bench does.</p>
+</li>
+<li>
+<p><strong>The footer</strong> shows <strong>Project: &lt;state&gt;</strong> after <em>Bundle</em>, with Bench's words and
 colours: <em>synced</em> (green), <em>N to push</em>, <em>syncing…</em>, <em>N conflicts</em> (bold, with ⚠),
 <em>offline</em>, <em>pull needed</em>, <em>N missing here</em>, <em>N updates wait for the run to end</em>,
-<em>N updates wait for the export to end</em>, <em>synced by another window</em>. Its tooltip says more. It shows only for a working copy.</li>
-<li><strong>Pushes</strong>: what you save goes up a few seconds after the saving stops, and once
-more when Studio closes the project or quits.</li>
-<li><strong>Clicking the item</strong> opens the <em>Project sync</em> dialog: <strong>Refresh from server</strong>,
+<em>N updates wait for the export to end</em>, <em>synced by another window</em>. Its tooltip says more. It shows only for a working copy.</p>
+</li>
+<li>
+<p><strong>Pushes</strong>: what you save goes up a few seconds after the saving stops, and once
+more when Studio closes the project or quits.</p>
+</li>
+<li>
+<p><strong>Clicking the item</strong> opens the <em>Project sync</em> dialog: <strong>Refresh from server</strong>,
 <strong>Push now</strong>, <strong>Forget this working copy</strong> (the project closes and this PC's copy is
 removed; the server is not touched). With files missing here, it opens their list
 first; with conflicts, the <em>Changed on this PC and on the server</em> window, which is
-not modal: <strong>Keep mine</strong>, <strong>Take theirs</strong>, <strong>Compare</strong>.</li>
-<li><strong>While Bench runs a test</strong> from the copy, nothing lands in it: the item says <em>N
-updates wait for the run to end</em>, and they come once the run ends.</li>
-<li><strong>While Bench exports the project to a zip</strong> from the copy, nothing lands in it
+not modal: <strong>Keep mine</strong>, <strong>Take theirs</strong>, <strong>Compare</strong>.</p>
+</li>
+<li>
+<p><strong>While Bench runs a test</strong> from the copy, nothing lands in it: the item says <em>N
+updates wait for the run to end</em>, and they come once the run ends.</p>
+</li>
+<li>
+<p><strong>While Bench exports the project to a zip</strong> from the copy, nothing lands in it
 either: the item says <em>N updates wait for the export to end</em>, and they come once the
 export ends, so the zip holds one version of the project. A run and an export at
-once: the item names the run.</li>
+once: the item names the run.</p>
+</li>
 </ul>
 <h3 id="bench-and-studio-both-open-on-the-project">Bench and Studio both open on the project</h3>
 <p>One app syncs the copy at a time: the one that opened it first.</p>
@@ -1624,12 +1803,19 @@ click the item, then <strong>Refresh from server</strong>.</p>
 <h2 id="studios-menus">Studio's menus</h2>
 <ul>
 <li>
-<p><strong>File</strong>: <strong>New Project…</strong>, <strong>Open Project…</strong>, <strong>Open Project from Server…</strong>,
-<strong>Open Recent</strong>, <strong>Save</strong>, <strong>Save All</strong>, <strong>Export</strong> › <strong>Procedure to Markdown…</strong> /
-<strong>Procedure to Word…</strong>, <strong>Settings…</strong>, <strong>Exit</strong>. Studio's <strong>Settings…</strong> is its own, with the pages <strong>LLM
-backend</strong>, <strong>Skills</strong>, <strong>Views</strong>, <strong>Validator</strong> and <strong>Licence</strong> (the same page as in Bench's
-Settings, see <a href="help-index.html">Getting started</a>); Bench's other settings are not there.
-While a project is read, <strong>Cancel</strong> (or a read that fails) leaves no project open,
+<p><strong>File</strong>: <strong>New Project…</strong> (Ctrl+N), <strong>Open Project…</strong> (Ctrl+O), <strong>Open Project from
+Server…</strong>, <strong>Open Recent</strong>, <strong>Save</strong> (Ctrl+S; it is named after what the view saves, such as
+<strong>Save Text</strong>), <strong>Save All</strong> (Ctrl+Shift+S), <strong>Export</strong> › <strong>Procedure to Markdown…</strong> /
+<strong>Procedure to Word…</strong>, <strong>Settings…</strong> (Ctrl+,), <strong>Exit</strong>. Studio's <strong>Settings…</strong> is its
+own, with the pages <strong>LLM backend</strong>, <strong>Skills</strong>, <strong>Views</strong>, <strong>Validator</strong> and <strong>Licence</strong>
+(<strong>Licence</strong> is the same page as in Bench's Settings, see <a href="help-index.html">Getting started</a>); Bench's other
+settings are not there. <strong>Validator</strong> is the project's: <strong>Enable deterministic
+validator</strong>, <strong>Correction attempts</strong> and <strong>Hidden net prefixes</strong>, kept in the project's
+<code>config/config.json</code> (<code>validator_loop</code>); it is greyed while no project is open.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-file.webp" alt="Studio's File menu, Export open on Procedure to Markdown… and Procedure to Word…; Save reads Save Text in the Text view" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/settings-validator.webp" alt="Studio's Settings on its Validator page (this project): Enable deterministic validator, Correction attempts 3, Hidden net prefixes Net, stored in config/config.json (validator_loop)" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/settings-licence.webp" alt="Studio's Settings on its Licence page: Use, Personal use (free), Change…, Buy me a coffee and Read the licence text…" /></p>
+<p>While a project is read, <strong>Cancel</strong> (or a read that fails) leaves no project open,
 except when the project read is the one already open (<strong>Open Recent</strong> of it, or the end
 of a wizard): it stays as it was, unsaved changes included.
 <strong>Procedure to Word…</strong> writes the steps as Bench's export does: <strong>Step text</strong> at the top of
@@ -1638,7 +1824,11 @@ tests as Bench's export (see <em>Export Procedures</em> in the <a href="help-wor
 the report is saved, a message names them and says why (<em>&quot;Not in the document: …&quot;</em>); the
 footer says how many tests the report has. With no test left, a message says so and nothing is written. On a project with
 no bundle, <strong>Export anyway?</strong> gives a report without steps; only a test that cannot be
-read is left out.</p>
+read is left out. Both exports, and the header's <strong>Export ▾</strong> button, first open
+<strong>Export procedures</strong>: <em>Tick the tests to include</em>, with <strong>All</strong> and <strong>None</strong>, then
+<strong>Cancel</strong> and <strong>Export</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/export-tick-list.webp" alt="The Export procedures window, Procedure to Word: the tests ticked, each with Text · JSON · Code, All and None, 5 of 5, Cancel and Export" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/word-form.webp" alt="The Word form: Step text with Readable text, Step language and Wording…, Save as with Folder and File name, then the Document, Settings and JSON tabs with the Document Header fields" /></p>
 </li>
 <li>
 <p><strong>Edit</strong>: <strong>Find…</strong>, <strong>Replace…</strong> (on a read-only generated file: find only),
@@ -1647,13 +1837,18 @@ procedure text, <code>procedure.json</code> and the test script agree, and decla
 sync; greyed, saying why, while no text test is open: a Python test has no generated
 files to mark). In the Workspace column, right-click a test › <strong>Mark Procedure In Sync</strong>
 declares any test in sync, a code test too; it is greyed when the test is in sync
-already.</p>
+already. A test that calls a sequence is declared in sync by <strong>Parse + Generate</strong> only
+(see <em>Sequences</em>).</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-edit.webp" alt="Studio's Edit menu: Find… Ctrl+F, Replace… Ctrl+H and Mark Artifacts In Sync" /></p>
 </li>
 <li>
-<p><strong>View</strong>: <strong>Show Workspace</strong>, <strong>Show Assistant</strong> (the left and right columns).</p>
+<p><strong>View</strong>: <strong>Show Workspace</strong> (Ctrl+Shift+E), <strong>Show Assistant</strong> (Ctrl+Shift+A) (the left
+and right columns).</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-view.webp" alt="Studio's View menu: Show Workspace and Show Assistant, both ticked" /></p>
 </li>
 <li>
-<p><strong>Project</strong>: <strong>Project Configuration…</strong>, <strong>Configuration Templates…</strong>, <strong>Scenarios…</strong>
+<p><strong>Project</strong>: <strong>Open in Bench</strong> (starts Procedo Bench on the project this window shows),
+<strong>Project Configuration…</strong>, <strong>Configuration Templates…</strong>, <strong>Scenarios…</strong>
 (create, load or delete scenarios; Bench runs them), <strong>Regenerate Test Procedures…</strong>
 (greyed while no project is open). <strong>Regenerate Test Procedures…</strong> makes <code>procedure.json</code>
 and <code>test.py</code> again from the text of every test procedure you tick, each one as
@@ -1691,7 +1886,13 @@ an edit of yours landing in the open test while its files were being saved, or a
 <code>functions/</code> file it uses saved by a colleague after Regenerate looked at it): the line
 says so, and a test procedure whose files it changed is left flagged out of sync (one
 whose files are as they were stays as it was). A released test procedure whose files
-change becomes a draft of its release, as after any edit.</p>
+change becomes a draft of its release, as after any edit. A test that calls a sequence is
+regenerated with the sequence's steps as the sequence's file holds them now.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-project.webp" alt="Studio's Project menu: Open in Bench, Project Configuration…, Configuration Templates…, Scenarios…, Regenerate Test Procedures…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/regenerate.webp" alt="The Regenerate test procedures window: Tick the test procedures to regenerate, All and None, each test with what it has (Text · JSON · Code, or Text), 8 of 8, Cancel and Regenerate" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/regenerate-done.webp" alt="The same window when done: What was done, each test marked no change or regenerated, and 3 regenerated · 5 no change · 0 refused, Close" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/scenarios.webp" alt="The Manage Scenarios window: Tests in scenario with a box per test, Save as scenario with a name and Save, Existing scenarios with Load and Delete, Close" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/project-configuration.webp" alt="The Project configuration window: its pages Info, Runs, Run fields, Bundle, AI assistant, Reports and exports, Imaging and Evidence, and Apply a configuration template… at the top" /></p>
 </li>
 <li>
 <p><strong>Skills</strong>: <strong>Skill chat…</strong> (run an authoring skill), <strong>Open skills folder…</strong>,
@@ -1699,7 +1900,7 @@ change becomes a draft of its release, as after any edit.</p>
 latest reply into the open test's procedure text: the whole reply, or, for a skill that
 declares an output contract, only what the contract names — the <em>Power Regulator test
 builder</em> inserts its test (its <code>procedure</code> block), never its explanations. A reply with
-nothing to insert greys the button, and the window says &quot;No test draft in this reply.&quot;
+nothing to insert greys the button, and the note at the bottom left of the window says &quot;No test draft in this reply.&quot;
 A draft that starts with a section heading (<code>## Equipment</code>, for example) goes into the
 test's own sections: the lines of each of its sections go at the end of the test's
 section of the same name, so a new test's empty sections are filled, not written twice,
@@ -1718,6 +1919,8 @@ a line too long for the bubble wrapped, its JSON laid out one field per line, in
 Assistant's replies too. Stop ends the turn at once: what the AI still sends for it is
 dropped. Your own skills, tools and wizards: <a href="help-wizards.html">Studio wizards, skills and tools</a> and
 <a href="help-authoring-a-skill.html">Writing a chat skill</a>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-skills.webp" alt="Studio's Skills menu: Skill chat… (1 skill), Open skills folder…, How to write a skill…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/skill-chat.webp" alt="A skill chat: the Skill list (Power Regulator test builder), the Conversation, Context to push with its Rules, Documents and Artifacts tabs, the three tool boxes Web access, Project data tools and Save datasheets, Run skill and Send" /></p>
 </li>
 <li>
 <p><strong>Wizards</strong>: <strong>Choose a wizard…</strong> (greyed, its tooltip saying why, when no switched-on
@@ -1728,10 +1931,15 @@ stopped; a wizard holding unsaved work asks, and <strong>Cancel</strong> keeps i
 open, the other project is not opened (a new one is made but not opened: the <em>Project
 Created</em> box says where, and to open it with <strong>File › Open Project…</strong>, or <strong>File › Open
 Project from Server…</strong> for one made on a server or in the database). Cancelling the New
-Project window leaves them open.</p>
+Project window leaves them open. <strong>Choose a wizard…</strong> opens the <strong>Wizards</strong> list: <em>Choose a
+wizard to run:</em>, a list of each wizard and the package it comes from, <strong>OK</strong> and <strong>Cancel</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-wizards.webp" alt="Studio's Wizards menu: Choose a wizard…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/wizards-list.webp" alt="The Wizards window: Choose a wizard to run:, the list showing Power Regulator test wizard… — Procedo, OK and Cancel" /></p>
 </li>
 <li>
 <p><strong>Packages</strong>: <strong>Library…</strong>, with <strong>Package Sources…</strong> on <strong>On this PC</strong>.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-packages.webp" alt="Studio's Packages menu: Library…" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/library.webp" alt="The Library window on On this PC: the Bundles tab, Install from file…, Build bundle…, Package Sources…, and Select a bundle version with Import into this project" /></p>
 </li>
 <li>
 <p><strong>Help</strong>: <strong>Documentation…</strong>, <strong>DSL Syntax Reference</strong> (F1), <strong>Word Export Keywords…</strong>,
@@ -1740,6 +1948,11 @@ Procedo; <strong>Licence…</strong> opens the Settings page). <strong>Documenta
 Studio's own log, <code>studio.log</code> in <code>%LOCALAPPDATA%\Procedo\studio\</code>, written line for line
 as Bench's: Studio's errors, its Qt warnings, what it prints on its error output
 (<code>stderr: …</code>, a printed trace as one entry) and the calls it makes to a server.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-help.webp" alt="Studio's Help menu: Documentation…, DSL Syntax Reference F1, Word Export Keywords…, Log, Buy me a coffee… and About" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/about.webp" alt="The About box: Procedo Studio, Version, Personal use (free), Licence… and OK" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/dsl-reference.webp" alt="The DSL Syntax Reference window: the cheat sheet and the rule documents listed on the left, the DSL cheat-sheet on the right, a Find in page box at the top" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/word-keywords.webp" alt="The Word export keywords window: Word Export Template Keywords, Template Location and its table, Close" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/log.webp" alt="The Log window on Studio's log: the All, Problems, Server, Sync and Runs filters, Search the log, Follow, Copy, Open folder, and studio.log at the bottom" /></p>
 </li>
 </ul>
 <p>The shortcuts are listed in the <a href="help-ui_tips.html">Tips and shortcuts</a> topic.</p>
@@ -1792,8 +2005,9 @@ Scenarios…</em> or Bench's ⋯ button beside the scenario list.</p>
 <p>The <strong>AI assistant</strong> page of <em>Project › Project Configuration…</em> holds the project's
 Studio workflows (for each Studio view, the Assistant's tasks and chat) and
 its rule documents.</p>
-<p>The Assistant reads the project's functions and phases only when a step calls one (its
-tools <code>list_functions</code> and <code>read_function</code>): it writes the <code>Call</code> line and, for a phase, the
+<p>The Assistant reads the project's functions, phases and sequences only when a step calls one
+(its tools <code>list_functions</code> and <code>read_function</code>; a sequence is listed as SEQUENCE): it writes
+the <code>Call</code> line and, for a phase, the
 <code>## Expected</code> lines with the phase's own limits. It never writes a file of <code>functions/</code>: it
 proposes the code in the chat, and you add it with <strong>+ New…</strong>.</p>
 <h2 id="board-data-in-the-chat">Board data in the chat</h2>
@@ -1829,10 +2043,13 @@ always on the same rail. The AI reads the guide before it traces a rail or a net
 <strong>🔧 Project data tools</strong> box.</p>
 <h2 id="the-power-regulator-test-wizard">The Power Regulator test wizard</h2>
 <p><em>Wizards › Choose a wizard… › Power Regulator test wizard…</em> writes a scope test for each power IC (LDO
-or DC-DC) on the board, in four pages:</p>
+or DC-DC) on the board, in four pages. Each page has its number and name at the top, and
+<strong>&lt; Back</strong>, <strong>Next &gt;</strong> (<strong>Finish</strong> on page 4) and <strong>Cancel</strong> at the bottom.</p>
 <ol>
 <li>
-<p><strong>Classify power ICs</strong>: the AI lists the board's power ICs; tick the ones to test.</p>
+<p><strong>Classify power ICs</strong>: <strong>🔍 Classify ICs</strong> asks the AI to list the board's power ICs;
+tick the ones to test.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/wizard-page-1.webp" alt="Page 1 · Classify power ICs: the tools row, Power ICs (tick the ones to build) with three ICs ticked, the classifier's Conversation, Context to push, and the 🔍 Classify ICs button" /></p>
 </li>
 <li>
 <p><strong>Identify the rails</strong>: <strong>🔌 Read checked rails</strong>, or <strong>🔌 Read rail</strong> on one IC, asks
@@ -1864,6 +2081,7 @@ answer fills both fields; on the answer's rail, its probe point comes with it; o
 another rail, yours is kept. A probe point given as one pin number of a pad that joins
 several (<code>U20.36</code> for the pad <code>U20.29-36-37</code>) counts as that pad: no grey line, and
 opening the list shows that pad.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/wizard-page-2.webp" alt="Page 2 · Identify the rails: 🔌 Read checked rails, ↻ Ask again for all checked, Parallel, the common instructions, the tools row, the ICs with their rails, an IC's Conversation, and Rail: VOUT and Probe: VOUT with ↻ Ask again under it" /></p>
 </li>
 <li>
 <p><strong>Build the tests</strong>: tick the ICs to build, then <strong>🔨 Build checked</strong>; the AI builds
@@ -1877,10 +2095,12 @@ enable (a transistor or another IC on its EN net), the AI traces that command, a
 nothing it was given says who drives it on the bench, it asks you in the IC's chat (for
 example &quot;who drives <code>J3.12</code> on the bench, and how?&quot;) before it builds. The IC shows
 <strong>❓ needs input</strong>; answer in its chat and the test appears when the AI has built it. The
-test is the AI's <code>procedure</code> block alone; its remarks stay in the chat.</p>
+test is the AI's <code>procedure</code> block alone; its remarks stay in the chat. Under each IC's
+test, <strong>✅ Validate</strong> accepts it and <strong>🚫 Abandon</strong> drops it.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/wizard-page-3.webp" alt="Page 3 · Build the tests: Common instructions for all builds, the tools row, 🔨 Build checked, the ICs ticked, the generated test pane, the IC's Conversation, and ✅ Validate and 🚫 Abandon" /></p>
 </li>
 <li>
-<p><strong>Create the tests</strong>: name each accepted test, or choose an existing test to update;
+<p><strong>Add to the project</strong>: name each accepted test, or choose an existing test to update;
 <strong>Finish</strong> writes them. A new test is named after its rail, for example <code>PSU_12V</code>, so its
 <code># PSU_12V</code> heading reads the same; a negative rail's minus is written <code>N</code> (<code>-12V</code> →
 <code>PSU_N12V</code>). A name the project already has, or one an earlier new test in the list has,
@@ -1891,12 +2111,13 @@ why in red: the test is made with its text only. Go <strong>Back</strong>, ask t
 and press <strong>Validate</strong> again (page 4 then updates that test, and leaves the tests already
 made with the same text as they are), or press <strong>Finish</strong> again and correct the text in
 Studio.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/wizard-page-4.webp" alt="Page 4 · Add to the project: Accepted tests, each with + New test (or an existing test to update) and its name, PSU_3V3 and PSU_12V, and Finish at the bottom" /></p>
 </li>
 </ol>
 <p><strong>Which copy runs.</strong> <em>Choose a wizard…</em> lists each copy of the wizard with where it
 comes from, for example <em>— Procedo</em> or <em>— Bundle</em> (the copy frozen in the project's
 bundle when it was built). The copy you pick runs its own steps: the <em>Procedo</em> copy
-asks the AI with the <em>Procedo</em> steps, even when the project's bundle holds older ones.
+asks the AI with the <em>Procedo</em> steps, even when the project's bundle holds other ones.
 A step missing from that copy is taken from the project, then the bundle, then the
 packages, and Studio's log says so.</p>
 <p><strong>The wizard's tools.</strong> Pages 1, 2 and 3 show one row, <strong>Tools for this wizard:</strong>, with

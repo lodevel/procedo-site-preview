@@ -24,7 +24,145 @@
       <a href="lesson-01.html">Create a project</a><a href="lesson-02.html">Write your first test</a><a href="lesson-03.html" aria-current="page">Set up your instruments</a><a href="lesson-04.html">Run your tests</a><a href="lesson-05.html">Check your results</a><a href="lesson-06.html">Generate a report</a><a href="lesson-07.html">Export procedures for review</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>A test names its instruments by short names such as <code>PSU1</code> or <code>ELOAD1</code>. Before it can run,
+Bench must know which real instrument on your bench each name is, and how to reach it: its
+<strong>address</strong>. This tutorial sets up the instruments of the demo project: it finds them with a
+scan, gives each one its address, checks that it answers, sets one supply to be driven by hand,
+and chooses when Bench connects to the board's controller.</p>
+<p>You need a project with tests (here the demo project has five: Board temperature, Fan speed,
+Load regulation, Output ripple and Supply current) and the instruments connected to this PC
+(network, USB or serial cable). Each PC keeps its own addresses: a colleague's bench can use
+other instruments for the same tests.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Read what the tests need, in the <strong>Needed by the tests</strong> card.</li>
+<li>Open <em>Bench › Configure Equipment…</em> and scan for instruments.</li>
+<li>Give PSU1 its address and test the connection.</li>
+<li>Give one test an address of its own.</li>
+<li>Set a supply that has no cable to the PC to <strong>Manual</strong>.</li>
+<li>Choose when Bench connects to the controller.</li>
+<li>Check a test's instruments in its <strong>Equipment</strong> card.</li>
+</ol>
+<h2>1. What the tests need</h2>
+<p>At the bottom right of Bench's main window, the <strong>Needed by the tests</strong> card lists every
+instrument the tests use and what they need from it: the channels, and the voltage and current
+each channel must handle. It helps you choose the right equipment.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/needed-all.webp" alt="The Needed by the tests card for all 5 tests: CTRL1, ELOAD1 CH1 2.0A, PSU1 CH1 5.0V@3.0A, PSU2 CH1 12.0V@?, SCOPE1 CH 1" /></p>
+<p><code>PSU1 · CH1: 5.0V@3.0A</code> means: power supply PSU1, channel 1, up to 5 V and 3 A. When no test is
+ticked, the card counts all the tests (<em>all 5</em>). Tick tests in the <strong>Tests</strong> list and the card
+counts only those:</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/tests-ticked.webp" alt="The Tests list with Board temperature and Load regulation ticked" /></p>
+<ul>
+<li>
+<p>With only <strong>Board temperature</strong> ticked, only its instruments are left: PSU1 and the controller
+CTRL1. PSU1 shows <code>5.0V@?</code>: the question mark is the current, which this test does not set,
+so Bench cannot know it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/needed-one.webp" alt="Needed by the tests, 1 checked: CTRL1 and PSU1 CH1 5.0V@?" /></p>
+</li>
+<li>
+<p>With <strong>Load regulation</strong> ticked too, PSU1 needs 3 A (that test sets it) and ELOAD1 is added.
+Bench always keeps the highest value any ticked test needs.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/needed-two.webp" alt="Needed by the tests, 2 checked: CTRL1, ELOAD1 CH1 2.0A, PSU1 CH1 5.0V@3.0A" /></p>
+</li>
+</ul>
+<h2>2. Open Configure Equipment and scan</h2>
+<p>Click <strong>Bench</strong>, then <strong>Configure Equipment…</strong>. (The <strong>Addresses &amp; settings…</strong> link of a test's
+Equipment card opens the same window.)</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/bench-menu.webp" alt="The Bench menu open: Start Bench Session…, Configure Equipment… (ringed), Equipment Self-Test…, Sandbox…" /></p>
+<p>The <strong>Equipment Configuration</strong> window lists, on the left, every instrument the tests use,
+grouped by kind (CONTROLLERS, LOADS, POWER SUPPLIES, SCOPES), with how many tests use each one.
+<em>address not set</em> means Bench does not know yet where to find it.</p>
+<p>Click <strong>Scan devices</strong> at the top right. Bench looks for every instrument this PC can reach and
+asks each one its name. The list <strong>Found during scan</strong> shows what answered: here two power
+supplies, a load and an oscilloscope on the network (<strong>VISA</strong>), and a serial port (<strong>SERIAL
+PORTS</strong>), which is the board's controller. <strong>Rescan</strong> scans again.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/equipment-configuration.webp" alt="The Equipment Configuration window after Scan devices (ringed): the instruments with address not set, and Found during scan listing four VISA instruments and the serial port COM7" /></p>
+<h2>3. Give PSU1 its address</h2>
+<ol>
+<li>Click <strong>PSU1</strong> in the list. On the right, the <strong>For every test</strong> card shows its settings:
+<strong>Connection type</strong> (VISA), <strong>Drive</strong> (Manual or Remote), <strong>VISA address</strong>, <strong>Timeout (ms)</strong>
+and <strong>Channels</strong>. <code>needs: CH1: 5.0V@3.0A</code> at the top right says what the tests need from it.
+The <strong>Per test</strong> card below lists the tests that use PSU1.</li>
+<li>In <strong>Found during scan</strong>, click the power supply that was found (its name and serial number
+are under its address).</li>
+</ol>
+<p><img loading="lazy" decoding="async" src="tutorials/03/psu1-selected.webp" alt="PSU1 selected (ringed) with its For every test and Per test cards, and the first scanned power supply selected (ringed)" /></p>
+<ol start="3">
+<li>Click <strong>Use for PSU1</strong> at the bottom left (the button names the instrument you selected). The
+address goes into <strong>VISA address</strong>, and every test that uses PSU1 gets it: the line at the
+bottom says <em>applied to 5 tests</em>. <strong>Copy address</strong> only copies the address.</li>
+<li>Click <strong>Test connection</strong>. Bench opens the instrument, asks its name and closes it again,
+without switching anything on. A green tick and <em>PSU1 answered: …</em> say it works.</li>
+</ol>
+<p><img loading="lazy" decoding="async" src="tutorials/03/use-for-psu1.webp" alt="After Use for PSU1 (ringed): the VISA address filled, Test connection (ringed) and its answer PSU1 answered (ringed), and the address in the Per test rows" /></p>
+<p>You can also type an address in <strong>VISA address</strong>, or choose it from its list, then click
+<strong>Apply to 5 tests</strong>. The mark at the right of each field says where the value is kept:
+<strong>this PC</strong> (each bench keeps its own) or <strong>project</strong> (shared by everyone).</p>
+<h2>4. One test with its own address</h2>
+<p>Load regulation needs the second power supply. In the <strong>Per test</strong> card, open the <strong>ADDRESS</strong>
+list on Load regulation's line and choose the second supply. It is saved at once. Only this
+test changes: it is marked <strong>● own</strong>, and the four others keep the first supply. In the list on
+the left, PSU1 now says <em>1 test differs</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/own-address.webp" alt="The Per test card: Board temperature and Fan speed on the first supply, Load regulation on another address marked own (ringed)" /></p>
+<p>Do the same for the load (ELOAD1), the oscilloscope (SCOPE1) and the controller (CTRL1): select
+it, select what the scan found for it, click <strong>Use for …</strong>. The controller is on a serial port:
+its settings are <strong>Serial port</strong> and <strong>Baud rate</strong> instead of a VISA address.</p>
+<h2>5. A supply driven by hand: Manual</h2>
+<p>PSU2 is a simple power supply with no cable to the PC: Bench cannot drive it. Select <strong>PSU2</strong>,
+click <strong>Manual</strong> in <strong>Drive</strong>, then <strong>Apply to 1 test</strong>. During the test, Bench tells the
+operator what to set on it and waits for a confirmation (see <a href="lesson-04.html">Run your tests</a>).
+An instrument on Manual needs no address: the list says <em>manual · nothing to set</em>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/psu2-manual.webp" alt="PSU2 selected: Drive set to Manual (ringed), Apply to 1 test (ringed), and PSU2 manual · nothing to set in the list (ringed)" /></p>
+<p><strong>Remote</strong> is the other choice: Bench drives the instrument itself.</p>
+<h2>6. When Bench connects: Connection</h2>
+<p>The <strong>Connection</strong> setting says when Bench connects to an instrument:</p>
+<ul>
+<li><strong>Per session — held open all run</strong>: at the start of the test, until its end. An output that
+was switched on stays on between steps.</li>
+<li><strong>Per step — reconnect each op</strong>: Bench connects only when a step needs the instrument, then
+disconnects.</li>
+<li><strong>Auto</strong> (the default) takes what suits the instrument's type, here <em>per session</em>.</li>
+</ul>
+<p>The demo's controller is on the board itself, and PSU1 powers the board during the test. At the
+start of the test the board is still off: the controller cannot answer, and with <em>Per session</em>
+the test would not start. So select <strong>CTRL1</strong> and choose <strong>Per step — reconnect each op</strong>: by
+the time a step needs the controller, the board is on. This choice is saved at once, for every
+test of the project.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/connection.webp" alt="CTRL1 selected, with its Serial port COM7 and Baud rate 115200, and the Connection list open (ringed): Auto — per session (default), Per session — held open all run, Per step — reconnect each op" /></p>
+<p>Click <strong>Close</strong> when every instrument has its address.</p>
+<h2>7. A test's own instruments</h2>
+<p>Back in the main window, click <strong>Board temperature</strong> in the Tests list. Its <strong>Equipment</strong> card
+shows its instruments, each with a dot (green: an address is set) and a <strong>Manual | Remote</strong>
+switch. A click on this switch changes Manual or Remote <strong>for this test only</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/03/equipment-card.webp" alt="Board temperature selected: its Equipment card with CTRL1 (115200 baud) and PSU1 (CH1 5.0V@?), each with a Manual | Remote switch (ringed)" /></p>
+<p>In the Tests list, the sign before a test's name shows its instruments: 📶 all on Remote, ✋ all
+on Manual. Fan speed, which uses PSU2, now shows ✋.</p>
+<h2>What you see after</h2>
+<ul>
+<li>In Configure Equipment, every instrument has an address (a green dot), except PSU2, which is
+<em>manual · nothing to set</em>.</li>
+<li>PSU1 says <em>1 test differs</em>: Load regulation uses the second supply.</li>
+<li>CTRL1 connects per step.</li>
+<li>The tests are ready to run.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li><strong>The scan finds nothing.</strong> Check the cable and that the instrument is on. A network
+instrument must be on the same network as the PC. A network or USB instrument (VISA) also needs a
+VISA library installed on this PC.</li>
+<li><strong>Test connection fails.</strong> The message says which step failed (for example <em>could not be
+opened</em>). Check the address, the timeout, and that no other program holds the instrument.</li>
+<li><strong>Apply asks before saving.</strong> Some tests have a value of their own that Apply would replace:
+the question names them and the value each one loses. Cancel to keep them.</li>
+<li><strong>A test does not start because an instrument does not answer at the start.</strong> The instrument
+is powered by the board or by another instrument: set its <strong>Connection</strong> to <strong>Per step</strong>.</li>
+<li><strong>&quot;address not set&quot; stays on an instrument you never use.</strong> One of the tests still uses it:
+the number of tests is on its row, and <strong>Per test</strong> lists them.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-04.html">Run your tests</a> runs two of these tests on a board. The help topic
+<a href="help-equipment.html">Equipment and devices</a> describes the Configure Equipment window in full.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>

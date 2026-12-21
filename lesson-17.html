@@ -24,7 +24,152 @@
       <a href="lesson-17.html" aria-current="page">Configure a project</a><a href="lesson-18.html">Reuse project settings</a><a href="lesson-19.html">Move or copy a project</a><a href="lesson-20.html">Choose where results are stored</a>
     </nav>
   </div>
-  
+  <article class="prose tutorial-text"><p>Each project has its own settings, gathered in one window: <strong>Project Configuration</strong>. Some pages
+matter a lot (how tests run, what is asked before a run, where results go); others are set
+once, or only looked at. This tutorial goes through every page, then makes one real change:
+Bench asks the firmware version before each run.</p>
+<p>You need the project open in Procedo Bench.</p>
+<h2>What you will do</h2>
+<ol>
+<li>Open <strong>Project Configuration</strong> and see how it works.</li>
+<li>Go through its pages: <strong>Info</strong>, <strong>Runs</strong>, <strong>Run fields</strong>, <strong>Bundle</strong>, <strong>AI assistant</strong>,
+<strong>Reports and exports</strong> (with its <strong>Wording</strong> list), <strong>Imaging</strong> and <strong>Evidence</strong>.</li>
+<li>Ask the firmware version at each run, then <strong>Apply</strong>.</li>
+</ol>
+<h2>1. Open Project Configuration</h2>
+<p>In Bench's menu bar, click <strong>Project</strong>, then <strong>Project Configuration…</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/project-menu.webp" alt="Bench's Project menu open, Project Configuration… ringed" /></p>
+<p>The window lists its pages on the left, in three groups: <strong>Project</strong> (Info, Runs, Run fields),
+<strong>Bundle and tools</strong> (Bundle, AI assistant) and <strong>Outputs</strong> (Reports and exports, Imaging,
+Evidence).</p>
+<ul>
+<li>A <strong>dot</strong> marks each page you changed, and the line at the bottom counts them (<em>2 pages
+changed — nothing is written until Apply</em>).</li>
+<li>Nothing is written to the project before <strong>Apply</strong>. <strong>Cancel</strong> throws the changes away.</li>
+<li><strong>Apply a configuration template…</strong> (top right) replaces all of it with a template's settings
+(see <a href="lesson-18.html">Reuse project settings</a>).</li>
+</ul>
+<h2>2. Info</h2>
+<p>The project's <strong>Name</strong> and <strong>Folder</strong> are shown for information only. What matters here is
+<strong>Part number(s)</strong>: the part numbers of the boards this project tests, separated by commas. Set
+them once. Bench proposes them at each run, in its <strong>Part number</strong> list.</p>
+<p><strong>Version</strong>, <strong>Author</strong> (who looks after it) and <strong>Description</strong> are written once, for whoever
+opens the project.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/info.webp" alt="The Project configuration window on its Info page: Name, Folder, Part number(s) AX-2210 (ringed), Version, Author, Description; Apply a configuration template… ringed at the top right" /></p>
+<h2>3. Runs</h2>
+<p>An important page: it decides how the tests run.</p>
+<ul>
+<li><strong>What Run runs</strong>: each test's files (default), or its latest release (see <a href="lesson-16.html">Release a test
+version</a>).</li>
+<li><strong>When a limit fails</strong>: <strong>Stop a test at its first failed limit</strong>; and, in a bench session,
+<strong>Switch outputs off when a test stops</strong>.</li>
+<li><strong>When a test fails</strong>: <strong>Go on with the next test</strong> (default), <strong>Skip the rest of its group</strong>,
+or <strong>Skip all the remaining tests</strong>.</li>
+</ul>
+<p>The run order is the Tests list's: drag a test or a group there to change it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/runs.webp" alt="The Runs page: What Run runs, When a limit fails, When a test fails, and the line about the run order" /></p>
+<h2>4. Run fields</h2>
+<p>Important too: what is asked besides the part number and the serial. Four fields are fixed:
+<strong>Revision</strong>, <strong>Lot</strong>, <strong>Firmware version</strong> and <strong>Work order</strong>. Each is entered at its own time,
+shown under <strong>When</strong>: <em>Picked in Bench</em> or <em>At each run</em> (Bench's header, recorded with the
+run), <em>Once per board</em> (kept with the board), <em>In the report</em> (the Generate Report window).</p>
+<ul>
+<li><strong>Ask</strong> turns a field on. Then choose <strong>Required</strong> (Run waits until it is filled) or
+<strong>Optional</strong>. A field not asked is not shown, and nothing records it.</li>
+<li><strong>+ Add a field</strong> adds the project's own field, with the <strong>When</strong> you choose.</li>
+</ul>
+<p>The picture is taken after the change made at the end of this tutorial: <strong>Ask</strong> is ticked for
+<strong>Firmware version</strong>, kept <strong>Optional</strong>.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/run-fields.webp" alt="The Run fields page: Revision asked and Required; Lot not asked; Firmware version At each run, Ask ticked and Optional (ringed); Work order not asked; + Add a field ringed; Apply ringed" /></p>
+<h2>5. Bundle</h2>
+<p>Mostly for information. It shows the project's bundle and its version (here <code>baseline 0.1.0</code>)
+and the packs it brings: what the project can drive.</p>
+<ul>
+<li><strong>Change…</strong> moves the project to another bundle (or version) from this PC's library.</li>
+<li><strong>Reinstall…</strong> rebuilds the project's Python environment.</li>
+<li><strong>Check Bundle Conformance…</strong> opens a read-only report on the bundle.</li>
+</ul>
+<p>Below are the <strong>Equipment profiles</strong> and <strong>Equipment patterns</strong> the packs ship, and <strong>What
+Studio's AI may change</strong>: for each section of a test (Test ID, Title, Description, Meta,
+Equipment, Steps, Expected), whether Studio's AI keeps it as you wrote it or may rewrite it. All
+come from the packs. You can look at them; you almost never edit them.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/bundle.webp" alt="The Bundle page: baseline 0.1.0 with its packs, Change… and Reinstall… ringed, Check Bundle Conformance…, Equipment profiles, Equipment patterns, and the table What Studio's AI may change" /></p>
+<h2>6. AI assistant</h2>
+<p>Almost never changed. It holds the AI tasks and the chat of Procedo Studio for this project:
+the <strong>Tasks</strong> table (each task's button, whether it is on, its attempts, its prompt and the
+sections it may change) and the <strong>Chat</strong> with its system prompt. Grey italic means inherited
+from the bundle; editing a row overrides it, for this project only.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/ai-assistant.webp" alt="The AI assistant page: Editor tab text_only, the Tasks table with review_text_procedure, and the Chat card with Chat enabled and its System prompt" /></p>
+<h2>7. Reports and exports</h2>
+<p>Important for a team: the templates of the project's reports and procedure exports, so that the
+whole team uses the same ones.</p>
+<ul>
+<li><strong>Report</strong>: the report's page, and its other formats for <em>Export report…</em> (HTML templates or
+report tools). <strong>Set as presentation</strong> picks the page, marked with <strong>★ presentation</strong>.</li>
+<li><strong>Exports</strong>: the templates of <em>Project › Export Procedures</em>. <strong>Add…</strong> brings in a template;
+<strong>Set as default</strong> picks the one proposed first, marked with <strong>★</strong>. <strong>Remove</strong> deletes a copy
+the project holds.</li>
+<li><strong>Wording</strong>: your own sentences for exported steps, under a name, so that colleagues'
+documents read the same. Working alone, you do not need one.</li>
+<li><strong>Server Library…</strong> (under the lists) finds more templates, on this PC and on the server.</li>
+</ul>
+<p>What <strong>Add…</strong> brings in is checked first: a template that would fail when used (a template file
+missing, a tag left open, a filter that does not exist) is refused in a <em>Not added</em> window that
+names each error with its file and line. Nothing is copied; fix it and add it again.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/reports-exports.webp" alt="The Reports and exports page: Report with HTML report ★ presentation and Set as presentation ringed; Exports with three templates, Word report ★; Wording with Lab sentences and My sentences ★ and Set as default ringed; Server Library… ringed" /></p>
+<p>To make a wording set: in Bench, <em>Project › Export Procedures…</em>, then <strong>Wording…</strong> (beside
+<strong>Step language</strong>).</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/export-procedures-wording.webp" alt="The Export procedures window: the formats on the left, Step text with Readable text, Step language English and the Wording… link ringed, Save as, and the preview of the template" /></p>
+<p>In the <strong>Wording</strong> window, correct a sentence and <strong>Save</strong> it. Then <strong>To library…</strong>, give a name (the video: <em>Lab sentences</em>) and
+click <strong>To library</strong>: Procedo makes the set's folder.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/wording-to-library.webp" alt="The Wording window of Export Procedures with the To library window open: Name Lab sentences, Version 1.0.0, and the To library… button ringed" /></p>
+<p>Back in <strong>Reports and exports</strong>, pick your set in the <strong>Wording</strong> list, then <strong>Set as default</strong>.
+<strong>Add…</strong> there brings in an existing set, such as a colleague's folder.</p>
+<h2>8. Imaging</h2>
+<p>Set once. <strong>ODB++ archive</strong>: the board's ODB++ file, for the connection pictures; left blank, the
+first <code>.tgz</code> found in the project folder is used. The rest (hidden net prefixes, image sizes,
+performance) stays as it is.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/imaging.webp" alt="The Imaging page: Board with ODB++ archive and Browse…, Hidden net prefixes, and Board images with their sizes and crosshairs" /></p>
+<h2>9. Evidence</h2>
+<p>Important: where the results are kept.</p>
+<ul>
+<li><strong>Where this project's results are kept</strong>: here, a folder on this PC or a share. <strong>Check
+access</strong> checks that it can be reached.</li>
+<li><strong>Move or copy the evidence</strong>: to keep them elsewhere, choose where in <strong>To</strong> (another folder,
+a server, or a PostgreSQL database set up in <em>File › Settings…</em>), then <strong>Move evidence…</strong> or
+<strong>Copy evidence…</strong>. A move is written at once: it does not wait for <strong>Apply</strong>.</li>
+<li><strong>Pictures and files of a run</strong>: <strong>Separate files beside the results</strong> (default, fastest to
+open on a share) or <strong>Inside the results file</strong>.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="tutorials/17/evidence.webp" alt="The Evidence page: Where this project's results are kept with Check access ringed; Move or copy the evidence with To, Folder, and Copy evidence… / Move evidence… ringed; Pictures and files of a run" /></p>
+<p>See <a href="lesson-20.html">Choose where results are stored</a> for moving results.</p>
+<h2>10. One real change</h2>
+<p>The video wants the firmware version of each run. On <strong>Run fields</strong>, tick <strong>Ask</strong> for
+<strong>Firmware version</strong> and keep it <strong>Optional</strong> (the picture in step 4). A dot marks each page
+changed. Nothing is written yet: click <strong>Apply</strong>.</p>
+<p>Back in Bench, the header now has a <strong>Firmware</strong> field: it is asked before each run, and recorded
+with it.</p>
+<p><img loading="lazy" decoding="async" src="tutorials/17/bench-firmware.webp" alt="Bench's header: Part number AX-2210 and the new Firmware field under it, both ringed, beside Revision, Serial and Operator" /></p>
+<h2>What you see after</h2>
+<p>The project's settings are saved in its <code>config/</code> folder and hold for the whole project, on
+every PC that opens it. Bench asks the firmware version at each run.</p>
+<h2>Common problems</h2>
+<ul>
+<li><strong>Apply refuses: the project's <code>config/</code> changed on disk.</strong> Something else (Studio, for
+example) changed it while the window was open. Close the window, open it again, and redo the
+change.</li>
+<li><strong>Apply fails: a file in the project's config folder is open in another program.</strong> Close it
+and click <strong>Apply</strong> again.</li>
+<li><strong>Cancel asks <em>Discard Changes?</em></strong> A page changed and was not applied. Choose whether to keep
+it.</li>
+<li><strong>Run stays greyed after you made a field Required.</strong> Fill that field in Bench's header.</li>
+</ul>
+<h2>Next</h2>
+<p><a href="lesson-18.html">Reuse project settings</a> saves this configuration as a template for other
+projects. The help topic <a href="help-config_structure.html#project-configuration">Configuration system › Project
+Configuration</a> describes each page and the
+<code>config/</code> files behind it.</p>
+</article>
 </div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html">Documentation</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>
 </body></html>
