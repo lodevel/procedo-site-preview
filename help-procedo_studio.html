@@ -717,7 +717,8 @@ refused says why; the folder takes the name as typed.</p>
 <p>Right-clicking a test in the Workspace column opens its menu: <strong>Open</strong>, <strong>Mark Procedure In
 Sync</strong>, <strong>Rename Test…</strong>, <strong>Duplicate Test…</strong>, <strong>Delete Test…</strong>, <strong>Move to group</strong>, <strong>New
 group from selected…</strong>. <strong>Mark Procedure In Sync</strong> is greyed while the test is in sync
-already: there is nothing to declare.</p>
+already: there is nothing to declare. It is greyed too for a text test with no code yet
+(no <code>test.py</code>): its tip says <em>No code yet: use ⚡ Parse + Generate.</em></p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/workspace-menu.webp" alt="A test right-clicked in Studio's Tests list: Open, Mark Procedure In Sync (greyed: this test is in sync already), Rename Test…, Duplicate Test…, Delete Test…, Move to group, New group from selected…" /></p>
 <p><strong>+ New group…</strong> in the Workspace column makes a test group, as in Bench.</p>
 <h2 id="the-boxes-view">The Boxes view</h2>
@@ -735,6 +736,10 @@ clicking it acknowledges that the JSON and the code agree. Leaving a test out of
 first, and says what was changed: the text alone, saved without <strong>Parse + Generate</strong> (the
 test does not run in Bench until you use it), or <code>procedure.json</code> and <code>test.py</code> one
 without the other. When the change was undone since, it only asks whether the three agree.</p>
+<p>A text test with no <code>test.py</code> yet (a new test, before its first <strong>Parse + Generate</strong>) shows
+<strong>○ No code yet</strong>; its tooltip says <em>Use ⚡ Parse + Generate to make procedure.json and
+test.py.</em> It has nothing to declare in sync: leaving it asks nothing (only the <strong>Unsaved
+Changes</strong> question, when its text is not saved).</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/pill-modified.webp" alt="The header of a test just edited: Text | Boxes, Draft, never released, Runs Text | Code, and the pill ● Text modified" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/pill-unconfirmed.webp" alt="The same header once the text is saved without Parse + Generate: the pill ⇄ Sync unconfirmed · acknowledge" /></p>
 <p>The question shown when you leave a test that is out of sync (open another test, or close
@@ -756,9 +761,11 @@ procedure.json and test.py. Parse + Generate it.</em>). The declaration travels 
 only while they still match it (see <em>A test not in sync</em> in the <em>Test Execution</em> topic). A
 test whose files changed since, on this PC or another one, or that was never declared, shows
 <strong>⇄ Sync unconfirmed · acknowledge</strong> here too once its version is read, and the <strong>Not in
-sync</strong> pill in the Tests list of the Workspace column (its tooltip says why). Bench cannot
-declare a test in sync: only Studio does.</p>
-<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/not-in-sync-list.webp" alt="Studio's Tests list: ripple_percent and supply_regulation show the Not in sync pill beside Draft" /></p>
+sync</strong> pill in the Tests list of the Workspace column (its tooltip says why). A text test with
+no <code>test.py</code> yet shows the grey <strong>No code yet</strong> pill there instead: nothing is wrong, its code
+is not made yet (its tooltip: <em>No code yet: use ⚡ Parse + Generate to make its code. Bench
+does not run it until then.</em>). Bench cannot declare a test in sync: only Studio does.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/no-code-yet-list.webp" alt="Studio's Tests list: PSU_12V and PSU_3V3 have text and JSON but no code yet, and show the grey No code yet pill beside Draft" /></p>
 <p>In the Boxes mode Studio shows only the boxes: the views' switch (Text–JSON, JSON–Code,
 Traceability), the Assistant and File bars, the editor's own header, the status pill,
 the <strong>Runs</strong> switch, the LLM pill and <strong>Skill chat</strong> are hidden. The Assistant stays in

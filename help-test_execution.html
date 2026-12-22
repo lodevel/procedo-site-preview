@@ -49,7 +49,8 @@ none is checked) need from each instrument.</p>
 all manual (✋) or mixed, and at its right edge its format, <strong>TXT</strong> (a text test) or
 <strong>HTF</strong> (a code test, see <a href="#code-tests-openhtf">Code tests</a>), then its verdict.
 A greyed row is a test Bench cannot run (its script is missing): it is never run,
-even when checked. A row with the <strong>Not in sync</strong> pill is a test that is not declared in
+even when checked. A text test whose code was never made (no <strong>Parse + Generate</strong> yet in
+Studio) is greyed with the grey <strong>No code yet</strong> pill. A row with the <strong>Not in sync</strong> pill is a test that is not declared in
 sync (see <a href="#a-test-not-in-sync">A test not in sync</a>): its files do not run either. Hover a
 row to read what its verdict means and why.</p>
 <h2 id="running-tests">Running tests</h2>
@@ -120,6 +121,10 @@ test; hovering the row says why and what to do. The reasons are:</p>
 sequence's <code>.md</code> too)</li>
 <li><em>&quot;it was never declared in sync in Studio.&quot;</em></li>
 </ul>
+<p>A text test with no <code>test.py</code> yet (made in Studio, never through <strong>Parse + Generate</strong>) shows
+the grey <strong>No code yet</strong> pill instead of <strong>Not in sync</strong>, until its first <strong>Parse +
+Generate</strong>; its row stays greyed and its tooltip says <em>No code yet: open it in Studio and use
+Parse + Generate. Until then it does not run.</em></p>
 <p><img loading="lazy" decoding="async" src="help/images/test-execution/not-in-sync-tooltip.webp" alt="The Tests card with Board temperature highlighted: its Not in sync pill, and its tooltip: All instruments remote. Not in sync: procedure_text.md was changed after procedure.json and test.py were made. Open it in Studio and use Parse + Generate (or acknowledge the sync). Until then it does not run, even when checked." /></p>
 <p><img loading="lazy" decoding="async" src="help/images/test-execution/not-in-sync-selected.webp" alt="The selected test Board temperature: its Not run yet and Not in sync pills, and its Run interactively button greyed, both ringed" /></p>
 <p>It does not run, even when
