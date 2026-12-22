@@ -9,8 +9,9 @@
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#writing-steps">Writing steps</a><a href="#checking">Checking</a><a href="#connecting-and-running-a-line">Connecting and running a line</a><a href="#run-selection-run-all-and-continue">Run selection, Run all and Continue</a><a href="#breakpoints-auto-pass-and-dots">Breakpoints, auto-pass and dots</a><a href="#when-a-run-stops">When a run stops</a><a href="#answering-a-step">Answering a step</a><a href="#stop-all-outputs-off-and-disconnect">Stop, All outputs off and Disconnect</a><a href="#when-the-bundle-changes">When the bundle changes</a><a href="#values-and-console">Values and Console</a><a href="#equipment-strip">Equipment strip</a><a href="#open-a-test">Open a test</a><a href="#convert-to-test">Convert to test</a><a href="#kept-on-this-pc">Kept on this PC</a></nav></details></aside>
-        <article class="prose"><div class="eyebrow">Documentation</div><h1>Sandbox</h1><p>The <strong>Sandbox</strong> is a scratch page of steps for trying things on the bench. You
-write steps the way you write a test in Procedo Studio, with the same
+        <article class="prose"><div class="eyebrow">Documentation</div><h1>Sandbox</h1><p>Video: <a href="lesson-27.html">Try steps in the Sandbox</a>.</p>
+<p>The <strong>Sandbox</strong> is a scratch page of steps for trying things on the bench. You
+write steps the way you write a test in <a href="help-procedo_studio.html">Procedo Studio</a>, with the same
 completion, and they are checked while you type. Nothing done in the Sandbox
 is recorded: no report, no result. Open it with <strong>Bench › Sandbox…</strong> (a
 project must be open). It has one window per project, which you can keep open
@@ -34,7 +35,8 @@ step's own <em>N.</em> after a directive.</li>
 read. You can edit its lines, or type the first one under its heading.</li>
 </ul>
 <p>Under the editor, a line recalls the margin's clicks (breakpoint, auto-pass, run) and the
-colours of the dots (ran, pass, fail): see <em>Breakpoints, auto-pass and dots</em>.</p>
+colours of the dots (ran, pass, fail): see
+<a href="#breakpoints-auto-pass-and-dots">Breakpoints, auto-pass and dots</a>.</p>
 <p>Completion works as in Procedo Studio. Type a few letters and pick a sentence
 with ↑ ↓ and Enter, or press Ctrl+Space. Then Tab moves from one value to the
 next. When you pick an instrument that is not declared yet, the Sandbox
@@ -70,7 +72,8 @@ empty: nothing to run, nothing to make a test of) or <em>Wait for the run to end
 <strong>▶ Run</strong>, <strong>🧭 Run interactively</strong> and <strong>Run version…</strong> are greyed (their
 tooltip says <em>Sandbox connected: disconnect it first.</em>), <strong>Start Bench
 Session…</strong> is greyed and the bench badge reads <strong>● Sandbox connected</strong>.
-Connect is refused while the bench is latched UNSAFE, while something else holds
+Connect is refused while the bench badge reads <strong>UNSAFE</strong> (see <em>Recovering from UNSAFE</em> in
+<a href="help-bench_sessions.html">Bench sessions</a>), while something else holds
 the bench, or while a chip says <em>pick an address</em>: pick one first, or set the
 instrument to <strong>Manual</strong>. Nothing runs while a chip says so.</p>
 <p><img loading="lazy" decoding="async" src="help/images/sandbox/connected.webp" alt="The Sandbox header once connected: Connected — reserving the bench and Disconnect, both ringed" /></p>
@@ -184,9 +187,9 @@ for.</p>
 <p><img loading="lazy" decoding="async" src="help/images/sandbox/disconnected.webp" alt="After Disconnect: the header reads Disconnected with Connect (both ringed), the console ends with Disconnected: instruments closed, bench released, and the footer says the bench is free" /></p>
 <p>Stop and All outputs off are never greyed. When nothing is connected, they say
 <em>Nothing is connected</em>. The console and the footer say whether the outputs were
-confirmed off. When they could not be confirmed, the bench is latched UNSAFE
-(see <a href="help-bench_sessions.html">Bench sessions</a>); power the instruments down before
-touching them.</p>
+confirmed off. When they could not be confirmed, the bench badge reads <strong>UNSAFE</strong>
+(see <em>Recovering from UNSAFE</em> in <a href="help-bench_sessions.html">Bench sessions</a>); power the
+instruments down before touching them.</p>
 <p>The header shows <strong>⚡ May be live:</strong> with the ids of the power instruments (a
 supply, a load…) a step was about to drive since their outputs were last
 confirmed off, and their chips show ⚡: an instrument is marked just before the
@@ -231,14 +234,15 @@ Equipment section:</p>
 <li>its id and type;</li>
 <li>the address it uses on this PC: for an instrument its pack connects its own
 way, the setting the pack needs (an IP address, say). The addresses offered are the ones the
-project's tests use for it, as set in <strong>Configure Equipment…</strong>. When every
+project's tests use for it, as set in <strong>Configure Equipment…</strong> (see
+<a href="help-equipment.html">Equipment and devices</a>). When every
 test uses the same address, the chip uses it. When the tests use different
 addresses, or none, the chip is amber and says <em>pick an address</em>: pick one,
 or choose <strong>Other address…</strong> to type one. An address you pick is the
 Sandbox's own; it never changes the tests. When it is not the project's
 address, the chip says <em>differs from the project</em>.</li>
 <li><strong>Remote</strong> or <strong>Manual</strong>: how the instrument is driven, as its pack allows. On
-<strong>Manual</strong> you drive it yourself: each of its steps asks you, as in a guided
+<strong>Manual</strong> you drive it yourself: each of its steps asks you, as in an interactive
 run, and no address is needed (the address box is greyed). Back on <strong>Remote</strong>,
 the address it had shows again.</li>
 </ul>
@@ -272,8 +276,8 @@ one a folder cannot hold, is refused as you type.</li>
 </ul>
 <p><strong>Convert and open in Studio</strong> creates <em>tests/&lt;name&gt;</em> with the steps, their
 Equipment section and Expected lines (and the Meta the project's packs write),
-shows it in Bench's list, and opens it in Procedo Studio to check, generate
-and release it. It never writes over a test: if a test of that name appears
+shows it in Bench's list, and opens it in <a href="help-procedo_studio.html">Procedo Studio</a> to check,
+generate and release it. It never writes over a test: if a test of that name appears
 meanwhile, nothing is made. Procedo Studio must be set up (<em>Test › Studio
 launch settings…</em>).</p>
 <p><img loading="lazy" decoding="async" src="help/images/sandbox/convert-dialog.webp" alt="The Convert to test window: Test name supply_check, Group (no group), what will be made, Cancel and Convert and open in Studio (ringed)" /></p>

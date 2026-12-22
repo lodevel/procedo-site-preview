@@ -39,7 +39,8 @@ marked <strong>default</strong> and selected when the window opens. With no defa
 <li>Tick <strong>Set as project default</strong> to make the selected format the project's default when you
 click <strong>Export</strong>.</li>
 <li><strong>More formats: Server Library…</strong> opens the Library on this PC and on the server, to get more
-formats. When it closes, the list of formats is read again.</li>
+formats. When it closes, the list of formats is read again. It is greyed when the library's
+web server offers no library.</li>
 </ul>
 <p><img loading="lazy" decoding="async" src="help/images/word-export/formats.webp" alt="The Format column: the cards Markdown summary (markdown · 1.1.0 · Procedo) and Word report (docx · 2.3.0 · Procedo, default, selected), then Set as project default and More formats: Server Library…" /></p>
 <p>A Markdown format has no Word form: its form is only <strong>Save as</strong> (<strong>Folder</strong>, <strong>File name</strong>,
@@ -111,7 +112,8 @@ project's engine did not give its steps, or when one of its steps or Expected li
 written.</p>
 <h3 id="after-export">After Export</h3>
 <p>The message at the end of the export says where the document is (and, outside the project's
-<code>exports</code> folder, where its manifest is) and names the tests left out, with the reason:</p>
+<code>exports</code> folder, where its manifest is: the message calls it <em>Sidecar metadata</em>) and names the
+tests left out, with the reason:</p>
 <ul>
 <li>A Word document leaves them out (<em>Not in the document:</em>).</li>
 <li>The built-in Markdown summary has their name with the reason, without the procedure
@@ -260,7 +262,7 @@ never inside Procedo.</p>
 </li>
 <li>
 <p>The first time a format's importer runs on this PC, <strong>Run a program from a package?</strong> asks first
-and shows the command that will run (<em>Programs a package runs</em> in the <em>Packages</em> topic). <strong>Run
+and shows the command that will run (<em>Programs a package runs</em> in the <a href="help-packages.html"><a href="help-packages.html">Packages and bundles</a></a> topic). <strong>Run
 it</strong> runs it. <strong>Cancel</strong> runs nothing, not even the importer's first line, and the form stays as
 it was. The built-in <em>Word report</em> is never asked about.</p>
 <p><img loading="lazy" decoding="async" src="help/images/word-export/run-program.webp" alt="The Run a program from a package? question: Our Word report 1.0.0 (from: project Demo_Board) brings a program that reads the document: extract.py, the command that will run, Asked once for this version; asked again if its files change, then Run it and Cancel" /></p>

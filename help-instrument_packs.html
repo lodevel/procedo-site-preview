@@ -30,13 +30,12 @@ only has none: see <a href="help-add_instrument.html">Adding an instrument</a>).
 <p>Apart from the engine's own multimeter type (<code>dmm</code>), every instrument type comes from a pack,
 through the project's bundle. This page shows a pack's folders and files on a
 small example. To choose how to add your instrument (a model added to a local LabSCPI copy, or a
-pack of its own; with the AI or by hand) and for each way step by step, see the <em>Adding an
-instrument</em> topic. The complete list of keys, file by file, is the AI kit's <em>pack format</em>
-reference: <code>ai_kit/reference/pack_format.md</code> in the app's folder, or
-<code>procedo-kit help pack_format</code> (<a href="#starting-procedo-kit">Starting procedo-kit</a>).</p>
+pack of its own; with the AI or by hand) and for each way step by step, see the <a href="help-add_instrument.html">Adding an instrument</a> topic. The complete list of keys, file by file, is the AI kit's <em>pack format</em>
+reference: <code>ai_kit/reference/pack_format.md</code> in Procedo's folder, or
+<code>procedo-kit help pack_format</code> (<a href="#starting-procedo-kit">Starting procedo-kit</a> says where the
+command and that folder are).</p>
 <h2 id="where-a-pack-goes">Where a pack goes</h2>
-<p>A pack is a folder in the <code>capabilities/</code> folder of a package (see the <em>Packages and
-bundles</em> topic). For your own packs, use the Local package:
+<p>A pack is a folder in the <code>capabilities/</code> folder of a package (see the <a href="help-packages.html">Packages and bundles</a> topic). For your own packs, use the Local package:
 <code>packages/local/capabilities/&lt;pack&gt;/</code>, in the app's own package library
 (<code>%LOCALAPPDATA%\Procedo\packages</code> in an installed app), not the installation folder.
 A new installation has no <code>local</code> folder yet. Opening the Packages window
@@ -441,8 +440,22 @@ installation folder; tell each new Command Prompt where that is, then see that i
 procedo-kit help
 </code></pre>
 <p>When Procedo was installed for all users, the first line is
-<code>set &quot;PATH=%ProgramFiles%\Procedo;%PATH%&quot;</code>. When Procedo runs from its source folder instead, the command is
-in its <code>.venv</code> (<code>.venv\Scripts</code> on Windows, <code>.venv/bin</code> on Linux).</p>
+<code>set &quot;PATH=%ProgramFiles%\Procedo;%PATH%&quot;</code>.</p>
+<p><code>procedo-kit help</code> lists the AI kit's references; <code>procedo-kit help &lt;name&gt;</code> prints one, such as
+<code>procedo-kit help pack_format</code>.</p>
+<p><strong>Procedo's folder.</strong> The last line <code>procedo-kit help</code> prints names it. In</p>
+<pre><code>Examples: C:\Users\you\AppData\Local\Programs\Procedo\versions\0.1.3-1\ai_kit\examples
+</code></pre>
+<p>Procedo's folder is <code>C:\Users\you\AppData\Local\Programs\Procedo\versions\0.1.3-1</code>: the part
+before <code>\ai_kit\examples</code>. It is inside the installation folder, and its last folder changes
+with each update of Procedo. It holds:</p>
+<ul>
+<li>the AI kit (<code>ai_kit</code>, with its examples, references and skills);</li>
+<li>the built-in packages (<code>packages\builtin</code>);</li>
+<li>the files an AI reads first (<code>AGENTS.md</code>, <code>opencode.json</code>).</li>
+</ul>
+<p>When Procedo runs from its source folder instead, that folder is Procedo's folder, and the
+command is in its <code>.venv</code> (<code>.venv\Scripts</code> on Windows, <code>.venv/bin</code> on Linux).</p>
 <h2 id="checking-and-bundling-a-pack">Checking and bundling a pack</h2>
 <p><code>procedo-kit</code> checks a pack while you write it. Go to the folder that holds the pack first, so that its
 name is enough as <code>&lt;pack folder&gt;</code>:</p>
@@ -450,45 +463,71 @@ name is enough as <code>&lt;pack folder&gt;</code>:</p>
 procedo-kit pack check &quot;demoload_pack&quot;
 </code></pre>
 <ul>
-<li><code>procedo-kit pack check &quot;&lt;pack folder&gt;&quot;</code> runs Bundle Conformance's checks on the pack's folder.
-It also checks every form, every example, every worked test procedure and the device declaration.
-It runs each step's driver calls against a stand-in of the driver where it can (nothing connects).
-It ends with <code>PACK CHECK: GREEN</code> or the list of what to fix; a <code>NOTE</code> names what it could
-not check, such as a step whose driver calls it could not run, or left out on purpose: a copy of a
-built-in package (a local LabSCPI) whose <code>package.json</code> says
-<code>&quot;replaces&quot;: {&quot;package&quot;: &quot;labscpi&quot;, &quot;capability&quot;: &quot;labscpi_pack&quot;}</code> is not compared with the built-in
-pack, nor with another copy saying the same. <code>--show-calls</code> prints the
-driver calls each worked test makes, then each line of the worked tests and examples with its sentence in
-each language. It compares the pack with every other pack of the
-package library, so two packs never claim the same equipment type. It also checks that the
-pack's <code>pyproject.toml</code> (its <code>[tool.setuptools.package-data]</code>) puts <code>rules_index.json</code> in the
-pack's wheel, as the bundle build does before it builds the wheel, and that the driver in
-<code>lib/</code> has its own <code>pyproject.toml</code>.</li>
-<li><code>procedo-kit pack rule-docs &quot;&lt;rules folder&gt;&quot;</code> rewrites the generated parts of the rule
+<li>
+<p><code>procedo-kit pack check &quot;&lt;pack folder&gt;&quot;</code> checks the pack's folder. It ends with
+<code>PACK CHECK: GREEN</code> or the list of what to fix. It checks:</p>
+<ul>
+<li>what Bundle Conformance checks (see <em>Bundle Conformance…</em> in
+<a href="help-packages.html">Packages and bundles</a>);</li>
+<li>every form, every example, every worked test procedure and the device declaration;</li>
+<li>each step's driver calls, run against a stand-in of the driver where it can (nothing
+connects);</li>
+<li>the pack against every other pack of the package library, so two packs never claim the
+same equipment type;</li>
+<li>that the pack's <code>pyproject.toml</code> (its <code>[tool.setuptools.package-data]</code>) puts
+<code>rules_index.json</code> in the pack's wheel, as the bundle build does before it builds the
+wheel, and that the driver in <code>lib/</code> has its own <code>pyproject.toml</code>.</li>
+</ul>
+<p>A <code>NOTE</code> line is not a problem. It names what the check could not look at, such as a step
+whose driver calls it could not run, or what it left out on purpose: a copy of a built-in
+package (a local LabSCPI) whose <code>package.json</code> says
+<code>&quot;replaces&quot;: {&quot;package&quot;: &quot;labscpi&quot;, &quot;capability&quot;: &quot;labscpi_pack&quot;}</code> is not compared with the
+built-in pack, nor with another copy saying the same.</p>
+<p><code>--show-calls</code> prints the driver calls each worked test makes, then each line of the worked
+tests and examples with its sentence in each language.</p>
+</li>
+<li>
+<p><code>procedo-kit pack rule-docs &quot;&lt;rules folder&gt;&quot;</code> rewrites the generated parts of the rule
 document (the forms table, the examples, the worked test) and its hash in
 <code>rules_index.json</code>. Do not edit between <code>&lt;!-- generated: … --&gt;</code> and <code>&lt;!-- end --&gt;</code>.
 Run it again after every change to the steps, the examples or the worked test:
-<code>pack check</code> says when the rule document is out of date.</li>
-<li><code>procedo-kit pack wording &quot;&lt;pack folder&gt;&quot;</code> adds the model of each missing sentence to the pack's
+<code>pack check</code> says when the rule document is out of date.</p>
+</li>
+<li>
+<p><code>procedo-kit pack wording &quot;&lt;pack folder&gt;&quot;</code> adds the model of each missing sentence to the pack's
 <code>wording.&lt;code&gt;.json</code> files; a language code after the folder adds that language (see <em>Sentences for
-exported procedures</em>).</li>
-<li><code>procedo-kit pack show-driver &quot;&lt;driver&gt;&quot; &lt;Class&gt;</code> lists the driver class's methods,
+exported procedures</em>).</p>
+</li>
+<li>
+<p><code>procedo-kit pack show-driver &quot;&lt;driver&gt;&quot; &lt;Class&gt;</code> lists the driver class's methods,
 to sort them into the device declaration and the steps. <code>&lt;driver&gt;</code> is the driver's project
-folder (holding its <code>pyproject.toml</code>), its package folder, or its one <code>.py</code> file. <code>--draft-spec</code>
-adds a draft <code>spec.json</code> for <code>procedo-kit pack scaffold</code> after them.</li>
-<li><code>procedo-kit pack scaffold &quot;&lt;spec.json&gt;&quot;</code> writes the pack from the spec and copies the driver
+folder (holding its <code>pyproject.toml</code>), its package folder, its one <code>.py</code> file, or a folder of
+<code>.py</code> files. <code>--draft-spec</code>
+adds a draft <code>spec.json</code> for <code>procedo-kit pack scaffold</code> after them.</p>
+</li>
+<li>
+<p><code>procedo-kit pack template</code> prints a starter <code>spec.json</code>, a whole one, to copy and change.</p>
+</li>
+<li>
+<p><code>procedo-kit pack scaffold &quot;&lt;spec.json&gt;&quot;</code> writes the pack from the spec and copies the driver
 its <code>driver_source</code> names into the pack's <code>lib/</code>, whatever its shape: a project folder as it
 is; a package folder (<code>lib/src/&lt;package&gt;/</code>), a one-file driver (<code>lib/demoload.py</code>) or a folder
 of loose <code>.py</code> files (each in <code>lib/</code>) with a <code>lib/pyproject.toml</code> the scaffold writes. It then prints a <code>DRIVER:</code> line: add the libraries
 the driver imports to that file's <code>dependencies</code>, and set <code>driver_source</code> to <code>&quot;lib&quot;</code> (see
-<em>When <code>driver_source</code> becomes <code>&quot;lib&quot;</code></em> in <a href="help-add_instrument.html">Adding an instrument</a>).</li>
-<li><code>procedo-kit pack test &quot;&lt;pack folder&gt;&quot;</code> runs the pack's own tests on the pack as its wheel installs it
+<em>When <code>driver_source</code> becomes <code>&quot;lib&quot;</code></em> in <a href="help-add_instrument.html">Adding an instrument</a>).</p>
+</li>
+<li>
+<p><code>procedo-kit pack test &quot;&lt;pack folder&gt;&quot;</code> runs the pack's own tests on the pack as its wheel installs it
 (the kit's own environment): a wheel leaving out the rules files fails them. A pack with no <code>tests/</code> folder gets the scaffold's tests
 from <code>procedo-kit pack scaffold &quot;&lt;spec.json&gt;&quot; --target &quot;&lt;folder holding the pack&gt;&quot; --update</code>, the command
-<code>pack test</code> prints.</li>
-<li><code>procedo-kit pack bundle &quot;&lt;pack folder&gt;&quot; --out &quot;&lt;folder&gt;&quot;</code> builds a bundle holding only
-the engine, this pack and what they need, to try it.</li>
-<li><code>procedo-kit pack shrink &quot;&lt;pack folder&gt;&quot;</code> rewrites a pack whose <code>schema_fragment.json</code> holds the
+<code>pack test</code> prints.</p>
+</li>
+<li>
+<p><code>procedo-kit pack bundle &quot;&lt;pack folder&gt;&quot; --out &quot;&lt;folder&gt;&quot;</code> builds a bundle holding only
+the engine, this pack and what they need, to try it.</p>
+</li>
+<li>
+<p><code>procedo-kit pack shrink &quot;&lt;pack folder&gt;&quot;</code> rewrites a pack whose <code>schema_fragment.json</code> holds the
 lines the engine adds itself (<code>pack check</code> lists every such line to delete): it keeps only the pack's
 own lines, moves the <code>## Meta</code> pin's name to <code>rules_index.json</code> and the imports to <code>pack_api</code>,
 then proves the engine reads the same schema from the new files as from the old ones, and says
@@ -497,39 +536,26 @@ by hand (<code>SHRINK: STOPPED</code>). While it writes, a copy of the pack wait
 folder <code>.&lt;pack&gt;.before_shrink</code> (the library does not list it): deleted when all went well; if
 anything fails, the pack is put back from it and the copy is kept, and the message says whether
 the pack is back as it was or which files to copy back from there. Delete the copy before
-running <code>pack shrink</code> again. Run <code>pack check</code> after it.</li>
+running <code>pack shrink</code> again. Run <code>pack check</code> after it.</p>
+</li>
 </ul>
-<p>Then build the project's bundle in the app (see <em>Building a bundle</em> in the <em>Packages and
-bundles</em> topic):</p>
-<ol>
-<li>
-<p><em>Packages › Library…</em>, then <strong>Build bundle…</strong> in the window's header.</p>
-</li>
-<li>
-<p>In <strong>Build Bundle</strong>, give the <strong>Bundle ID</strong> and a new <strong>Bundle Version</strong>, tick the pack in
-<strong>Capabilities</strong> (each row names its package: <em>Local</em> for your own packs), then click
-<strong>Build Bundle</strong>.</p>
-<p><img loading="lazy" decoding="async" src="help/images/packages/build-bundle.webp" alt="The Build Bundle window: Bundle ID baseline, Bundle Version 0.2.0, the Capabilities ctrl_pack_v8 (Local) and labscpi_pack (labscpi) ticked, Select all and Select none, then the Build Bundle, Cancel and Close buttons" /></p>
-</li>
-<li>
-<p>Back in the Library, select the new version and click <strong>Import into this project</strong>.</p>
-<p><img loading="lazy" decoding="async" src="help/images/packages/library-import.webp" alt="The Library on its Bundles tab: the version baseline 0.1.0 selected and marked this project, and on the right its pane with the Import into this project button ringed" /></p>
-</li>
-</ol>
+<p>Then build the project's bundle in the app: <em>Packages › Library…</em>, <strong>Build bundle…</strong>, tick the
+pack in <strong>Capabilities</strong> (each row names its package: <em>Local</em> for your own packs), give a new
+<strong>Bundle Version</strong>, <strong>Build Bundle</strong>; then select the new version in the Library and click <strong>Import into this project</strong>.
+<em>Building a bundle</em> in <a href="help-packages.html">Packages and bundles</a> describes each option;
+<em>Using it in a project</em> in <a href="help-add_instrument.html">Adding an instrument</a> shows each click.</p>
 <p><em>Project › Project Configuration… › Bundle › Check Bundle Conformance…</em>
-shows the pack's checks on the project's bundle (see <em>Bundle Conformance…</em> in the <em>Packages and
-bundles</em> topic). A changed pack takes effect only in a bundle built after the change.</p>
+shows the pack's checks on the project's bundle (see <em>Bundle Conformance…</em> in the <a href="help-packages.html">Packages and bundles</a> topic). A changed pack takes effect only in a bundle built after the change.</p>
 <h2 id="trying-it-without-the-instrument">Trying it without the instrument</h2>
 <p>In <strong>Manual</strong>, a test of the load runs with no instrument: Bench asks you for each step and each
 reading. For <strong>Remote</strong>, the AI kit has a simulator that plays the load on this PC:</p>
 <ol>
 <li>
-<p>The project needs a bundle holding the pack (see above) and a test of the load. In Studio, make a
-new text test: click <strong>+ New test…</strong> under the list of tests, give the test folder a name,
-keep <strong>Text procedure</strong> and click <strong>Create</strong>.</p>
-<p><img loading="lazy" decoding="async" src="help/images/instrument-packs/new-test.webp" alt="The New test window of Studio: Test folder name, Written as Text procedure or Python (OpenHTF), and the Cancel and Create buttons" /></p>
-<p>Replace its text with the pack's worked test,
-<code>src/demoload_pack/rules/2.0.1/examples/demoload_demo.md</code>, and click <strong>Parse + Generate</strong>.</p>
+<p>The project needs a bundle holding the pack (see above) and a test of the load. In Studio,
+make a new text test with <strong>+ New test…</strong> (<em>Using it in a project</em> in
+<a href="help-add_instrument.html">Adding an instrument</a>, step 5, shows each click). Replace its text with
+the pack's worked test, <code>src/demoload_pack/rules/2.0.1/examples/demoload_demo.md</code>, and click
+<strong>Parse + Generate</strong>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/instrument-packs/parse-generate.webp" alt="Studio's Text tab with the worked test of the load (its Meta, Equipment DEMOLOAD1 : demoload, five Steps and Expected), and the Parse + Generate button ringed under it" /></p>
 </li>
 <li>
@@ -549,8 +575,7 @@ reads 0.998 A and 11.995 V. At the end its window shows <code>INP OFF</code>.</p
 </ol>
 <p>Close the simulator's window when you are done.</p>
 <p>The AI kit's instrument skill (<code>ai_kit/skills/add-instrument/</code>) writes a pack from a driver
-for you, from a short spec, and runs these checks: see <em>With the AI</em> in the <em>Adding an
-instrument</em> topic, which also writes a pack from a draft by hand (<code>procedo-kit pack show-driver</code>,
+for you, from a short spec, and runs these checks: see <em>With the AI</em> in the <a href="help-add_instrument.html">Adding an instrument</a> topic, which also writes a pack from a draft by hand (<code>procedo-kit pack show-driver</code>,
 then <code>pack scaffold</code>).</p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>

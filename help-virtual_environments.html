@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#when-an-environment-gets-built">When an environment gets built</a><a href="#if-a-test-refuses-to-start">If a test refuses to start</a><a href="#whats-in-an-environment">What&#x27;s in an environment</a><a href="#app-venv">App venv</a><a href="#troubleshooting">Troubleshooting</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#when-an-environment-gets-built">When an environment gets built</a><a href="#if-a-test-refuses-to-start">If a test refuses to start</a><a href="#whats-in-an-environment">What&#x27;s in an environment</a><a href="#the-applications-own-environment">The application&#x27;s own environment</a><a href="#troubleshooting">Troubleshooting</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Virtual environments</h1><p>Every test runs in a Python environment built from the project's bundle: the
 bundle's wheels, plus the Python packages they need. That is the whole content
 of an environment — nothing in it comes from the project itself.</p>
@@ -23,10 +23,9 @@ environment, and they share one. Creating a project on a bundle this computer ha
 already set up therefore takes seconds and no download at all. It also means the
 first project you open after changing a bundle pays the install once, for every
 project that goes on to use it.</p>
-<p><strong>It is NOT inside the project.</strong> A project folder may live on a share that several
-benches open in place, and an environment there would be slow, lock-unreliable,
-shared between benches, and would bake the share path into its own scripts. They
-live under your own application data instead:</p>
+<p><strong>It is NOT inside the project.</strong> A project folder may be on a share that several
+benches open: an environment there would be slow, and shared between benches. So
+environments are kept on this PC:</p>
 <pre><code>%LOCALAPPDATA%\Procedo\venvs\&lt;bundle&gt;-&lt;version&gt;__&lt;fingerprint&gt;\
 </code></pre>
 <p>The fingerprint is a hash of the Python version, the bundle's id and version, its
@@ -47,16 +46,13 @@ size once you press <strong>Measure</strong>; <strong>Clean up now</strong> appl
 and then shows what remains. Closing Settings meanwhile does not wait for it: the
 clean-up finishes on its own.</p>
 <p><img loading="lazy" decoding="async" src="help/images/virtual-environments/settings-environments.webp" alt="The Python environments part of Settings › Storage: Keep on this PC 5, most recent (one per bundle); Disk used 16 environments, 2359 MB, with the Measure and Clean up now buttons ringed" /></p>
-<p><strong>Regular bundles need internet for a fresh environment.</strong> They include OpenHTF,
-pythonnet and their dependencies, and download other Python packages at the pinned versions.
-A bundle built with <strong>Self-sufficient: installs with no internet</strong> (in <em>Packages › Library… ›
-Build bundle…</em>) installs its Python packages from its own wheels on the platform it was built
-for.</p>
-<p><img loading="lazy" decoding="async" src="help/images/packages/build-offline.webp" alt="The top of the Build Bundle window with Self-sufficient: installs with no internet ticked, and the note under it" /></p>
-<p>The Library marks such a version <strong>offline · Windows</strong> or <strong>offline · Linux</strong>, and its <em>Install</em>
-line says how it installs. If the <strong>offline</strong> label is amber, the bundle cannot install on this
-PC: choose another version or build it again on this PC. Automatic setup of a Python runtime
-this PC does not already have still requires a download.</p>
+<p><strong>Regular bundles need internet for a fresh environment.</strong> They download Python packages
+at the pinned versions. A bundle built with <strong>Self-sufficient: installs with no internet</strong>
+installs from its own wheels, on the system it was built for: the Library marks such a version
+<strong>offline · Windows</strong> or <strong>offline · Linux</strong>. An amber label means the bundle cannot install
+on this PC: choose a version without the label, or build the bundle again on this PC.
+<em>Building a bundle</em> in <a href="help-packages.html">Packages and bundles</a> describes the option. Automatic
+setup of a Python runtime this PC does not already have still requires a download.</p>
 <p>The shared Python runtimes are retained separately from the environment pool.
 Cleaning up a bundle environment does not remove the runtime other environments
 depend on.</p>
@@ -134,7 +130,7 @@ bundle names. Regular bundles fetch any third-party wheels they still need from
 the package index. Self-sufficient bundles include every required wheel.</p>
 <p>A <code>.bundle_installed.json</code> file beside each environment records the bundle id,
 version, wheel count and timestamp of the install that built it.</p>
-<h2 id="app-venv">App venv</h2>
+<h2 id="the-applications-own-environment">The application's own environment</h2>
 <p>The application itself runs from a separate environment (the one that launched
 Procedo Bench). It is <strong>not</strong> populated by any project's bundle, and is never
 touched by the limit above.</p>

@@ -12,34 +12,39 @@
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Configuration system</h1><p>A project's configuration is its <code>config/</code> folder: <code>config.json</code>, the rule
 documents in <code>project_rules/</code> that Procedo Studio's assistant reads, and the
 project's own report and export templates in <code>templates/</code>. You edit it in
-<em>Project › Project Configuration…</em>.</p>
+<em>Project › Project Configuration…</em>; the rule documents are added in Procedo Studio (see
+<em>Project rule documents</em> in <a href="help-procedo_studio.html">Procedo Studio</a>).</p>
 <p>A <strong>configuration template</strong> is a reusable starting point for that folder, for a
 customer or a kind of bench. New Project and <em>Apply a configuration template…</em>
-copy one into a project. Templates come from packages (see the <em>Packages and
-bundles</em> topic); your own are in Local, <code>packages/local/configs/</code>, and are
-managed in <em>Project › Configuration Templates…</em> (see the <em>Advanced
-configuration</em> topic).</p>
+copy one into a project. Templates come from packages (see <a href="help-packages.html">Packages and bundles</a>); your own are in Local, <code>packages/local/configs/</code>, and are
+managed in <em>Project › Configuration Templates…</em> (see <a href="help-config_advanced.html">Advanced configuration</a>).</p>
 <h2 id="a-templates-folder">A template's folder</h2>
 <pre><code>packages/local/configs/
 └── my_config/
-    ├── config.json
-    ├── project_rules/
+    ├── config.json              ← manifest, profiles, patterns, workflows, the bundle it names
+    ├── section_ownership.json   ← what Studio's AI may rewrite (optional)
+    ├── project_rules/           ← rule documents for Procedo Studio (optional)
     └── templates/
-        ├── reports/
+        ├── reports/             ← HTML report templates
         │   └── my_html_report/
         │       ├── schema.json
         │       └── report_template.html
-        └── exports/
-            └── my_word_export/
-                ├── schema.json
-                └── word_export_template.docx
+        ├── exports/             ← export templates
+        │   └── my_word_export/
+        │       ├── schema.json
+        │       └── word_export_template.docx
+        ├── wording/             ← wording sets (optional)
+        └── report_tools/        ← report tools (optional)
 </code></pre>
+<p>Each file and folder is described below: <a href="#configjson">config.json</a>,
+<a href="#section_ownershipjson">section_ownership.json</a> and <a href="#templates">templates/</a>. A project's
+<code>config/</code> folder has the same layout, without <code>manifest</code> and <code>bundle</code> in its <code>config.json</code>.</p>
 <blockquote>
 <p><strong>The bundle is the baseline; config.json overrides it.</strong> The project's
 bundle ships the working defaults: equipment profiles, equipment patterns,
 equipment configuration fields and Procedo Studio's workflows. The <code>profiles</code>,
 <code>patterns</code> and <code>workflows</code> sections of <code>config.json</code> only hold what you change
-on top of the bundle. See the <a href="help-packages.html">Packages and bundles</a> topic for what a bundle is.</p>
+on top of the bundle. See <a href="help-packages.html">Packages and bundles</a> for what a bundle is.</p>
 </blockquote>
 <p><strong>Where the bundle choice lives.</strong> A <em>project's</em> bundle is the copy in its
 <code>bundle/</code> folder, not a line in its <code>config.json</code>. A <em>template's</em> <code>config.json</code>
@@ -64,12 +69,7 @@ like this:</p>
                 &quot;subtype&quot;: &quot;my-iobox&quot;,
                 &quot;display_name&quot;: &quot;My I/O box&quot;,
                 &quot;category&quot;: &quot;I/O boxes&quot;,
-                &quot;id_pattern&quot;: &quot;^my_iobox(-.*)?$&quot;,
-                &quot;aliases&quot;: [&quot;my-iobox&quot;, &quot;myiobox&quot;],
-                &quot;defaults&quot;: {
-                    &quot;command_timeout_s&quot;: 5.0,
-                    &quot;command_retry_count&quot;: 2
-                }
+                &quot;id_pattern&quot;: &quot;^my_iobox(-.*)?$&quot;
             }
         ]
     },
@@ -101,14 +101,18 @@ like this:</p>
 </code></pre>
 <p>The task above changes three fields of the bundle's <em>Review Text</em> task and keeps its other
 fields, its prompt included (see <a href="#workflows-section">Workflows section</a>).</p>
+<p>The profile above sets no timeout: a profile's <code>aliases</code> and <code>defaults</code> are information only
+(see <a href="#equipment-profile-fields">Equipment profile fields</a>). An instrument's timeout is one of
+its pack's settings: see <em>Each PC keeps its own addresses</em> in
+<a href="help-equipment.html">Equipment and devices</a>.</p>
 <h3 id="section-reference">Section reference</h3>
 <p>Every section <code>config.json</code> can hold. <strong>In</strong> says whose file holds it: a project's
 (<code>&lt;project&gt;/config/config.json</code>), a template's (<code>configs/&lt;name&gt;/config.json</code>) or the
 app's own base, <code>app_config/config.json</code> in the app's folder (<em>App base</em> in the
 Configuration templates window): its <code>profiles</code> and <code>patterns</code> are the lowest layer, under
 the bundle's, for every project (as shipped, <code>{&quot;profiles&quot;: {&quot;equipment&quot;: []}}</code>).
-What a template gives a project is in <em>What a template gives a project</em> in the
-<a href="help-config_advanced.html">Advanced configuration</a> topic. A section left out reads as the defaults given below;
+What a template gives a project is in <em>What a template gives a project</em> in
+<a href="help-config_advanced.html">Advanced configuration</a>. A section left out reads as the defaults given below;
 a section or a key the app does not know is kept as it is and ignored.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -208,12 +212,12 @@ a section or a key the app does not know is kept as it is and ignored.</p>
 <td><code>odb_archive</code></td>
 <td>project</td>
 <td><em>Imaging</em> (<em>ODB++ archive</em>)</td>
-<td>The board's ODB++ archive, a path relative to the project folder or absolute (<em>Browse…</em> writes an absolute one). Left out or <code>&quot;&quot;</code>: the first <code>.tgz</code> in the project folder. What happens when it is not there: <code>*.tgz</code> in the <a href="help-project_structure.html">Project structure</a> topic.</td>
+<td>The board's ODB++ archive, a path relative to the project folder or absolute (<em>Browse…</em> writes an absolute one). Left out or <code>&quot;&quot;</code>: the first <code>.tgz</code> in the project folder. What happens when it is not there: <code>*.tgz</code> in <a href="help-project_structure.html">Project structure</a>.</td>
 </tr>
 <tr>
 <td><code>evidence_store</code></td>
 <td>project, template</td>
-<td><em>Evidence</em></td>
+<td><em>Evidence</em> (a project). A template has no such page: by hand, or copied by <em>Save the open project as a template…</em> (not a project's own folder)</td>
 <td>Where the project's results are kept: <code>{&quot;backend&quot;: ..., &quot;params&quot;: {...}}</code>. Every backend and every key, for a project and for a template: <a href="#evidence-storage-and-servers-key-by-key">Evidence storage and servers, key by key</a>.</td>
 </tr>
 <tr>
@@ -302,7 +306,7 @@ a section or a key the app does not know is kept as it is and ignored.</p>
 <td><code>default_report_package_source</code></td>
 <td>text: <code>project</code>, or a package's id (<code>procedo</code>: the built-in one)</td>
 <td>none</td>
-<td>Where the default report template comes from: the project's own, or that package's. Set with it by <em>Set as presentation</em>. With none, or when that package no longer has the template (removed, switched off), the first template with the id is used.</td>
+<td>Where the default report template comes from: the project's own, or that package's. Set with it by <em>Set as presentation</em>. With none, or when that package no longer has the template (removed, switched off): see <a href="#default-templates">Default templates</a>.</td>
 </tr>
 <tr>
 <td><code>default_export_package</code></td>
@@ -721,25 +725,25 @@ a tab is kept as written and ignored:</p>
 <td><code>prompt_template</code></td>
 <td>text or <code>null</code></td>
 <td><code>null</code> (the bundle's)</td>
-<td>The task's instructions to the AI (<em>Edit…</em> in the <em>Prompt</em> column). A task with no prompt (empty, or none in the bundle either) does not run and has no button.</td>
+<td>The task's instructions to the AI (<em>Edit…</em> in the <em>Prompt</em> column). A task with no prompt (empty, or none in the bundle either) does not run: its button is greyed, and its tooltip says <em>Not provided by this bundle</em>.</td>
 </tr>
 <tr>
 <td><code>max_validator_attempts</code></td>
 <td>whole number or <code>null</code></td>
 <td><code>null</code>: the project's <code>validator_loop.max_attempts</code></td>
-<td>How many times the validators may send this task's answer back.</td>
+<td>How many times the validators may send this task's answer back. Read for the tasks Studio knows by their id; a task with an id of your own takes the number of the task <code>ad_hoc_chat</code>.</td>
 </tr>
 <tr>
 <td><code>selected_rules</code></td>
 <td><code>&quot;all&quot;</code>, a list of texts, or <code>null</code></td>
 <td><code>null</code> (every rule)</td>
-<td>Which rule documents are sent: <code>&quot;all&quot;</code> (every rule document of the bundle plus every document in the project's <code>config/project_rules/</code>) or a list: a bundle rule's exact file name, or <code>project/&lt;name&gt;</code> for a project document. An empty list sends no rules; a name that matches nothing is skipped, so <code>&quot;all&quot;</code> is the safer choice.</td>
+<td>Which rule documents are sent: <code>&quot;all&quot;</code> (every rule document of the bundle plus every document in the project's <code>config/project_rules/</code>) or a list: a bundle rule's exact file name, or <code>project/&lt;name&gt;</code> for a project document. An empty list sends no rules; a name that matches nothing is skipped, so <code>&quot;all&quot;</code> is the safer choice. Set by Studio's rules picker, not by the <em>AI assistant</em> page (see <a href="#the-ai-assistant-page">The AI assistant page</a>).</td>
 </tr>
 <tr>
 <td><code>llm_owned_sections</code></td>
 <td>list of section names, or <code>null</code></td>
 <td><code>null</code></td>
-<td>The sections of the procedure this task's AI may write (<code>equipment</code>, <code>steps</code>…, see <a href="#section_ownershipjson">section_ownership.json</a>); every other section is kept as written. <code>null</code>: the project's section ownership decides. <code>[]</code>: the AI writes no section. A name the bundle does not have is ignored.</td>
+<td>The sections of the procedure this task's AI may write (<code>equipment</code>, <code>steps</code>…, see <a href="#section_ownershipjson">section_ownership.json</a>); every other section is kept as written. <code>null</code>: the bundle's list for the task, else the project's section ownership. <code>[]</code>: the AI writes no section. A name the bundle does not have is ignored.</td>
 </tr>
 </tbody>
 </table></div>
@@ -764,7 +768,7 @@ a tab is kept as written and ignored:</p>
 <td><code>system_prompt</code></td>
 <td>text or <code>null</code></td>
 <td>the bundle's</td>
-<td>The chat's standing instructions to the AI. <code>null</code> written here means none: the bundle's is not used.</td>
+<td>The chat's standing instructions to the AI. <code>null</code> written here means none of the project's or the bundle's: Studio's own built-in chat prompt is used.</td>
 </tr>
 </tbody>
 </table></div>
@@ -783,15 +787,134 @@ tab.</li>
 only when <em>Show the generated files (procedure.json, test.py) — advanced</em> is ticked in Studio's
 <em>File › Settings… ›</em> <strong>Views</strong>. Their workflows apply in any case.</p>
 <p><img loading="lazy" decoding="async" src="help/images/config-structure/studio-views.webp" alt="Procedo Studio with the test fan_speed open: the Text and Traceability views above the editor" /></p>
-<p><strong>Where to edit.</strong> <em>Project › Project Configuration… › AI assistant</em> page:
-pick the <em>Editor tab</em> (the list names each tab by its key: <code>text_only</code>, <code>text_json</code>, <code>json_code</code>,
-<code>traceability</code>), then edit tasks (<strong>Add task</strong>, the task's row) and the <strong>Chat</strong> (<strong>Chat
-enabled</strong>, <strong>System prompt</strong>). Rows in grey italic
-come from the bundle; editing one makes it a project override. <em>Edit…</em> in the <em>Prompt</em> column
-opens the task's prompt. <em>Reset this tab</em>
-removes the tab's overrides. Edits go into the dialog's staged copy; <em>Apply</em>
-writes them to the project.</p>
+<h3 id="the-ai-assistant-page">The AI assistant page</h3>
+<p><em>Project › Project Configuration… › AI assistant</em> edits the <code>workflows</code> section of the open
+project. The same page in <em>Project › Configuration Templates…</em> edits a template's.</p>
 <p><img loading="lazy" decoding="async" src="help/images/config-structure/ai-assistant-page.webp" alt="The AI assistant page: Editor tab text_only, Reset this tab, the Tasks table with the task review_text_procedure in grey italic, its Edit… (inh.) prompt, Add task, and the Chat card with Chat enabled and its system prompt" /></p>
+<p>At the top of the page:</p>
+<ul>
+<li><strong>Editor tab</strong>: the tab whose tasks and chat the page shows. The list names each tab by its
+key: <code>text_only</code>, <code>text_json</code>, <code>json_code</code>, <code>traceability</code>.</li>
+<li><strong>Reset this tab</strong>: after the question <em>Reset AI tasks</em> (<strong>Yes</strong>), removes everything the
+project sets for that tab, tasks and chat. The bundle's defaults apply again.</li>
+</ul>
+<p><strong>Grey italic</strong> marks a value that comes from the bundle (or, for a name or a button text the
+bundle does not give, from the app's own defaults). Editing it makes it the project's own: it
+is then written in <code>workflows</code>. Hover a cell to read where its value comes from: <em>inherited
+from pack</em> (the bundle), <em>inherited from editor</em> (the app's defaults) or <em>project override</em>.</p>
+<p><strong>The Tasks table</strong> has one row per task of the tab:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Key</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td><code>id</code></td>
+<td>The task's id. It cannot be changed.</td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td><code>name</code></td>
+<td>Double-click to type the task's name. Right-click a name of the project's own, then <strong>Reset to bundle default</strong>, to take the bundle's again.</td>
+</tr>
+<tr>
+<td><strong>Button</strong></td>
+<td><code>button_label</code></td>
+<td>Double-click to type the text of its button. Right-click, then <strong>Reset to bundle default</strong>, as for <strong>Name</strong>.</td>
+</tr>
+<tr>
+<td><strong>On</strong></td>
+<td><code>enabled</code></td>
+<td>Tick to offer the task, untick to hide it. This is also how to hide a task of the bundle.</td>
+</tr>
+<tr>
+<td><strong>Attempts</strong></td>
+<td><code>max_validator_attempts</code></td>
+<td>A number from 1 to 99. <code>—</code> is no number of the task's own: the project's <code>validator_loop.max_attempts</code> applies. A task with an id of your own runs through the chat: its own number is not read, the one of the task <code>ad_hoc_chat</code> is (else the project's).</td>
+</tr>
+<tr>
+<td><strong>Prompt</strong></td>
+<td><code>prompt_template</code></td>
+<td>A button that opens the task's prompt (below). It reads <strong>Edit… (inh.)</strong> while the project sets no prompt (the bundle's applies, if it has one), 📝 when the project has its own, <strong>Edit…</strong> on a task the project added that has no prompt yet.</td>
+</tr>
+<tr>
+<td><strong>Sections</strong></td>
+<td><code>llm_owned_sections</code></td>
+<td>A button that opens the task's sections (below). It reads <code>default</code>, <code>none (operator-owned)</code> or the headings chosen (<code>## Steps, ## Expected</code>), followed by <code>(inh.)</code> while the project does not set it. The column shows only in a project whose bundle says which sections the AI may write; a template has no such column.</td>
+</tr>
+<tr>
+<td><strong>✕</strong></td>
+<td>(the whole entry)</td>
+<td>Removes the task from the project's <code>workflows</code>: the row leaves the table. A task the project added is gone; a task of the bundle is listed again, with the bundle's values, the next time the page is read (pick another <strong>Editor tab</strong> and come back, or reopen the window). Greyed on a row the project changes nothing of.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Add task</strong> (top right of the card) opens the <em>Add task</em> box:</p>
+<ul>
+<li><strong>id</strong>: pick one of the tab's known task ids that the table does not have yet, or type your
+own;</li>
+<li><strong>name</strong> and <strong>button_label</strong>: proposed from the id; type your own;</li>
+<li><strong>Add</strong> puts the task in the table, switched on, with no prompt. A task with no prompt has
+a greyed button in Studio (<em>Not provided by this bundle</em>): give it one with <strong>Edit…</strong> in its
+<strong>Prompt</strong> column.</li>
+</ul>
+<p><strong>The prompt box</strong>, <em>Edit prompt — &lt;task id&gt;</em>. Its first line says where the prompt comes
+from (<em>Project override</em>, <em>Currently inherited from: bundle</em>, or <em>(no default — author one)</em>).</p>
+<ul>
+<li>When the bundle has a prompt for the task, the box has two panes: <strong>Bundle default</strong> on the
+left, read-only, and <strong>Project override</strong> on the right, where you type. The right pane
+starts with the bundle's text while the project has none of its own.</li>
+<li>When the bundle has none, there is one pane.</li>
+<li><strong>OK</strong> keeps what you typed as the project's prompt. A text left the same as the bundle's,
+or an empty one, is no override: the bundle's prompt stays, and follows the bundle when it
+changes.</li>
+<li><strong>Clear (inherit default)</strong> empties the pane; <strong>OK</strong> then goes back to the bundle's prompt.</li>
+<li><strong>Reset to bundle default</strong> (shown when the project has its own prompt over a bundle's)
+drops the project's prompt and closes the box.</li>
+<li><strong>Cancel</strong> changes nothing.</li>
+</ul>
+<p><strong>The sections box</strong>, <em>LLM-owned sections — &lt;task id&gt;</em>, sets <code>llm_owned_sections</code>:</p>
+<ul>
+<li><strong>Use bundle default</strong> ticked: the project sets nothing for the task (<code>null</code>). The list
+the bundle gives this task applies again; when the bundle gives it none, the project's
+section ownership decides (see <a href="#section_ownershipjson">section_ownership.json</a>).</li>
+<li>Unticked: tick the sections this task's AI may write. Each is listed by its key and its
+heading (<code>steps — ## Steps</code>). With none ticked the AI writes no section (<code>[]</code>).</li>
+<li>A section saved earlier that the bundle no longer has is listed too, as <em>(not declared by
+current bundle)</em>, so <strong>OK</strong> does not drop it.</li>
+</ul>
+<p><strong>The Chat card</strong> is the tab's <code>chat_config</code>:</p>
+<ul>
+<li><strong>Chat enabled</strong> is <code>enabled</code>.</li>
+<li><strong>System prompt</strong> is <code>system_prompt</code>. The line beside its title says <em>(inherited from
+pack; edit to override)</em> or <em>(project override)</em>.</li>
+<li>Ticking or unticking <strong>Chat enabled</strong>, or leaving the <strong>System prompt</strong> box, writes both
+keys into the project, the prompt as the box shows it, even when nothing was typed. A click
+into the box and out is enough: the bundle's prompt is then copied into the project and no
+longer follows the bundle. <strong>Reset to bundle default</strong> undoes it.</li>
+<li>An emptied box writes <code>&quot;system_prompt&quot;: null</code>: the bundle's prompt is not used, and the
+chat takes Studio's own built-in prompt (the box's grey hint says it inherits the bundle's;
+it does not). To get the bundle's back, use <strong>Reset to bundle default</strong>.</li>
+<li><strong>Reset to bundle default</strong> (top right of the card, shown once the project has chat
+settings of its own) removes them: the bundle's <code>chat_config</code> applies again.</li>
+</ul>
+<p><strong>Not on this page: <code>selected_rules</code>.</strong> Which rule documents a task sends is chosen in Procedo
+Studio's rules picker (<strong>Rules · n of N</strong> in the assistant panel). Its <strong>OK</strong> writes the same
+list to every task of the tab. To give one task a list of its own, write <code>selected_rules</code> by
+hand: the page keeps it when it saves the task, until the next <strong>OK</strong> in the rules picker
+or <strong>Reset this tab</strong> replaces it. The rule documents themselves are added in
+that picker too, with <strong>Add document…</strong> (see <em>Project rule documents</em> in
+<a href="help-procedo_studio.html">Procedo Studio</a>).</p>
+<p><strong>When the edits are written.</strong> Every edit goes at once into the window's staged copy of the
+configuration; this is what the page's own line, <em>Edits save immediately</em>, means. Nothing
+reaches the project until <strong>Apply</strong> at the bottom of Project Configuration; <strong>Cancel</strong>
+discards the edits. In <em>Configuration Templates</em>, <strong>Save</strong> writes them to the template. A
+template of a package other than Local, and <em>App base</em>, show the page read-only.</p>
 <h2 id="section_ownershipjson">section_ownership.json</h2>
 <p>Which sections of a text procedure Procedo Studio's AI may rewrite, and which it must keep as
 written. Three files can say it, each over the one before:</p>
@@ -878,13 +1001,15 @@ window's X ask <em>Discard Changes?</em> only when a page changed; with nothing 
 window closes at once.</p>
 <p><img loading="lazy" decoding="async" src="help/images/config-structure/discard-changes.webp" alt="The Discard Changes? question: Any unapplied changes will be lost. Close without applying? Yes and No" /></p>
 <p><strong>Move evidence…</strong> on the <em>Evidence</em> page writes the project's new place itself: once it is
-done, nothing of it waits for <strong>Apply</strong>. Whatever reads or writes the project's files runs in the background:
-opening the window (it copies <code>config/</code>), each page's edits, <em>Change…</em> and the resets, adding
-or removing a report or export package, Check access and Move, Apply and <em>Apply a
-configuration template…</em>. The window waits, never frozen, and after a moment (a project on a
-share) a small window says what it is doing (<em>Opening the project's configuration…</em>,
-<em>Saving…</em>, <em>Reading the bundle…</em>, <em>Opening the evidence stores…</em>, <em>Saving the project
-configuration…</em>, <em>Applying the template…</em>…).</p>
+done, nothing of it waits for <strong>Apply</strong>.</p>
+<p>Whatever reads or writes the project's files runs in the background: opening the window (it
+copies <code>config/</code>), each page's edits, <em>Change…</em> and the resets, adding or removing a report
+or export package, Check access and Move, Apply and <em>Apply a configuration template…</em>. The
+window waits, never frozen, and after a moment (a project on a share) a small window says
+what it is doing (<em>Opening the project's configuration…</em>, <em>Saving…</em>, <em>Reading the bundle…</em>,
+<em>Opening the evidence stores…</em>, <em>Saving the project configuration…</em>, <em>Applying the
+template…</em>…).</p>
+<p>What each page holds, and what can stop <strong>Apply</strong>:</p>
 <ul>
 <li>
 <p>Apply refuses when the project's <code>config/</code> changed on disk while the dialog was
@@ -896,22 +1021,10 @@ message lists the changed files; close and reopen the dialog.</p>
 program</em> when one is; close it and press Apply again.</p>
 </li>
 <li>
-<p><strong>Apply a configuration template…</strong> (top right) replaces the staged
-configuration with a template's: equipment profiles and patterns, workflows,
-imaging settings, templates and default report and export templates; its rule documents too, but only when the
-template has some (the confirmation then warns that the project's own documents
-in <code>config/project_rules/</code> are deleted). When the template names a bundle,
-that bundle must already be in your bundle library; if it is not, nothing is
-applied (<em>Bundle Not Available</em>: install it in <em>Packages › Library…</em>
-first). On <em>Apply</em>, that bundle is imported into the project and its Python
-environment made sure of, before the configuration is written. If that import
-fails (<em>Bundle Import Failed</em> says why) or you stop it, the configuration is not
-written and the dialog stays open: <em>Apply</em> again retries it. If the bundle went in but
-writing the configuration is then refused, the bundle stays in the project: closing the
-dialog with <em>Cancel</em> still shows its tests in Bench's list. A bundle you then pick with
-the <em>Bundle</em> page's <em>Change…</em> replaces the template's: Apply imports no other. The
-pictures of the two boxes are in <em>Applying a template to a project</em> in the <em>Advanced
-configuration</em> topic.</p>
+<p><strong>Apply a configuration template…</strong> (top right) replaces the staged configuration with a
+template's; nothing is written until <strong>Apply</strong>. What it replaces, its questions, the rule
+for rule documents and for the template's bundle: <em>Applying a template to a project</em> in
+<a href="help-config_advanced.html">Advanced configuration</a>.</p>
 </li>
 <li>
 <p>The <strong>Info</strong> page shows the project's <strong>Name</strong> and <strong>Folder</strong> (read-only) and edits
@@ -937,17 +1050,22 @@ above.</p>
 <p>The <strong>Bundle</strong> page shows the project's bundle and its capabilities, then the
 bundle's <strong>Equipment profiles</strong> and <strong>Equipment patterns</strong>. <em>View full
 content…</em> shows all of them, read-only. Each row's <strong>Edit</strong> opens it as JSON:
-<em>Save</em> writes a project override, <em>Reset to default</em> removes it so the
-bundle's applies again; a ✓ marks the rows the project overrides. <em>Change…</em>
+<em>Save</em> stages a project override (written at <strong>Apply</strong>), <em>Reset to default</em> removes it so the
+bundle's applies again, <em>Cancel</em> closes without a change; a ✓ marks the rows the project
+overrides. <em>Change…</em>
 imports another bundle of this PC's library into the project, as <em>Import into this
 project</em> does in <em>Packages › Library…</em>: it asks before replacing the bundle,
 then sets up its Python environment; the project's configuration and its overrides
 are kept. <strong>Reinstall…</strong> rebuilds the project's Python environment
-(see the <a href="help-virtual_environments.html">Virtual environments</a> topic). <strong>Check Bundle Conformance…</strong> opens a
-read-only report on the bundle (see the <a href="help-packages.html">Packages and bundles</a> topic).</p>
+(see <a href="help-virtual_environments.html">Virtual environments</a>). <strong>Check Bundle Conformance…</strong> opens a
+read-only report on the bundle (see <a href="help-packages.html">Packages and bundles</a>).</p>
 <p><img loading="lazy" decoding="async" src="help/images/config-structure/bundle-page.webp" alt="The Bundle page: baseline 0.1.0 with its packs, Change…, Check Bundle Conformance… and Reinstall…, the folded Equipment profiles and Equipment patterns cards, and the What Studio's AI may change card" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/config-structure/bundle-profiles.webp" alt="The Equipment profiles card unfolded: one row per type (dmm, ctrl, psu, eload, scope, siggen), each with Edit, and View full content… ringed" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/config-structure/profile-edit.webp" alt="The Edit profile window of dmm: the profile as JSON, Status: using bundle default (no project override yet), Reset to default, Cancel and Save" /></p>
+</li>
+<li>
+<p>The <strong>AI assistant</strong> page edits Procedo Studio's assistant tasks and chat, tab by tab:
+see <a href="#the-ai-assistant-page">The AI assistant page</a>.</p>
 </li>
 <li>
 <p>The Bundle page's <strong>What Studio's AI may change</strong> card says, for each section of a
@@ -980,7 +1098,7 @@ and, at the next sync, on the server (to its <em>.trash</em>); a box says when i
 done (<em>Restore Complete</em>). When the library does
 not have that bundle and version, the block says so and <strong>Restore original…</strong>
 is greyed: import it in <em>Packages › Library…</em> first. A run records
-whether its bundle was modified (see the <a href="help-reports.html">Reports and evidence</a> topic).</p>
+whether its bundle was modified (see <a href="help-reports.html">Reports and evidence</a>).</p>
 </li>
 <li>
 <p>The <strong>Reports and exports</strong> page lists the report and export templates the
@@ -1083,8 +1201,8 @@ or from a <code>profiles.equipment</code> override.</p>
 </tbody>
 </table></div>
 <p>A project's entry replaces the bundle's whole profile: copy every field you keep. Which
-profile an instrument takes, and the layers (app, bundle, project): <em>Equipment profiles</em> in the
-<a href="help-equipment.html">Equipment and devices</a> topic.</p>
+profile an instrument takes, and the layers (app, bundle, project): <em>Equipment profiles</em> in
+<a href="help-equipment.html">Equipment and devices</a>.</p>
 <p>How a device of the type lives — its connection, drive modes, settings, connection policy
 and switch-off — is its pack's device declaration, not a profile field.</p>
 <h3 id="pattern-fields">Pattern fields</h3>
@@ -1119,8 +1237,7 @@ and switch-off — is its pack's device declaration, not a profile field.</p>
 </tr>
 </tbody>
 </table></div>
-<p>The names the equipment scanner looks for are in <em>Pattern categories</em> in the <em>Equipment and
-devices</em> topic. A <code>patterns</code> entry with one of these names replaces the bundle's regex.</p>
+<p>The names the equipment scanner looks for are in <em>Pattern categories</em> in <a href="help-equipment.html">Equipment and devices</a>. A <code>patterns</code> entry with one of these names replaces the bundle's regex.</p>
 <h2 id="templates">templates/</h2>
 <p>A configuration's <code>templates/</code> folder has four sub-folders. The first two hold template
 folders: a <code>schema.json</code> beside the template file it names.</p>
@@ -1172,6 +1289,9 @@ default</em> (the export template) on the <em>Reports and exports</em> page:</p>
     }
 }
 </code></pre>
+<p>Each default is stored with where its template comes from (<code>…_source</code>: the project's own,
+or the package it is in), never as a folder: a project moved or copied keeps its defaults.
+On the <em>Reports and exports</em> page, the template in effect is shown in <strong>bold</strong> with a ★.</p>
 <p>A configuration template carries these defaults too, without <code>config_name</code>. <em>Save the
 open project as a template…</em> keeps the project's, and <em>Copy…</em>, <em>Copy to Local</em>, <em>Export
 zip…</em> and <em>Import zip…</em> carry them. New Project and <em>Apply a configuration template…</em>
@@ -1243,7 +1363,7 @@ still apply.</li>
 <tr>
 <td>A configuration template</td>
 <td><code>configs/&lt;name&gt;/config.json</code> › <code>evidence_store</code></td>
-<td>The team's usual place. A project made from the template takes it only while the project is still free to choose (its own <code>evidence</code> folder, nothing filed in it yet). A <code>postgres</code> entry may add <code>files</code>, a storage entry naming where the runs' files go: New Project then starts with its <strong>Files</strong> box unticked on that place. A project made from the template does not take <code>files</code> into its own entry.</td>
+<td>The team's usual place. The Configuration templates window has no <em>Evidence</em> page: write the entry by hand, or let <em>Save the open project as a template…</em> copy the open project's, which it does unless the project keeps its results in its own folder (see <em>What a template gives a project</em> in <a href="help-config_advanced.html">Advanced configuration</a>). A project made from the template takes it only while the project is still free to choose (its own <code>evidence</code> folder, nothing filed in it yet). A <code>postgres</code> entry may add <code>files</code>, a storage entry naming where the runs' files go: New Project then starts with its <strong>Files</strong> box unticked on that place. A project made from the template does not take <code>files</code> into its own entry.</td>
 </tr>
 <tr>
 <td>This PC's servers</td>
@@ -1662,20 +1782,18 @@ not <code>files</code>:</p>
 Project and the <em>Evidence</em> page fill a project's <code>postgres</code> entry from these values,
 turning <code>insecure</code> into <code>&quot;on&quot;</code> or <code>&quot;off&quot;</code>.</p>
 <h2 id="what-each-pc-keeps-for-itself">What each PC keeps for itself</h2>
-<p>A bench's own values are never in the project: each test's instrument
-<strong>addresses</strong> (VISA address, serial port, baud rate, and every other setting
-an instrument's pack keeps on this PC, such as an IP address and a device
-number) and <strong>remote / manual</strong> are kept per PC, per test, in
-<code>bench_values.json</code> in the project's folder under
-<code>%LOCALAPPDATA%\Procedo\projects\&lt;project&gt;__&lt;id&gt;</code> (beside the preflight's memory
-and the instrument identities this bench last saw). A value a PC never set is
-the one the test's <code>test.py</code> holds. The project keeps what is the same for
-everyone: equipment profiles and patterns, connection policies, timeouts and
-channels. Each instrument's pack says which of its settings is which;
-Configure Equipment marks each field <strong>this PC</strong> or <strong>project</strong>.</p>
+<p>A bench's own values are never in the project. Each test's instrument <strong>addresses</strong> and
+<strong>Manual / Remote</strong> choices are kept per PC, in <code>bench_values.json</code>, in the project's per-PC
+folder. The project keeps what is the same for everyone: equipment profiles and patterns,
+connection policies, timeouts and channels. Configure Equipment marks each field <strong>this PC</strong>
+or <strong>project</strong>.</p>
+<ul>
+<li>The per-PC folder, where it is and everything it holds: <em>The project's per-PC folder</em> in
+<a href="help-project_structure.html">Project structure</a>.</li>
+<li>Which settings are this PC's, and the format of <code>bench_values.json</code>: <em>Each PC keeps its own
+addresses</em> in <a href="help-equipment.html">Equipment and devices</a>.</li>
+</ul>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/equipment-configuration.webp" alt="The Equipment Configuration window: CTRL1 selected, its serial port and baud rate each marked this PC at the right" /></p>
-<p>The format of <code>bench_values.json</code> is in the <a href="help-equipment.html">Equipment and devices</a> topic (<em>Each PC keeps
-its own addresses</em>).</p>
 <h3 id="this-pcs-settings-file-app_settingsjson">This PC's settings file: <code>app_settings.json</code></h3>
 <p>Bench and Studio keep this account's settings in one file,
 <code>%APPDATA%\Procedo\app_settings.json</code> (on Linux <code>~/.config/Procedo/app_settings.json</code>), a
@@ -1894,7 +2012,7 @@ or breaks a sign-in:</p>
 </tr>
 <tr>
 <td><code>package_trust</code></td>
-<td>The package programs you allowed to run on this PC (<em>Run a program from a package?</em>), each as <code>kind:id@version:fingerprint</code>: another version or any changed file asks again (<em>Programs a package runs</em> in the <em>Packages</em> topic).</td>
+<td>The package programs you allowed to run on this PC (<em>Run a program from a package?</em>), each as <code>kind:id@version:fingerprint</code>: another version or any changed file asks again (<em>Programs a package runs</em> in <a href="help-packages.html">Packages and bundles</a>).</td>
 </tr>
 <tr>
 <td><code>_written</code></td>

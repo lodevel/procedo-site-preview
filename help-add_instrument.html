@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#which-way">Which way</a><a href="#what-you-need">What you need</a><a href="#with-the-ai">With the AI</a><a href="#a-model-in-a-local-labscpi-copy-by-hand">A model in a local LabSCPI copy, by hand</a><a href="#a-new-pack-by-hand">A new pack, by hand</a><a href="#trying-it-on-the-instrument">Trying it on the instrument</a><a href="#trying-it-without-the-instrument">Trying it without the instrument</a><a href="#finishing-what-to-note">Finishing: what to note</a><a href="#using-it-in-a-project">Using it in a project</a><a href="#common-problems">Common problems</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#which-part-is-for-you">Which part is for you</a><a href="#which-way">Which way</a><a href="#what-you-need">What you need</a><a href="#with-the-ai">With the AI</a><a href="#a-model-in-a-local-labscpi-copy-by-hand">A model in a local LabSCPI copy, by hand</a><a href="#a-new-pack-by-hand">A new pack, by hand</a><a href="#trying-it-on-the-instrument">Trying it on the instrument</a><a href="#trying-it-without-the-instrument">Trying it without the instrument</a><a href="#finishing-what-to-note">Finishing: what to note</a><a href="#using-it-in-a-project">Using it in a project</a><a href="#common-problems">Common problems</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Adding an instrument</h1><p>Procedo drives an instrument through a <strong>pack</strong> (in the menus, a <strong>capability</strong>): it links the
 steps a test writes to the instrument's <strong>driver</strong>, whatever form the driver takes. The maker
 may give a Python library, a C or .NET library (a DLL its software installs), or no driver at
@@ -47,6 +47,67 @@ your package library, you build a bundle with it and import the bundle into your
 <a href="lesson-26.html">Build an instrument pack by hand</a> (way B, every file by hand),
 <a href="lesson-09.html">Check an instrument connection</a> (is the model supported?),
 <a href="lesson-03.html">Set up your instruments</a> (its address in a project).</p>
+<h2 id="which-part-is-for-you">Which part is for you</h2>
+<p>Nobody needs the whole page. Read <a href="#which-way">Which way</a> and <a href="#what-you-need">What you need</a>,
+then only the part for your case:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Your case</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You want the AI to write everything</td>
+<td><a href="#with-the-ai">With the AI</a></td>
+</tr>
+<tr>
+<td>A supply, load, oscilloscope or signal generator that speaks SCPI, added to LabSCPI by hand (you write Python)</td>
+<td><a href="#a-model-in-a-local-labscpi-copy-by-hand">A model in a local LabSCPI copy, by hand</a></td>
+</tr>
+<tr>
+<td>You have the instrument's Python driver and write the pack by hand</td>
+<td><a href="#a-new-pack-by-hand">A new pack, by hand</a>, then <a href="#from-a-draft">From a draft</a></td>
+</tr>
+<tr>
+<td>You have only the programming manual of a SCPI instrument</td>
+<td><a href="#no-driver-yet-a-scpi-instrument-and-its-manual">No driver yet</a></td>
+</tr>
+<tr>
+<td>You have only the maker's DLL (C or .NET)</td>
+<td><a href="#only-the-makers-library-a-dll">Only the maker's library (a DLL)</a></td>
+</tr>
+<tr>
+<td>The driver comes as a wheel (<code>.whl</code>)</td>
+<td><a href="#a-driver-that-comes-as-a-wheel">A driver that comes as a wheel</a></td>
+</tr>
+<tr>
+<td>The driver connects as soon as it is built</td>
+<td><a href="#a-driver-that-connects-when-it-is-built">A driver that connects when it is built</a></td>
+</tr>
+<tr>
+<td>One more instrument type in a pack you already have</td>
+<td><a href="#a-new-type-in-an-existing-pack">A new type in an existing pack</a></td>
+</tr>
+<tr>
+<td>A device the operator sets by hand, with no driver</td>
+<td><a href="#a-device-driven-by-hand-only">A device driven by hand only</a></td>
+</tr>
+<tr>
+<td>The pack is written and you want to try it</td>
+<td><a href="#trying-it-on-the-instrument">Trying it on the instrument</a>, <a href="#trying-it-without-the-instrument">Trying it without the instrument</a></td>
+</tr>
+<tr>
+<td>The pack is ready and you want it in your tests</td>
+<td><a href="#using-it-in-a-project">Using it in a project</a></td>
+</tr>
+<tr>
+<td>A message you do not understand</td>
+<td><a href="#common-problems">Common problems</a></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="which-way">Which way</h2>
 <p>First see whether LabSCPI already drives the instrument (a supply, load, oscilloscope or signal
 generator on VISA). Open <em>Bench › Equipment Self-Test…</em>.</p>
@@ -71,8 +132,7 @@ Disconnect the board first: the self-test switches an output on.</p>
 <p>The console says which adapter LabSCPI picked (the report's <strong>Adapter</strong> line). A model it knows
 works with no change. <code>generic adapter (maker 'X' not known)</code>, failed commands or missing
 features mean LabSCPI does not know the model well. A known maker's adapter with no model of
-its own may still work, as the report's working and failed commands say (see the <em>Equipment
-and devices</em> topic, <em>Equipment Self-Test window</em>).</p>
+its own may still work, as the report's working and failed commands say (see the <a href="help-equipment.html">Equipment and devices</a> topic, <em>Equipment Self-Test window</em>).</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -87,19 +147,15 @@ and devices</em> topic, <em>Equipment Self-Test window</em>).</p>
 </tr>
 <tr>
 <td>The same kinds, but not speaking SCPI (a maker's own protocol)</td>
-<td><strong>B</strong>, around its driver (a Python library, or the maker's DLL)</td>
+<td><strong>B</strong>, around its driver: a Python library, or the maker's DLL (<a href="#only-the-makers-library-a-dll">Only the maker's library</a>)</td>
 </tr>
 <tr>
 <td>Any other kind (a relay box, a chamber, a meter, a board controller…)</td>
-<td><strong>B</strong>, around its driver, whatever it is: a Python library, the maker's DLL, or, for a SCPI instrument, a small driver written from its programming manual</td>
+<td><strong>B</strong>, around its driver, whatever it is: a Python library, the maker's DLL (<a href="#only-the-makers-library-a-dll">Only the maker's library</a>), or, for a SCPI instrument, a small driver written from its programming manual (<a href="#no-driver-yet-a-scpi-instrument-and-its-manual">No driver yet</a>)</td>
 </tr>
 <tr>
 <td>A device the operator sets by hand only, never by the PC</td>
-<td><strong>B</strong>, a manual-only pack</td>
-</tr>
-<tr>
-<td>A maker's library (a C or .NET DLL its software installs) is the driver: the instrument does not speak SCPI, or you want the library's own functions (a SCPI instrument can also be driven from its programming manual, as the rows above say)</td>
-<td><strong>B</strong>, around a small Python wrapper of the library that you write (<a href="#only-the-makers-library-a-dll">Only the maker's library</a>)</td>
+<td><strong>B</strong>, a manual-only pack (<a href="#a-device-driven-by-hand-only">A device driven by hand only</a>)</td>
 </tr>
 <tr>
 <td>Not SCPI, and no driver of any kind: no Python library, no source code, no maker's DLL</td>
@@ -141,15 +197,13 @@ Command Prompt (Start menu, <code>cmd</code>). In each new Command Prompt, first
 <pre><code>set &quot;PATH=%LOCALAPPDATA%\Programs\Procedo;%PATH%&quot;
 procedo-kit help
 </code></pre>
-<p>When Procedo was installed for all users, the first line is
-<code>set &quot;PATH=%ProgramFiles%\Procedo;%PATH%&quot;</code>. The last line <code>procedo-kit help</code> prints names
-<strong>Procedo's folder</strong>: in <code>Examples: C:\Users\you\AppData\Local\Programs\Procedo\versions\0.1.3-1\ai_kit\examples</code>
-it is <code>C:\Users\you\AppData\Local\Programs\Procedo\versions\0.1.3-1</code>, the part before
-<code>\ai_kit\examples</code> (its last folder changes with each update of Procedo). It holds the AI kit
-(<code>ai_kit</code>, with its examples and references), the built-in packages (<code>packages\builtin</code>) and
-the files the AI reads first (<code>AGENTS.md</code>, <code>opencode.json</code>). When Procedo runs from its source
-folder, that folder is Procedo's folder, and <code>procedo-kit</code> is in its <code>.venv\Scripts</code> (Linux:
-<code>.venv/bin</code>). <code>procedo-kit help &lt;name&gt;</code> prints one of the AI kit's references, such as
+<p>The last line <code>procedo-kit help</code> prints, <code>Examples: …\ai_kit\examples</code>, names <strong>Procedo's
+folder</strong>: the part before <code>\ai_kit\examples</code>. It holds the AI kit (<code>ai_kit</code>) and the built-in
+packages (<code>packages\builtin</code>).</p>
+<p><a href="help-instrument_packs.html">Instrument packs</a>, <em>Starting procedo-kit</em>, says what to type when
+Procedo was installed for all users or runs from its source folder, and shows Procedo's
+folder on an example.</p>
+<p><code>procedo-kit help &lt;name&gt;</code> prints one of the AI kit's references, such as
 <code>procedo-kit help pack_format</code>.</p>
 </li>
 <li>
@@ -164,12 +218,17 @@ LabSCPI copy in <code>installed\</code>. Opening <em>Packages › Library… ›
 started in a terminal.</p>
 <ol>
 <li>
-<p><strong>Install OpenCode</strong> once (see <em>Studio's AI backend</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic: OpenCode 1
-with <code>npm i -g opencode-ai</code>, which needs Node.js from https://nodejs.org/; OpenCode 2 as
-OpenCode's own install page says, https://opencode.ai/docs/) and give it an AI model: start <code>opencode</code>, type
-<code>/connect</code> and follow its questions, or run <code>opencode auth login</code> (see
-https://opencode.ai/docs/). The OpenCode you start yourself uses OpenCode's own settings, not
-those of Studio's <strong>LLM backend</strong> page (Studio's <em>File › Settings…</em>), which serve Studio itself.</p>
+<p><strong>Install OpenCode</strong> once, and give it an AI model:</p>
+<ul>
+<li><strong>Install it.</strong> OpenCode 1: install Node.js from https://nodejs.org/, then type
+<code>npm i -g opencode-ai</code> in a Command Prompt. OpenCode 2: as OpenCode's own install page
+says, https://opencode.ai/docs/. <em>Studio's AI backend</em> in the
+<a href="help-procedo_studio.html">Procedo Studio</a> topic says which versions work.</li>
+<li><strong>Give it a model.</strong> Start <code>opencode</code>, type <code>/connect</code> and follow its questions; or run
+<code>opencode auth login</code> (see https://opencode.ai/docs/).</li>
+</ul>
+<p>The OpenCode you start yourself uses OpenCode's own settings. Studio's <strong>LLM backend</strong> page
+(Studio's <em>File › Settings…</em>) serves Studio only: nothing to set there.</p>
 <p><img loading="lazy" decoding="async" src="help/images/add-instrument/studio-llm-backend.webp" alt="Procedo Studio's Settings window on its LLM backend page: Backend and Request timeout, with Cancel and Save" /></p>
 </li>
 <li>
@@ -266,8 +325,9 @@ built-in LabSCPI is never changed. The AI does the same steps (the skill's
 <code>OUTP&lt;n&gt;:STAT ON|OFF</code> and reads back with <code>OUTP&lt;n&gt;:STAT?</code> (<code>1</code> or <code>0</code>), and the supply has no
 protections (OVP, OCP), no remote sensing, no tracking and no &quot;maximum current&quot; command.</p>
 <h3 id="1-make-the-copy">1. Make the copy</h3>
-<p>A copy is made once; a second model goes into the same copy (skip to step 2, and raise the
-version as point 4 says).</p>
+<p>A copy is made once; a second model goes into the same copy (skip to
+<a href="#2-write-the-adapter">2. Write the adapter</a>, and raise the version as step 4 of the list below
+says).</p>
 <ol>
 <li>
 <p>Copy the folder <code>packages\builtin\labscpi</code> of Procedo's folder (see <em>What you need</em>) into
@@ -282,32 +342,11 @@ is missing, the source folder's submodules are not fetched: run
 <pre><code class="language-json">{&quot;id&quot;: &quot;labscpi-local&quot;, &quot;name&quot;: &quot;LabSCPI (local)&quot;, &quot;version&quot;: &quot;0.1.0&quot;,
  &quot;replaces&quot;: {&quot;package&quot;: &quot;labscpi&quot;, &quot;capability&quot;: &quot;labscpi_pack&quot;}}
 </code></pre>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Key</th>
-<th>What to write</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>id</code></td>
-<td>The copy's own id, a plain folder name: never <code>labscpi</code>, <code>procedo</code>, <code>local</code>, <code>project</code> or the id of another installed package, in any letter case. Keep it equal to the folder's name</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td>The name the windows show beside its items, such as <em>LabSCPI (local)</em></td>
-</tr>
-<tr>
-<td><code>version</code></td>
-<td>Your copy's version, shown in <em>Package Sources</em></td>
-</tr>
-<tr>
-<td><code>replaces</code></td>
-<td>Always this line: the copy stands for the built-in LabSCPI's <code>labscpi_pack</code>, so <code>procedo-kit pack check</code> does not count the two as a clash</td>
-</tr>
-</tbody>
-</table></div>
+<p>Keep <code>id</code> equal to the folder's name, and never <code>labscpi</code>; <code>name</code> is what the windows show beside the copy's
+items; <code>version</code> is your copy's own. Always write the <code>replaces</code> line as it is: the copy
+stands for the built-in LabSCPI's <code>labscpi_pack</code>, so <code>procedo-kit pack check</code> does not count
+the two as a clash. Each key, and the ids a package cannot take, are in
+<a href="help-packages.html">Packages and bundles</a>, <em>Packages</em>.</p>
 </li>
 <li>
 <p>In <code>capabilities\labscpi_pack\spec.json</code>, set <code>&quot;driver_source&quot;: &quot;lib&quot;</code> (it names the built-in
@@ -320,7 +359,7 @@ which LabSCPI runs. Raise it (<code>+local.2</code>, …) at each later change.<
 </li>
 </ol>
 <p>Keep everything else: the capability's id <code>labscpi_pack</code>, its types, its steps. An adapter needs
-no new step. To add one anyway, do points 4 to 13 of <em>From a draft</em> below on the copy (point 4:
+no new step. To add one anyway, do steps 4 to 13 of <a href="#from-a-draft">From a draft</a> on the copy (step 4:
 the step in the right type's <code>steps</code> of the copy's <code>spec.json</code>), with
 <code>procedo-kit pack scaffold &quot;&lt;copy&gt;\capabilities\labscpi_pack\spec.json&quot; --target &quot;&lt;copy&gt;\capabilities&quot; --update</code>,
 <code>procedo-kit pack rule-docs &quot;&lt;copy&gt;\capabilities\labscpi_pack\src\labscpi_pack\rules\2.0.1&quot;</code> and
@@ -622,7 +661,7 @@ class ExampleLabsPSX4Adapter(ExampleLabsAdapter):
     def tracking(self, mode: str) -&gt; None:
         raise NotSupportedError(&quot;tracking not supported on this model&quot;)
 </code></pre>
-<p>Its test, <code>tests\test_example_labs_psx4.py</code> (point 3), with the fake taught the driver's
+<p>Its test, <code>tests\test_example_labs_psx4.py</code> (see <em>3. Test it without the instrument</em>), with the fake taught the driver's
 commands and one setting the instrument refuses:</p>
 <pre><code class="language-python">&quot;&quot;&quot;The Example Labs PSX-4 adapter: the maker's driver called, a refused setting still fails.&quot;&quot;&quot;
 
@@ -833,14 +872,14 @@ ends with <code>PACK TEST: GREEN</code>.</li>
 with <code>PACK CHECK: GREEN</code> and a line
 <code>NOTE      not compared with … (CLASH): this package replaces the same pack (its package.json &quot;replaces&quot;)</code>:
 that is expected.</li>
-<li>Keep <code>%TEMP%\labscpi_env</code> for point 4. When you are done, delete it and the folder
+<li>Keep <code>%TEMP%\labscpi_env</code> for <em>4. Try it on the instrument</em>. When you are done, delete it and the folder
 <code>lib\src\labscpi.egg-info</code> that pip left.</li>
 </ul>
 <h3 id="4-try-it-on-the-instrument">4. Try it on the instrument</h3>
 <p>Optional: see <a href="#trying-it-on-the-instrument">Trying it on the instrument</a>, with a script using
 the family's class (<code>PowerSupply</code>, <code>ElectronicLoad</code>, <code>Oscilloscope</code> or <code>SignalGenerator</code>) and
 only the methods its contract lists; or build the bundle first and use the Equipment Self-Test
-(point 5 below).</p>
+(<em>5. Build the bundle and check it</em>, step 3).</p>
 <h3 id="5-build-the-bundle-and-check-it">5. Build the bundle and check it</h3>
 <ol>
 <li>
@@ -849,7 +888,7 @@ window. The <strong>Packages</strong> window lists <em>LabSCPI (local)</em>, its
 window reads the packages again).</p>
 <p><img loading="lazy" decoding="async" src="help/images/add-instrument/packages-local-copy.webp" alt="The Packages window: labscpi and Procedo (Ships with the app), Local (Your loose items), and LabSCPI (local) (Copied folder) selected, its contents on the right: Capabilities labscpi_pack" /></p>
 <p>Under the list, the window also notes <em>Capability labscpi_pack is in labscpi and LabSCPI
-(local): switch one off.</em> Both stay offered to <strong>Build Bundle</strong>, where you tick one (point 2);
+(local): switch one off.</em> Both stay offered to <strong>Build Bundle</strong>, where you tick one (step 2 below);
 the note only says that two packages hold the same pack.</p>
 </li>
 <li>
@@ -870,7 +909,7 @@ does not support.</p>
 placeholder says <em>Command, e.g. SYST:ERR?</em>): type a query such as <code>MEAS:VOLT?</code>, then <strong>Send</strong>
 (see <em>Custom SCPI commands</em> in <a href="help-equipment.html">Equipment and devices</a>). It opens the instrument with
 PyVISA's settings, so not a serial one needing others. Or read them with the script of
-point 4. Compare them with the manual. The self-test leaves its last settings on the
+<em>4. Try it on the instrument</em>. Compare them with the manual. The self-test leaves its last settings on the
 instrument.</p>
 </li>
 </ol>
@@ -884,7 +923,7 @@ default</strong> (see <a href="help-packages.html">Packages and bundles</a>), th
 <ul>
 <li><strong>From a draft</strong> (below): <code>procedo-kit</code> reads the driver and writes the pack's files; you
 fill in what it cannot guess. These are the AI's steps (the skill's
-<code>paths\separate_pack.md</code> in the AI kit, whose step numbers are given in brackets below).</li>
+<code>paths\separate_pack.md</code> in the AI kit, which has the same steps under the same numbers).</li>
 <li><strong>Every file written by hand</strong>, one by one: the <a href="help-instrument_packs.html">Instrument packs</a> topic explains each file,
 and the AI kit's <em>pack format</em> reference has every key and the full text of every file
 (<code>procedo-kit help pack_format</code>, or <code>ai_kit\reference\pack_format.md</code> in Procedo's folder;
@@ -901,7 +940,7 @@ channels, is the AI kit's <code>examples\siggen_driver\</code> and its pack <cod
 <code>spec.json</code> included).</p>
 <ol>
 <li>
-<p><strong>Read the driver</strong> [step 1]:</p>
+<p><strong>Read the driver</strong>:</p>
 <pre><code>procedo-kit pack show-driver &quot;C:\Users\you\Documents\demoload.py&quot; DemoLoad --draft-spec
 </code></pre>
 <p>Give the driver as its full path: the project folder, the package folder, the one <code>.py</code> file,
@@ -913,14 +952,14 @@ Copy the draft (from its <code>{</code> to the last <code>}</code>) into a new f
 the code disagree, the code wins.</p>
 </li>
 <li>
-<p><strong>The names</strong> [step 2]: <code>&quot;pack&quot;: &quot;demoload_pack&quot;</code> (always <code>&lt;etype&gt;_pack</code>),
+<p><strong>The names</strong>: <code>&quot;pack&quot;: &quot;demoload_pack&quot;</code> (always <code>&lt;etype&gt;_pack</code>),
 <code>&quot;etype&quot;: &quot;demoload&quot;</code> (the word a test writes after the instrument's name: one lower-case
 word, letters and digits, used by no other pack), <code>&quot;display_name&quot;: &quot;Electronic load&quot;</code>,
 <code>&quot;category&quot;: &quot;Loads&quot;</code> (the heading in Bench: the one of a pack of the same kind, else a short
 plural).</p>
 </li>
 <li>
-<p><strong>How it lives</strong> [step 3]: check each device key of the draft against the driver
+<p><strong>How it lives</strong>: check each device key of the draft against the driver
 (<code>connection</code>, <code>drive_modes</code>, <code>settings</code>, <code>create</code>, <code>open</code>, <code>reset</code>, <code>close</code>, <code>safe_off</code>,
 <code>identify</code>, <code>raw</code>, <code>set_timeout</code>; each is explained in <a href="help-instrument_packs.html">Instrument packs</a>, <em>The device
 declaration</em>). <code>reset</code> stays <code>[]</code> unless you want the instrument reset at each test's start.
@@ -930,7 +969,7 @@ nothing into the board, such as a meter (order: loads 10, supplies, generators a
 driving the board 20, relays 30).</p>
 </li>
 <li>
-<p><strong>The steps</strong> [step 4]: one per method the tests use. Delete the steps of methods a line
+<p><strong>The steps</strong>: one per method the tests use. Delete the steps of methods a line
 cannot write (taking an object, a callback). For each, check its <code>kind</code> (<code>action</code>,
 <code>measure</code> with its <code>unit</code>, <code>query</code>, <code>digital</code>, <code>artifact</code>, <code>text</code> (its code written by hand
 in the pack: the skill's <em>Support boundary</em>), <code>bytes</code>) and each field's
@@ -940,11 +979,11 @@ kind (<code>quantity:A,mA</code>, <code>channel</code>, <code>onoff</code>, <cod
 offset, coupling) also get one <code>Configure</code> step with <code>calls</code>.</p>
 </li>
 <li>
-<p><strong>The spec</strong> [step 5]: no <code>TODO</code> left. Every key the spec may take is in <em>pack format</em>,
+<p><strong>The spec</strong>: no <code>TODO</code> left. Every key the spec may take is in <em>pack format</em>,
 section <em><code>spec.json</code></em>.</p>
 </li>
 <li>
-<p><strong>Write the pack</strong> [step 6]:</p>
+<p><strong>Write the pack</strong>:</p>
 <pre><code>procedo-kit pack scaffold &quot;C:\Users\you\Documents\spec.json&quot;
 </code></pre>
 <p>It writes the pack in <code>%LOCALAPPDATA%\Procedo\packages\local\capabilities\demoload_pack\</code> and
@@ -973,22 +1012,22 @@ the worked test, the sentences, the tests). For a pack outside the Local package
 <code>&lt;!-- end --&gt;</code>: they are written from the spec.</p>
 </li>
 <li>
-<p><strong>First check</strong> [step 7]: <code>procedo-kit pack check &quot;demoload_pack&quot;</code>. On a new draft it lists
+<p><strong>First check</strong>: <code>procedo-kit pack check &quot;demoload_pack&quot;</code>. On a new draft it lists
 the <code>TODO</code> lines, a <code>FORMS … has no form</code> line per step and <code>STOPPED</code>: the other checks wait
-for the forms (point 8); <code>EXAMPLES</code> lines come once the forms are there.</p>
+for the forms (step 8); <code>EXAMPLES</code> lines come once the forms are there.</p>
 </li>
 <li>
-<p><strong>Each step's line and sentence</strong> [step 8]: in the spec, for each step, its <code>forms</code> and
+<p><strong>Each step's line and sentence</strong>: in the spec, for each step, its <code>forms</code> and
 <code>hint</code>:
 <code>&quot;forms&quot;: [&quot;Set {device} current = {amps} {amps_unit}&quot;]</code>,
 <code>&quot;hint&quot;: &quot;Sets the current the load draws when its input is on.&quot;</code> (the forms' rules are in
-<a href="help-instrument_packs.html">Instrument packs</a>, <em>Steps and their forms</em>); then <code>--update</code> and <code>rule-docs</code> (point 6). The
+<a href="help-instrument_packs.html">Instrument packs</a>, <em>Steps and their forms</em>); then <code>--update</code> and <code>rule-docs</code> (step 6). The
 update also adds each step's sentence model to <code>wording.en.json</code>, marked <code>todo</code>: write it as a
 sentence, under <code>text</code> (see <a href="help-instrument_packs.html">Instrument packs</a>, <em>Sentences for exported procedures</em>;
 <code>procedo-kit pack wording &quot;demoload_pack&quot; fr</code> adds French).</p>
 </li>
 <li>
-<p><strong>The examples</strong> [step 9]: in the pack's <code>src\demoload_pack\rules\2.0.1\examples.json</code>, for each type,
+<p><strong>The examples</strong>: in the pack's <code>src\demoload_pack\rules\2.0.1\examples.json</code>, for each type,
 what a person asks and the line to write. <code>pack check</code> asks, for each type, one example row
 and one mistake row at least, and each step in a <code>write</code> line, a <code>right</code> line or a worked
 test; write one example row per step and two mistakes or more: Studio's assistant learns from
@@ -997,7 +1036,7 @@ them
 common mistakes that the pack refuses (<code>{&quot;wrong&quot;: &quot;Set DEMOLOAD1 current = 35 A.&quot;, &quot;right&quot;: &quot;Set DEMOLOAD1 current = 30 A.&quot;, &quot;why&quot;: &quot;The load goes from 0 to 30 A.&quot;}</code>).</p>
 </li>
 <li>
-<p><strong>The worked test</strong> [step 10]: <code>src\demoload_pack\rules\2.0.1\examples\demoload_demo.md</code>.
+<p><strong>The worked test</strong>: <code>src\demoload_pack\rules\2.0.1\examples\demoload_demo.md</code>.
 Replace its three <code>TODO</code> lines: under the title, one sentence on what it checks; under
 <code>## Steps</code>, a short real test using the steps (<code>1. Set DEMOLOAD1 current = 1 A.</code>, …,
 <code>3. Measure DEMOLOAD1 current as {1}.</code>); under <code>## Expected</code>, one check per reading
@@ -1005,24 +1044,24 @@ Replace its three <code>TODO</code> lines: under the title, one sentence on what
 files of the AI kit's <code>examples\demoload_pack\</code> show each one.</p>
 </li>
 <li>
-<p><strong>The rule document</strong> [step 11]: <code>src\demoload_pack\rules\2.0.1\DEMOLOAD_Text_Procedure_v2.md</code>,
+<p><strong>The rule document</strong>: <code>src\demoload_pack\rules\2.0.1\DEMOLOAD_Text_Procedure_v2.md</code>,
 what Studio's assistant reads: replace its two <code>TODO</code> lines with two or three sentences on the instrument, and under
 <code>## Steps</code> only facts the driver or the manual state (a wait, an order). Then <code>rule-docs</code>.</p>
 </li>
 <li>
-<p><strong>Check until green, then test</strong> [step 12]: <code>procedo-kit pack check &quot;demoload_pack&quot;</code> until
+<p><strong>Check until green, then test</strong>: <code>procedo-kit pack check &quot;demoload_pack&quot;</code> until
 <code>PACK CHECK: GREEN (demoload_pack)</code> (a <code>NOTE</code> line is no problem), then
 <code>procedo-kit pack test &quot;demoload_pack&quot;</code> until <code>PACK TEST: GREEN (demoload_pack)</code>.</p>
 </li>
 <li>
-<p><strong>Read the driver calls</strong> [step 13]: <code>procedo-kit pack check &quot;demoload_pack&quot; --show-calls</code>
+<p><strong>Read the driver calls</strong>: <code>procedo-kit pack check &quot;demoload_pack&quot; --show-calls</code>
 prints each step of the worked test with the call the driver gets
 (<code>demoload1.set_current(amps=0.5)</code> for <code>500 mA</code>), then each line with its sentence. Check
 the method, each value and its unit (the driver gets the base unit), and that each sentence
 says what its line does.</p>
 </li>
 <li>
-<p><strong>Try it on the instrument</strong> [step 14]:
+<p><strong>Try it on the instrument</strong>:
 <a href="#trying-it-on-the-instrument">Trying it on the instrument</a>.</p>
 </li>
 <li>
@@ -1032,11 +1071,11 @@ says what its line does.</p>
 <p><strong>What a check line means.</strong> Each line starts with the name of its check (<code>TODO</code>, <code>FORMS</code>,
 <code>EXAMPLES</code>, <code>CLASH</code>, <code>CONTRACT …</code>, <code>SPEC PROBLEM …</code>). The <em>pack format</em> reference, section
 <em>Checking a pack</em>, says what each check looks at; the skill's <code>paths\separate_pack.md</code>, section
-<em>What a message means</em>, says for each line what to change (its step numbers are those in
-brackets above; &quot;<code>--update</code>&quot; is point 6's command). The usual ones are in
+<em>What a message means</em>, says for each line what to change (its step numbers are those of the
+list above; &quot;<code>--update</code>&quot; is step 6's command). The usual ones are in
 <a href="#common-problems">Common problems</a>.</p>
 <h3 id="no-driver-yet-a-scpi-instrument-and-its-manual">No driver yet (a SCPI instrument and its manual)</h3>
-<p>Write a small driver yourself, then do the steps above with it [the skill's <em>Path C</em>]:</p>
+<p>Write a small driver yourself, then do the steps of <a href="#from-a-draft">From a draft</a> with it:</p>
 <ol>
 <li>
 <p>Start from the AI kit's <code>examples\demoload_driver\demoload.py</code>, a real PyVISA driver in one
@@ -1075,30 +1114,151 @@ checks its reply and <code>fake.sent</code>. Run them:</p>
 </code></pre>
 </li>
 <li>
-<p>Then <em>From a draft</em> with this folder as the driver. Once the scaffold has copied it into the
+<p>Then <a href="#from-a-draft">From a draft</a> with this folder as the driver. Once the scaffold has copied it into the
 pack's <code>lib\</code>, set <code>&quot;driver_source&quot;: &quot;lib&quot;</code> and change the driver only there.</p>
 </li>
 </ol>
 <h3 id="a-new-type-in-an-existing-pack">A new type in an existing pack</h3>
-<p>One spec lists every type of a pack [the skill's <em>Path B</em>]: the pack's keys (<code>pack</code>,
+<p>One spec lists every type of a pack: the pack's keys (<code>pack</code>,
 <code>driver_source</code>, <code>pin_order</code>) at the top, each type's own keys in <code>&quot;types&quot;</code>:
 <code>{&quot;pack&quot;: &quot;logger_pack&quot;, &quot;driver_source&quot;: &quot;lib&quot;, &quot;types&quot;: [{&quot;etype&quot;: &quot;logger&quot;, …}, {&quot;etype&quot;: &quot;thermo&quot;, …}]}</code>.
 Copy the pack somewhere safe first. Move the existing type into <code>&quot;types&quot;</code>, add the new one,
-written as for points 3 and 4 (its <code>etype</code>, <code>display_name</code>, <code>category</code>, <code>driver_call</code>,
+written as in steps 3 and 4 of <a href="#from-a-draft">From a draft</a> (its <code>etype</code>, <code>display_name</code>, <code>category</code>, <code>driver_call</code>,
 <code>open</code>, <code>close</code>, <code>safe_off</code>, <code>settings</code>, <code>steps</code>; its class must be in the pack's <code>lib\</code>; with
 <code>procedo-kit pack show-driver &quot;&lt;pack&gt;\lib&quot; &lt;its class&gt; --draft-spec</code> printing a draft of
-it, as in point 1), run <code>--update</code>, then the steps above, checking with
+it, as in its step 1), run <code>--update</code>, then its steps 7 to 14, checking with
 <code>procedo-kit pack check &quot;&lt;pack&gt;&quot; --new-type thermo</code> (its <code>EXAMPLES</code>, <code>WORDING</code>, <code>PIN</code> and <code>STEPS</code> lines then count only that type).
 Never add a type to the built-in LabSCPI: way A is for that.</p>
 <h3 id="a-device-driven-by-hand-only">A device driven by hand only</h3>
-<p>Write the spec yourself (no draft: there is no driver), in a new folder, with <code>pack</code>, <code>etype</code>,
-<code>display_name</code>, <code>category</code>, <code>steps</code>, and <code>&quot;drive_modes&quot;: [&quot;manual&quot;]</code>, <code>&quot;settings&quot;: []</code>, <code>&quot;safe_off&quot;: null</code> (or
-<code>{&quot;order&quot;: 20, &quot;calls&quot;: []}</code> for a device putting power into the board: the operator is then
-asked to switch it off at the end), and no driver keys (<code>driver_source</code>, <code>driver_call</code>,
-<code>connection</code>, <code>create</code>, <code>open</code>, <code>reset</code>, <code>close</code>, <code>raw</code>, <code>identify</code>, <code>set_timeout</code>). Each step:
-<code>op</code>, <code>kind</code>, <code>fields</code> (a measure: its <code>unit</code>), no <code>method</code>. Then from point 6 on. In Bench the
-device needs no address, no <strong>Apply to … tests</strong> and no <strong>Test connection</strong>: run the test, Bench asks for each
-step.</p>
+<p>There is no driver, so no draft to start from: write the spec yourself. The example is a
+hand-held thermometer, with two steps: the operator places its probe, then reads it.</p>
+<ol>
+<li>
+<p>In a new folder, write <code>spec.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;pack&quot;: &quot;thermometer_pack&quot;,
+  &quot;etype&quot;: &quot;thermometer&quot;,
+  &quot;display_name&quot;: &quot;Hand-held thermometer&quot;,
+  &quot;category&quot;: &quot;Meters&quot;,
+  &quot;drive_modes&quot;: [&quot;manual&quot;],
+  &quot;settings&quot;: [],
+  &quot;safe_off&quot;: null,
+  &quot;steps&quot;: [
+    {&quot;op&quot;: &quot;place_probe&quot;, &quot;kind&quot;: &quot;action&quot;,
+     &quot;fields&quot;: {&quot;side&quot;: &quot;choice:TOP|BOTTOM&quot;},
+     &quot;forms&quot;: [&quot;Place {device} probe on {side}&quot;],
+     &quot;hint&quot;: &quot;The operator puts the probe on that side of the board.&quot;},
+    {&quot;op&quot;: &quot;measure_temperature&quot;, &quot;kind&quot;: &quot;measure&quot;, &quot;unit&quot;: &quot;degC&quot;,
+     &quot;fields&quot;: {&quot;ref&quot;: &quot;reading&quot;},
+     &quot;forms&quot;: [&quot;Measure {device} temperature as {ref}&quot;],
+     &quot;hint&quot;: &quot;The operator reads the temperature and types it.&quot;}
+  ]
+}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What to write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pack</code>, <code>etype</code>, <code>display_name</code>, <code>category</code></td>
+<td>The names, as in step 2 of <a href="#from-a-draft">From a draft</a></td>
+</tr>
+<tr>
+<td><code>drive_modes</code></td>
+<td>Always <code>[&quot;manual&quot;]</code></td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>Always <code>[]</code>: the device has no address</td>
+</tr>
+<tr>
+<td><code>safe_off</code></td>
+<td><code>null</code> for a device that puts nothing into the board. For one that puts power into it, <code>{&quot;order&quot;: 20, &quot;calls&quot;: []}</code>: the operator is then asked to switch it off at the end of a test (<em>SAFE STATE: Ensure THERMOMETER1 output is OFF.</em>). In a bench session with <strong>Keep equipment state between tests</strong> ticked, the operator is asked only when a test stops and the project switches outputs off on a stop (see <a href="help-bench_sessions.html">Bench sessions</a>)</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>One per thing the operator does. Each has its <code>op</code> (its name), its <code>kind</code> (<code>action</code>; <code>measure</code> with its <code>unit</code>, for a number the operator types; the other kinds are in step 4 of <em>From a draft</em>), its <code>fields</code>, its <code>forms</code> (the line a test writes) and its <code>hint</code>. No <code>method</code>: nothing is called</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write none of the driver's keys: <code>driver_source</code>, <code>driver_call</code>, <code>driver_module</code>,
+<code>connection</code>, <code>create</code>, <code>open</code>, <code>reset</code>, <code>close</code>, <code>raw</code>, <code>identify</code>, <code>set_timeout</code>. With
+<code>driver_source</code>, <code>driver_call</code> or <code>driver_module</code>, <code>pack scaffold</code> stops with
+<code>SPEC PROBLEM: a manual-only device has no driver: delete &quot;driver_source&quot;</code> (the key it found).
+It does not stop on the others: leave them out all the same.</p>
+<p><code>procedo-kit pack template</code> prints a whole spec of an instrument with a driver, to see how
+other kinds of fields are written.</p>
+</li>
+<li>
+<p>Write the pack: <code>procedo-kit pack scaffold &quot;&lt;the folder&gt;\spec.json&quot;</code>. It says
+<code>(no driver: a manual-only device)</code> and writes the pack in
+<code>%LOCALAPPDATA%\Procedo\packages\local\capabilities\thermometer_pack\</code>, with no <code>lib\</code>
+folder. Move <code>spec.json</code> into that pack folder.</p>
+</li>
+<li>
+<p>Fill in the files the scaffold wrote, in the pack's <code>src\thermometer_pack\rules\2.0.1\</code>
+(steps 9 to 11 of <a href="#from-a-draft">From a draft</a> say what each file is for):</p>
+<ul>
+<li>
+<p><code>examples.json</code>, one example row per step and two mistake rows:</p>
+<pre><code class="language-json">&quot;examples&quot;: {&quot;thermometer&quot;: [
+  {&quot;wrote&quot;: &quot;probe on the top&quot;, &quot;write&quot;: &quot;Place THERMOMETER1 probe on TOP.&quot;},
+  {&quot;wrote&quot;: &quot;read the temperature&quot;, &quot;write&quot;: &quot;Measure THERMOMETER1 temperature as {1}.&quot;}
+]},
+&quot;mistakes&quot;: {&quot;thermometer&quot;: [
+  {&quot;wrong&quot;: &quot;Place THERMOMETER1 probe on LEFT.&quot;, &quot;right&quot;: &quot;Place THERMOMETER1 probe on TOP.&quot;, &quot;why&quot;: &quot;The sides are TOP and BOTTOM.&quot;},
+  {&quot;wrong&quot;: &quot;Measure THERMOMETER1 temperature.&quot;, &quot;right&quot;: &quot;Measure THERMOMETER1 temperature as {1}.&quot;, &quot;why&quot;: &quot;A reading needs its reference.&quot;}
+]}
+</code></pre>
+</li>
+<li>
+<p>the worked test <code>examples\thermometer_demo.md</code>: replace its three <code>TODO</code> lines. Under the
+title, <code>Checks the board's temperature on its top side.</code>; under <code>## Steps</code>,
+<code>1. Place THERMOMETER1 probe on TOP.</code> and <code>2. Measure THERMOMETER1 temperature as {1}.</code>;
+under <code>## Expected</code>, <code>{1} in [15, 45] degC</code>. Keep its <code>## Meta</code> and <code>## Equipment</code>.</p>
+</li>
+<li>
+<p>the rule document <code>THERMOMETER_Text_Procedure_v2.md</code>: replace its two <code>TODO</code> lines, the
+first with a sentence or two on the device, the second with any rule between the steps
+(<code>Place the probe before measuring.</code>).</p>
+</li>
+<li>
+<p>the sentences of exported procedures, <code>wording.en.json</code>: the scaffold wrote each step's
+model under <code>todo</code>. Rename <code>todo</code> to <code>text</code>, write each as a sentence, and give each
+value of a choice its word (see <a href="help-instrument_packs.html">Instrument packs</a>, <em>Sentences for
+exported procedures</em>):</p>
+<pre><code class="language-json">{
+  &quot;Op_thermometer_place_probe&quot;: {
+    &quot;text&quot;: [&quot;Place the probe of {device} on the {side} side of the board&quot;],
+    &quot;words&quot;: {&quot;side&quot;: {&quot;TOP&quot;: &quot;top&quot;, &quot;BOTTOM&quot;: &quot;bottom&quot;}}
+  },
+  &quot;Op_thermometer_measure_temperature&quot;: {&quot;text&quot;: [&quot;Read the temperature on {device}, record as {ref}&quot;]}
+}
+</code></pre>
+</li>
+</ul>
+<p>Then refresh the rule document, check until <code>PACK CHECK: GREEN (thermometer_pack)</code>, and
+run the pack's tests until <code>PACK TEST: GREEN (thermometer_pack)</code>:</p>
+<pre><code>cd /d &quot;%LOCALAPPDATA%\Procedo\packages\local\capabilities&quot;
+procedo-kit pack rule-docs &quot;thermometer_pack\src\thermometer_pack\rules\2.0.1&quot;
+procedo-kit pack check &quot;thermometer_pack&quot;
+procedo-kit pack test &quot;thermometer_pack&quot;
+procedo-kit pack check &quot;thermometer_pack&quot; --show-calls
+</code></pre>
+<p><code>--show-calls</code> prints each line of the worked test with its sentence (<em>Place the probe of
+THERMOMETER1 on the top side of the board</em>): check that each sentence says what its line
+asks of the operator. There is no driver call to read.</p>
+</li>
+<li>
+<p><a href="#using-it-in-a-project">Using it in a project</a>. In Bench the device needs no address, no
+<strong>Apply to … tests</strong> and no <strong>Test connection</strong>: run the test, Bench asks the operator to do
+each step and to type each reading.</p>
+</li>
+</ol>
 <h3 id="a-driver-that-connects-when-it-is-built">A driver that connects when it is built</h3>
 <p>When the driver's constructor already opens the instrument, or a function builds it without
 saying what it returns, write a small <code>glue.py</code> class: see <a href="help-instrument_packs.html">Instrument packs</a>, end of <em>The
@@ -1110,7 +1270,8 @@ tar -xf &quot;C:\Users\you\Downloads\maker_driver-1.2-py3-none-any.whl&quot; -C 
 </code></pre>
 <p>It holds one folder per package and a <code>&lt;name&gt;.dist-info\</code> folder.</p>
 <ul>
-<li><strong>Give the package folder</strong> as the driver (point 1, <code>show-driver</code>, and <code>driver_source</code>). The
+<li><strong>Give the package folder</strong> as the driver (in <em>From a draft</em>, step 1, <code>show-driver</code>, and
+<code>driver_source</code>). The
 scaffold copies it into the pack's <code>lib\src\</code> and prints a <code>DRIVER:</code> line: the driver's own
 Python packages are the <code>Requires-Dist:</code> lines of <code>&lt;name&gt;.dist-info\METADATA</code>; write them in
 <code>dependencies</code> of the pack's <code>lib\pyproject.toml</code>.</li>
@@ -1137,7 +1298,7 @@ driver itself in <code>dependencies</code> beside its copy in <code>lib\</code>.
 <strong>C library</strong> (a classic DLL, one that exports C functions, described by a header file <code>.h</code> and/or
 the manual) or a <strong>.NET library</strong> (a .NET DLL, of classes for C# or VB.NET). The pack reaches it through a
 small Python <strong>wrapper</strong> you write, which loads the library and calls it, then the pack around the wrapper as in
-<em>From a draft</em>. The AI does the same [the skill's <code>paths\maker_library.md</code>]. An instrument that
+<em>From a draft</em>. The AI does the same (the skill's <code>paths\maker_library.md</code> in the AI kit). An instrument that
 speaks SCPI is better driven by its SCPI commands (see <em>Which way</em>), unless you want functions only
 the library has. A test that only reads a value or two through the DLL, with no instrument steps,
 can call it without a pack: see <a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
@@ -1156,7 +1317,7 @@ the DLL is on that PC.</p>
 <p><strong>What you need.</strong> A C library: its header (<code>.h</code>) or a manual giving each function with its C
 types; a DLL alone cannot say how to call it: look in the maker's installed software (its
 <code>include</code> and <code>docs</code> folders) or on its SDK download page, else ask the maker. A .NET library:
-the DLL itself is enough to list its classes (point 3), the manual or the <code>.xml</code> file of the same
+the DLL itself is enough to list its classes (step 3 below), the manual or the <code>.xml</code> file of the same
 name beside it says what each method does. Procedo's Python is 64-bit: it loads only a 64-bit
 DLL (a maker installing both: the one in its <code>x64</code> or <code>Win64</code> folder); a maker giving only a
 32-bit DLL must give a 64-bit one. A library the maker calls COM or ActiveX, or LabVIEW files
@@ -1349,7 +1510,7 @@ it is not installed. Run it:</p>
 </code></pre>
 </li>
 <li>
-<p><strong>The pack</strong>: <em>From a draft</em> with this folder as the driver (<code>procedo-kit pack show-driver &quot;C:\Users\you\Documents\demometer_driver&quot; DemoMeter --draft-spec</code>). At point 3, the
+<p><strong>The pack</strong>: <em>From a draft</em> with this folder as the driver (<code>procedo-kit pack show-driver &quot;C:\Users\you\Documents\demometer_driver&quot; DemoMeter --draft-spec</code>). At step 3 of <em>From a draft</em>, the
 connection is <code>custom</code>, and two settings kept on each PC: the device's identity and the
 library's path, its default where the maker's software installs it (each <code>\</code> written <code>\\</code>):</p>
 <pre><code class="language-json">  &quot;connection&quot;: {&quot;type&quot;: &quot;custom&quot;, &quot;label&quot;: &quot;USB, maker's library&quot;},
@@ -1438,8 +1599,9 @@ worked test, against a stand-in of the driver (nothing connects): a call to a me
 driver lacks, or with argument names or a number of arguments it does not take, is found;
 the method's own code does not run, so a value it refuses, or what the instrument answers, is
 not. <code>pack check --show-calls</code> prints each step of the worked test with the call the driver
-gets. A LabSCPI adapter is tested with its family's fake
-instrument (above).</p>
+gets. Everything <code>pack check</code> looks at is in <a href="help-instrument_packs.html">Instrument packs</a>,
+<em>Checking and bundling a pack</em>. A LabSCPI adapter is tested with its family's fake
+instrument (see <a href="#3-test-it-without-the-instrument">3. Test it without the instrument</a>).</p>
 </li>
 <li>
 <p><strong>Manual</strong>: in <em>Bench › Configure Equipment…</em>, select the instrument and set its <strong>Drive</strong>
@@ -1468,22 +1630,16 @@ tested).</li>
 in <code>%TEMP%</code>, the drafts, <code>lib\src\*.egg-info</code>, the backup copy.</li>
 <li>The pack's connection, drive modes and what <code>safe_off</code> switches off; the files and folders
 you made, and where.</li>
-<li>The result, as the AI's verdict:
-<ul>
-<li><strong>Ready</strong> (SUCCESS): the checks and tests pass and what you tried on the instrument did what
-the manual or the driver's documentation says. With a maker's driver, an instrument you could
-not reach is no fault: note &quot;not tried on the instrument&quot;.</li>
-<li><strong>Partly</strong> (PARTIAL): the checks and tests pass, but commands you wrote from a manual were not
-tried on the instrument, or some operations were not done or do not do what the manual says:
-note which work and which do not.</li>
-<li><strong>Not ready</strong> (FAILED): checks still failing, or nothing works on the instrument: put the
-backup back, or delete a new pack from <code>%LOCALAPPDATA%\Procedo\packages\local\capabilities\</code>.</li>
-</ul>
-</li>
+<li>The result, in the words of the AI's verdict (<a href="#with-the-ai">With the AI</a>, step 6):
+<strong>SUCCESS</strong>, <strong>PARTIAL</strong> (note which operations work, which do not, and which were not tried
+on the instrument) or <strong>FAILED</strong>. After <strong>FAILED</strong>, put the backup back, or delete a new pack
+from <code>%LOCALAPPDATA%\Procedo\packages\local\capabilities\</code>.</li>
 </ul>
 <h2 id="using-it-in-a-project">Using it in a project</h2>
 <p>A project runs on its <strong>bundle</strong> only: a pack you add or change reaches a project once you
-build a bundle with it and import that bundle (see <a href="help-packages.html">Packages and bundles</a>).</p>
+build a bundle with it and import that bundle. The steps below show it once; every option of
+the windows is in <a href="help-packages.html">Packages and bundles</a>, <em>Building a bundle</em> and <em>The Library
+window</em>.</p>
 <ol>
 <li>
 <p>Open <em>Packages › Library…</em>. On <strong>On this PC</strong>, <strong>Bundles</strong> tab, click <strong>Build bundle…</strong> at
@@ -1496,7 +1652,7 @@ copy's <code>labscpi_pack</code> row) and the others your tests need. Keep the p
 <strong>Bundle ID</strong> (<code>baseline</code>) with a new <strong>Bundle Version</strong> (<code>0.2.0</code>), so the previous one stays
 in the library. Click <strong>Build Bundle</strong>, and wait for <strong>Build Complete</strong>: <strong>OK</strong>, then
 <strong>Close</strong> (the Library lists the new version once the builder is closed).</p>
-<p><img loading="lazy" decoding="async" src="help/images/add-instrument/build-bundle.webp" alt="The Build Bundle window: Bundle ID baseline, Bundle Version 0.2.0, Target, the Capabilities ctrl_pack, demoload_pack (the new pack) and labscpi_pack ticked, Skills, Build log, and the Build Bundle button ringed" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/build-bundle.webp" alt="The Build Bundle window while it is filled in: the first letter typed in Bundle ID, Bundle Version still empty, Target, the Capabilities ctrl_pack, demoload_pack (the new pack) and labscpi_pack ticked, Skills, Build log, and the Build Bundle button ringed" /></p>
 </li>
 <li>
 <p>Select the new version in the Library's list and click <strong>Import into this project</strong>. Under
@@ -1593,7 +1749,7 @@ file, then <strong>Create</strong>.</p>
 <tr>
 <td><code>DRIVER: the driver had no pyproject.toml …</code></td>
 <td><code>pack scaffold</code></td>
-<td>Write the driver's packages in <code>lib\pyproject.toml</code>, then <code>&quot;driver_source&quot;: &quot;lib&quot;</code> (point 6)</td>
+<td>Write the driver's packages in <code>lib\pyproject.toml</code>, then <code>&quot;driver_source&quot;: &quot;lib&quot;</code> (<em>From a draft</em>, step 6)</td>
 </tr>
 <tr>
 <td><code>TODO &lt;file&gt;:&lt;line&gt;</code></td>
@@ -1608,7 +1764,7 @@ file, then <strong>Create</strong>.</p>
 <tr>
 <td><code>EXAMPLES …</code></td>
 <td><code>pack check</code></td>
-<td>A type has no example row or no mistake row, or a step is in no <code>write</code> line, <code>right</code> line or worked test (point 9)</td>
+<td>A type has no example row or no mistake row, or a step is in no <code>write</code> line, <code>right</code> line or worked test (<em>From a draft</em>, step 9)</td>
 </tr>
 <tr>
 <td><code>SHA … is stale</code>, <code>CONTRACT docs.regions</code></td>

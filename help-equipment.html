@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-you-set-up-equipment">Where you set up equipment</a><a href="#each-pc-keeps-its-own-addresses">Each PC keeps its own addresses</a><a href="#while-a-test-runs">While a test runs</a><a href="#configure-equipment-window">Configure Equipment window</a><a href="#test-details-equipment-tab">Test details: Equipment tab</a><a href="#equipment-self-test-window">Equipment Self-Test window</a><a href="#equipment-profiles">Equipment profiles</a><a href="#equipment-detection-patterns">Equipment detection patterns</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#where-you-set-up-equipment">Where you set up equipment</a><a href="#each-pc-keeps-its-own-addresses">Each PC keeps its own addresses</a><a href="#while-a-test-runs">While a test runs</a><a href="#configure-equipment-window">Configure Equipment window</a><a href="#test-details-equipment-tab">Test details: Equipment tab</a><a href="#equipment-self-test-window">Equipment Self-Test window</a><a href="#equipment-profiles">Equipment profiles</a><a href="#equipment-detection-patterns">Equipment detection patterns</a><a href="#the-ais-instrument-lock">The AI&#x27;s instrument lock</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Equipment and devices</h1><p>This page covers the instruments your tests use: VISA instruments (power
 supplies, loads, scopes, multimeters), serial devices, Bluetooth LE boards,
 devices a pack connects its own way (an IP address and a device number, for
@@ -42,8 +42,8 @@ its address for all its tests or test by test (below).</p>
 <p><strong>Test › Details…</strong>, <strong>Equipment</strong> tab — the instruments of one test (below).</p>
 </li>
 <li>
-<p><strong>✎ Change address…</strong> on a row of the Start Bench Session screen — see the
-<a href="help-bench_sessions.html">Bench sessions</a> topic.</p>
+<p><strong>✎ Change address…</strong> on a row of the Start Bench Session screen — see
+<a href="help-bench_sessions.html">Bench sessions</a>.</p>
 </li>
 <li>
 <p><strong>Bench › Equipment Self-Test…</strong> — check an instrument on its own (below).</p>
@@ -72,26 +72,124 @@ test drops its values.</li>
 <p>What stays in the project, the same for every bench: timeouts, channels,
 equipment profiles and the profile chosen for an instrument, connection
 policies, detection patterns and the procedure itself. A <strong>Timeout</strong> you
-change in Configure Equipment is the project's, so it changes for every bench.
-For a text test, its shared per-test overrides are saved in
-<code>tests/&lt;test&gt;/equipment.json</code> and captured when you release the test. The file is an
-object keyed by the instrument's name in the test (its <code>## Equipment</code> name), each an object of
-setting name and value:</p>
+change in Configure Equipment is the project's, so it changes for every bench.</p>
+<p>Each instrument's pack says which of its settings is this PC's and which is the project's;
+Configure Equipment marks each field <strong>this PC</strong> or <strong>project</strong>. The two kinds are kept in
+two files:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kept</th>
+<th>File</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>project</strong></td>
+<td><code>equipment.json</code></td>
+<td>In the test's folder, <code>tests/&lt;test&gt;/equipment.json</code>: see <a href="#the-equipmentjson-file">The equipment.json file</a>.</td>
+</tr>
+<tr>
+<td><strong>this PC</strong></td>
+<td><code>bench_values.json</code></td>
+<td>In the project's per-PC folder: see <a href="#the-bench_valuesjson-file">The bench_values.json file</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-setting-names">The setting names</h3>
+<p>The app shows a setting by its label (<em>VISA address</em>); the two files name it by its setting
+name (<code>visa</code>). The instruments of the built-in LabSCPI pack (<code>psu</code> Power Supply, <code>eload</code>
+Electronic Load, <code>scope</code> Oscilloscope, <code>siggen</code> Signal Generator) have these:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Label in Configure Equipment</th>
+<th>Type</th>
+<th>Kept</th>
+<th>Default</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>visa</code></td>
+<td><em>VISA address</em></td>
+<td>text, or <code>null</code> for none</td>
+<td>this PC</td>
+<td><code>&quot;&quot;</code> (not set)</td>
+<td>all four types; required on <strong>Remote</strong></td>
+</tr>
+<tr>
+<td><code>timeout_ms</code></td>
+<td><em>Timeout (ms)</em></td>
+<td>whole number</td>
+<td>project</td>
+<td><code>3000</code></td>
+<td>all four types</td>
+</tr>
+<tr>
+<td><code>channels</code></td>
+<td><em>Channels</em></td>
+<td>list of whole numbers</td>
+<td>project</td>
+<td><code>[1]</code></td>
+<td><code>psu</code>, <code>eload</code>, <code>siggen</code>; a <code>scope</code> has none</td>
+</tr>
+<tr>
+<td><code>remote</code></td>
+<td>the <strong>Manual | Remote</strong> switch</td>
+<td><code>true</code> (Remote) or <code>false</code> (Manual)</td>
+<td>this PC, over the project's</td>
+<td><code>true</code></td>
+<td>all four types</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>remote</code> is not one of the pack's settings: every instrument that has the switch has it.</p>
+<p><strong>Another pack's names.</strong> They are the <code>name</code> of each entry of the <code>settings</code> list in the
+pack's device declaration, and <code>&quot;keep&quot;</code> there says where each is kept: <code>&quot;pc&quot;</code> (this PC) or
+<code>&quot;project&quot;</code> (see <em>The device declaration</em> in <a href="help-instrument_packs.html">Instrument packs</a>). Without
+the pack's files at hand, read them in a generated <code>test.py</code>: each setting is a constant
+<code>&lt;ID&gt;_&lt;SETTING&gt;</code> there (<code>PSU1_VISA</code> is the setting <code>visa</code> of <code>PSU1</code>, <code>PSU1_TIMEOUT_MS</code> its
+<code>timeout_ms</code>). In <code>bench_values.json</code> only this PC's settings are named that way
+(<code>PSU1_VISA</code>); a project setting is written under its plain name in <code>equipment.json</code>
+(<code>timeout_ms</code>).</p>
+<h3 id="the-equipmentjson-file">The equipment.json file</h3>
+<p>A text test's shared settings, <code>tests/&lt;test&gt;/equipment.json</code>, captured when you release the
+test. The file is an object keyed by the instrument's name in the test (its <code>## Equipment</code>
+name), each an object of setting name and value:</p>
 <pre><code class="language-json">{
     &quot;PSU1&quot;: {&quot;timeout_ms&quot;: 5000, &quot;channels&quot;: [1, 2]},
     &quot;SCOPE1&quot;: {&quot;timeout_ms&quot;: 10000}
 }
 </code></pre>
-<p>A value is a text, a number (not <code>NaN</code> or infinite), <code>true</code> or <code>false</code>, <code>null</code>, or a list of
-whole numbers. The instrument's pack declares its settings, their types and which are the
-project's: only those are written here (this PC's go to <code>bench_values.json</code>), and a setting
-left out takes the pack's default. Studio writes the file with the test's generated files
-(<code>{}</code> when nothing is changed). A file of another shape stops the test with <em>equipment.json
-is invalid</em>; a generated text test without the file stops with <em>equipment.json is missing.
-Restore it or regenerate the test.</em></p>
-<p>This PC's values are kept in <code>bench_values.json</code>, in the project's folder on
-this PC (<code>%LOCALAPPDATA%\Procedo\projects\&lt;project name&gt;__&lt;id&gt;</code>, described in
-the <a href="help-project_structure.html">Project structure</a> topic). The project's sync never carries that file.</p>
+<ul>
+<li><strong>What it may hold</strong>: only the settings the pack keeps with the project, and <code>remote</code> for
+an instrument that has the Manual | Remote switch. A setting this PC keeps (<code>visa</code>), or a
+name the pack does not have, is refused (<em>PSU1: visa is not a shared equipment setting.</em>).</li>
+<li><strong>A value</strong> is a text, a number (not <code>NaN</code> or infinite), <code>true</code> or <code>false</code>, <code>null</code>, or a
+list of whole numbers. It must have the setting's type (<em>PSU1: timeout_ms must be a value
+of type integer.</em>).</li>
+<li><strong>A setting left out</strong> takes the pack's default.</li>
+<li><strong><code>remote</code></strong> is the side the instrument starts on, on a PC that never clicked the switch
+for this test. A click is that PC's own, kept in <code>bench_values.json</code>.</li>
+<li><strong><code>channels</code></strong> adds channels to those the test already uses: the list is the channels of
+the instrument's <code>## Equipment</code> line, those written here and those its steps use, together.
+It is the list the switch-off goes through at the end of a run. A channel cannot be removed
+here, which is why Configure Equipment shows <em>Channels</em> without letting you edit it.</li>
+<li><strong>An instrument the test no longer has</strong> is ignored.</li>
+</ul>
+<p>Studio writes the file with the test's generated files (<code>{}</code> when nothing is changed);
+Configure Equipment writes into it when you change a <strong>project</strong> field. A file of another
+shape stops the test with <em>equipment.json is invalid</em>; a generated text test without the file
+stops with <em>equipment.json is missing. Restore it or regenerate the test.</em></p>
+<h3 id="this-pcs-values">This PC's values</h3>
+<p>This PC's values are kept in <code>bench_values.json</code>, in the project's per-PC folder
+(<code>%LOCALAPPDATA%\Procedo\projects\&lt;project name&gt;__&lt;first 8 characters of its id&gt;</code>; see <em>The
+project's per-PC folder</em> in <a href="help-project_structure.html">Project structure</a>). The project's sync
+never carries that file.</p>
 <ul>
 <li><strong>A damaged <code>bench_values.json</code></strong> (it cannot be read): the tests run with
 the project's values meanwhile, and a change of address or Manual / Remote
@@ -119,7 +217,7 @@ open it again.</li>
 <tr>
 <td><code>&lt;DEVICE&gt;_&lt;SETTING&gt;</code></td>
 <td>text or <code>null</code>, a number, or a list</td>
-<td>A setting the instrument's pack keeps on this PC (<code>&quot;keep&quot;: &quot;pc&quot;</code> in its devices block), such as <code>visa</code> or <code>port</code>.</td>
+<td>A setting the instrument's pack keeps on this PC (<code>&quot;keep&quot;: &quot;pc&quot;</code> in its devices block), such as <code>visa</code> or <code>port</code>: see <a href="#the-setting-names">The setting names</a>.</td>
 </tr>
 <tr>
 <td><code>&lt;DEVICE&gt;_REMOTE</code></td>
@@ -135,16 +233,21 @@ open it again.</li>
 </table></div>
 <p><code>&lt;DEVICE&gt;</code> is the instrument's id in the test in capitals, each character other than a
 letter, a digit or <code>_</code> turned into <code>_</code> (<code>io-box</code> gives <code>IO_BOX</code>); <code>&lt;SETTING&gt;</code> is the
-setting's name in capitals (<code>PSU1_VISA</code>). Bench writes no other name; one written by hand
-(a <code>PSU1_TIMEOUT_MS</code>) is still put into the <code>test.py</code> that runs on this PC, so keep to these
-two. A value is put into the <code>test.py</code> only when it has the form of that constant's value
-there: text or <code>null</code> for a quoted text or <code>None</code>, a number for a number, <code>true</code> or <code>false</code>
-for <code>True</code> or <code>False</code>, a list for a list written on one line. Otherwise the project's value
-stays: <code>&quot;9600&quot;</code> (text) changes nothing for <code>DMM1_BAUD = 9600</code>; write <code>9600</code>. A constant the
-test's <code>test.py</code> no longer has is left out. A constant
-recorded under <code>__equipment_bindings__</code> is used only while the test's instrument of that id
-is still of that pack, type and subtype: when the test's instrument changes kind, the
-project's value applies again.</p>
+setting's name in capitals (<code>PSU1_VISA</code>).</p>
+<ul>
+<li><strong>Only this PC's settings count.</strong> A value is used when its setting is one the pack keeps
+on this PC, or the switch. A project setting written here (a <code>PSU1_TIMEOUT_MS</code>) is not
+used: write <code>timeout_ms</code> in the test's <code>equipment.json</code>.</li>
+<li><strong>A value needs its entry under <code>__equipment_bindings__</code></strong>, and is used only while the
+test's instrument of that id is still of that pack, type and subtype: when the instrument
+changes kind, the project's value applies again. So do not add a constant by hand: set the
+value once in Configure Equipment, which writes the entry, then correct the value here if
+you need to.</li>
+<li><strong>Write a value in the form of its setting</strong>: text or <code>null</code> for a text, a number for a
+number (<code>9600</code>, not <code>&quot;9600&quot;</code>), <code>true</code> or <code>false</code> for the switch, a list for a list. A value in
+another form is refused when the test starts (<em>DMM1_BAUD cannot be applied to test.py.
+Regenerate the procedure.</em>).</li>
+</ul>
 <pre><code class="language-json">{
     &quot;power_on&quot;: {
         &quot;PSU1_VISA&quot;: &quot;TCPIP0::10.0.0.2::INSTR&quot;,
@@ -158,8 +261,8 @@ project's value applies again.</p>
 <strong>Bench › Equipment Self-Test…</strong>, <strong>Test › Details…</strong> and <strong>Test › Rename…</strong>
 are greyed, and an Equipment Configuration or Equipment Self-Test window left
 open is greyed as a whole. Everything comes back when the run ends; between
-tests nothing is blocked. Running tests is described in the <em>Test execution
-and results</em> topic.</p>
+tests nothing is blocked. Running tests is described in
+<a href="help-test_execution.html">Test execution and results</a>.</p>
 <h2 id="configure-equipment-window">Configure Equipment window</h2>
 <p><em>Bench › Configure Equipment…</em> (also <strong>Addresses &amp; settings…</strong> on the main
 window's Equipment card) opens the <strong>Equipment Configuration</strong> window: every
@@ -210,7 +313,8 @@ declares that its driver handles manual mode itself.</li>
 <em>IP address</em>, <em>Device number</em>). The mark beside each field says where its
 value is kept: <strong>this PC</strong> (an address, the switch: each bench keeps its
 own) or <strong>project</strong> (shared by everyone who opens the project). Channels are
-shown but cannot be edited here (they come from the procedure).</li>
+shown but cannot be edited here: they come from the procedure (see
+<a href="#the-equipmentjson-file">The equipment.json file</a>).</li>
 <li>A <strong>manual-only</strong> instrument (a meter the operator reads) has nothing to
 set: <em>No settings to keep</em>, no connection policy, no <strong>Apply</strong>, no <strong>Test
 connection</strong>. When its pack later gains a driver, a test gets the address
@@ -263,8 +367,8 @@ operation.</li>
 <p><img loading="lazy" decoding="async" src="help/images/equipment/connection-policy.webp" alt="The Connection list open: Auto — per session (default), Per session — held open all run, Per step — reconnect each op" /></p>
 <p>It is saved as soon as you choose it, for this instrument in every test of
 the project (it is the project's, not this PC's). <em>Per session</em> also locks
-the instrument's row checked on the Start Bench Session screen — see the
-<a href="help-bench_sessions.html">Bench sessions</a> topic.</p>
+the instrument's row checked on the Start Bench Session screen — see
+<a href="help-bench_sessions.html">Bench sessions</a>.</p>
 <p>It is kept in the project's <code>config/session_policies.json</code>, one entry per test and instrument
 name, <code>&quot;&lt;test folder&gt;::&lt;instrument name&gt;&quot;</code>, with <code>per_session</code> or <code>per_step</code>:</p>
 <pre><code class="language-json">{
@@ -340,8 +444,8 @@ instrument of the session, held or opened step by step (a connection of its
 pack's own included), it asks the identity through the session's own
 connection, opening nothing beside it, and says so (<code>✅ PSU1 answered through the bench session (held): …</code>; one whose pack asks no identity was <code>reached through the bench session</code> at its settings). While a test procedure uses
 that connection, it waits with <strong>Cancel</strong>. While a lost session's recovery
-has not confirmed the bench safe, its instruments are refused (see the
-<a href="help-bench_sessions.html">Bench sessions</a> topic).</p>
+has not confirmed the bench safe, its instruments are refused (see
+<a href="help-bench_sessions.html">Bench sessions</a>).</p>
 <p>A labscpi power supply, electronic load or oscilloscope with a VISA
 connection also has the labscpi capability test, on the same line as <strong>Test
 connection</strong> (see the For every test picture above): a type list (<em>Power Supply</em>,
@@ -351,31 +455,19 @@ Equipment Self-Test), set at first to the type the tests declare, a
 application environment; it stays off, showing <code>Checking labscpi…</code> on
 hover, while that is checked). It is unavailable while a bench session runs.
 Other instruments do not show these controls.</p>
-<p><strong>Bench started from an OpenCode terminal</strong> (for example by the AI) has the AI's
-instrument guard, in the application's own Python and in the project's environment: what
-Bench opens there is refused, as for the AI before its checkpoint. That is the scan's identity
-question to each VISA address, <strong>Test capabilities…</strong>, in the Equipment Self-Test window the
-VISA lines (<strong>Quick test</strong>, <strong>Send</strong>), the <strong>Serial</strong> console and <strong>Run full self-test</strong> (both
-environments), <strong>Test connection</strong>, and a test run (it stops with the refusal, which names
-the address and the checkpoint to ask for). A <strong>BLE</strong> connection is not guarded. Let the
-AI ask its checkpoint for that address (<code>procedo-kit instrument checkpoint</code>), or start Bench
-from its shortcut instead.
-When OpenCode asks you to allow a checkpoint, read what the AI says is wired (nothing,
-wired with your limits, or read-only): answer <strong>Allow once</strong> when it is right; <strong>Reject</strong>
-and say why when it is not. In OpenCode 1, never answer <strong>Allow always</strong> nor use auto mode:
-every later checkpoint would then go through without asking.
-This lock was tested with Procedo and OpenCode both on Windows and both inside WSL. With
-Procedo installed on Windows and OpenCode started in WSL, there is no such lock: the AI's skill
-still asks before touching an instrument, and you stay responsible. For the lock, start OpenCode
-on Windows, or use Procedo inside WSL.</p>
-<p><strong>Turning the lock off (authors).</strong> If you write instrument packs yourself and the lock is in your
-way, set the environment variable <code>PROCEDO_INSTRUMENT_LOCK</code> to <code>off</code> (in any letter case): the AI
-and anything started from OpenCode then open instruments with no checkpoint, and <strong>you take
-responsibility</strong> for what the AI does with them. In Linux or WSL add
-<code>export PROCEDO_INSTRUMENT_LOCK=off</code> to <code>~/.bashrc</code>; on Windows run
-<code>setx PROCEDO_INSTRUMENT_LOCK off</code>, or add it under <em>Edit environment variables for your account</em>.
-Then open a new terminal and start OpenCode and Bench from it: one already open keeps the old
-setting. Any other value, or none, keeps the lock on.</p>
+<p><strong>Test capabilities…</strong> runs, on the address shown, the same scan as <strong>Run full self-test</strong> in
+the Equipment Self-Test window (see <a href="#full-self-test">Full self-test</a> for what it tries and
+what its report holds): it configures the chosen channel and briefly switches its output on,
+so disconnect the board first when that matters. With no address it says <em>Enter or scan an
+address above first</em>. Each command gets 5 seconds to answer. While it runs, the text at the
+right of the buttons says <em>Running comprehensive
+self-test... This may take 10-30 seconds.</em> (the Equipment Self-Test window says of the same
+scan that it may take several minutes). At the end the report opens in the <strong>Equipment Self-Test Results</strong> window and
+that text says <em>Self-test completed - see results dialog</em>; a scan that fails says why there
+instead.</p>
+<p><strong>Bench started from an OpenCode terminal</strong> (for example by the AI) refuses Test connection,
+<strong>Test capabilities…</strong> and the scan's identity question until the AI has asked its
+checkpoint: see <a href="#the-ais-instrument-lock">The AI's instrument lock</a>.</p>
 <h2 id="test-details-equipment-tab">Test details: Equipment tab</h2>
 <p><em>Test › Details…</em>, <strong>Equipment</strong> tab: the instruments of this one test. Each
 row has the <strong>Instrument</strong>, what is <strong>Needed by this test</strong>, the <strong>Address</strong>
@@ -440,7 +532,7 @@ there is no live byte stream and the baud rate is the driver's. <strong>Run full
 self-test</strong> is unavailable while a bench session runs. While a test
 procedure uses the session's connection, a line waits with <strong>Cancel</strong>; if
 the session is lost on a line, it is made safe and ended, and the console
-says so (see the <a href="help-bench_sessions.html">Bench sessions</a> topic). Any other address is reached
+says so (see <a href="help-bench_sessions.html">Bench sessions</a>). Any other address is reached
 directly, as without a session.</p>
 <p><img loading="lazy" decoding="async" src="help/images/bench-sessions/self-test-through-session.webp" alt="The banner over the VISA transport during a bench session: Through the bench session: one line and its reply. The full self-test is unavailable during a bench session." /></p>
 <h3 id="runs-in">Runs in</h3>
@@ -495,8 +587,8 @@ vs. total counts</li>
 <p>When it starts, the console shows which adapter the driver picked, e.g.
 <code>oscilloscope: adapter RigolDS1000Z (RIGOL TECHNOLOGIES, DS1054Z)</code>, or
 <code>oscilloscope: generic adapter (maker 'X' not known)</code> for a maker it does
-not know. To add a model LabSCPI does not know, see the <a href="help-add_instrument.html">Adding an instrument</a>
-topic.</p>
+not know. To add a model LabSCPI does not know, see
+<a href="help-add_instrument.html">Adding an instrument</a>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-running.webp" alt="A full self-test running: the console shows the adapter the driver picked and each command tried with its time" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-report.webp" alt="The self-test report: labscpi version, identity, adapter, Working 9/9 with the list of commands, and the Features; the History on the right lists each try" /></p>
 <p><strong>■ Stop</strong> stops listening to the running self-test: the self-test itself is
@@ -522,8 +614,8 @@ type and subtype. The bundle's packs ship them. How a device lives (its
 connection, drive modes, settings, connection policy and switch-off) is its
 pack's device declaration.</p>
 <h3 id="profile-fields">Profile fields</h3>
-<p>Each field of a profile, its type and its default: <em>Equipment profile fields</em> in the
-<a href="help-config_structure.html">Configuration system</a> topic.</p>
+<p>Each field of a profile, its type and its default: <em>Equipment profile fields</em> in
+<a href="help-config_structure.html">Configuration system</a>.</p>
 <h3 id="resolution">Resolution</h3>
 <p>An instrument takes the profile of its exact type and subtype, as its line of
 <strong>Equipment</strong> declares them — never by its name.</p>
@@ -540,7 +632,8 @@ projects.</li>
 <li><strong>Project</strong> — the project's <code>config/config.json</code>, under
 <code>profiles.equipment</code>; it overrides a bundle or app profile with the same type
 and subtype. Edit one from <em>Project › Project Configuration… › Bundle</em>,
-<strong>Equipment profiles</strong>, <strong>Edit</strong> on its row.</li>
+<strong>Equipment profiles</strong>, <strong>Edit</strong> on its row (the window's buttons: <em>Project
+Configuration</em> in <a href="help-config_structure.html">Configuration system</a>).</li>
 </ul>
 <p><img loading="lazy" decoding="async" src="help/images/equipment/bundle-profiles-patterns.webp" alt="The Bundle page of Project configuration: the bundle baseline 0.1.0 with Change…, Check Bundle Conformance… and Reinstall…; the Equipment profiles card unfolded (subtype, driver, equipment type, an Edit button per row, View full content…) and the Equipment patterns card (baud, channels, timeout, each with Edit)" /></p>
 <h2 id="equipment-detection-patterns">Equipment detection patterns</h2>
@@ -576,16 +669,36 @@ test's code, so constants no declared instrument owns show as undeclared.</p>
 <em>Project › Project Configuration… › Bundle</em>, unfold <strong>Equipment patterns</strong> and
 click <strong>Edit</strong> on its row. The entry (<code>regex</code>, <code>description</code>, <code>flags</code>) opens as
 JSON:</p>
-<ul>
-<li><strong>Save</strong> — stage it as the project's override (the row shows ✓); it takes
-effect when you click <strong>Apply</strong> in Project Configuration</li>
-<li><strong>Reset to default</strong> — remove the override so the bundle's pattern applies</li>
-<li><strong>Cancel</strong> — close without changing anything</li>
-</ul>
 <p><img loading="lazy" decoding="async" src="help/images/equipment/pattern-edit.webp" alt="The Edit pattern — baud window: the entry as JSON (regex, description, flags), the line &quot;Status: using bundle default (no project override yet)&quot;, Reset to default, Cancel and Save" /></p>
-<p><strong>View full content…</strong> shows every bundle pattern, read-only.</p>
-<p><strong>Apply</strong> is at the bottom right of Project configuration:</p>
-<p><img loading="lazy" decoding="async" src="help/images/getting-started/project-configuration.webp" alt="The Project configuration window with its pages on the left and Cancel and Apply at the bottom right" /></p>
+<p>The window's buttons (<strong>Save</strong>, <strong>Reset to default</strong>, <strong>Cancel</strong>), <strong>View full content…</strong> and
+<strong>Apply</strong> are those of the <em>Bundle</em> page: see <em>Project Configuration</em> in
+<a href="help-config_structure.html">Configuration system</a>. Each field of an entry: <em>Pattern fields</em> there.</p>
+<h2 id="the-ais-instrument-lock">The AI's instrument lock</h2>
+<p><strong>Bench started from an OpenCode terminal</strong> (for example by the AI) has the AI's
+instrument guard, in the application's own Python and in the project's environment: what
+Bench opens there is refused, as for the AI before its checkpoint. That is the scan's identity
+question to each VISA address, <strong>Test capabilities…</strong>, in the Equipment Self-Test window the
+VISA lines (<strong>Quick test</strong>, <strong>Send</strong>), the <strong>Serial</strong> console and <strong>Run full self-test</strong> (both
+environments), <strong>Test connection</strong>, and a test run (it stops with the refusal, which names
+the address and the checkpoint to ask for). A <strong>BLE</strong> connection is not guarded. Let the
+AI ask its checkpoint for that address (<code>procedo-kit instrument checkpoint</code>), or start Bench
+from its shortcut instead.</p>
+<p>When OpenCode asks you to allow a checkpoint, read what the AI says is wired (nothing,
+wired with your limits, or read-only): answer <strong>Allow once</strong> when it is right; <strong>Reject</strong>
+and say why when it is not. Never answer <strong>Allow always</strong> nor use auto mode:
+every later checkpoint would then go through without asking.</p>
+<p>This lock was tested with Procedo and OpenCode both on Windows and both inside WSL. With
+Procedo installed on Windows and OpenCode started in WSL, there is no such lock: the AI's skill
+still asks before touching an instrument, and you stay responsible. For the lock, start OpenCode
+on Windows, or use Procedo inside WSL.</p>
+<p><strong>Turning the lock off (authors).</strong> If you write instrument packs yourself and the lock is in your
+way, set the environment variable <code>PROCEDO_INSTRUMENT_LOCK</code> to <code>off</code> (in any letter case): the AI
+and anything started from OpenCode then open instruments with no checkpoint, and <strong>you take
+responsibility</strong> for what the AI does with them. In Linux or WSL add
+<code>export PROCEDO_INSTRUMENT_LOCK=off</code> to <code>~/.bashrc</code>; on Windows run
+<code>setx PROCEDO_INSTRUMENT_LOCK off</code>, or add it under <em>Edit environment variables for your account</em>.
+Then open a new terminal and start OpenCode and Bench from it: one already open keeps the old
+setting. Any other value, or none, keeps the lock on.</p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

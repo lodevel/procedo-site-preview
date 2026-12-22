@@ -37,7 +37,7 @@ items for another PC.</p>
 <tbody>
 <tr>
 <td><code>capabilities/</code></td>
-<td>Instrument support: the grammar, rule documents, parser, code generation and drivers for some equipment (see the <a href="help-instrument_packs.html">Instrument packs</a> topic)</td>
+<td>Instrument support, also called instrument packs: the grammar, rule documents, parser, code generation and drivers for some equipment (see the <a href="help-instrument_packs.html">Instrument packs</a> topic)</td>
 </tr>
 <tr>
 <td><code>configs/</code></td>
@@ -83,7 +83,7 @@ read. An optional <code>package.json</code> at the package's top says who it is:
 <td><code>id</code></td>
 <td>text</td>
 <td>the folder's name</td>
-<td>the package's id: what <em>Package Sources</em> switches on and off, and what two packages must not share</td>
+<td>the package's id: what <em>Package Sources</em> switches on and off, and what two packages must not share. A plain folder name; never <code>local</code>, <code>project</code> or a builtin package's id (<code>procedo</code>, <code>labscpi</code>), in any letter case (see <em>When an import is refused</em>)</td>
 </tr>
 <tr>
 <td><code>name</code></td>
@@ -118,11 +118,13 @@ Switch a package off to stop its tools; a bundle built while it was on keeps its
 copy, and those still run in that bundle's projects. A <code>tools.py</code> in a project's own
 folders never runs.</p>
 <p>The full reference for authors, file by file and key by key (packages, capabilities,
-templates, skills, wizards and tools), is in the AI kit: <code>ai_kit/reference/</code> in the app's
+templates, skills, wizards and tools), is in the AI kit: <code>ai_kit/reference/</code> in Procedo's
 folder, starting with <code>packaging_authoring_guide.md</code>, or
-<code>procedo-kit help packaging_authoring_guide</code> (<em>Starting procedo-kit</em> in the <em>Instrument
-packs</em> topic says where this command is).</p>
-<p>Packages live in three places: Builtin in the app's installation folder, Local and
+<code>procedo-kit help packaging_authoring_guide</code> (<em>Starting procedo-kit</em> in the
+<a href="help-instrument_packs.html">Instrument packs</a> topic says where this command and Procedo's folder
+are).</p>
+<p>Packages live in three places: Builtin in Procedo's folder (see <em>Starting procedo-kit</em>, as
+above), Local and
 Installed in the <code>packages/</code> folder of the app's package library (in an installed app
 <code>%LOCALAPPDATA%\Procedo\packages</code>):</p>
 <ul>
@@ -392,9 +394,10 @@ ticked (<em>1 item</em>); <strong>Create</strong> writes the file, <strong>Close
 </ul>
 <h2 id="make-a-package-and-share-it">Make a package and share it</h2>
 <p>A package of your own is a folder you write by hand, check with <code>procedo-kit</code>, then send as a
-zip or keep in a git repository. The video tutorial <em>Install a package from a colleague</em> shows
-the other side: a package, a single item and a bundle received and imported. <em>Reuse project
-settings</em> shows a configuration template shared with <strong>Export zip…</strong>.</p>
+zip or keep in a git repository. The video tutorial
+<a href="lesson-23.html">Install a package from a colleague</a> shows the other side: a package, a single
+item and a bundle received and imported. <a href="lesson-18.html">Reuse project settings</a> shows a
+configuration template shared with <strong>Export zip…</strong>.</p>
 <h3 id="a-package-file-by-file">A package, file by file</h3>
 <p>This package, <code>lab_extras</code>, holds a chat skill for Studio and an HTML report template:</p>
 <pre><code class="language-text">lab_extras/
@@ -452,9 +455,8 @@ wording set is known by the <code>package_id</code> of its <code>schema.json</co
 <li>An item folder may hold its files directly (one version) or one sub-folder per version
 (<code>1.0.0/</code>, <code>1.1.0/</code>): the newest is used.</li>
 <li>What each item's own files hold, key by key: a chat skill, a wizard or a tool in the AI kit's
-<code>wizards.md</code> and <code>authoring-a-skill.md</code>; an HTML report template in <em>HTML report keywords</em>;
-a Word or Markdown export template in <em>Word export keywords</em>; a report tool in <em>Report
-tools</em>; a wording set in <a href="help-wording.html">Sentences in exports</a>; a capability in <a href="help-instrument_packs.html">Instrument packs</a>; a
+<code>wizards.md</code> and <code>authoring-a-skill.md</code>; an HTML report template in <a href="help-report_keywords.html">HTML report keywords</a>;
+a Word or Markdown export template in <a href="help-word_export_keywords.html">Word export keywords</a>; a report tool in <a href="help-report_tools.html">Report tools</a>; a wording set in <a href="help-wording.html">Sentences in exports</a>; a capability in <a href="help-instrument_packs.html">Instrument packs</a>; a
 configuration template in <a href="help-config_structure.html">Configuration system</a> (<em>Project › Configuration Templates…
 › Export zip…</em> writes one).</li>
 </ul>
@@ -496,12 +498,12 @@ the <a href="help-instrument_packs.html">Instrument packs</a> topic says where t
 <tr>
 <td>An HTML report template</td>
 <td><code>procedo-kit report-template draw &quot;&lt;template folder&gt;&quot; &quot;&lt;report.json&gt;&quot;</code></td>
-<td>Draws a report's page with it as Bench does, naming each template error; see <em>HTML report keywords</em></td>
+<td>Draws a report's page with it as Bench does, naming each template error; see <a href="help-report_keywords.html">HTML report keywords</a></td>
 </tr>
 <tr>
 <td>A Word or Markdown export template</td>
 <td><code>procedo-kit export check --draw &quot;&lt;out folder&gt;&quot; &quot;&lt;template folder&gt;&quot;</code></td>
-<td>Draws a sample document with it as Bench does, naming the same errors, and reads it back with its <code>extract.py</code>; see <em>Word export keywords</em></td>
+<td>Draws a sample document with it as Bench does, naming the same errors, and reads it back with its <code>extract.py</code>; see <a href="help-word_export_keywords.html">Word export keywords</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -538,16 +540,18 @@ but only another id (the item's folder renamed) makes the check pass.</li>
 wizard's code) are in the AI kit's <code>authoring-a-skill.md</code> and <code>wizards.md</code>. <code>wizard test</code> on a
 package without a <code>tests/</code> folder says <code>No tests folder at …</code> and ends with exit code 2: a
 package of skills and templates needs no tests.</p>
-<p>Report and export templates and wording sets have no command: a template whose <code>schema.json</code>
-does not load is left out of every list, and only the log says why. Try it in a test project
-first: <em>Project › Project Configuration… › Reports and exports ›</em> <strong>Add…</strong> on the card of its
+<p>A wording set has no command. A report or export template is drawn with the commands of the
+table above. A template whose <code>schema.json</code> does not load is left out of every list, and only
+the log says why: so, after the command, try it in a test project, with
+<em>Project › Project Configuration… › Reports and exports ›</em> <strong>Add…</strong> on the card of its
 kind, then pick the folder that holds its <code>schema.json</code> (here <code>1.0.0</code>). A folder that does not
-load is refused, <em>The folder is not a valid … package:</em> followed by the reason (a key missing
-or of the wrong type, the template file missing); one of another kind says <em>Wrong Package
-Kind</em>. Once it is listed, make a report or an export with it and look at what the template
+load, or a template that does not draw, is refused: the window <em>Not added</em> lists each error
+(<em>The folder is not a valid … package:</em> followed by the reason, such as a key missing or of
+the wrong type; a template error with its file and line). A folder of another kind says
+<em>Wrong Package Kind</em>. Once it is listed, make a report or an export with it and look at what the template
 writes: for <code>lab_summary_report</code>, the board, its serial number and overall verdict, the date
 and operator, and one line per test with its verdict. This template has no comment boxes and
-no verdict lists (<em>HTML report keywords</em> says how to add them), so there is nothing to type
+no verdict lists (<a href="help-report_keywords.html">HTML report keywords</a> says how to add them), so there is nothing to type
 in its preview. Then <strong>Remove</strong> the project's copy.</p>
 <h3 id="share-it-as-a-zip">Share it as a zip</h3>
 <p>Zip the package's folder: in Windows' Explorer, right-click <code>lab_extras</code>, then <em>Send to ›
@@ -564,9 +568,10 @@ replaces the installed copy, naming both versions.</li>
 holds a link, or a path leading out of it (<code>../</code>), is refused. When the package is also a
 git repository, leave its <code>.git</code> folder out of the zip: with it, the import keeps it and
 the package is listed as a git package.</li>
-<li>An import checks the package's id and folder, not each item: an item that does not load
-(a <code>SKILL.md</code> with an unknown <code>tools-on</code> box, a template whose <code>schema.json</code> does not
-read) is imported all the same and then left out of the lists. Run the checks above first.</li>
+<li>An import checks the newest version of each item (see <em>Checked as it comes in</em>): a package
+with an item that would fail when used (a <code>SKILL.md</code> with an unknown <code>tools-on</code> box, a
+template that does not draw) is refused, and the <em>Not imported</em> window names the item and
+each error, with its file and line when they are known. Run the checks above first.</li>
 </ul>
 <h3 id="share-it-as-a-git-repository">Share it as a git repository</h3>
 <p>Put the package's folder at the top of the repository: <code>package.json</code> and the kind folders
@@ -796,18 +801,22 @@ folder too. A project keeps its own copy in
 <code>&lt;project&gt;/bundle/</code>: that copy <em>is</em> the project's bundle choice, and it stays
 usable whatever happens to the library.</p>
 <h3 id="a-bundle-older-than-the-app">A bundle older than the app</h3>
-<p>A bundle carries the test engine it was built with. When this version of the app
-needs more of the engine than a project's bundle has, opening the project says in
-the status line: <em>This project's bundle is older than this app needs: rebuild it
-with Packages › Library › Build bundle…</em>. The project opens, but its test
-procedures are not run: <strong>▶ Run</strong>, <strong>Run Interactively</strong>, a bench session and the
-equipment self-test say the same sentence and start nothing. Procedo Studio says
-it in its footer when it opens the project, and its checks answer the same sentence
-instead of running. <em>Bundle Conformance</em> says it above its rows. Build the bundle
-again (see below), then <strong>Import into this project</strong>. Only a bundle whose engine
-offers less than this app needs is stopped this way: every other bundle is used as it
-is, with no rebuild. A bundle that is still too old says so at the end of the message its change ends with: <em>Bundle Imported</em> (an import,
-or Apply of a template that names it), <em>Restore Complete</em>, <em>Reinstall Complete</em>.</p>
+<p>A bundle carries the test engine it was built with. When the app needs more of the engine
+than a project's bundle has, it says: <em>This project's bundle is older than this app needs:
+rebuild it with Packages › Library › Build bundle…</em>.</p>
+<ul>
+<li><strong>Where it says so:</strong> Bench's status line when the project opens; Studio's footer when it
+opens the project; above the rows of <em>Bundle Conformance</em>; and at the end of the message a
+change of bundle ends with (<em>Bundle Imported</em>, <em>Restore Complete</em>, <em>Reinstall Complete</em>)
+when the new bundle is too old as well.</li>
+<li><strong>What stops:</strong> the project opens, but nothing runs on that bundle. <strong>▶ Run</strong>, <strong>Run
+Interactively</strong>, a bench session and the equipment self-test say the same sentence and
+start nothing; so do Studio's checks, its Boxes view and everything else there that asks
+the engine (see <a href="help-procedo_studio.html">Procedo Studio</a>).</li>
+<li><strong>What to do:</strong> build the bundle again (<a href="#building-a-bundle">Building a bundle</a>), then
+<strong>Import into this project</strong>.</li>
+</ul>
+<p>Every other bundle is used as it is, with no rebuild.</p>
 <p>A change of bundle also says how many of your sentences for exports need a look,
 with <strong>Review now</strong> and <strong>Later</strong> (see <a href="help-wording.html">Sentences in exports</a>).</p>
 <h2 id="building-a-bundle">Building a bundle</h2>
@@ -1122,7 +1131,7 @@ package_version in schema.json&quot;. A folder that is not a template (no
 <strong>Download</strong> first check the template as <code>procedo-kit</code> does (<em>Checked as it comes in</em>): one that
 does not draw is not added (<em>Not added</em>, <em>Not downloaded</em>), each error with its file and line.
 Every key a <code>schema.json</code> can hold, the form fields it makes and the optional
-<code>extract.py</code> beside the template are described in the <em>Word export keywords</em>
+<code>extract.py</code> beside the template are described in the <a href="help-word_export_keywords.html">Word export keywords</a>
 topic.</p>
 <p>Your own sentences, <code>my_wording</code>, have the same id on every PC, and a project's copy,
 <code>project_wording</code>, the same in every project. So they cannot be published, added, imported
@@ -1154,15 +1163,14 @@ without the <em>publisher</em> role (a bundle's wheels are code).</p>
 <p><strong>Verify</strong> — recomputes the SHA and compares it with the manifest.</p>
 </li>
 <li>
-<p><strong>Edit…</strong> — opens a bundle editor; saving creates a new id/version, the one
-you opened stays untouched.
+<p><strong>Edit…</strong> — opens the bundle editor, which saves a new version; the one you opened stays
+untouched (see <a href="#editing-a-bundle">Editing a bundle</a>).
 <img loading="lazy" decoding="async" src="help/images/packages/library-more.webp" alt="The ⋯ button ringed and its menu open: Set as self-test default, Export zip…, Delete…" /></p>
 </li>
 <li>
 <p><strong>⋯ › Set as self-test default</strong> — after asking, installs the bundle's labscpi
 into the app's own Python (a wait shows while it installs), so <em>Bench ›
-Equipment Self-Test…</em> works with no project open (see the <em>Virtual
-environments</em> topic).</p>
+Equipment Self-Test…</em> works with no project open (see the <a href="help-virtual_environments.html">Virtual environments</a> topic).</p>
 </li>
 <li>
 <p><strong>⋯ › Export zip…</strong> — writes the version as a zip that <em>Install from file…</em>
@@ -1180,6 +1188,45 @@ checked before it is moved into place. The same id and version with the same con
 with different content, the app asks before overwriting.</p>
 </li>
 </ul>
+<h3 id="editing-a-bundle">Editing a bundle</h3>
+<p><strong>Edit…</strong> on a bundle version opens the window <em>Edit bundle — id@version</em>. It changes what the
+bundle gives Studio's assistant in its projects: the assistant's tasks, their prompts and the
+chat. It does not change the bundle's capabilities, wheels or Python packages: build a new
+bundle for those.</p>
+<ul>
+<li><strong>Workflow tab</strong> — the view of Studio the tasks and the chat below belong to: <code>text_only</code>
+(<strong>Text</strong>), <code>text_json</code> (<strong>Text–JSON</strong>), <code>json_code</code> (<strong>JSON–Code</strong>) or <code>traceability</code>
+(<strong>Traceability</strong>).</li>
+<li><strong>Tasks</strong> — one row per task of that view, in three columns:
+<ul>
+<li><code>id</code>: which task it is. It cannot be changed.</li>
+<li><code>button_label</code>: the text of the task's button. Double-click it to type another. A grey
+label comes from the app's defaults; empty the cell to get that one back.</li>
+<li><code>prompt</code>: <strong>Edit…</strong> opens the window <em>Edit bundle prompt — id</em>, with the task's
+instructions to the AI. <strong>Clear (ship no prompt)</strong> empties it: the bundle then gives no
+prompt for this task. <strong>OK</strong> keeps the text, <strong>Cancel</strong> drops it.</li>
+</ul>
+</li>
+<li><strong>Add task…</strong> — adds a task to that view. The <strong>Add task</strong> window asks its <code>id</code> (pick one
+the list offers, or type your own), its <code>name</code> and its <code>button_label</code> (both filled in from
+the id; neither <code>id</code> nor <code>button_label</code> can be empty), then <strong>Add</strong>. A task with an id of
+your own has no prompt yet: click <strong>Edit…</strong> on its row and write one, or the task shows no
+button.</li>
+<li><strong>Chat config</strong> — <strong>Chat enabled</strong> says whether that view has a chat; <strong>System prompt</strong> is
+the chat's standing instructions to the AI (empty: the bundle gives none).</li>
+<li><strong>Save as new version…</strong> — the window <em>Save as new bundle version</em> shows the <strong>Parent
+version</strong> and asks the <strong>New version</strong>, with the next number already written. <strong>Save</strong>
+writes the new version into the library. The new version must differ from the one you
+opened. If the library already has it with other content, the app asks before it overwrites
+it. <strong>Cancel</strong> in that window goes back to the editor, with your changes still there;
+<strong>Cancel</strong> in the editor closes it without saving.</li>
+</ul>
+<p>Nothing is written before <strong>Save</strong>. A project gets the new version once you import it
+(<strong>Import into this project</strong>).</p>
+<p>The same things are changed for one project only on the <strong>AI assistant</strong> page of <em>Project ›
+Project Configuration…</em>: see <em>Workflows section</em> in the
+<a href="help-config_structure.html">Configuration system</a> topic, which also describes each key of a task and
+of the chat.</p>
 <h2 id="a-projects-bundle">A project's bundle</h2>
 <ul>
 <li>
@@ -1211,7 +1258,8 @@ server. A value changed in <code>bundle.json</code> counts (its packs, <code>pyt
 nor do <code>bundle_sha256</code>, <code>content_bytes</code> and <code>created_at</code>. The sync carries such changes like any other; the app only says so.
 The tooltip lists the files that differ from the same bundle in this PC's
 library (up to five). Click the bundle in the footer to open <em>Project
-Configuration</em> on its <em>Bundle</em> page, where the original can be restored.</p>
+Configuration</em> on its <em>Bundle</em> page, where <strong>Restore original…</strong> puts the library's copy
+back (see <em>Project Configuration</em> in the <a href="help-config_structure.html">Configuration system</a> topic).</p>
 <p><img loading="lazy" decoding="async" src="help/images/packages/footer-bundle.webp" alt="The footer of Bench: Project Demo_Board, Configuration Demo_Board (project), ODB AX-2210.tgz, and Bundle: baseline@0.1.0 ringed" /></p>
 </li>
 </ul>

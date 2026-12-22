@@ -11,22 +11,15 @@
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#configuration-templates">Configuration templates</a><a href="#the-configuration-templates-window">The Configuration templates window</a><a href="#export-and-import">Export and import</a><a href="#applying-a-template-to-a-project">Applying a template to a project</a><a href="#what-a-template-gives-a-project">What a template gives a project</a><a href="#the-default-template">The default template</a><a href="#per-project-template-defaults">Per-project template defaults</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Advanced configuration</h1><p>This page covers configuration templates: the window that manages them, sharing
 them, the default template, and how a project is filled in from one. For what a
-configuration holds, see the <a href="help-config_structure.html">Configuration system</a> topic.</p>
+configuration holds, see <a href="help-config_structure.html">Configuration system</a>.</p>
 <h2 id="configuration-templates">Configuration templates</h2>
 <p>A configuration template is a reusable starting point for a project's
 configuration. Templates come from packages: your own are in Local
 (<code>packages/local/configs/&lt;name&gt;/</code>), others come with builtin, imported or git
-packages (see the <a href="help-packages.html">Packages and bundles</a> topic). Each is a folder:</p>
-<pre><code>&lt;name&gt;/
-  config.json             ← manifest + profiles + patterns + workflows + bundle ref
-  section_ownership.json  ← what Studio's AI may rewrite (optional)
-  project_rules/          ← rule documents for Procedo Studio (optional)
-  templates/
-    reports/              ← HTML report templates (folder + schema.json)
-    exports/              ← export templates (folder + schema.json)
-    wording/              ← wording sets (optional)
-    report_tools/         ← report tools (folder + schema.json + its program, optional)
-</code></pre>
+packages (see <a href="help-packages.html">Packages and bundles</a>). Each is a folder: a <code>config.json</code>, an
+optional <code>section_ownership.json</code>, and the <code>project_rules/</code> and <code>templates/</code> folders. The
+folder is drawn, and each file described, in <em>A template's folder</em> in
+<a href="help-config_structure.html">Configuration system</a>.</p>
 <h2 id="the-configuration-templates-window">The Configuration templates window</h2>
 <p><em>Project › Configuration Templates…</em> opens it.</p>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/project-menu.webp" alt="The Project menu: Project Configuration…, Configuration Templates…, Export Procedures…, Refresh, Move or Copy Project…, Re-point Project…" /></p>
@@ -66,7 +59,11 @@ project on a share), a small window says what it is doing (<em>Opening the templ
 it waits, never frozen.</p>
 <p>On the right, the selected template's pages: <strong>Info</strong>, <strong>Bundle</strong>, <strong>AI
 assistant</strong>, <strong>Reports and exports</strong> and <strong>Imaging</strong> — pages also found in <em>Project ›
-Project Configuration…</em> (each is described in the <a href="help-config_structure.html">Configuration system</a> topic). The template's
+Project Configuration…</em> (each is described in <a href="help-config_structure.html">Configuration system</a>; the
+<em>AI assistant</em> page under <em>The AI assistant page</em> there). A template has no <em>Evidence</em> page: its
+<code>evidence_store</code> entry is written by hand, or copied by <em>Save the open project as a template…</em>
+(not when the project keeps its results in its own folder: that place is the project's alone).
+The template's
 <strong>Info</strong> page has its <strong>Name</strong> (read-only), <strong>Version</strong>, <strong>Author</strong> and <strong>Description</strong>.
 On a template's <em>Bundle</em> page, <strong>Change…</strong> picks the
 bundle the template goes with (<em>(not configured)</em> while it names none).</p>
@@ -81,8 +78,7 @@ within about two seconds of an edit, and the bottom of the window says <em>&lt;n
 changes</em>); closing with unsaved edits asks whether to save.</p>
 <p><img loading="lazy" decoding="async" src="help/images/config-advanced/save-lit.webp" alt="The bottom of the window after an edit: Lab_setup has unsaved changes, Close, and Save ringed" /></p>
 <p><strong>Server Library…</strong> (top right) opens
-the Library window on the server's configuration templates (see the <em>Packages
-and bundles</em> topic); it is greyed when that web server offers no library (&quot;This server does
+the Library window on the server's configuration templates (see <a href="help-packages.html">Packages and bundles</a>); it is greyed when that web server offers no library (&quot;This server does
 not offer a library.&quot;).</p>
 <p><strong>Only Local's templates are edited in place.</strong> A template from another package
 shows <em>&quot;&lt;package&gt; package, read-only&quot;</em>: its pages cannot be changed, and Rename
@@ -136,16 +132,25 @@ must already be in your bundle library. If it is not, the template is not
 applied and nothing is staged (<em>Bundle Not Available</em>): install it with
 <em>Packages › Library… › Install from file…</em> (or download it from the
 server), then apply again.</p>
-<p><img loading="lazy" decoding="async" src="help/images/config-advanced/install-from-file.webp" alt="The Library window, Bundles tab, with Install from file… ringed at the top and the Import Bundle file box open on a folder of bundle zips" />
-This keeps a project from getting a configuration its
-bundle cannot read. On <strong>Apply</strong>, the bundle is imported into the project and
-this PC's Python environment for it is made sure of.</p>
+<p><img loading="lazy" decoding="async" src="help/images/config-advanced/install-from-file.webp" alt="The Library window, Bundles tab, with Install from file… ringed at the top and the Import Bundle file box open on a folder of bundle zips" /></p>
+<p>This keeps a project from getting a configuration its bundle cannot read.</p>
+<p>On <strong>Apply</strong>, that bundle is imported into the project and this PC's Python environment for
+it is made sure of, before the configuration is written. What can go wrong then:</p>
+<ul>
+<li><strong>The import fails</strong> (<em>Bundle Import Failed</em> says why), or you stop it: the configuration
+is not written and Project Configuration stays open. <strong>Apply</strong> again retries it.</li>
+<li><strong>The bundle went in, but writing the configuration is refused</strong>: the bundle stays in the
+project. Closing Project Configuration with <strong>Cancel</strong> still shows its tests in Bench's
+list.</li>
+<li><strong>You pick another bundle</strong> with the <em>Bundle</em> page's <strong>Change…</strong> after applying the
+template: it replaces the template's, and <strong>Apply</strong> imports no other.</li>
+</ul>
 <h2 id="what-a-template-gives-a-project">What a template gives a project</h2>
 <p>A template's <code>config.json</code> has the same layout as a project's, but not every section goes
 from one to the other. <strong>New Project</strong> (with a template picked) and <em>Project › Project
 Configuration… › Apply a configuration template…</em> give a project the template's parts; <em>Save
 the open project as a template…</em> goes the other way. The keys of each section: <em>Section
-reference</em> in the <a href="help-config_structure.html">Configuration system</a> topic.</p>
+reference</em> in <a href="help-config_structure.html">Configuration system</a>.</p>
 <p>In <strong>New Project</strong>, the template is picked in the <strong>Template</strong> list of its <em>Starting point</em>
 step; the <strong>Bundle</strong> list, the <strong>Configuration name</strong>, the <em>Board</em> step's <strong>Part numbers</strong> and the
 <em>Where results are kept</em> step (its <strong>Same place as the project</strong> box) come after it:</p>
@@ -254,20 +259,11 @@ found. Nothing that exists is ever overwritten. Report and export templates
 are not copied this way: the app's builtin ones serve every project directly.</li>
 </ul>
 <h2 id="per-project-template-defaults">Per-project template defaults</h2>
-<p>On <em>Project › Project Configuration… › Reports and exports</em>, select an HTML report template
-and press <strong>Set as presentation</strong> (the Report card), or an export template and press <strong>Set as
-default</strong> (the Exports card), then <strong>Apply</strong>.</p>
-<p><img loading="lazy" decoding="async" src="help/images/config-structure/reports-and-exports-page.webp" alt="The Reports and exports page of Project configuration: the Report card with HTML report ★ presentation, the Exports card with Markdown summary and Word report ★, the Wording card, each card with Set as presentation or Set as default, Remove, To library… and Add…" />
-The default is stored in the
-project's <code>config/config.json</code> under <code>origin</code> (<code>default_report_package</code> /
-<code>default_export_package</code>), with where the template comes from beside it
-(<code>default_report_package_source</code> / <code>default_export_package_source</code>: the project's own
-or the package it is in, never a folder, so the project moved or copied keeps it). It is
-used when generating reports or exporting
-procedures, unless you pick another one there. The template in effect is shown
-in <strong>bold</strong> with a ★: the project's default, else the one used without it (the
-built-in <em>HTML report</em> for reports, the built-in <em>Word report</em> export for exports; see <em>Default
-templates</em> in the <a href="help-config_structure.html">Configuration system</a> topic).</p>
+<p>A project chooses its own default report and export templates on <em>Project › Project
+Configuration… › Reports and exports</em>: select a template, press <strong>Set as presentation</strong> (the
+Report card) or <strong>Set as default</strong> (the Exports card), then <strong>Apply</strong>.</p>
+<p>Where the choice is stored, and which template is used when the project has none: <em>Default
+templates</em> in <a href="help-config_structure.html">Configuration system</a>.</p>
 
         <a class="return" href="#main">Back to top</a></article></div></main>
 <footer><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Footer"><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></footer>

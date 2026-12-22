@@ -105,6 +105,10 @@
 <td><em>Edit › Replace…</em> (find only on a read-only generated file)</td>
 </tr>
 <tr>
+<td>Enter</td>
+<td>In the find bar: in <strong>Find</strong>, the next match (<strong>Prev</strong> for the one before); in <strong>Replace with</strong>, replaces the match shown</td>
+</tr>
+<tr>
 <td>Esc</td>
 <td>Closes the find bar</td>
 </tr>
@@ -114,7 +118,7 @@
 </tr>
 <tr>
 <td>Ctrl+Z</td>
-<td>In the text and code editors and the chat input: undoes the last change. An accepted Assistant proposal, <strong>Renumber steps</strong>, a skill's inserted draft, an edit in another view or the file read again from disk is one step; only opening a test or a file starts a new history. What Studio adds to <code>## Equipment</code> or <code>## Meta</code> after a pause in the typing goes with what you typed: one step takes back both</td>
+<td>In the text and code editors and the chat input: undoes the last change (what counts as one change: <em>Undo and redo</em> in <a href="help-procedo_studio.html"><a href="help-procedo_studio.html">Procedo Studio</a></a>)</td>
 </tr>
 <tr>
 <td>Ctrl+Y</td>
@@ -129,6 +133,14 @@
 <td><em>View › Show Assistant</em></td>
 </tr>
 <tr>
+<td>Tab / Shift+Tab</td>
+<td>In a step the completion list wrote: the next / the previous value to fill (Enter or Esc stops)</td>
+</tr>
+<tr>
+<td>Enter / Shift+Enter</td>
+<td>In the Assistant's chat: sends the message / starts a new line</td>
+</tr>
+<tr>
 <td>Ctrl+1 … Ctrl+4</td>
 <td>The views <strong>Text</strong>, <strong>Text–JSON</strong>, <strong>JSON–Code</strong>, <strong>Traceability</strong> (Ctrl+2 and Ctrl+3 only with <em>Settings › Views › Show the generated files</em>)</td>
 </tr>
@@ -139,6 +151,14 @@
 <tr>
 <td>Ctrl+Y</td>
 <td>Boxes view: <strong>↷ Redo</strong> (not while typing in a field or with a list open)</td>
+</tr>
+<tr>
+<td>↑ / ↓</td>
+<td>Boxes view, on the boxes: selects the box above or below</td>
+</tr>
+<tr>
+<td>Alt+↑ / Alt+↓</td>
+<td>Boxes view, on the boxes: moves the boxes selected one line up or down, as <strong>Move up</strong> / <strong>Move down</strong> in the right-click menu</td>
 </tr>
 <tr>
 <td>Delete</td>
@@ -199,10 +219,8 @@
 name); the <strong>Autocomplete</strong> switch is at the top right of the editor:</p>
 <p><img loading="lazy" decoding="async" src="help/images/ui-tips/studio-completion.webp" alt="Studio's text editor: a step being typed after 1. Set, and the autocompletion list offering PSU1, ELOAD1, CTRL1 and SIGGEN1" /></p>
 <p>In the Boxes view, <strong>↶ Undo</strong>, <strong>↷ Redo</strong> and <strong>Delete</strong> are at the top of the boxes, and the
-<strong>Add boxes</strong> tab is on the right. A call of a text sequence is one box, its number column
-showing the range of steps (<code>6-11</code>): <strong>▸</strong> on its row unfolds the sequence's steps under it,
-greyed and read only, and <strong>▾</strong> folds them again. A new sequence call is written in the Text
-view (see <em>Sequences</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic).</p>
+<strong>Add boxes</strong> tab is on the right (see <em>The Boxes view</em> in <a href="help-procedo_studio.html"><em>Procedo
+Studio</em></a>).</p>
 <p><img loading="lazy" decoding="async" src="help/images/ui-tips/boxes-view.webp" alt="Studio in the Boxes view: the toolbar Undo, Redo and Delete (ringed) above the steps as boxes, the selected box's form in the middle, and the Add boxes tab (ringed) with its search and its list of boxes by instrument" /></p>
 <h2 id="ask-the-help">Ask the help</h2>
 <p><img loading="lazy" decoding="async" src="help/images/ui-tips/help-ask.webp" alt="The Help window: the topics on the left, Getting started in the middle, the Ask button ringed and its column Ask the help with Clear, the question field and Send" /></p>
@@ -278,8 +296,18 @@ groups.</p>
 hidden id, which a rename does not change, so nothing of them moves, wherever the
 project keeps them. Each run still shows the name the test had when it ran, and each
 release the name it was released under.</p>
-<p>A name cannot hold <code>&lt; &gt; : &quot; / \ | ? *</code>, cannot be <code>.</code> or <code>..</code>, and is at most 200
-characters. <em>Test › Rename…</em> is greyed while a test runs. If Procedo Studio is
+<p>A test's name, in Bench and in Studio (New test, Duplicate, Rename), is taken without the
+blanks typed before and after it. It:</p>
+<ul>
+<li>cannot be empty;</li>
+<li>cannot hold <code>&lt; &gt; : &quot; / \ | ? *</code>, nor a control character (a tab, a line break);</li>
+<li>cannot start with a dot (a folder of <code>tests/</code> named so is not a test);</li>
+<li>cannot end with a dot or a blank;</li>
+<li>cannot be a name Windows keeps for itself (<code>CON</code>, <code>NUL</code>, <code>COM1</code>…);</li>
+<li>is at most 200 characters;</li>
+<li>cannot be the name of another test of the project, upper or lower case alike.</li>
+</ul>
+<p>A name refused says why. <em>Test › Rename…</em> is greyed while a test runs. If Procedo Studio is
 open, it may show the old name until it reads the project again.</p>
 <h2 id="test-details">Test details</h2>
 <p>Double-click a test, choose <em>Test › Details…</em>, or right-click it and choose <strong>Show
@@ -295,7 +323,7 @@ instruments this test uses, with the number missing) and <strong>Results</strong
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/test-details.webp" alt="The Test Details window of Load regulation on its Results tab: Edit, Run interactively and Run version… at the top, the tabs Procedure, Equipment and Results, the runs on the left and the report of the selected run" /></p>
 <p>On <strong>Results</strong>, right-click a run or click its <strong>⋯</strong>: <strong>Set as current</strong> (an older run),
 <strong>Delete</strong>, or <strong>Mark as not run</strong> (the current run; the test shows as not run, and the run
-stays in the list). More in <em>Test execution and results</em>.</p>
+stays in the list). More in <a href="help-test_execution.html">Test execution and results</a>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/ui-tips/run-menu.webp" alt="The Runs list of Test Details: the current run and an older one, the older one's menu open with Set as current and Delete" /></p>
 <h2 id="operators">Operators</h2>
 <p>The <strong>Operator</strong> list in the header must name someone before you run tests or
@@ -321,22 +349,10 @@ the Tests list: <strong>Classic pictos</strong> (a symbol after the name) or <st
 coloured pill). The <a href="help-index.html">Getting started</a> topic lists every Settings page.</p>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/settings.webp" alt="The Settings window on its Appearance page: Theme (Light, Dark, Pride (light), Pride (dark)) and Indicators (Classic pictos, Badges), Cancel and Save" /></p>
 <h2 id="export-procedures">Export procedures</h2>
-<p><em>Project › Export Procedures…</em> exports the tests you tick in its window (the main
-window's checks are not used). On the left, <strong>Format</strong> lists every export format
-available (Word or Markdown), each with where it comes from; the project's default
-(none set: <strong>Word report</strong>, the Word export format that comes with Procedo) is marked
-<em>default</em> and chosen first. <strong>Set as
-project default</strong> makes the chosen one the
-default on <strong>Export</strong>. <strong>More formats: Server Library…</strong> fetches other formats from
-the server (greyed when its web server offers no library). <strong>Tests</strong> lists the project's tests in their groups, with <strong>All</strong> /
-<strong>None</strong> and a <strong>Scenario</strong> list that ticks a scenario's tests; the window opens on
-your last export's tests.</p>
-<p>In the middle, <strong>Step text</strong> chooses between sentences in a language (<strong>Readable
-text</strong>) and the tests' own lines. Below it is the chosen format's form: where to save the file (the project's
-exports folder by default) and, for Word, the document's fields. On the right, a
-preview of the format's template (<strong>Show preview</strong> hides it). <strong>Export</strong> writes the
-file. What a Markdown file holds is set by its format's template. See <em>Word export
-workflow</em> for the tests, the scenario, the preview and Word.</p>
+<p><em>Project › Export Procedures…</em> writes the tests you tick in its window as a Word or a
+Markdown file. The window has three columns: the <strong>Format</strong> and the <strong>Tests</strong> on the left,
+<strong>Step text</strong> and the format's form in the middle, the preview on the right; <strong>Export</strong>
+writes the file. Every part of it is in <a href="help-word_export.html"><a href="help-word_export.html">Word export workflow</a></a>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/ui-tips/export-procedures.webp" alt="The Export procedures window: the formats Markdown summary and Word report (default), Set as project default, More formats: Server Library…, the tests with All and None and the Scenario list; Step text with Readable text and Wording…; Save as with Folder and File name; the Word document's fields" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/ui-tips/export-preview.webp" alt="The preview column: Show preview ticked, and the template of Word report as it is" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/ui-tips/export-button.webp" alt="Cancel and Export, at the bottom right of the window" /></p>
