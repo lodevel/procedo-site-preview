@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#step-by-step">Step by step</a><a href="#a-program">A program</a><a href="#a-classic-dll">A classic DLL</a><a href="#a-net-dll">A .NET DLL</a><a href="#the-time-limit-stop-and-a-crash">The time limit, Stop and a crash</a><a href="#when-the-program-or-the-dll-fails">When the program or the DLL fails</a><a href="#keeping-a-file-with-the-result">Keeping a file with the result</a><a href="#common-problems">Common problems</a><a href="#writing-it-with-an-ai">Writing it with an AI</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#step-by-step">Step by step</a><a href="#a-program">A program</a><a href="#an-instruments-address-on-this-pc">An instrument&#x27;s address on this PC</a><a href="#a-classic-dll">A classic DLL</a><a href="#a-net-dll">A .NET DLL</a><a href="#the-time-limit-stop-and-a-crash">The time limit, Stop and a crash</a><a href="#when-the-program-or-the-dll-fails">When the program or the DLL fails</a><a href="#keeping-a-file-with-the-result">Keeping a file with the result</a><a href="#common-problems">Common problems</a><a href="#writing-it-with-an-ai">Writing it with an AI</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Programs and DLLs in a test</h1><p>A test can use code written in another language: a <strong>program</strong> (an <code>.exe</code>, or any command, made
 in C, C++, C#, LabVIEW, Rust…), a <strong>classic DLL</strong> (one that exports C functions) or a <strong>.NET DLL</strong>.
 It goes through a small Python function in the project's <code>functions</code> folder, which a <code>Call</code> step
@@ -21,7 +21,7 @@ Studio</em> topic.)</p>
 place (a program can also be found by its name on the PC's <code>PATH</code>). Procedo does not carry it
 with the project: install it on each bench as its maker says. Bench reads the <code>PATH</code> when it
 starts: after installing a program while Bench is open, close Bench and start it again.</p>
-<p>The three examples are in the AI kit's <code>examples\external_code\functions</code> folder
+<p>The examples are in the AI kit's <code>examples\external_code\functions</code> folder
 (<code>procedo-kit help</code> prints where the kit's <code>examples</code> folder is; see <a href="help-extending.html">Extending Procedo</a>), and
 whole on this page.</p>
 <h2 id="step-by-step">Step by step</h2>
@@ -149,6 +149,103 @@ lands in the run's folder, where the function reads it and can keep it with <cod
 of raising and reading JSON), and check it: <code>{7} = 0</code> in <code>## Expected</code>. A failure then reads
 <strong>FAIL</strong>.</li>
 </ul>
+<h2 id="an-instruments-address-on-this-pc">An instrument's address on this PC</h2>
+<p>A program often talks to an instrument of the test itself: a programmer on a serial port, a
+supply at a VISA address. Its address is not the same on every bench, so do not write it in the
+test (<code>port=&quot;COM3&quot;</code>): pass the instrument's setting, <code>&lt;ID&gt;.address</code>, and the function gets the
+address <em>Bench › Configure Equipment…</em> sets for that instrument on the PC that runs the test.</p>
+<pre><code class="language-text">## Equipment
+PSU1 : psu channels=[1]
+
+## Steps
+3. Call firmware.flash(port=PSU1.address) (timeout = 60 s) as {3}.
+
+## Expected
+{3} = 0
+</code></pre>
+<p>What a test can write, <code>PSU1</code> being an instrument of the test's <code>## Equipment</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Written in the Call</th>
+<th>What the function gets</th>
+<th>When it is not set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PSU1.address</code></td>
+<td>The setting the instrument's pack names as its address: <code>visa</code> for a VISA instrument, <code>port</code> for a serial device, <code>device</code> for a BLE device. A text.</td>
+<td>Its default; a setting with no value and no default fails that Call: <em>PSU1.address is not set on this PC</em>.</td>
+</tr>
+<tr>
+<td><code>PSU1.&lt;name&gt;</code></td>
+<td>Any setting the instrument's pack declares, by its name: for the built-in LabSCPI instruments <code>visa</code>, <code>timeout_ms</code> and <code>channels</code>; a serial device's pack, for example, <code>port</code> and <code>baud</code>. In the setting's type: a text, a whole number, a number, true or false, or a list of whole numbers.</td>
+<td>Its default; a setting with no value and no default fails that Call.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The value is the one this PC sets (<em>Bench › Configure Equipment…</em>), else the project's, else
+the pack's default. If the pack declares a setting really named <code>address</code> (a bus address, say),
+<code>PSU1.address</code> is that one. <code>PSU1.remote</code> is not a setting: the Manual | Remote switch cannot be
+passed. Each pack's setting names are listed in <em>The setting names</em> in the help page <em>Equipment and
+devices</em>.</p>
+<ul>
+<li>The value arrives as the setting holds it: a phase parameter's unit never changes it
+(<code>timeout_ms</code> 9600 arrives as 9600).</li>
+<li>It is written in place of a value, by name (<code>port=PSU1.address</code>) or by position
+(<code>firmware.flash(PSU1.address)</code>). It is a value of its own: never inside a text or a
+calculation.</li>
+<li>A name the instrument's pack does not declare (<code>PSU1.adress</code>), or an instrument the test does
+not declare (<code>PSU9.address</code>), is an error in Studio's check, which lists the settings it has.</li>
+<li>A setting left empty on this PC (and empty by default) fails that <code>Call</code> when it runs, and
+only it: <code>PSU1.address is not set on this PC</code>, its readings not computed, the other steps run.
+Set it in <em>Bench › Configure Equipment…</em>; in <em>Bench › Sandbox…</em>, in the Sandbox's own
+instrument list. In the Sandbox, a <code>Call</code> line naming <code>PSU1.address</code> declares <code>PSU1</code> when its ID
+matches an equipment profile of the bundle (<code>PSU1</code> gives a <code>psu</code>); another ID
+(<code>FLASH1.port</code>) is declared by no profile: write that Call in a test, whose <code>## Equipment</code>
+you write.</li>
+<li><strong>The instrument is not opened.</strong> When the test uses an instrument only this way — no step
+drives or reads it, no <code>Call</code> passes it as an instrument (<code>supply=PSU1</code>) — Procedo does not
+open its port itself: the run never opens it, switches it off nor closes it, and a Bench
+session neither holds nor recovers it for this test. Anything else holding the port must let
+go before the run: a Bench session holding <code>PSU1</code> for another test (end it), the instrument's
+terminal, its connection test in <em>Configure Equipment…</em>. A test that also drives it with a
+step (<code>Set PSU1 CH1 output = ON.</code>) opens it at its start, as any instrument, and keeps it open
+to its end: the program must then share the connection, which a VISA address over the network
+usually allows and a serial port does not. For a port only one program can open, let the
+program alone talk to the instrument.</li>
+</ul>
+<p>The function runs the program with the address it is given, here <code>flash.exe --port &lt;address&gt;</code>,
+and returns its exit code, which <code>## Expected</code> checks:</p>
+<pre><code class="language-python">&quot;&quot;&quot;Flash the board through the programmer on an instrument's port.
+
+A test calls it with:  Call firmware.flash(port=PSU1.address) (timeout = 60 s) as {3}.
+&quot;&quot;&quot;
+
+import subprocess
+
+#: The program: its name when it is on the bench's PATH, else its full path.
+PROGRAM = &quot;flash.exe&quot;
+#: How long it may run, in seconds: less than the Call's time limit.
+TIME_LIMIT_S = 50
+
+
+def flash(port: str) -&gt; int:
+    &quot;&quot;&quot;Exit code of the flash program: 0 when the board was flashed.&quot;&quot;&quot;
+    done = subprocess.run(
+        [PROGRAM, &quot;--port&quot;, port],
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        encoding=&quot;utf-8&quot;,
+        errors=&quot;replace&quot;,
+        timeout=TIME_LIMIT_S,
+        creationflags=getattr(subprocess, &quot;CREATE_NO_WINDOW&quot;, 0),  # Windows: no console window
+    )
+    return done.returncode
+</code></pre>
+<p>The run's record keeps the address the <code>Call</code> passed (<code>port=&quot;COM3&quot;</code>), in its <strong>Calls</strong> table.</p>
 <h2 id="a-classic-dll">A classic DLL</h2>
 <pre><code class="language-python">&quot;&quot;&quot;Call a function of a classic DLL installed on the bench PC.
 

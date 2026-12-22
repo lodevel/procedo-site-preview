@@ -26,7 +26,13 @@ the other side switches that instrument for this test only. A code test's
 instrument shows <code>remote · no manual mode</code>, unless its pack declares that the
 driver handles manual mode itself (it has the switch then); an instrument its pack drives one way only
 shows <code>remote only</code> or <code>manual only</code> (a grey dot: nothing to set); an
-instrument without a remote setting shows <code>no remote control</code>. While an
+instrument without a remote setting shows <code>no remote control</code>. An
+instrument the test uses only through its settings (a Call's
+<code>PSU1.address</code>, see <em>What a file of functions/ holds</em> in Procedo Studio)
+has no switch: it shows <code>not opened by this test</code>, then its address
+on this PC in grey, or <code>not set</code> and an amber dot. This test never opens it,
+so its port stays free for the program the Call runs; a Bench session that
+opened it for another test still holds it until that session ends. While an
 instrument's pack declaration is not read yet, its dot is grey and says
 <em>Pack declaration not read yet.</em> (nothing is said of its address until it
 is); one the test's procedure.json does not declare says <em>This device is not
@@ -148,6 +154,9 @@ Electronic Load, <code>scope</code> Oscilloscope, <code>siggen</code> Signal Gen
 </tbody>
 </table></div>
 <p><code>remote</code> is not one of the pack's settings: every instrument that has the switch has it.</p>
+<p><strong>In a test.</strong> A <code>Call</code> can pass any of these settings to a function as <code>PSU1.&lt;name&gt;</code>
+(<code>PSU1.visa</code>, <code>PSU1.timeout_ms</code>), and <code>PSU1.address</code> for the address, <code>remote</code> excepted:
+see <em>What a file of functions/ holds</em> in <a href="help-procedo_studio.html">Procedo Studio</a>.</p>
 <p><strong>Another pack's names.</strong> They are the <code>name</code> of each entry of the <code>settings</code> list in the
 pack's device declaration, and <code>&quot;keep&quot;</code> there says where each is kept: <code>&quot;pc&quot;</code> (this PC) or
 <code>&quot;project&quot;</code> (see <em>The device declaration</em> in <a href="help-instrument_packs.html">Instrument packs</a>). Without
@@ -482,7 +491,9 @@ is. Beside them, <code>this PC</code> says where they are kept, and <code>● ow
 that this test has its own values, not those of most tests that have them; a
 test with none yet has none of its own. One driven one way only shows <code>remote only</code> or
 <code>manual only</code> instead of the switch; a manual-only one has no address, no
-switch and no Test connection. While an instrument's pack declaration is not
+switch and no Test connection. One the test uses only through its settings (a
+Call's <code>PSU1.address</code>) shows <code>not opened by this test</code> instead of the switch:
+its address is still set here, for the program the Call runs. While an instrument's pack declaration is not
 read yet (the project's engine has not answered), its row has no field, no
 <strong>None</strong> and no switch, only <em>Pack declaration not read yet.</em> (Test connection
 says so too); the fields appear when the tab reads the test again once the

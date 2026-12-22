@@ -1791,6 +1791,43 @@ The function receives the open driver: call <code>supply</code> directly, not <c
 and leave opening and closing to Procedo. Sync counts
 the instrument as used; Call completion and the Call box offer matching instruments.
 In Manual, the pack must declare that the driver handles manual mode itself.</p>
+<p>A function that runs a program often needs an instrument's address, not its driver. Write the
+instrument's setting in place of a value: <code>Call firmware.flash(port=PSU1.address) as {3}.</code> The
+function gets, as a text, the address <em>Bench › Configure Equipment…</em> sets for <code>PSU1</code> on the PC
+that runs the test. <code>address</code> is the setting the instrument's pack names as its address (unless
+the pack declares a setting really named <code>address</code>: then that one); any other setting of its
+pack is written by its name (<code>PSU1.port</code>, <code>PSU1.baud</code>). What a test can write:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Written in the Call</th>
+<th>What the function gets</th>
+<th>When it is not set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PSU1.address</code></td>
+<td>The setting the instrument's pack names as its address: <code>visa</code> for a VISA instrument, <code>port</code> for a serial device, <code>device</code> for a BLE device. A text.</td>
+<td>Its default; a setting with no value and no default fails that Call: <em>PSU1.address is not set on this PC</em>.</td>
+</tr>
+<tr>
+<td><code>PSU1.&lt;name&gt;</code></td>
+<td>Any setting the instrument's pack declares, by its name: for the built-in LabSCPI instruments <code>visa</code>, <code>timeout_ms</code> and <code>channels</code>; a serial device's pack, for example, <code>port</code> and <code>baud</code>. In the setting's type: a text, a whole number, a number, true or false, or a list of whole numbers.</td>
+<td>Its default; a setting with no value and no default fails that Call.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The value is the one this PC sets (<em>Bench › Configure Equipment…</em>), else the project's, else
+the pack's default. If the pack declares a setting really named <code>address</code> (a bus address, say),
+<code>PSU1.address</code> is that one. <code>PSU1.remote</code> is not a setting: the Manual | Remote switch cannot be
+passed. Each pack's setting names are listed in <em>The setting names</em> in <a href="help-equipment.html">Equipment and
+devices</a>.</p>
+<p>Studio's check refuses a setting the
+pack does not declare and lists those it does. Procedo does not open the port of an instrument
+the test uses only this way, but anything else holding it must let go before the run: a Bench
+session holding it for another test, its terminal, its connection test. See <em>An instrument's
+address on this PC</em> in <a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
 <p>Functions taking a driver run in the test process, with no worker isolation or Call
 timeout. Value-only functions still run in the worker: a Call may run 60 s, or the time
 its step writes after its <code>)</code>, before <code>as</code>: <code>Call tools.slow_scan(5) (timeout = 90 s) as {2}.</code>
@@ -1859,6 +1896,19 @@ the slot can take: for a slot driven by Procedo, only those of the right type th
 Procedo can drive; for a <code>Manual</code> slot, every instrument. Choose with <strong>↑</strong> <strong>↓</strong>
 and <strong>Enter</strong>. A value nothing fills shows <code>…</code>: type it.</li>
 <li><strong>Ctrl+Z</strong> undoes the whole written step at once.</li>
+<li>Inside a Call's parentheses, type an instrument of <code>## Equipment</code> and a dot, as in
+<code>Call firmware.flash(port=PSU1.</code>: a compact list shows the settings you can pass
+(see <em>What a file of functions/ holds</em>): <code>address</code> first, then each setting
+its pack declares, in its order. Beside each name, in grey: its type in plain words
+(<code>text</code>, <code>integer</code>, <code>number</code>, <code>true or false</code>, <code>list of integers</code>, or <code>one of A | B</code> for a
+choice), then its value on this PC as the test's instruments are set there
+(<em>Bench › Configure Equipment…</em>): <code>address</code> shows the setting it reads and its value,
+<code>= visa · TCPIP0::…</code>. A setting with no value and no default says
+<code>not set on this PC</code> in amber: that Call would fail when the test runs. The values are read
+in the background; until they come, the type alone shows. Hovering over a setting
+shows its label from the pack. Typing filters the names, <strong>Enter</strong> writes the name
+only, <strong>Esc</strong> closes the list. In the Bench Sandbox the same list shows the values
+its instrument list holds.</li>
 </ul>
 <p>Hovering over a written Call step shows the same details and the description.
 The list is read again each time the view is shown, so a function added since
