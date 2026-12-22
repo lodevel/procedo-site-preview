@@ -962,7 +962,7 @@ plural).</p>
 <p><strong>How it lives</strong>: check each device key of the draft against the driver
 (<code>connection</code>, <code>drive_modes</code>, <code>settings</code>, <code>create</code>, <code>open</code>, <code>reset</code>, <code>close</code>, <code>safe_off</code>,
 <code>identify</code>, <code>raw</code>, <code>set_timeout</code>; each is explained in <a href="help-instrument_packs.html">Instrument packs</a>, <em>The device
-declaration</em>). <code>reset</code> stays <code>[]</code> unless you want the instrument reset at each test's start.
+declaration</em>, and key by key in <em>pack format</em>). <code>reset</code> stays <code>[]</code> unless you want the instrument reset at each test's start.
 <code>safe_off</code> switches it off at the end of every test: for the load
 <code>{&quot;order&quot;: 10, &quot;calls&quot;: [{&quot;call&quot;: &quot;output_off&quot;}]}</code>; <code>null</code> for an instrument that puts
 nothing into the board, such as a meter (order: loads 10, supplies, generators and anything
@@ -973,8 +973,8 @@ driving the board 20, relays 30).</p>
 cannot write (taking an object, a callback). For each, check its <code>kind</code> (<code>action</code>,
 <code>measure</code> with its <code>unit</code>, <code>query</code>, <code>digital</code>, <code>artifact</code>, <code>text</code> (its code written by hand
 in the pack: the skill's <em>Support boundary</em>), <code>bytes</code>) and each field's
-kind (<code>quantity:A,mA</code>, <code>channel</code>, <code>onoff</code>, <code>choice:SINE|SQUARE</code>, <code>integer</code>, <code>number</code>, a
-<code>word</code>, <code>text</code>, <code>reading</code>). Limits only as the driver documents them:
+kind (<code>quantity:A,mA</code>, <code>channel</code>, <code>onoff</code>, <code>choice:SINE|SQUARE</code>, <code>integer</code>, <code>number</code>,
+<code>int_list</code> (a list of whole numbers), a <code>word</code>, <code>text</code>, <code>reading</code>). Limits only as the driver documents them:
 <code>&quot;limits&quot;: {&quot;amps&quot;: {&quot;min&quot;: &quot;0 A&quot;, &quot;max&quot;: &quot;30 A&quot;}}</code>. Setters of one target (a channel's scale,
 offset, coupling) also get one <code>Configure</code> step with <code>calls</code>.</p>
 </li>
@@ -1041,7 +1041,8 @@ Replace its three <code>TODO</code> lines: under the title, one sentence on what
 <code>## Steps</code>, a short real test using the steps (<code>1. Set DEMOLOAD1 current = 1 A.</code>, …,
 <code>3. Measure DEMOLOAD1 current as {1}.</code>); under <code>## Expected</code>, one check per reading
 (<code>{1} in [0.95, 1.05] A</code>). Keep its <code>## Meta</code> and <code>## Equipment</code> as written. The finished
-files of the AI kit's <code>examples\demoload_pack\</code> show each one.</p>
+files of the AI kit's <code>examples\demoload_pack\</code> show each one (its spec is not shipped:
+<code>examples\siggen_pack\spec.json</code> is a finished one).</p>
 </li>
 <li>
 <p><strong>The rule document</strong>: <code>src\demoload_pack\rules\2.0.1\DEMOLOAD_Text_Procedure_v2.md</code>,
@@ -1074,6 +1075,8 @@ says what its line does.</p>
 <em>What a message means</em>, says for each line what to change (its step numbers are those of the
 list above; &quot;<code>--update</code>&quot; is step 6's command). The usual ones are in
 <a href="#common-problems">Common problems</a>.</p>
+<p>The messages name <code>x-forms</code>, <code>x-hint</code> and <code>x-words</code>: these are the spec's <code>forms</code>, <code>hint</code> and
+<code>words</code>, as <code>schema_fragment.json</code> writes them. Write them in the spec, then <code>--update</code>.</p>
 <h3 id="no-driver-yet-a-scpi-instrument-and-its-manual">No driver yet (a SCPI instrument and its manual)</h3>
 <p>Write a small driver yourself, then do the steps of <a href="#from-a-draft">From a draft</a> with it:</p>
 <ol>
@@ -1590,6 +1593,9 @@ IP address as <code>&lt;address&gt;</code> to <code>checkpoint</code>, <code>run
 <li>For a LabSCPI copy, the environment of <a href="#3-test-it-without-the-instrument">step 3</a> already
 holds the copy's driver.</li>
 </ul>
+<p>Once the pack is in the project's bundle (see <a href="#using-it-in-a-project">Using it in a project</a>),
+<em>Bench › Sandbox…</em> runs its steps one line at a time on the instrument (see
+<a href="help-sandbox.html">Sandbox</a>).</p>
 <p>Tell anyone sharing the bench which settings the try left on the instrument.</p>
 <h2 id="trying-it-without-the-instrument">Trying it without the instrument</h2>
 <ul>
@@ -1607,7 +1613,7 @@ instrument (see <a href="#3-test-it-without-the-instrument">3. Test it without t
 <p><strong>Manual</strong>: in <em>Bench › Configure Equipment…</em>, select the instrument and set its <strong>Drive</strong>
 to <strong>Manual</strong> (shown when the pack declares both drive modes), then apply: a test runs with
 no instrument, Bench asks you to do each step and to type each reading.</p>
-<p><img loading="lazy" decoding="async" src="help/images/add-instrument/configure-equipment-supply.webp" alt="The Equipment window for the supply PSU1: the Drive switch Manual or Remote ringed, then VISA address, Timeout (ms), Channels, Test connection and Apply to 5 tests" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/configure-equipment-supply.webp" alt="The Equipment Configuration window (Bench › Configure Equipment…) for the supply PSU1: the Drive switch Manual or Remote ringed, then VISA address, Timeout (ms), Channels, Test connection and Apply to 5 tests" /></p>
 </li>
 <li>
 <p><strong>A simulator</strong>: the AI kit's <code>examples\demoload_driver\demoload_simulator.cmd</code> plays the
@@ -1690,7 +1696,7 @@ and a space: the list offers the pack's steps.</p>
 (<strong>VISA address</strong> for a VISA instrument), and click the apply button at the bottom of
 <strong>For every test</strong>: it says how many tests it changes, <strong>Apply to 1 test</strong> or <strong>Apply to 5
 tests</strong>. Then click <strong>Test connection</strong> (see <a href="help-equipment.html">Equipment and devices</a>). Run the test.</p>
-<p><img loading="lazy" decoding="async" src="help/images/add-instrument/configure-equipment-load.webp" alt="The Equipment window for DEMOLOAD1: Connection type VISA, Drive Manual or Remote, VISA address, Timeout, Test connection (ringed), Connection, and Apply to 1 test (ringed)" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/add-instrument/configure-equipment-load.webp" alt="The Equipment Configuration window (Bench › Configure Equipment…) for DEMOLOAD1: Connection type VISA, Drive Manual or Remote, VISA address, Timeout, Test connection (ringed), Connection, and Apply to 1 test (ringed)" /></p>
 </li>
 </ol>
 <p><strong>To another PC</strong>: a pack of the Local package travels with <em>Packages › Create Package…</em>: in the

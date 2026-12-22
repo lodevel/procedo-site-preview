@@ -36,24 +36,31 @@ line names it and <strong>▶ Run</strong> waits.</p>
 ABORTED), <strong>Never run</strong> and <strong>Selected</strong>, each with its count; the scenario list and
 its <strong>⋯</strong> button; <strong>☑</strong> (select all) and <strong>☐</strong> (clear the selection); the
 <strong>Search tests…</strong> field; then the tests, in their groups.</p>
-<p><img loading="lazy" decoding="async" src="help/images/test-execution/tests-card.webp" alt="The Tests card: the chips All 6, Failed 0, Never run 2, Selected 0; the scenario list (No scenario), the ⋯ button, ☑ and ☐; Search tests…; the groups Power and Signals with their tests, and Board temperature below them with the Not in sync pill" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/test-execution/tests-card.webp" alt="The Tests card: the chips All 6, Failed 0, Never run 2, Selected 0; the scenario list (No scenario), the ⋯ button, ☑ and ☐; Search tests…; the groups Power and Signals with their tests, each with its Draft pill, and Board temperature below them with the Not in sync pill" /></p>
 </li>
 <li>
 <p><strong>The selected test</strong> (right, once you click a test): its name and verdict pill,
 <strong>ⓘ Details…</strong>, <strong>✎ Edit</strong> and <strong>🧭 Run interactively</strong>, then its description with its
 count of checks and steps (the first time a test is selected they are read from its
 files: its folder name shows meanwhile, with <em>Loading…</em> under it); the <strong>Equipment</strong>
-card (each instrument with its <strong>✋ Manual | 📶 Remote</strong> switch, and <strong>Addresses &amp;
-settings…</strong>: see <a href="help-equipment.html">Equipment and devices</a>); the <strong>Last runs</strong> card; the
+card (each instrument with its <strong>✋ Manual | 📶 Remote</strong> switch, or what it shows in its
+place, such as <code>not opened by this test</code>, and <strong>Addresses &amp; settings…</strong>: see
+<a href="help-equipment.html">Equipment and devices</a>); the <strong>Last runs</strong> card; the
 test's <strong>Media</strong>; and <strong>Needed by the tests</strong>, what the checked tests (all tests when
 none is checked) need from each instrument.</p>
 <p><img loading="lazy" decoding="async" src="help/images/test-execution/selected-test.webp" alt="The selected test Supply current: its PASS pill, Details…, Edit and Run interactively; the Equipment card with PSU1 and its Manual | Remote switch, Addresses &amp; settings…; the Last runs card with one PASS run and its report link; the Media card; Needed by the tests listing CTRL1, ELOAD1, PSU1, PSU2 and SCOPE1" /></p>
 </li>
 </ul>
 <p>A test's row shows, before its name, whether its instruments are all remote (📶),
-all manual (✋) or mixed, and at its right edge its format, <strong>TXT</strong> (a text test) or
-<strong>HTF</strong> (a code test, see <a href="#code-tests-openhtf">Code tests</a>), then its verdict.
-A greyed row is a test Bench cannot run (its script is missing): it is never run,
+all manual (✋) or mixed, at its right edge its format, <strong>TXT</strong> (a text test) or
+<strong>HTF</strong> (a code test, see <a href="#code-tests-openhtf">Code tests</a>), and its verdict (a symbol
+after the name, or a pill at the right edge: see
+<a href="#verdicts-in-the-tests-list">Verdicts in the tests list</a>).</p>
+<p>Before the format, the row shows the test's version: <strong>v4</strong>, <strong>Draft (from v4)</strong> or
+<strong>Draft</strong> (see <a href="#the-version-a-run-ran">The version a run ran</a>). When the project runs
+each test's latest release, it shows <strong>runs v4</strong> instead (<strong>runs Draft</strong> for a test never released), and <em>a newer draft exists</em> when
+the test's files changed since.</p>
+<p>A greyed row is a test Bench cannot run (its script is missing): it is never run,
 even when checked. A text test whose code was never made (no <strong>Parse + Generate</strong> yet in
 Studio) is greyed with the grey <strong>No code yet</strong> pill. A row with the <strong>Not in sync</strong> pill is a test that is not declared in
 sync (see <a href="#a-test-not-in-sync">A test not in sync</a>): its files do not run either. Hover a
@@ -141,12 +148,11 @@ Studio</strong> opens it). Bench checks again when each test starts, from the fi
 a test a scenario or a bench session's queue holds, or one whose files changed after <strong>▶
 Run</strong> was clicked, is not started, and the terminal says <em>&quot;not started: not in sync: open it
 in Studio and use Parse + Generate (or acknowledge the sync).&quot;</em></p>
-<p>A release is in sync by construction (it keeps its own files), so a release always runs: with
-the project's <strong>What Run runs</strong> set to <strong>The latest release</strong>, a test that has a release runs
-it even when its files are not in sync.
-When Run runs each test's latest release (the <em>Runs</em> page), a test not in sync runs its
-latest trusted release instead of its files, as long as it has one: its row says
-<em>runs vN</em>, without the greyed look.</p>
+<p>A release keeps its own files, so it always runs. With the project's <strong>What Run runs</strong> on
+<strong>The latest release</strong> (the <em>Runs</em> page), a test that is not in sync runs its latest
+release instead of its files, when it has one: its row says <em>runs vN</em>, without the greyed
+look. A release whose file was changed by hand is not used: the newest one that was not
+runs. With no release to run, the test's files run, and only when they are in sync.</p>
 <p>Bench cannot declare a test in sync: open it in Studio (<strong>✎ Edit</strong>) and use <strong>Parse +
 Generate</strong>, or acknowledge the sync. Studio's header then reads <strong>✓ All in sync</strong>; its
 <strong>Release…</strong> button makes a release of the test (see <a href="help-procedo_studio.html">Procedo Studio</a>).</p>
@@ -213,7 +219,8 @@ The interactive window does not follow these options: it has its own <strong>Bre
 <li><strong>This run</strong>: each queued test and how it went: waiting, running, then its verdict.
 <strong>NOT RUN</strong> means the test did not start: the run ended, a Stop came, or a failed test
 skipped it (see <a href="#when-a-test-fails">When a test fails</a>); <strong>Reading…</strong> that its
-result is still being read from the evidence folder. Hover a row for why a test did
+result is still being read from the evidence folder; <strong>NOT READ</strong> that the result
+could not be read from the evidence folder (hover for why): the run is saved. Hover a row for why a test did
 not pass.</li>
 <li><strong>Terminal · &lt;test&gt;</strong>: the running test's output. When a test asks a question, type
 the answer in the banner under the run header and press Enter. A measurement prompt
@@ -587,6 +594,9 @@ included — loads before supplies, on every channel its <strong>Equipment</stro
 channel one of its steps names, declared or not — then closes them all (in a bench
 session, <em>Keep equipment state between tests</em> leaves the held instruments as they are: see
 <a href="help-bench_sessions.html">Bench sessions</a>).</p>
+<p>An instrument the test uses only through its settings (a Call's <code>PSU1.address</code>) is the
+exception: Procedo never opens it, so it never switches it off. The program the Call runs
+leaves it as it likes.</p>
 <p>Quitting Bench while tests run asks <em>&quot;Tests are still running. Stop all tests and
 exit?&quot;</em>; <strong>Yes</strong> stops them as <strong>■ Stop all</strong> does and saves the stopped run, and after a
 moment a small window says <em>Stopping tests...</em> until they have stopped (the window keeps
@@ -894,7 +904,6 @@ this PC.</p>
 <p><strong>Reports › Evidence Trash…</strong> lists what was deleted, with who deleted it, why, what it was
 and when it goes for good; select a row to <strong>Restore</strong> it (see <em>Evidence Trash</em> in
 <a href="help-reports.html">Reports and evidence</a>).</p>
-<p><img loading="lazy" decoding="async" src="help/images/test-execution/evidence-trash.webp" alt="The Evidence trash window: one row deleted today by Alex, reason Wrong board on the bench, what run 21 Dec 23:26, board and test AX-2210 rev A · SN-0001 · load_regulation, gone for good 21 Mar; the buttons Restore, Show in Explorer, Copy details and Delete for good; Close" /></p>
 <p>On a web server that does not offer an action, the menu still opens and the action is greyed,
 its tooltip saying why: <strong>Set as current</strong> and <strong>Mark as not run</strong> &quot;This server does not let
 Bench choose the current run.&quot;, <strong>Delete</strong> &quot;This server does not offer deleting results.&quot;
@@ -1024,7 +1033,8 @@ that one, under its own name.</p>
 <li>
 <p><strong>Load</strong>: choose a scenario in the list (<strong>(No scenario)</strong> is none) and its tests
 are checked, alone. <strong>Load Scenario from File…</strong> loads a scenario file from
-elsewhere. A test the scenario names that the project does not have is listed in a
+elsewhere (a <code>scenarios/&lt;name&gt;.json</code>: see <em>Scenarios</em> in
+<a href="help-project_structure.html">Project structure</a>). A test the scenario names that the project does not have is listed in a
 warning.</p>
 </li>
 <li>
@@ -1147,7 +1157,8 @@ interactively</strong> button, or the same button in <strong>Test › Details…
 when a text test is selected (clicked, not only checked), a serial is entered (or
 <em>No serial</em> picked) and no run is in progress. While the test is read, the window waits for it;
 after a moment a small window says <em>Opening the interactive run…</em>, with <strong>Stop waiting</strong>:
-stopping opens nothing. When the project's engine could not read the test (it failed, or it
+stopping opens nothing. When Procedo's test engine (the part of the project's bundle that
+reads and runs the steps) could not read the test (it failed, or it
 is not there), nothing opens and a message says so with the engine's error: fix what it names
 (often the bundle's packs, see <em>Packages › Library…</em>), then start it again.</p>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/test-menu.webp" alt="The Test menu: Details…, Edit…, Run Interactively…, Rename…, Open Procedo Studio…, Studio launch settings…" /></p>
@@ -1289,8 +1300,8 @@ if an earlier lost connection left an output unconfirmed, the status line goes o
 On an instrument error it stops and tries to switch the outputs off; the message says
 whether they are confirmed off.
 <strong>Stop</strong> lets the step in progress finish: no later step goes to the instruments, then
-every instrument of the run that powers something is switched off, on each channel its
-Equipment line declares. The status line says <em>&quot;Outputs off.&quot;</em> only when each one is confirmed off;
+every instrument of the run that powers something is switched off (except one the test
+does not open), on each channel its Equipment line declares. The status line says <em>&quot;Outputs off.&quot;</em> only when each one is confirmed off;
 otherwise <strong>Bench may be ENERGIZED</strong> names the output and the line says <em>&quot;Stopped —
 bench left energized.&quot;</em>, and after an error the message says <em>&quot;the bench may still be
 ENERGIZED&quot;</em>. A <strong>Stop</strong> pressed while no step runs leaves the bench as it is and, if an
@@ -1362,7 +1373,10 @@ about three items of the <strong>Test</strong> menu.</p>
 <ul>
 <li>
 <p><strong>Test › Details…</strong> (or <strong>ⓘ Details…</strong>, or a double-click on a test): the test's
-<strong>Procedure</strong>, <strong>Equipment</strong> and <strong>Results</strong> tabs, with <strong>Run version…</strong> to run
+<strong>Procedure</strong>, <strong>Equipment</strong> and <strong>Results</strong> tabs. <strong>Procedure</strong> shows the test's steps,
+its description and its pass criteria, read only; the pill beside <strong>Equipment</strong> counts
+the instruments with something still to set, the one beside <strong>Results</strong> the runs.
+<strong>Run version…</strong> there runs
 the test's draft or a release (its files only when the test is in sync: see
 <a href="#a-test-not-in-sync">A test not in sync</a>). <strong>Run version…</strong> is also in a test's
 right-click menu. Its window lists the test's files (<strong>Draft</strong>, with when they changed)
@@ -1413,14 +1427,8 @@ end (<em>&quot;Nothing judged: saved unfinished.&quot;</em>).
 An interactive run in a bench session that leaves an output on, switched off only after
 the save, reads SKIP too. A code test without limits
 reads PASS, OpenHTF's own verdict.</li>
-<li>An instrument held by a bench session is closed when that session ends, after the
-records of its runs were saved: after a normal Bench run of a text test (the queue's
-own session ends with the queue), or at <strong>Bench › End Session</strong> (also for an
-interactive run in your bench session). If it cannot be closed then, this shows
-<strong>only</strong> as one line in the run's <strong>Terminal</strong>, <em>[SESSION] [ERROR] close of … failed: …</em>
-(the instrument named by its address): no record says it and no verdict
-changes. A run that ends on an error closes its instruments before its record is
-saved, so its record says it.</li>
+<li>An instrument a bench session could not close when it ended changes no verdict: see
+<em>When the instruments are closed</em> in <a href="help-bench_sessions.html">Bench sessions</a>.</li>
 <li>A reading that is not a number (NaN) or is infinite fails its check: <strong>FAIL</strong>, in a
 text test and in a code test alike.</li>
 <li>An interactive run saved with a reading or a decision still owed is never PASS (see
@@ -1470,7 +1478,7 @@ For example, if nine tests pass and one fails, the overall verdict is <strong>FA
 <h3 id="verdicts-in-the-tests-list">Verdicts in the tests list</h3>
 <p><strong>File › Settings…</strong>, <strong>Appearance</strong> page, <strong>Indicators</strong> decides how the list shows a
 test's last verdict: <strong>Badges</strong> (a coloured pill: green PASS; red FAIL, ERROR and
-ABORTED; grey otherwise) or <strong>Classic pictos</strong> (a symbol after the name):</p>
+ABORTED; grey otherwise) or <strong>Classic pictos</strong>, the one a new installation shows (a symbol after the name):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>

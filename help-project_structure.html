@@ -41,7 +41,7 @@ share that several benches open in place, or on a server (see
 ├── config/
 │   ├── config.json              ← the project's settings and its project id
 │   ├── test_groups.json         ← how the test list is grouped
-│   ├── session_policies.json    ← how a live session holds each test's instruments
+│   ├── session_policies.json    ← each instrument's Connection: per session or per step
 │   ├── section_ownership.json   ← what Studio's AI may rewrite (optional)
 │   ├── project_rules/           ← the project's own rule documents for Procedo Studio
 │   └── templates/
@@ -737,7 +737,7 @@ answer; <strong>Stop waiting</strong> ends the wait.</li>
 answers (the file <code>.evidence-project.json</code>). Once it has seen this project's mark, it reads
 nothing from a folder without it and sends nothing there: the waiting runs stay on this PC. If
 the mark was deleted from the right folder, click <strong>Apply</strong> in <strong>Project Configuration</strong> or, on
-a server, open the project again. A new folder that has no mark yet is used as before. A folder
+a server, open the project again. A new folder that has no mark yet is used, and Procedo marks it when it first uses it. A folder
 marked for another project is always refused in a message, and <strong>Run</strong> is disabled.</li>
 <li><strong>Choose the folder…</strong>: when the folder has a new place, show it, also when it was only renamed
 inside the project folder. Procedo takes it only when its mark (the file
@@ -780,7 +780,7 @@ read: Bench says so.</p>
                                   &quot;measured_value&quot;: 4.96, &quot;validators&quot;: [&quot;4.9 &lt;= x &lt;= 5.1&quot;],
                                   &quot;procedo&quot;: {&quot;refs&quot;: [&quot;Vout&quot;], &quot;lower&quot;: 4.9, &quot;upper&quot;: 5.1}}},
      &quot;attachments&quot;: {&quot;scope_1.png&quot;: {&quot;mimetype&quot;: &quot;image/png&quot;, &quot;sha1&quot;: &quot;...&quot;, &quot;file&quot;: &quot;scope_1.png&quot;}},
-     &quot;procedo&quot;: {&quot;step&quot;: 3, &quot;text&quot;: &quot;Measure DMM1 DC voltage on TP 5V0 as {Vout}.&quot;}}],
+     &quot;procedo&quot;: {&quot;step&quot;: 3, &quot;text&quot;: &quot;Operator: read DC voltage on TP 5V0 with DMM1 as {Vout}.&quot;}}],
   &quot;log_records&quot;: []
 }
 </code></pre>
@@ -873,9 +873,49 @@ leaves its per-PC folder behind. The per-PC folder is never exported to a zip (s
 <em>Export Project to Zip</em> in <a href="help-project_sharing.html">Moving and sharing a project</a>).</p>
 <p>Bench writes all these files itself; only <code>bench_values.json</code> is meant to be read or
 corrected by hand.</p>
-<p>Other per-PC folders under <code>%LOCALAPPDATA%\Procedo</code>: <code>venvs</code> (the Python environments,
-one per bundle; see <a href="help-virtual_environments.html">Virtual environments</a>), <code>outbox</code> (results
-waiting for upload) and <code>working_copies</code> (projects opened from a server).</p>
+<p>Other per-PC folders under <code>%LOCALAPPDATA%\Procedo</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>venvs</code></td>
+<td>The Python environments, one per bundle (see <a href="help-virtual_environments.html">Virtual environments</a>).</td>
+</tr>
+<tr>
+<td><code>python</code>, <code>python_cache</code></td>
+<td>The Python the environments are made from, and what was downloaded to install it.</td>
+</tr>
+<tr>
+<td><code>outbox</code></td>
+<td>Results waiting for upload.</td>
+</tr>
+<tr>
+<td><code>working_copies</code></td>
+<td>Projects opened from a server.</td>
+</tr>
+<tr>
+<td><code>imports</code></td>
+<td>A project zip being imported, removed once the project is at its place (see <a href="help-project_sharing.html">Moving and sharing a project</a>).</td>
+</tr>
+<tr>
+<td><code>report_templates</code></td>
+<td>The report templates an imported project zip carried, kept to draw its reports again.</td>
+</tr>
+<tr>
+<td><code>packages</code>, <code>bundle</code></td>
+<td>The package library and the bundle library (see <a href="help-packages.html">Packages and bundles</a>).</td>
+</tr>
+<tr>
+<td><code>bench</code>, <code>studio</code></td>
+<td>The logs, <code>bench.log</code> and <code>studio.log</code> (see <em>The log</em> in <a href="help-index.html">Getting started</a>).</td>
+</tr>
+</tbody>
+</table></div>
 <hr />
 <h2 id="moving-and-sharing-a-project">Moving and sharing a project</h2>
 <p>Projects on a server and their sync, <strong>Move or Copy Project…</strong>, <strong>Export Project to Zip…</strong>,

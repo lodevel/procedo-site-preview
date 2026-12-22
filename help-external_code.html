@@ -28,7 +28,8 @@ whole on this page.</p>
 <ol>
 <li>
 <p>Copy the example into the project's <code>functions</code> folder: <code>bench_program.py</code> for a program,
-<code>meter_dll.py</code> for a classic DLL, <code>meter_dotnet.py</code> for a .NET DLL. Give it a name of your
+<code>meter_dll.py</code> for a classic DLL, <code>meter_dotnet.py</code> for a .NET DLL, <code>firmware.py</code> for a
+program that needs an instrument's address. Give it a name of your
 own if you like (<code>fw_check.py</code>): the <code>Call</code> line names the file without <code>.py</code>. In Procedo
 Studio, the <strong>Functions</strong> tab of the left column lists its function as a <strong>FUNCTION</strong> card,
 under the file's name. Click the card to select it: its buttons show, <strong>⧉ Copy line</strong>,
@@ -175,16 +176,23 @@ PSU1 : psu channels=[1]
 <tbody>
 <tr>
 <td><code>PSU1.address</code></td>
-<td>The setting the instrument's pack names as its address: <code>visa</code> for a VISA instrument, <code>port</code> for a serial device, <code>device</code> for a BLE device. A text.</td>
+<td>The setting the pack's connection names as its address: usually <code>visa</code> for a VISA instrument, <code>port</code> for a serial device, <code>device</code> for a Bluetooth LE device. In that setting's type, usually a text.</td>
 <td>Its default; a setting with no value and no default fails that Call: <em>PSU1.address is not set on this PC</em>.</td>
 </tr>
 <tr>
 <td><code>PSU1.&lt;name&gt;</code></td>
-<td>Any setting the instrument's pack declares, by its name: for the built-in LabSCPI instruments <code>visa</code>, <code>timeout_ms</code> and <code>channels</code>; a serial device's pack, for example, <code>port</code> and <code>baud</code>. In the setting's type: a text, a whole number, a number, true or false, or a list of whole numbers.</td>
+<td>Any setting the instrument's pack declares, by its name: for the built-in LabSCPI instruments <code>visa</code>, <code>timeout_ms</code> and <code>channels</code> (a <code>scope</code> has no <code>channels</code>); a serial device's pack, for example, <code>port</code> and <code>baud</code>. In the setting's type: a text, a whole number, a number, true or false, a list of whole numbers, or one of the pack's choices, as written.</td>
 <td>Its default; a setting with no value and no default fails that Call.</td>
+</tr>
+<tr>
+<td><code>RELAY1.ip</code>, for an instrument with a custom connection (neither VISA, serial nor Bluetooth LE)</td>
+<td>That setting. Such an instrument has no <code>address</code>, unless its pack declares a setting of that name: write its setting by its name.</td>
+<td>As above.</td>
 </tr>
 </tbody>
 </table></div>
+<p>A manual-only instrument has no <code>address</code> either: write a setting its pack declares by its
+name. The engine's own multimeter (<code>dmm</code>) has no setting: nothing of it can be passed this way.</p>
 <p>The value is the one this PC sets (<em>Bench › Configure Equipment…</em>), else the project's, else
 the pack's default. If the pack declares a setting really named <code>address</code> (a bus address, say),
 <code>PSU1.address</code> is that one. <code>PSU1.remote</code> is not a setting: the Manual | Remote switch cannot be
@@ -192,16 +200,23 @@ passed. Each pack's setting names are listed in <em>The setting names</em> in th
 devices</em>.</p>
 <ul>
 <li>The value arrives as the setting holds it: a phase parameter's unit never changes it
-(<code>timeout_ms</code> 9600 arrives as 9600).</li>
+(<code>timeout_ms</code> 3000 arrives as 3000, not 3 s).</li>
 <li>It is written in place of a value, by name (<code>port=PSU1.address</code>) or by position
 (<code>firmware.flash(PSU1.address)</code>). It is a value of its own: never inside a text or a
 calculation.</li>
-<li>A name the instrument's pack does not declare (<code>PSU1.adress</code>), or an instrument the test does
-not declare (<code>PSU9.address</code>), is an error in Studio's check, which lists the settings it has.</li>
+<li>A name the instrument's pack does not declare (<code>PSU1.adress</code>) is an error in Studio's check,
+which lists the settings it has. An ID the test does not declare is declared by
+<strong>Parse + Generate</strong> when it matches an equipment profile of the bundle (<code>PSU9</code> gives a
+<code>psu</code>); another ID (<code>FLASH1.port</code>) is an error: <em><code>FLASH1</code> is no instrument of
+<code>## Equipment</code></em>.</li>
+<li>A sequence's parameter may be given a setting, in the <code>Call</code> of the sequence
+(<code>port=PSU1.address</code>); the sequence passes it on as <code>${port}</code>.</li>
 <li>A setting left empty on this PC (and empty by default) fails that <code>Call</code> when it runs, and
 only it: <code>PSU1.address is not set on this PC</code>, its readings not computed, the other steps run.
-Set it in <em>Bench › Configure Equipment…</em>; in <em>Bench › Sandbox…</em>, in the Sandbox's own
-instrument list. In the Sandbox, a <code>Call</code> line naming <code>PSU1.address</code> declares <code>PSU1</code> when its ID
+Set it in <em>Bench › Configure Equipment…</em>. In <em>Bench › Sandbox…</em>, the address is the one
+picked in the instrument's chip of the <strong>EQUIPMENT</strong> strip (with the chip on <strong>Remote</strong>; pick
+<strong>Other address…</strong> to type one); a setting the chip does not show is set in
+<em>Configure Equipment…</em>. In the Sandbox, a <code>Call</code> line naming <code>PSU1.address</code> declares <code>PSU1</code> when its ID
 matches an equipment profile of the bundle (<code>PSU1</code> gives a <code>psu</code>); another ID
 (<code>FLASH1.port</code>) is declared by no profile: write that Call in a test, whose <code>## Equipment</code>
 you write.</li>
@@ -450,7 +465,7 @@ current folder is the run's folder.</p>
 <li>
 <p><strong>A time limit</strong>: a <code>Call</code> may run 60 s. Write a longer or shorter one after its <code>)</code>, before
 <code>as</code>: <code>Call bench_program.check_board(port=&quot;COM3&quot;) (timeout = 40 s) as {5} V, {6}.</code> (in <code>s</code>,
-<code>ms</code> or <code>us</code>). Past it, the worker ends, and with it the program the function started:
+<code>ms</code>, <code>us</code> (or <code>µs</code>) or <code>ns</code>). Past it, the worker ends, and with it the program the function started:
 the <code>Call</code> fails with <em>…timed out after 40 s</em>, and the next <code>Call</code> starts a new worker.</p>
 </li>
 <li>
@@ -461,7 +476,7 @@ the <code>Call</code> fails with <em>…timed out after 40 s</em>, and the next 
 <p><strong>A crash</strong> (a DLL's, the worker's) fails that <code>Call</code> only.</p>
 </li>
 </ul>
-<p>These apply to a function that takes values only, as the three examples do. A function that
+<p>These apply to a function that takes values only, as the examples do. A function that
 takes an instrument (<code>supply: Psu</code>) runs in the test's own process, with no time limit.</p>
 <h2 id="when-the-program-or-the-dll-fails">When the program or the DLL fails</h2>
 <p>The examples stop with an error (<code>raise RuntimeError(…)</code>) when the program or the DLL says it
@@ -568,7 +583,7 @@ kept.</li>
 </tbody>
 </table></div>
 <h2 id="writing-it-with-an-ai">Writing it with an AI</h2>
-<p>The AI kit holds this page (<code>procedo-kit help external_code</code>) and the three examples. Start the
+<p>The AI kit holds this page (<code>procedo-kit help external_code</code>) and the examples. Start the
 AI in the folder that holds the kit (<em>With an AI</em> in <a href="help-extending.html">Extending Procedo</a>) and ask, for example: <em>&quot;Following
 the external_code reference, write a function that runs C:\Tools\fwcheck.exe with the port and
 returns the voltage it prints.&quot;</em> Give it what the program or the DLL needs: the program's command

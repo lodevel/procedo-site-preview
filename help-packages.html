@@ -250,7 +250,7 @@ the items that passed; <strong>Close</strong> closes it. Fix what it names, then
 line, a <code>NOTE</code>, a variable the sample report does not give (or a field of one, or a sum, a
 comparison, a loop or a filter on it: every field is optional, and it writes nothing), a leftover
 <em>TODO</em> in a rule doc or a stale checksum in <code>rules_index.json</code> are not errors: the package is
-imported, and nothing is said. What passes is imported exactly as before. The same check guards
+imported, and nothing is said. The same check guards
 <strong>Add…</strong> in <em>Reports and exports</em> and in the Library (<em>Not added</em>), <strong>Download</strong> from the
 Library (<em>Not downloaded</em>; a configuration, by the templates it carries), and <strong>Import…</strong> of a
 configuration template zip (<em>Not imported</em>).</p>
@@ -454,8 +454,8 @@ name is its id for skills, wizards, tools and capabilities. A template, report t
 wording set is known by the <code>package_id</code> of its <code>schema.json</code>, whatever its folder is called.</li>
 <li>An item folder may hold its files directly (one version) or one sub-folder per version
 (<code>1.0.0/</code>, <code>1.1.0/</code>): the newest is used.</li>
-<li>What each item's own files hold, key by key: a chat skill, a wizard or a tool in the AI kit's
-<code>wizards.md</code> and <code>authoring-a-skill.md</code>; an HTML report template in <a href="help-report_keywords.html">HTML report keywords</a>;
+<li>What each item's own files hold, key by key: a chat skill, a wizard or a tool in
+<a href="help-wizards.html">Studio wizards, skills and tools</a> and <a href="help-authoring-a-skill.html">Writing a chat skill</a>; an HTML report template in <a href="help-report_keywords.html">HTML report keywords</a>;
 a Word or Markdown export template in <a href="help-word_export_keywords.html">Word export keywords</a>; a report tool in <a href="help-report_tools.html">Report tools</a>; a wording set in <a href="help-wording.html">Sentences in exports</a>; a capability in <a href="help-instrument_packs.html">Instrument packs</a>; a
 configuration template in <a href="help-config_structure.html">Configuration system</a> (<em>Project › Configuration Templates…
 › Export zip…</em> writes one).</li>
@@ -537,7 +537,7 @@ switched-off packages as on: switching the other package off makes Studio offer 
 but only another id (the item's folder renamed) makes the check pass.</li>
 </ul>
 <p>A <code>WARN</code> line does not stop the item. The rules these lines check (a <code>SKILL.md</code>'s keys, a tool folder's files, a
-wizard's code) are in the AI kit's <code>authoring-a-skill.md</code> and <code>wizards.md</code>. <code>wizard test</code> on a
+wizard's code) are in <a href="help-authoring-a-skill.html">Writing a chat skill</a> and <a href="help-wizards.html">Studio wizards, skills and tools</a>. <code>wizard test</code> on a
 package without a <code>tests/</code> folder says <code>No tests folder at …</code> and ends with exit code 2: a
 package of skills and templates needs no tests.</p>
 <p>A wording set has no command. A report or export template is drawn with the commands of the
@@ -740,7 +740,7 @@ run asks the question of <em>Programs a package runs</em>.</li>
 <tr>
 <td><em>'…' is missing a valid SKILL.md frontmatter (no 'name'/'id' found). …</em></td>
 <td>A single skill or wizard folder imported (or one in a <em>Create Package…</em> archive) whose <code>SKILL.md</code> does not start with <code>---</code> and a <code>name:</code> or <code>id:</code> line. Studio loads a <code>SKILL.md</code> without frontmatter that you drop into a folder by hand (its folder's name is its title); importing one needs the frontmatter</td>
-<td>Add the frontmatter (see <code>authoring-a-skill.md</code>)</td>
+<td>Add the frontmatter (see <a href="help-authoring-a-skill.html">Writing a chat skill</a>)</td>
 </tr>
 <tr>
 <td><em>Refused to install: unsafe name '…' (use letters, digits, . _ -).</em></td>
@@ -1183,7 +1183,7 @@ Projects that imported it keep their own copy.</p>
 <li>
 <p><strong>Install from file…</strong> — adds a bundle zip to the library. The zip may hold
 the bundle at its root or inside a folder. A bundle without its signature
-(the <code>bundle_sha256</code> the Bundle Generator writes) is refused. Its integrity is
+(the <code>bundle_sha256</code> a build writes) is refused. Its integrity is
 checked before it is moved into place. The same id and version with the same content is a no-op;
 with different content, the app asks before overwriting.</p>
 </li>

@@ -11,9 +11,12 @@
         <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#starting-and-ending-a-session">Starting and ending a session</a><a href="#the-start-bench-session-window">The Start Bench Session window</a><a href="#instruments-you-dont-hold">Instruments you don&#x27;t hold</a><a href="#the-bench-badge">The bench badge</a><a href="#keep-equipment-state-between-tests">Keep equipment state between tests</a><a href="#a-connection-lost-between-tests">A connection lost between tests</a><a href="#terminals-and-test-connection-during-a-session">Terminals and Test connection during a session</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Bench sessions</h1><p>Video: <a href="lesson-10.html">Keep a bench session open</a>.</p>
 <p>A <strong>bench session</strong> keeps the instruments you choose connected from one test to the
-next. Without a session, each test connects to its instruments, resets them and
-switches them off at its end. With one, the instruments stay connected and the board
-can stay powered between tests.</p>
+next. Without a session of your own, Bench opens one for each run of text tests and
+ends it after the run: it tries to switch the instruments off after each test, and the
+instruments it holds are closed at the end of the run (see
+<a href="#tests-run-without-a-session">Tests run without a session</a>). With one, the
+instruments stay connected from one run to the next and the board can stay powered
+between tests.</p>
 <p>You start a session, run as many tests and interactive runs as you like, then end it.
 Running tests and reading their results are described in
 <a href="help-test_execution.html">Test execution and results</a>.</p>
@@ -32,7 +35,9 @@ environment, which must be ready (see
 <a href="help-virtual_environments.html">Virtual environments</a>).</li>
 <li><strong>Bench › End Session</strong> tries to switch off every instrument of the session that can
 be switched off (its pack says how), on every channel: the ones the session holds and
-the others, used or not, electronic loads before power supplies. Then it closes
+the others, used or not, electronic loads before power supplies (an instrument a
+test uses only through its settings is never opened, so never switched off: see
+<em>Stopping tests</em> in <a href="help-test_execution.html">Test execution and results</a>). Then it closes
 every connection. <strong>End Session always tries to switch the bench off</strong>, whatever the
 <strong>Keep equipment state between tests</strong> box says. Treat the outputs as live until
 Bench says they are off: when one could not be confirmed off, a message says so and
@@ -83,7 +88,8 @@ answer field.</p>
 end of a run for the session Bench opened for it), after the results of its runs are
 saved. An instrument that could not be closed then shows <strong>only</strong> as one line in the
 run's <strong>Terminal</strong>, <em>[SESSION] [ERROR] close of … failed: …</em> (the instrument named by
-its address): no result says it and no verdict changes.</p>
+its address): no result says it and no verdict changes. A run that ends on an error
+closes its instruments before its result is saved, so its result says it.</p>
 <h3 id="a-test-not-in-sync">A test not in sync</h3>
 <p>A test that is not in sync does not run in a session either: the run leaves it out
 and the terminal says <em>&quot;not started: not in sync: …&quot;</em> (see <em>A test not in sync</em> in
@@ -91,9 +97,15 @@ and the terminal says <em>&quot;not started: not in sync: …&quot;</em> (see <e
 <h2 id="the-start-bench-session-window">The Start Bench Session window</h2>
 <p>When the window opens, Bench first reads the tests' instruments and this PC's choices
 for them. This takes a moment (<em>Reading the bench plan…</em>), then the table shows.</p>
-<p>The table lists <strong>every instrument a test of this project uses</strong>, one row per
+<p>The table lists <strong>every instrument a test of this project opens</strong>, one row per
 address. The window calls an instrument at its address an <strong>endpoint</strong>. One address
 written two ways is one row: <code>COM3</code> and <code>ASRL3::INSTR</code> are the same serial port.</p>
+<p>An instrument a test uses only through its settings (a Call's <code>PSU1.address</code>) is not
+counted for that test: the session never opens, holds or recovers it, so its port stays
+free for the program the Call runs. If another test makes the session hold it, end the
+session before running the test with the Call. The session Bench opens for a run holds
+it the same way from the first test that drives it to the end of the run: run the test
+with the Call in a run of its own.</p>
 <p>The <strong>HOLD</strong> box decides what the session keeps connected: the ticked rows, whatever
 tests are ticked in the Tests list. Tests ticked before you open the window only
 <strong>highlight</strong> the rows they use (address in bold, <code>· selected</code>), to help you choose.

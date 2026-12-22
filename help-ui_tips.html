@@ -8,7 +8,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#keyboard-shortcuts">Keyboard shortcuts</a><a href="#ask-the-help">Ask the help</a><a href="#filter-the-tests">Filter the tests</a><a href="#open-a-recent-project">Open a recent project</a><a href="#test-groups">Test groups</a><a href="#rename-a-test">Rename a test</a><a href="#test-details">Test details</a><a href="#operators">Operators</a><a href="#board-pictures-rotation">Board pictures: rotation</a><a href="#appearance">Appearance</a><a href="#export-procedures">Export procedures</a><a href="#start-bench-with-a-project">Start Bench with a project</a><a href="#on-linux-system-packages">On Linux: system packages</a><a href="#bench-sessions">Bench sessions</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#keyboard-shortcuts">Keyboard shortcuts</a><a href="#ask-the-help">Ask the help</a><a href="#filter-the-tests">Filter the tests</a><a href="#open-a-recent-project">Open a recent project</a><a href="#test-groups">Test groups</a><a href="#rename-a-test">Rename a test</a><a href="#test-details">Test details</a><a href="#operators">Operators</a><a href="#board-pictures-rotation">Board pictures: rotation</a><a href="#appearance">Appearance</a><a href="#export-procedures">Export procedures</a><a href="#start-bench-with-a-project">Start Bench with a project</a><a href="#start-studio-with-a-project">Start Studio with a project</a><a href="#on-linux-system-packages">On Linux: system packages</a><a href="#bench-sessions">Bench sessions</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Tips and shortcuts</h1><p>Small features and keyboard shortcuts for everyday use.</p>
 <h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
 <h3 id="procedo-bench">Procedo Bench</h3>
@@ -86,7 +86,11 @@
 </tr>
 <tr>
 <td>Ctrl+S</td>
-<td><em>File › Save</em> (named after the current view)</td>
+<td><em>File › Save</em> (named after the current view). Text view: saves the text only; use <strong>⚡ Parse + Generate</strong> to make the files</td>
+</tr>
+<tr>
+<td>Ctrl+S</td>
+<td>Boxes view: <strong>Save</strong>: saves the test and makes its <code>procedure.json</code> and <code>test.py</code></td>
 </tr>
 <tr>
 <td>Ctrl+Shift+S</td>
@@ -377,6 +381,42 @@ type them after <code>.venv/bin/procedo-bench</code>, in the installation folder
 <tr>
 <td><code>--odb-tgz &lt;path&gt;</code></td>
 <td>Chooses this ODB++ archive (<code>.tgz</code>) in the media panel, for the first project opened; it stays while that project is open, whatever <em>Imaging</em> names. A file that is not there is ignored.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="start-studio-with-a-project">Start Studio with a project</h2>
+<p>On Windows, copy the Procedo Studio shortcut of the Start menu, open the copy's
+<strong>Properties</strong> and add the options at the end of <strong>Target</strong>, after <code>studio</code>. On Linux,
+type them after <code>.venv/bin/procedo-studio</code>, in the installation folder.</p>
+<pre><code>--project-root &lt;PATH&gt; --test-name &lt;NAME&gt;
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project-root &lt;path&gt;</code></td>
+<td>Opens this project folder at start (a folder that holds <code>tests/</code> or <code>config/</code>). A folder that is no project opens nothing.</td>
+</tr>
+<tr>
+<td><code>--test-name &lt;name&gt;</code></td>
+<td>Opens this test at start: the name of its folder under <code>tests/</code> of the project <code>--project-root</code> names. Alone, it opens nothing.</td>
+</tr>
+<tr>
+<td><code>--test-dir &lt;path&gt;</code></td>
+<td>Opens the test in this folder at start. It wins over <code>--test-name</code>. A folder that is not there opens nothing (a line in Studio's log says so), as for <code>--test-name</code>.</td>
+</tr>
+<tr>
+<td><code>--debug</code></td>
+<td>Writes more detail to Studio's log (<em>Help › Log</em>).</td>
+</tr>
+<tr>
+<td><code>--log-file &lt;path&gt;</code></td>
+<td>Writes Studio's log to this file, in place of <code>studio.log</code>.</td>
 </tr>
 </tbody>
 </table></div>

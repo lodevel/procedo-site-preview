@@ -269,11 +269,17 @@ and close it.</li>
 <li><strong>safe_off</strong>: what switches it off at the end of a test and of a bench session (the load:
 <code>output_off</code>), or <code>null</code> for an instrument that holds nothing on, such as a meter.</li>
 <li><strong>identify</strong> and <strong>raw</strong>: what <strong>Test connection</strong> and a bench session's terminal call.</li>
+<li><strong>set_timeout</strong>: how a bench session gives the driver a new reply timeout.</li>
+<li><strong>hold</strong>: the bench session's default for the device: kept open between tests
+(<code>per_session</code>) or opened and closed by each test (<code>per_step</code>).</li>
+<li><strong>manual</strong>: who asks the operator in Manual, the app (<code>app</code>) or the driver (<code>driver</code>).</li>
 </ul>
+<p>Every key, with a setting's own keys (<code>required</code>, <code>allow_none</code>, <code>on_share</code>, <code>choices</code>), is in
+the AI kit's <em>pack format</em>, <em>The device declaration</em>.</p>
 <p>This is what <em>Bench › Configure Equipment…</em> shows for the load: the connection type (<strong>VISA</strong>,
 with <strong>Open terminal…</strong>), the <strong>Drive</strong> switch, the address marked <strong>this PC</strong> and the timeout
 marked <strong>project</strong>, and the answer of <strong>Test connection</strong>:</p>
-<p><img loading="lazy" decoding="async" src="help/images/instrument-packs/configure-equipment.webp" alt="The Equipment Configuration window on DEMOLOAD1: Connection type VISA with Open terminal…, Drive Manual or Remote, VISA address TCPIP0::127.0.0.1::5025::SOCKET kept on this PC, Timeout 2000 kept with the project, and Test connection answered DemoLoad,DL-1,000123,1.0" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/instrument-packs/configure-equipment.webp" alt="The Equipment Configuration window (Bench › Configure Equipment…) on DEMOLOAD1: Connection type VISA with Open terminal…, Drive Manual or Remote, VISA address TCPIP0::127.0.0.1::5025::SOCKET kept on this PC, Timeout 2000 kept with the project, and Test connection answered DemoLoad,DL-1,000123,1.0" /></p>
 <p>The load's declaration, shortened:</p>
 <pre><code class="language-json">&quot;connection&quot;: {&quot;type&quot;: &quot;visa&quot;, &quot;address&quot;: &quot;$visa&quot;, &quot;timeout_ms&quot;: &quot;$timeout_ms&quot;},
 &quot;drive_modes&quot;: [&quot;remote&quot;, &quot;manual&quot;],
@@ -324,6 +330,13 @@ from the terminal, and the scan lists it when VISA finds it.</p>
 <p>Each field of a <code>visa</code>, <code>serial</code> or <code>ble</code> connection names one of the settings (<code>&quot;$port&quot;</code>);
 the <code>label</code> of a <code>custom</code> one is plain text, and is required. Any type may also name its
 reply timeout (<code>timeout_ms</code> or <code>timeout_s</code>), as the load does.</p>
+<p><strong>What a test can read.</strong> A <code>Call</code> can pass any setting of the instrument to a function, by its
+name: <code>OVEN1.port</code>, <code>OVEN1.baud</code>. <code>OVEN1.address</code> is the setting the connection's first field
+names: a <code>visa</code> connection's <code>address</code>, a <code>serial</code> one's <code>port</code>, a <code>ble</code> one's <code>device</code>. A
+<code>custom</code> connection has no address: its tests write the setting's own name (<code>BOX1.ip</code>). A
+setting you name <code>address</code> yourself is the one <code>&lt;ID&gt;.address</code> reads, whatever the connection. An instrument a test uses
+only this way is never opened. See <em>An instrument's address on this PC</em> in
+<a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
 <p><strong>A serial instrument</strong>, whose driver is built as <code>OvenController(port, baud, timeout_s=2.0)</code>:</p>
 <pre><code class="language-json">&quot;connection&quot;: {&quot;type&quot;: &quot;serial&quot;, &quot;port&quot;: &quot;$port&quot;, &quot;baud&quot;: &quot;$baud&quot;},
 &quot;settings&quot;: [
@@ -557,6 +570,7 @@ make a new text test with <strong>+ New test…</strong> (<em>Using it in a proj
 the pack's worked test, <code>src/demoload_pack/rules/2.0.1/examples/demoload_demo.md</code>, and click
 <strong>Parse + Generate</strong>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/instrument-packs/parse-generate.webp" alt="Studio's Text tab with the worked test of the load (its Meta, Equipment DEMOLOAD1 : demoload, five Steps and Expected), and the Parse + Generate button ringed under it" /></p>
+<p>The picture shows a shorter test of five steps; the worked test you paste has ten.</p>
 </li>
 <li>
 <p>In the examples folder that <code>procedo-kit help</code> prints, open <code>demoload_driver</code> and double-click
@@ -569,7 +583,8 @@ the pack's worked test, <code>src/demoload_pack/rules/2.0.1/examples/demoload_de
 </li>
 <li>
 <p>Run the test in <strong>📶 Remote</strong>. The simulator behaves as a load wired to a 12 V supply: at 1 A it
-reads 0.998 A and 11.995 V. At the end its window shows <code>INP OFF</code>.</p>
+reads 0.998 A and 11.995 V, then it is set to 0.5 A. The last line of its window is
+<code>INP OFF</code>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/instrument-packs/simulator.webp" alt="The simulator's window after the run: each command it received (*IDN?, CURR 1.0, INP ON, MEAS:CURR?, MEAS:VOLT?, INP OFF) and its answers" /></p>
 </li>
 </ol>

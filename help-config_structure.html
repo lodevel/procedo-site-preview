@@ -16,7 +16,8 @@ project's own report and export templates in <code>templates/</code>. You edit i
 <em>Project rule documents</em> in <a href="help-procedo_studio.html">Procedo Studio</a>).</p>
 <p>A <strong>configuration template</strong> is a reusable starting point for that folder, for a
 customer or a kind of bench. New Project and <em>Apply a configuration template…</em>
-copy one into a project. Templates come from packages (see <a href="help-packages.html">Packages and bundles</a>); your own are in Local, <code>packages/local/configs/</code>, and are
+copy one into a project. Templates come from packages (see <a href="help-packages.html">Packages and bundles</a>); your own are in Local, <code>packages/local/configs/</code>
+(<code>%LOCALAPPDATA%\Procedo\packages\local\configs\&lt;name&gt;\</code> in an installed Procedo), and are
 managed in <em>Project › Configuration Templates…</em> (see <a href="help-config_advanced.html">Advanced configuration</a>).</p>
 <h2 id="a-templates-folder">A template's folder</h2>
 <pre><code>packages/local/configs/
@@ -1797,7 +1798,9 @@ addresses</em> in <a href="help-equipment.html">Equipment and devices</a>.</li>
 <h3 id="this-pcs-settings-file-app_settingsjson">This PC's settings file: <code>app_settings.json</code></h3>
 <p>Bench and Studio keep this account's settings in one file,
 <code>%APPDATA%\Procedo\app_settings.json</code> (on Linux <code>~/.config/Procedo/app_settings.json</code>), a
-JSON object. <em>File › Settings…</em> and the windows named below write it; a missing key, or
+JSON object. Two things are kept elsewhere: the <strong>Studio launcher</strong> page (see <em>Settings</em> in
+<a href="help-procedo_studio.html">Procedo Studio</a>) and Studio's own assistant and editor settings, in
+<code>%APPDATA%\Procedo\studio\</code>. <em>File › Settings…</em> and the windows named below write it; a missing key, or
 one holding another type of value (<code>&quot;operators&quot;: null</code>), reads as its default, and a list's
 items of another type are left out. Write it by hand only while Bench and Studio are closed.</p>
 <p><strong>Your preferences.</strong> What you chose, and what a hand edit may change:</p>

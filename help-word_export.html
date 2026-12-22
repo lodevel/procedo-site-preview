@@ -45,8 +45,8 @@ web server offers no library.</li>
 <p><img loading="lazy" decoding="async" src="help/images/word-export/formats.webp" alt="The Format column: the cards Markdown summary (markdown · 1.1.0 · Procedo) and Word report (docx · 2.3.0 · Procedo, default, selected), then Set as project default and More formats: Server Library…" /></p>
 <p>A Markdown format has no Word form: its form is only <strong>Save as</strong> (<strong>Folder</strong>, <strong>File name</strong>,
 <code>test_procedures_summary.md</code> by default). When it declares document fields, they are asked in a
-small form after <strong>Export</strong> (see <em>Markdown Template Variables</em> in the <em>Word export keywords</em>
-topic).</p>
+small form after <strong>Export</strong> (see <em>Markdown Template Variables</em> in
+<a href="help-word_export_keywords.html">Word export keywords</a>).</p>
 <p><img loading="lazy" decoding="async" src="help/images/word-export/markdown-format.webp" alt="The window with the Markdown summary card selected: Step text, then Save as with its folder and the file name test_procedures_summary.md" /></p>
 <h3 id="tests-and-scenario">Tests and scenario</h3>
 <p><strong>Tests</strong> (left, below the formats) lists every test of the project, in its groups. Tick the tests
@@ -57,7 +57,7 @@ of this project, on this PC.</p>
 scenario ticks exactly its tests. A test the scenario names that the project no longer has is
 named under the list (<em>Not in this project: …</em>). Ticking a test by hand, or <strong>All</strong> / <strong>None</strong>,
 sets the list back to <em>(No scenario)</em>. The picked scenario's name is the templates'
-<code>{{ scenario }}</code> (see the <em>Word export keywords</em> topic): the built-in <em>Word report</em> writes it under
+<code>{{ scenario }}</code> (see <a href="help-word_export_keywords.html">Word export keywords</a>): the built-in <em>Word report</em> writes it under
 the title.</p>
 <p><img loading="lazy" decoding="async" src="help/images/word-export/scenario.webp" alt="The Tests column with the scenario Power picked: the warning line Not in this project: inrush_current under it, and only load_regulation and supply_current ticked" /></p>
 <h3 id="step-text">Step text</h3>
@@ -73,8 +73,8 @@ have them.</li>
 <li><strong>Step language</strong>: the languages of the project's bundle and those of your own sentences. The
 first time, English; after that, the language of this project's last export in the same format,
 on this PC.</li>
-<li><strong>Wording…</strong>: the window where you read, write and correct these sentences; see the <em>Sentences
-in exports</em> topic. When you close it, <strong>Step language</strong> is the language you last added or saved
+<li><strong>Wording…</strong>: the window where you read, write and correct these sentences; see
+<a href="help-wording.html">Sentences in exports</a>. When you close it, <strong>Step language</strong> is the language you last added or saved
 a sentence in.</li>
 </ul>
 <p>A test that calls a text sequence (a <code>Call</code> line with a range of steps, such as
@@ -204,7 +204,7 @@ Row</strong> / <strong>Remove Row</strong>; <strong>Add Row</strong> fills the R
 <p>The Definitions list has a text field with <strong>Add</strong> and <strong>Remove</strong>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/word-export/definitions.webp" alt="The end of the Document page: Add Row and Remove Row under the last table, then the Definitions list with the field New definition…, Add and Remove" /></p>
 <h3 id="settings">Settings</h3>
-<p><img loading="lazy" decoding="async" src="help/images/word-export/settings-page.webp" alt="The Settings page: Images with Include board images and Convert images to JPEG (smaller file), greyed; Tests with Write tests in alphabetical order and Show test titles in headings, ticked" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/settings-page.webp" alt="The Settings page: Images with Include board images and Convert images to JPEG (smaller file), greyed; Tests with Write tests in alphabetical order, unticked, and Show test titles in headings, ticked" /></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -249,10 +249,10 @@ another version) warns that unknown fields are dropped and new ones start blank.
 document&quot;) and a summary lists what was imported, what was not found and any warnings. It needs
 the format to include a document importer, an <code>extract.py</code> beside its <code>schema.json</code> (the
 built-in <em>Word report</em> has one; how to write one is in <em>Reading values back from a document</em> in
-the <em>Word export keywords</em> topic). A format without one says <strong>No Importer</strong>.</li>
+<a href="help-word_export_keywords.html">Word export keywords</a>). A format without one says <strong>No Importer</strong>.</li>
 </ul>
-<p><img loading="lazy" decoding="async" src="help/images/word-export/imported.webp" alt="The Word form after Import from document…: the fields Title, Project, Customer, Document Reference, Revision and Date tinted green with the values read from the document" /></p>
-<p><img loading="lazy" decoding="async" src="help/images/word-export/import-summary.webp" alt="The Import from Document summary: Imported 16 field(s) from test_procedures_reviewed.docx, with their names, and OK" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/imported.webp" alt="The Word form after Import from document…, here with a project's own format that has a Customer field: the fields Title, Project, Customer, Document Reference, Revision and Date tinted green with the values read from the document" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/word-export/import-summary.webp" alt="The Import from Document summary, here for a project's own format with a Customer field: Imported 16 field(s) from test_procedures_reviewed.docx, with their names, and OK" /></p>
 <p>How the importer runs:</p>
 <ul>
 <li>
@@ -262,7 +262,7 @@ never inside Procedo.</p>
 </li>
 <li>
 <p>The first time a format's importer runs on this PC, <strong>Run a program from a package?</strong> asks first
-and shows the command that will run (<em>Programs a package runs</em> in the <a href="help-packages.html"><a href="help-packages.html">Packages and bundles</a></a> topic). <strong>Run
+and shows the command that will run (<em>Programs a package runs</em> in <a href="help-packages.html">Packages and bundles</a>). <strong>Run
 it</strong> runs it. <strong>Cancel</strong> runs nothing, not even the importer's first line, and the form stays as
 it was. The built-in <em>Word report</em> is never asked about.</p>
 <p><img loading="lazy" decoding="async" src="help/images/word-export/run-program.webp" alt="The Run a program from a package? question: Our Word report 1.0.0 (from: project Demo_Board) brings a program that reads the document: extract.py, the command that will run, Asked once for this version; asked again if its files change, then Run it and Cancel" /></p>
@@ -307,8 +307,8 @@ first found in the project folder when none is set. It can take up to a minute t
 <strong>Cancel</strong> stops it and the export goes on.</p>
 <p><img loading="lazy" decoding="async" src="help/images/word-export/imaging-page.webp" alt="The Imaging page of Project Configuration: Board with ODB++ archive (blank = the first .tgz found in the project folder) and Browse…, Hidden net prefixes, and the Board images settings" /></p>
 <ul>
-<li>Pictures are kept in this PC's folder for the project (<code>.media_cache/</code>, see the <em>Project
-structure</em> topic), not in the project.</li>
+<li>Pictures are kept in this PC's folder for the project (<code>.media_cache/</code>, see
+<a href="help-project_structure.html">Project structure</a>), not in the project.</li>
 <li>Without an ODB++ archive or the rendering tool, no picture is generated. When the archive set is
 missing or cannot be read, a message names it; no other board's pictures are used.</li>
 <li>A picture that is still missing appears in the document as the text
@@ -317,7 +317,7 @@ missing or cannot be read, a message names it; no other board's pictures are use
 <p><img loading="lazy" decoding="async" src="help/images/word-export/word-board-images.webp" alt="A page of the Word document: the test supply_current with its requirement, equipment and steps, the first step followed by its two board pictures" /></p>
 <h2 id="template-selection">Template selection</h2>
 <p>Word templates come inside export formats: a folder with the template and its <code>schema.json</code> (see
-the <a href="help-packages.html">Packages and bundles</a> topic). The template used is the one of the format card picked in the
+<a href="help-packages.html">Packages and bundles</a>). The template used is the one of the format card picked in the
 Export Procedures window.</p>
 <p>To use another template, add it to the project as a format: on the <em>Reports and exports</em> page of
 <strong>Project › Project Configuration…</strong>, <strong>Add…</strong> on the <strong>Exports</strong> card copies in a template folder
@@ -348,7 +348,7 @@ read-only.</p>
 <p><img loading="lazy" decoding="async" src="help/images/word-export/package-sources.webp" alt="The Packages window: the rows Procedo and Local (Your loose items · packages/local), Local selected; on the right what it contains, and Open folder ringed" /></p>
 <p>How to write a template, every key of its <code>schema.json</code> with the form's fields it makes, the
 optional <code>extract.py</code> that <strong>Import from document…</strong> runs, how to check a format in Bench and what
-each message means are in the <em>Word export keywords</em> topic (<em>Authoring and checking a package</em>).
+each message means are in <em>Authoring and checking a package</em> in <a href="help-word_export_keywords.html">Word export keywords</a>.
 The AI kit's procedure export skill (<code>ai_kit/skills/new-procedure-export/</code>) writes one with an AI,
 following the same steps.</p>
 

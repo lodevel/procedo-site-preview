@@ -8,10 +8,13 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="46" height="46" alt="">Procedo</a><nav aria-label="Main"><a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="tutorials.html">Tutorials</a><a href="licensing.html">Licensing</a></nav></div></header>
 <main id="main"><div class="wrap reference"><aside><a class="return" href="documentation.html">All documentation</a>
-        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#write-a-test-start-to-finish">Write a test, start to finish</a><a href="#opening-studio-from-bench">Opening Studio from Bench</a><a href="#settings">Settings</a><a href="#studios-ai-backend">Studio&#x27;s AI backend</a><a href="#studios-settings-files">Studio&#x27;s settings files</a><a href="#when-studio-does-not-start">When Studio does not start</a><a href="#writing-tests-text-or-code">Writing tests: text or code</a><a href="#a-test-in-sync">A test in sync</a><a href="#the-boxes-view">The Boxes view</a><a href="#functions-and-phases">Functions and phases</a><a href="#release-a-test">Release a test</a><a href="#projects-on-a-server-in-studio">Projects on a server in Studio</a><a href="#studios-menus">Studio&#x27;s menus</a><a href="#board-data-in-the-chat">Board data in the chat</a><a href="#the-board-netlist-tab">The Board netlist tab</a><a href="#the-power-regulator-test-wizard">The Power Regulator test wizard</a><a href="#project-rule-documents">Project rule documents</a></nav></details></aside>
+        <details open><summary>On this page</summary><nav aria-label="Contents"><a href="#write-a-test-start-to-finish">Write a test, start to finish</a><a href="#opening-studio-from-bench">Opening Studio from Bench</a><a href="#settings">Settings</a><a href="#studios-ai-backend">Studio&#x27;s AI backend</a><a href="#studios-settings-files">Studio&#x27;s settings files</a><a href="#when-studio-does-not-start">When Studio does not start</a><a href="#writing-tests-text-or-code">Writing tests: text or code</a><a href="#a-test-in-sync">A test in sync</a><a href="#the-boxes-view">The Boxes view</a><a href="#functions-and-phases">Functions and phases</a><a href="#release-a-test">Release a test</a><a href="#export-a-procedure">Export a procedure</a><a href="#regenerate-test-procedures">Regenerate test procedures</a><a href="#skill-chats">Skill chats</a><a href="#projects-on-a-server-in-studio">Projects on a server in Studio</a><a href="#studios-menus">Studio&#x27;s menus</a><a href="#board-data-in-the-chat">Board data in the chat</a><a href="#the-board-netlist-tab">The Board netlist tab</a><a href="#the-power-regulator-test-wizard">The Power Regulator test wizard</a><a href="#project-rule-documents">Project rule documents</a></nav></details></aside>
         <article class="prose"><div class="eyebrow">Documentation</div><h1>Procedo Studio</h1><p><strong>Procedo Studio</strong> is the application where tests are written and changed. Bench
 runs the tests; Studio writes them into the same project folder. Studio is a
-separate program with its own window and menus; Bench opens it.</p>
+separate program with its own window and menus. Bench opens it on the open project; it
+also starts by itself, from <strong>Procedo Studio</strong> in the Start menu, then <em>File › Open
+Project…</em> (on Linux, <code>.venv/bin/procedo-studio</code> in the installation folder; the start options
+are in <em>Start Studio with a project</em> in <a href="help-ui_tips.html"><a href="help-ui_tips.html">Tips and shortcuts</a></a>).</p>
 <p>New to Studio? Start with <a href="#write-a-test-start-to-finish">Write a test, start to finish</a>.
 The rest of the page is the reference:</p>
 <ul>
@@ -24,8 +27,10 @@ wizard</a>.</li>
 <li><strong>Writing a test</strong>: <a href="#writing-tests-text-or-code">Writing tests: text or code</a>, <a href="#a-test-in-sync">A test
 in sync</a>, <a href="#the-boxes-view">The Boxes view</a>, <a href="#functions-and-phases">Functions and
 phases</a> (sequences and the completion lists are there).</li>
-<li><strong>Once it is written</strong>: <a href="#release-a-test">Release a test</a>, <a href="#projects-on-a-server-in-studio">Projects on a server in
-Studio</a>.</li>
+<li><strong>Once it is written</strong>: <a href="#release-a-test">Release a test</a>, <a href="#export-a-procedure">Export a
+procedure</a>, <a href="#regenerate-test-procedures">Regenerate test procedures</a>,
+<a href="#projects-on-a-server-in-studio">Projects on a server in Studio</a>.</li>
+<li><strong>With a skill</strong>: <a href="#skill-chats">Skill chats</a>.</li>
 <li><strong>Looking something up</strong>: <a href="#studios-menus">Studio's menus</a>, with the footer, and <a href="#the-board-netlist-tab">The
 Board netlist tab</a>.</li>
 </ul>
@@ -39,7 +44,8 @@ them names the open test and holds the switches and buttons described below.</p>
 <p>From left to right: <strong>Text | Boxes</strong> (see <em>The Boxes view</em>), the release chip (see <em>Release a
 test</em>), <strong>Runs Text | Code</strong>, the status pill, the server pill (see <em>Studio's AI backend</em>),
 <strong>Export ▾</strong> (the two exports of <em>File › Export</em>), <strong>✦ Skill chat…</strong> (the same as <em>Skills ›
-Skill chat…</em>), <strong>Versions…</strong> once the test has a release, <strong>Release…</strong> and <strong>Save all</strong>.</p>
+Skill chat…</em>), <strong>Versions…</strong> once the test has a release, <strong>Release…</strong> and <strong>Save all</strong>
+(<strong>Save all · 2</strong> while two files are not saved).</p>
 <h2 id="write-a-test-start-to-finish">Write a test, start to finish</h2>
 <p>The short way from nothing to a test that runs. Each step names the section that says more.
 The video tutorials <a href="lesson-02.html">Write your first test</a> and <a href="lesson-11.html">Write a test with the
@@ -61,7 +67,8 @@ steps</a>); Studio declares the instruments in
 <code>## Equipment</code> by itself and underlines an error in red (see <a href="#writing-the-text-what-studio-adds-and-checks">Writing the text: what
 Studio adds and checks</a>);</li>
 <li>or write notes in your own words and ask the Assistant, in the chat of the right-hand
-panel, to make them steps.</li>
+panel, to make them steps (the Assistant needs an AI model set up once on this PC: see
+<a href="#studios-ai-backend">Studio's AI backend</a>; the other two ways need none).</li>
 </ul>
 </li>
 <li><strong>Read the Assistant's proposal</strong>, if you asked for one. In the Text view it shows as a
@@ -437,7 +444,8 @@ the model: <code>lab_server/org/model-27b</code> is provider <code>lab_server</c
 model with no <code>/</code> is ignored and OpenCode's default answers instead.</p>
 <h3 id="your-own-server">Your own server</h3>
 <p>Your own server can be any OpenAI-compatible address: add it as a
-provider in <code>master.json</code> (in <code>%APPDATA%\Procedo\studio\opencode\</code>, <strong>Config ›
+provider in <code>master.json</code> (in <code>%APPDATA%\Procedo\studio\opencode\</code>, on Linux
+<code>~/.config/Procedo/studio/opencode/</code>; <strong>Config ›
 Open…</strong>), then use its name before the <code>/</code>:</p>
 <pre><code class="language-json">{
   &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
@@ -568,9 +576,6 @@ took (on a busy PC it can take a while):</p>
 asks before doing anything; <strong>Yes</strong> runs <code>pip install -e &lt;Procedo Studio folder&gt;</code> in Bench's own Python environment, then starts Studio again. Nothing is
 installed without that answer. When the launch command runs another Python than
 Bench's, Bench offers nothing and says to install them in that Python.</li>
-<li><strong>Outdated Launch Command</strong>: the launch command does not start Studio. Settings opens
-on the <strong>Studio launcher</strong> page: put the default command back,
-<code>&quot;{python}&quot; -m procedo.studio</code>.</li>
 <li><strong>Launch Failed</strong>: any other error, with Studio's message and the command run.</li>
 </ul>
 <p>Studio itself runs in Bench's Python environment. To check a test against the
@@ -658,12 +663,23 @@ them.</p>
 <p>Their prompts come from the project's bundle, or from its own configuration: a project with
 no bundle shows a task with no prompt greyed, its tooltip saying <em>The project has no bundle</em>
 (a task its bundle does not provide: <em>Not provided by this bundle</em>).</p>
+<p>The <strong>AI assistant</strong> page of <em>Project › Project Configuration…</em> holds the project's
+Studio workflows (for each Studio view, the Assistant's tasks and chat) and
+its rule documents.</p>
 <p>The JSON always comes from the engine (<strong>⚡ Text → JSON</strong>, <strong>⚡ Parse + Generate</strong>, the Boxes
 view's Save), and the test script from the JSON (<strong>⚡ Parse + Generate</strong>, <strong>⚡ Quick Code</strong>):
 the AI never writes them. Asked in the chat for a change, the AI changes the text (in
 <strong>JSON–Code</strong> it proposes nothing: it answers, and says which line of the text to change).</p>
 <p>A reply that still proposes a file the view does not take is shown without it, and the
 <strong>Findings</strong> tab says so (<em>procedure.json is the engine's: the proposal was ignored</em>).</p>
+<p><strong>Functions, phases and sequences.</strong> The Assistant reads the project's functions, phases and
+sequences only when a step calls one (its tools <code>list_functions</code> and <code>read_function</code>; a
+sequence is listed as SEQUENCE): it writes the <code>Call</code> line and, for a phase, the
+<code>## Expected</code> lines with the phase's own limits.</p>
+<p>In a test's chat it never writes a file of <code>functions/</code>: it proposes the code in the chat,
+and you add it with <strong>+ New…</strong>. To have it change a function or a phase, open it with
+<strong>✎ Edit</strong>: see <a href="#ask-the-assistant-about-a-function-or-phase">Ask the Assistant about a function or
+phase</a>.</p>
 <p><strong>A proposal.</strong> A change the AI proposes shows as a card in the chat, with the file it
 changes and the lines added and removed. Nothing is written until you accept.</p>
 <ul>
@@ -710,7 +726,7 @@ copy, search (<strong>Ctrl+F</strong>; <strong>Ctrl+H</strong> finds only, it re
 never type; their right-click menu has <strong>Copy</strong> and <strong>Select All</strong>.</p>
 <p>The text in <strong>Text–JSON</strong> stays yours to type in, and its <strong>Save Both</strong>
 saves the text (and a <code>procedure.json</code> generated by <strong>⚡ Text → JSON</strong>).</p>
-<p><strong>JSON–Code</strong> has nothing to save: <strong>⚡ Quick Code</strong> saves the <code>test.py</code> it makes at once (no
+<p><strong>JSON–Code</strong> has no Save button of its own: <strong>⚡ Quick Code</strong> saves the <code>test.py</code> it makes at once (no
 card to accept), with the <code>procedure.json</code> it was made from when that was not saved yet, and
 says which files it saved.</p>
 <p>If one of them changed on disk since Studio read it (another program, a colleague), it
@@ -718,7 +734,7 @@ writes nothing, says which file changed, and shows what the disk holds (the bar 
 when you edited it here). When <code>test.py</code> has unsaved edits (typed in <strong>Traceability</strong>), it
 asks first: <strong>Discard</strong> replaces them, <strong>Cancel</strong> writes nothing and keeps them.</p>
 <p>A <code>procedure.json</code> not saved yet (generated by <strong>⚡ Text → JSON</strong>) shows <strong>● Modified</strong> in
-<strong>JSON–Code</strong>: <strong>Save all</strong> (Ctrl+S) or <strong>⚡ Quick Code</strong> saves it.</p>
+<strong>JSON–Code</strong>: <strong>Save all</strong> in the header, Ctrl+S or <strong>⚡ Quick Code</strong> saves it.</p>
 <p><strong>⚡ Quick Code</strong> keeps the test in sync only when its text, its <code>procedure.json</code> and the
 <code>functions/</code> files it uses are still the ones last declared in sync; after any of them
 changed (a <code>procedure.json</code> from <strong>⚡ Text → JSON</strong> included), it leaves the test <strong>Not in
@@ -851,17 +867,22 @@ the next <strong>Check</strong>.</p>
 <p>In the Workspace column a code test's row shows its <strong>HTF</strong> badge only (no text, JSON or
 code mark).</p>
 <p>Phases shared between tests are kept in the files of <code>functions/</code>, listed in the
-<strong>Functions</strong> tab (see <em>Functions and phases</em>). The Assistant does not work on code
-tests.</p>
+<strong>Functions</strong> tab (see <em>Functions and phases</em>). The Assistant does not work on a code test's
+<code>openhtf/test.py</code>; it does on a function or phase of <code>functions/</code> (see <a href="#ask-the-assistant-about-a-function-or-phase">Ask the Assistant
+about a function or phase</a>).</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/code-view.webp" alt="A code test in Studio's code view: openhtf/test.py with Autocomplete, Open in my editor and Save, Check with its results line (Syntax OK, Loads in the bundle's environment, 1 phase, 1 measurement, 1 instrument), and on the right the Phases tab with the Equipment (last Check) line" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/new-code-test.webp" alt="The New test window for a code test: the name fan_code, Written as Python (OpenHTF) chosen" /></p>
 <h3 id="text-or-code-the-runs-switch">Text or code: the Runs switch</h3>
 <p>The <strong>Runs</strong> Text | Code switch in Studio's header chooses which version of the test
 Bench runs. Switching converts nothing: a version the test does not have yet is
-started from the example, and the other version is kept as it is, marked
-<em>inactive, not updated</em>. In Bench's Tests list, a test shows <strong>TXT</strong> or <strong>HTF</strong>
+started from the example, and the other version is kept as it is: Studio no longer shows
+it, and it is not updated. In Bench's Tests list, a test shows <strong>TXT</strong> or <strong>HTF</strong>
 for the version it runs.</p>
-<p>Switching a text test to <strong>Code</strong> asks first:</p>
+<p>Every switch asks first. For a version the test does not have yet: <em>Start a code version
+of …?</em> with <strong>Start code version</strong> (or <em>text</em>). For one it has: <em>Run the code version of …
+from now on?</em> with <strong>Run code version</strong> (or <em>text</em>). <strong>Cancel</strong> is the default. The footer
+then says <em>… now runs its code version</em> (or <em>text</em>). Switching a text test to <strong>Code</strong> for
+the first time:</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/runs-code-ask.webp" alt="The question Start a code version of supply_current? Bench will run the code from now on, not the text steps, with Start code version and Cancel" /></p>
 <h3 id="copy-rename-or-delete-a-test">Copy, rename or delete a test</h3>
 <p>To copy a test, right-click it in the Workspace column and choose <strong>Duplicate
@@ -956,8 +977,8 @@ code test too. It is greyed when the test is in sync already.</li>
 <li>For a code test, <strong>Save</strong> in the code view declares it (see <a href="#code-tests">Code tests</a>).</li>
 <li>After a file of <code>functions/</code> is saved, the <strong>Declare in sync</strong> window lists the tests
 that use it (see <a href="#functions-and-phases">Functions and phases</a>).</li>
-<li><em>Project › Regenerate Test Procedures…</em> declares many tests in one go (see <a href="#studios-menus">Studio's
-menus</a>).</li>
+<li><em>Project › Regenerate Test Procedures…</em> declares many tests in one go (see <a href="#regenerate-test-procedures">Regenerate
+test procedures</a>).</li>
 </ul>
 <h2 id="the-boxes-view">The Boxes view</h2>
 <p>The <strong>Text | Boxes</strong> switch in the header, beside the test's name, shows a text test
@@ -968,7 +989,7 @@ rewritten; every other line stays as you wrote it.</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/boxes-view.webp" alt="A test in the Boxes view: the Tests list on the left, the equipment line and the boxes in the middle (Steps, an If, a Repeat for each), the form of the selected box beside them, and the Add boxes tab on the right" /></p>
 <p>In the Boxes mode Studio shows only the boxes: the views' switch (Text–JSON, JSON–Code,
 Traceability), the Assistant and File bars, the editor's own header, the status pill,
-the <strong>Runs</strong> switch, the LLM pill and <strong>Skill chat</strong> are hidden. The Assistant stays in
+the <strong>Runs</strong> switch, the server pill and <strong>Skill chat</strong> are hidden. The Assistant stays in
 the right-hand side panel.</p>
 <p>After each change the boxes keep the test tidy themselves, with no button: the steps are
 numbered 1, 2, 3… again, the packs' versions in <code>## Meta</code> are pinned to the bundle, an
@@ -1174,7 +1195,8 @@ written, and Studio says so.</p>
 list per instrument slot (a driven slot offers the instruments of its type that Procedo can
 drive, a Manual slot any instrument), its values as written and the readings it binds: a
 value written by position is changed where it stands, and emptying a value takes it out (its
-default then applies). A value that would read as more than one value (a comma, a closing
+default then applies). A value field, under <strong>Values, as written</strong>, takes an instrument's
+setting typed as in the text (<code>PSU1.address</code>). A value that would read as more than one value (a comma, a closing
 parenthesis, <code>as {…}</code>) is not written, and Studio says so. A function that returns a list is
 bound to a range of one when you pick it (<code>as {7..7}</code>, flagged until you say the list's
 length); its <strong>Count</strong> field, under the Result, is how many values it returns: Count 3 binds
@@ -1534,7 +1556,7 @@ phase is: power the board up, check a rail. It is a <code>.md</code> file of <co
 numbered by the range of step numbers its steps take; the next step takes the number after it:</p>
 <pre><code>5. Connect PSU1 CH1 + to TP VIN, - to TP GND.
 6-11. Call power.power_up(supply=PSU1, vset=5 V) as Vin={7} V, Iin={8} A.
-12. Measure DMM1 DC voltage as {9}.
+12. Operator: read DC voltage on TP VOUT with DMM1 as {9}.
 </code></pre>
 <p>The run takes the sequence's steps as the test's own, numbered 6 to 11 (see <em>A sequence step</em>
 in <a href="help-test_execution.html"><a href="help-test_execution.html">Test execution and results</a></a>). The file is written like a test:</p>
@@ -1605,7 +1627,7 @@ report; the test's own lines check the list as any list (<code>{Vin[1..3]} &lt; 
 completion writes this form when the line is inside a loop, with a list name no other line of the
 test uses (<code>Vin2</code> when <code>Vin</code> is taken).
 Every key, form and refusal of the file and of the
-Call line is in the text grammar reference (<em>Sequences — reusable text steps</em>).</p>
+Call line is in <em>Help › DSL Syntax Reference</em> (F1), under <em>Sequences — reusable text steps</em>.</p>
 <p><strong>The card.</strong> A sequence's card shows the <strong>SEQUENCE</strong> label, its title and its Call line, then
 its rows: <strong>Steps</strong> (<code>6 · a call takes 6 numbers (1-6)</code>; one calling another sequence says how
 many of its steps come from it), <strong>Slots</strong>, <strong>Values</strong> (each with its default), <strong>Readings</strong>
@@ -1765,6 +1787,38 @@ bundles</em>).</p>
 and <code>metadata</code>, read-only. Anything else stops the step in ERROR, naming it. Each value
 of the <code>Call</code> reaches the phase, keyword-only parameters too. An instrument slot takes
 only an instrument of its plug's type.</p>
+<h3 id="passing-an-instrument-or-its-setting-to-a-function">Passing an instrument, or its setting, to a function</h3>
+<p>A plain function can also take a matching instrument. Import its pack's plug class
+and annotate the parameter, for example <code>def sweep(supply: Psu, vmax: float)</code>.
+Write <code>Call tools.sweep(supply=PSU1, vmax=5 V) as {1}.</code> with <code>PSU1</code> in <strong>Equipment</strong>.
+The function receives the open driver: call <code>supply</code> directly, not <code>supply.device</code>,
+and leave opening and closing to Procedo. Sync counts
+the instrument as used; Call completion and the Call box offer matching instruments.
+In Manual, the pack must declare that the driver handles manual mode itself.</p>
+<p>A function that runs a program often needs an instrument's address, not its driver. Write the
+instrument's setting in place of a value: <code>Call firmware.flash(port=PSU1.address) as {3}.</code> The
+function gets, as a text, the address <em>Bench › Configure Equipment…</em> sets for <code>PSU1</code> on the PC
+that runs the test.</p>
+<p><code>address</code> is the setting the pack's connection names as its address: usually <code>visa</code> for a
+VISA instrument, <code>port</code> for a serial device, <code>device</code> for a Bluetooth LE device; the list
+after <code>PSU1.</code> shows which (see <a href="#autocompletion-of-call-lines">Autocompletion of Call lines</a>).
+If the pack declares a setting really named <code>address</code>, <code>PSU1.address</code> is that one. Any other
+setting of its pack is written by its name (<code>PSU1.port</code>, <code>PSU1.baud</code>).</p>
+<p>An instrument with a connection of its pack's own, or a manual-only one, has no <code>address</code>:
+write its setting by its name (<code>IOBOX1.ip</code>).</p>
+<p>The value is this PC's, else the project's, else the pack's default. The full table is in <em>An
+instrument's address on this PC</em> in <a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
+<p>Studio's check refuses a setting the pack does not declare and lists those it does.</p>
+<p>Procedo does not open the port of an instrument the test uses only this way, but anything
+else holding it must let go before the run: a Bench session holding it for another test, its
+terminal, its connection test.</p>
+<p>A function that takes a driver runs inside the test itself, and its Call has no time limit.
+<strong>■ Stop test</strong> stops it at once, except while a driver method runs: that method finishes
+first, and the function stops before its next one. A function that takes only values runs in a separate process that
+Procedo stops after 60 s, or after the time its step writes after its <code>)</code>, before <code>as</code>:
+<code>Call tools.slow_scan(5) (timeout = 90 s) as {2}.</code> (in <code>s</code>, <code>ms</code>, <code>us</code>, <code>µs</code> or <code>ns</code>).</p>
+<p>A function can also run a program, or call a classic or .NET DLL, installed on the bench: see
+<a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
 <h3 id="ask-the-assistant-about-a-function-or-phase">Ask the Assistant about a function or phase</h3>
 <p>In <strong>Workspace → Functions</strong>, open a function or phase with <strong>Edit</strong>. Open the
 <strong>Assistant</strong> on the right, then ask a question or describe what to change. It sees
@@ -1784,55 +1838,6 @@ request without starting a new conversation. When the Assistant reports
 token usage, <strong>Context</strong> shows the last reply’s usage for this conversation.
 Studio does not run the proposed code or test it on an instrument. Review
 the logic and the driver's limits before running a test.</p>
-<p>A plain function can also take a matching instrument. Import its pack's plug class
-and annotate the parameter, for example <code>def sweep(supply: Psu, vmax: float)</code>.
-Write <code>Call tools.sweep(supply=PSU1, vmax=5 V) as {1}.</code> with <code>PSU1</code> in <strong>Equipment</strong>.
-The function receives the open driver: call <code>supply</code> directly, not <code>supply.device</code>,
-and leave opening and closing to Procedo. Sync counts
-the instrument as used; Call completion and the Call box offer matching instruments.
-In Manual, the pack must declare that the driver handles manual mode itself.</p>
-<p>A function that runs a program often needs an instrument's address, not its driver. Write the
-instrument's setting in place of a value: <code>Call firmware.flash(port=PSU1.address) as {3}.</code> The
-function gets, as a text, the address <em>Bench › Configure Equipment…</em> sets for <code>PSU1</code> on the PC
-that runs the test. <code>address</code> is the setting the instrument's pack names as its address (unless
-the pack declares a setting really named <code>address</code>: then that one); any other setting of its
-pack is written by its name (<code>PSU1.port</code>, <code>PSU1.baud</code>). What a test can write:</p>
-<div class="table-wrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>Written in the Call</th>
-<th>What the function gets</th>
-<th>When it is not set</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>PSU1.address</code></td>
-<td>The setting the instrument's pack names as its address: <code>visa</code> for a VISA instrument, <code>port</code> for a serial device, <code>device</code> for a BLE device. A text.</td>
-<td>Its default; a setting with no value and no default fails that Call: <em>PSU1.address is not set on this PC</em>.</td>
-</tr>
-<tr>
-<td><code>PSU1.&lt;name&gt;</code></td>
-<td>Any setting the instrument's pack declares, by its name: for the built-in LabSCPI instruments <code>visa</code>, <code>timeout_ms</code> and <code>channels</code>; a serial device's pack, for example, <code>port</code> and <code>baud</code>. In the setting's type: a text, a whole number, a number, true or false, or a list of whole numbers.</td>
-<td>Its default; a setting with no value and no default fails that Call.</td>
-</tr>
-</tbody>
-</table></div>
-<p>The value is the one this PC sets (<em>Bench › Configure Equipment…</em>), else the project's, else
-the pack's default. If the pack declares a setting really named <code>address</code> (a bus address, say),
-<code>PSU1.address</code> is that one. <code>PSU1.remote</code> is not a setting: the Manual | Remote switch cannot be
-passed. Each pack's setting names are listed in <em>The setting names</em> in <a href="help-equipment.html">Equipment and
-devices</a>.</p>
-<p>Studio's check refuses a setting the
-pack does not declare and lists those it does. Procedo does not open the port of an instrument
-the test uses only this way, but anything else holding it must let go before the run: a Bench
-session holding it for another test, its terminal, its connection test. See <em>An instrument's
-address on this PC</em> in <a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
-<p>Functions taking a driver run in the test process, with no worker isolation or Call
-timeout. Value-only functions still run in the worker: a Call may run 60 s, or the time
-its step writes after its <code>)</code>, before <code>as</code>: <code>Call tools.slow_scan(5) (timeout = 90 s) as {2}.</code>
-(in <code>s</code> or <code>ms</code>). A function can also run a program, or call a classic or .NET DLL,
-installed on the bench: see <a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
 <h3 id="python-autocompletion">Python autocompletion</h3>
 <p>In a Python test or project function, type a name or a dot, or press <strong>Ctrl+Space</strong>.
 For example, type <code>Us</code> after <code>from openhtf.plugs.user_input import</code> to complete
@@ -1898,17 +1903,21 @@ and <strong>Enter</strong>. A value nothing fills shows <code>…</code>: type i
 <li><strong>Ctrl+Z</strong> undoes the whole written step at once.</li>
 <li>Inside a Call's parentheses, type an instrument of <code>## Equipment</code> and a dot, as in
 <code>Call firmware.flash(port=PSU1.</code>: a compact list shows the settings you can pass
-(see <em>What a file of functions/ holds</em>): <code>address</code> first, then each setting
-its pack declares, in its order. Beside each name, in grey: its type in plain words
+(see <a href="#passing-an-instrument-or-its-setting-to-a-function">Passing an instrument, or its setting, to a
+function</a>): <code>address</code> first, then each setting
+its pack declares, in its order (no <code>address</code> line for an instrument that has none; a
+setting really named <code>address</code> stands in its pack's order, with its own type). Beside each name, in grey: its type in plain words
 (<code>text</code>, <code>integer</code>, <code>number</code>, <code>true or false</code>, <code>list of integers</code>, or <code>one of A | B</code> for a
 choice), then its value on this PC as the test's instruments are set there
 (<em>Bench › Configure Equipment…</em>): <code>address</code> shows the setting it reads and its value,
 <code>= visa · TCPIP0::…</code>. A setting with no value and no default says
 <code>not set on this PC</code> in amber: that Call would fail when the test runs. The values are read
-in the background; until they come, the type alone shows. Hovering over a setting
-shows its label from the pack. Typing filters the names, <strong>Enter</strong> writes the name
-only, <strong>Esc</strong> closes the list. In the Bench Sandbox the same list shows the values
-its instrument list holds.</li>
+in the background; until they come, the type alone shows. Studio reads the values of the
+test as it was last generated: before the test's first <strong>Parse + Generate</strong>, or for an
+instrument added since, a setting shows only its default, or <code>not set on this PC</code>.
+Hovering over a setting shows its label from the pack. Typing filters the names, <strong>Enter</strong>
+writes the name only, <strong>Esc</strong> closes the list. In the Bench Sandbox the same list shows
+the values of the chips of its <strong>EQUIPMENT</strong> strip.</li>
 </ul>
 <p>Hovering over a written Call step shows the same details and the description.
 The list is read again each time the view is shown, so a function added since
@@ -1999,10 +2008,118 @@ then release again. It asks the same when you changed the test here and did not
 sync it yet. In Studio, sync is <strong>Refresh from server</strong> in the <em>Project sync</em> dialog,
 which the footer's <strong>Project:</strong> item opens (see <a href="#projects-on-a-server-in-studio">Projects on a server in
 Studio</a>).</p>
+<h2 id="export-a-procedure">Export a procedure</h2>
+<p><em>File › Export › Procedure to Markdown…</em> and <em>Procedure to Word…</em> write the project's tests to
+one file; the header's <strong>Export ▾</strong> button has the same two. Both first open <strong>Export
+procedures</strong>: <em>Tick the tests to include</em>, with <strong>All</strong> and <strong>None</strong>, then <strong>Cancel</strong> and
+<strong>Export</strong>. A test that lacks what the export needs is greyed, its line saying why: a code
+test (<em>code test</em>), for Markdown a test with no text (<em>no text</em>), for Word a test with no
+<code>procedure.json</code> (<em>no json</em>). With no project open, there is no list: both write the open
+procedure only.</p>
+<ul>
+<li><strong>Procedure to Markdown…</strong> then asks for a file (<em>Export Tests to Markdown</em>) and writes
+the ticked tests' text as it is saved, one test after the other, each under a heading
+with the test's name (<code># supply_current</code>). It uses no export format, no
+<strong>Step text</strong> and no template. For a Markdown format's own layout, use Bench's <em>Project ›
+Export Procedures…</em> (see <a href="help-word_export.html"><a href="help-word_export.html">Word export workflow</a></a>).</li>
+<li><strong>Procedure to Word…</strong> uses the project's default Word format; another format is chosen
+in Bench's <em>Project › Export Procedures…</em>. It writes the steps as Bench's export does:
+<strong>Step text</strong> at the top of its form has <strong>Readable text</strong>, <strong>Step language</strong> and
+<strong>Wording…</strong>. It leaves out the same tests as Bench's export (see <em>Export Procedures</em> in
+<a href="help-word_export.html"><a href="help-word_export.html">Word export workflow</a></a>): once the report is saved, a message names
+them and says why (<em>&quot;Not in the document: …&quot;</em>); the footer says how many tests the
+report has. With no test left, a message says so and nothing is written. On a project
+with no bundle, <strong>Export anyway?</strong> gives a report without steps; only a test that cannot
+be read is left out.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/export-tick-list.webp" alt="The Export procedures window, Procedure to Word: the tests ticked, each with Text · JSON · Code, All and None, 5 of 5, Cancel and Export" /></p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/word-form.webp" alt="The Word form: Step text with Readable text, Step language and Wording…, Save as with Folder and File name, then the Document, Settings and JSON tabs with the Document Header fields" /></p>
+<h2 id="regenerate-test-procedures">Regenerate test procedures</h2>
+<p><em>Project › Regenerate Test Procedures…</em> (greyed while no project is open) makes <code>procedure.json</code>
+and <code>test.py</code> again from the text of every test procedure you tick, each one as
+<strong>Parse + Generate</strong> does it: from the saved text, its <code>## Equipment</code> and <code>## Meta</code>
+brought in step first (the text is saved with them when they change).</p>
+<p>Regeneration uses the shared settings in <code>equipment.json</code> and initializes that file on first
+generation. Bench keeps this PC's addresses and Manual / Remote settings separately.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/regenerate.webp" alt="The Regenerate test procedures window: Tick the test procedures to regenerate, All and None, each test with what it has (Text · JSON · Code, or Text), 8 of 8, Cancel and Regenerate" /></p>
+<p><strong>What is ticked.</strong> The window lists the project's test procedures in the order of the tests
+list. One with a text is ticked. The window goes by each test's declaration in its
+<code>test.json</code> (the one that travels with the test, on every PC):</p>
+<ul>
+<li>one changed since it was declared in sync other than by its text — its <code>procedure.json</code> or
+<code>test.py</code> edited by hand or by an accepted Assistant proposal, or a <code>functions/</code> file it
+uses — is left unticked, its line naming those files (<em>&quot;test.py changed since it was
+declared in sync&quot;</em>): regenerating replaces that change, or declares it without your
+review, so the tick is yours;</li>
+<li>a test never declared in sync is ticked;</li>
+<li>a test procedure with no text is greyed and never touched;</li>
+<li>a code test is ticked, its line saying <em>code test: declared in sync</em> (unticked, naming the
+files, when one changed since its declaration).</li>
+</ul>
+<p><strong>While it works</strong>, a wait over the window says which test procedure it is on; <strong>Stop after
+this one</strong> finishes that one and starts no other, and the ones already done stay done.</p>
+<p><strong>What was done.</strong> The window then says what was done with each ticked one:</p>
+<ul>
+<li><em>regenerated</em>: the two files written again;</li>
+<li><em>no change</em>: the files made are the ones on disk, not written again; one that was
+flagged out of sync, or not declared in sync in its <code>test.json</code>, is declared in sync,
+and a ticked code test too (nothing is made for it);</li>
+<li><em>refused</em>: nothing is written: an error or a warning in its text, the first one shown
+under its name; &quot;open with unsaved changes&quot; for the test open in the editor; &quot;changed
+since the list was read&quot; when one of its files was changed meanwhile, by you elsewhere
+or by a colleague, or the test was switched between text and code.</li>
+</ul>
+<p>Regenerate is the way to declare many tests in one go: each ticked one whose files really
+agree is declared in sync. One exception: a write that could not be finished
+(<code>procedure.json</code> written and <code>test.py</code> not, on a full disk or a share that went away; or
+an edit of yours landing in the open test while its files were being saved, or a
+<code>functions/</code> file it uses saved by a colleague after Regenerate looked at it): the line
+says so, and a test procedure whose files it changed is left flagged out of sync (one
+whose files are as they were stays as it was). A released test procedure whose files
+change becomes a draft of its release, as after any edit. A test that calls a sequence is
+regenerated with the sequence's steps as the sequence's file holds them now.</p>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/regenerate-done.webp" alt="The same window when done: What was done, each test marked no change or regenerated, and 3 regenerated · 5 no change · 0 refused, Close" /></p>
+<h2 id="skill-chats">Skill chats</h2>
+<p>A skill chat runs one of the skills (a <code>SKILL.md</code> prompt, Procedo's or your own) with the
+context you tick.</p>
+<ol>
+<li>Choose <em>Skills › Skill chat…</em> (or <strong>✦ Skill chat…</strong> in the header).</li>
+<li>Pick the skill in the <strong>Skill</strong> list.</li>
+<li>Under <strong>Context to push</strong>, tick what the AI gets, on the <strong>Rules</strong>, <strong>Documents</strong> and
+<strong>Artifacts</strong> tabs (<strong>Select all</strong> and <strong>Deselect all</strong> act on the tab shown).</li>
+<li>Type your request and click <strong>▶ Run skill</strong> (with nothing typed, the skill runs from its
+start); use <strong>Send</strong>, or Enter, for the messages after it.</li>
+</ol>
+<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/skill-chat.webp" alt="A skill chat: the Skill list (Power Regulator test builder), the Conversation, Context to push with its Rules, Documents and Artifacts tabs, the three tool boxes Web access, Project data tools and Save datasheets, Run skill and Send" /></p>
+<p><strong>Insert into procedure</strong> copies the latest reply into the open test's procedure text: the
+whole reply, or, for a skill that declares an output contract, only what the contract names —
+the <em>Power Regulator test builder</em> inserts its test (its <code>procedure</code> block), never its
+explanations. A reply with nothing to insert greys the button, and the note at the bottom
+left of the window says &quot;No test draft in this reply.&quot;</p>
+<p>A draft that starts with a section heading (<code>## Equipment</code>, for example) goes into the
+test's own sections: the lines of each of its sections go at the end of the test's
+section of the same name, so a new test's empty sections are filled, not written twice,
+and lines already there stay, the draft's after them (in <strong>Description</strong>, as a paragraph
+of their own). A section the test lacks goes at the end of the text. Any other draft (a
+whole reply with its explanations, for example) goes at the end of the text as it is.</p>
+<p><strong>The tool boxes.</strong> A skill chat has the same three tool boxes as a wizard (<strong>🌐 Web
+access</strong>, <strong>🔧 Project data tools</strong>, <strong>💾 Save datasheets</strong>): each starts as Studio's Settings
+say, unless the skill asks for it ticked; you can still untick it in that chat.</p>
+<p><strong>The conversation.</strong> A skill chat shows its conversation as the Assistant does: your
+messages and its replies as bubbles, its own lines (the skill starting, a message not sent)
+as pills, each reply with its tokens and <strong>Details…</strong> (what was sent, what came back), the
+reply being written in a bubble of its own.</p>
+<p>A block of a reply written between two <code>```</code> lines (the builder's test) is drawn as a
+code block on a shade, its <code>```</code> lines not shown and a line too long for the bubble
+wrapped, its JSON laid out one field per line, in the Assistant's replies too. Stop ends the
+turn at once: what the AI still sends for it is dropped.</p>
+<p>Your own skills, tools and wizards: <a href="help-wizards.html">Studio wizards, skills and tools</a> and
+<a href="help-authoring-a-skill.html">Writing a chat skill</a>.</p>
 <h2 id="projects-on-a-server-in-studio">Projects on a server in Studio</h2>
 <p>Studio opens and syncs a project kept on one of this PC's servers as Bench does, in
-the same working copy on this PC (<code>%LOCALAPPDATA%\Procedo\working_copies\…</code>): one
-working copy per project per PC, whichever app made it.</p>
+the same working copy on this PC (<code>%LOCALAPPDATA%\Procedo\working_copies\…</code>, on Linux
+<code>~/.cache/Procedo/working_copies/…</code>): one working copy per project per PC, whichever app
+made it.</p>
 <ul>
 <li>
 <p><strong>File › Open Project from Server…</strong> is Bench's window: every project on every
@@ -2092,27 +2209,7 @@ window: see <a href="#studios-settings-window">Studio's Settings window</a>.</p>
 <p>While a project is read, <strong>Cancel</strong> (or a read that fails) leaves no project open,
 except when the project read is the one already open (<strong>Open Recent</strong> of it, or the end
 of a wizard): it stays as it was, unsaved changes included.</p>
-<p><strong>The two exports.</strong> Both, and the header's <strong>Export ▾</strong> button, first open <strong>Export
-procedures</strong>: <em>Tick the tests to include</em>, with <strong>All</strong> and <strong>None</strong>, then <strong>Cancel</strong> and
-<strong>Export</strong>. With no project open, there is no list: both write the open procedure only.</p>
-<ul>
-<li><strong>Procedure to Markdown…</strong> then asks for a file (<em>Export Tests to Markdown</em>) and writes
-the ticked tests' text as it is saved, one test after the other, each under a heading
-with the test's name (<code># supply_current</code>). It uses no export format, no
-<strong>Step text</strong> and no template. For a Markdown format's own layout, use Bench's <em>Project ›
-Export Procedures…</em> (see <a href="help-word_export.html"><a href="help-word_export.html">Word export workflow</a></a>).</li>
-<li><strong>Procedure to Word…</strong> uses the project's default Word format; another format is chosen
-in Bench's <em>Project › Export Procedures…</em>. It writes the steps as Bench's export does:
-<strong>Step text</strong> at the top of its form has <strong>Readable text</strong>, <strong>Step language</strong> and
-<strong>Wording…</strong>. It leaves out the same tests as Bench's export (see <em>Export Procedures</em> in
-<a href="help-word_export.html"><a href="help-word_export.html">Word export workflow</a></a>): once the report is saved, a message names
-them and says why (<em>&quot;Not in the document: …&quot;</em>); the footer says how many tests the
-report has. With no test left, a message says so and nothing is written. On a project
-with no bundle, <strong>Export anyway?</strong> gives a report without steps; only a test that cannot
-be read is left out.</li>
-</ul>
-<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/export-tick-list.webp" alt="The Export procedures window, Procedure to Word: the tests ticked, each with Text · JSON · Code, All and None, 5 of 5, Cancel and Export" /></p>
-<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/word-form.webp" alt="The Word form: Step text with Readable text, Step language and Wording…, Save as with Folder and File name, then the Document, Settings and JSON tabs with the Document Header fields" /></p>
+<p>The two exports are in <a href="#export-a-procedure">Export a procedure</a>.</p>
 </li>
 <li>
 <p><strong>Edit</strong>: <strong>Find…</strong> (Ctrl+F), <strong>Replace…</strong> (Ctrl+H; on a read-only generated file: find
@@ -2125,7 +2222,8 @@ match; for the one before, click <strong>Prev</strong>. <strong>Replace…</stro
 with</strong> replaces the match shown, as <strong>Replace</strong> does.</p>
 <p><strong>Mark Artifacts In Sync</strong> confirms that the procedure text, <code>procedure.json</code> and the
 test script agree, and declares the open test in sync. It is greyed, saying why, while no
-text test is open: a Python test has no generated files to mark. The other ways to
+text test is open (a Python test has no generated files to mark), and for a text test with
+no code yet. The other ways to
 declare a test are in <a href="#a-test-in-sync">A test in sync</a>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-edit.webp" alt="Studio's Edit menu: Find… Ctrl+F, Replace… Ctrl+H and Mark Artifacts In Sync" /></p>
 </li>
@@ -2138,77 +2236,16 @@ and right columns).</p>
 <p><strong>Project</strong>: <strong>Open in Bench</strong> (starts Procedo Bench on the project this window shows),
 <strong>Project Configuration…</strong>, <strong>Configuration Templates…</strong>, <strong>Scenarios…</strong>
 (create, load or delete scenarios; Bench runs them), <strong>Regenerate Test Procedures…</strong>
-(greyed while no project is open). <strong>Regenerate Test Procedures…</strong> makes <code>procedure.json</code>
-and <code>test.py</code> again from the text of every test procedure you tick, each one as
-<strong>Parse + Generate</strong> does it: from the saved text, its <code>## Equipment</code> and <code>## Meta</code>
-brought in step first (the text is saved with them when they change). Regeneration uses the
-shared settings in <code>equipment.json</code> and initializes that file on first
-generation. Bench keeps this PC's addresses and Manual / Remote settings
-separately. Its window lists the project's test procedures in the order
-of the tests list. One with a text is ticked. The window goes by each test's declaration in
-its <code>test.json</code> (the one that travels with the test, on every PC): one changed since it was
-declared in sync other than by its text — its <code>procedure.json</code> or <code>test.py</code> edited by hand
-or by an accepted Assistant proposal, or a <code>functions/</code> file it uses — is left unticked,
-its line naming those files (<em>&quot;test.py changed since it was declared in sync&quot;</em>):
-regenerating replaces that change, or declares it without your review, so the tick is
-yours. A test never declared in sync is ticked. A test procedure with no text is greyed and
-never touched; a code test is ticked, its line saying <em>code test: declared in sync</em>
-(unticked, naming the files, when one changed since its declaration). While it works, a
-wait over the window says which test procedure it is on; <strong>Stop after this one</strong> finishes
-that one and starts no other, and the ones already done stay done. The window then says
-what was done with each ticked one:</p>
-<ul>
-<li><em>regenerated</em>: the two files written again;</li>
-<li><em>no change</em>: the files made are the ones on disk, not written again; one that was
-flagged out of sync, or not declared in sync in its <code>test.json</code>, is declared in sync,
-and a ticked code test too (nothing is made for it);</li>
-<li><em>refused</em>: nothing is written: an error or a warning in its text, the first one shown
-under its name; &quot;open with unsaved changes&quot; for the test open in the editor; &quot;changed
-since the list was read&quot; when one of its files was changed meanwhile, by you elsewhere
-or by a colleague, or the test was switched between text and code.</li>
-</ul>
-<p>Regenerate is the way to declare many tests in one go: each ticked one whose files really
-agree is declared in sync. One exception: a write that could not be finished
-(<code>procedure.json</code> written and <code>test.py</code> not, on a full disk or a share that went away; or
-an edit of yours landing in the open test while its files were being saved, or a
-<code>functions/</code> file it uses saved by a colleague after Regenerate looked at it): the line
-says so, and a test procedure whose files it changed is left flagged out of sync (one
-whose files are as they were stays as it was). A released test procedure whose files
-change becomes a draft of its release, as after any edit. A test that calls a sequence is
-regenerated with the sequence's steps as the sequence's file holds them now.</p>
+(greyed while no project is open; see <a href="#regenerate-test-procedures">Regenerate test
+procedures</a>).</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-project.webp" alt="Studio's Project menu: Open in Bench, Project Configuration…, Configuration Templates…, Scenarios…, Regenerate Test Procedures…" /></p>
-<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/regenerate.webp" alt="The Regenerate test procedures window: Tick the test procedures to regenerate, All and None, each test with what it has (Text · JSON · Code, or Text), 8 of 8, Cancel and Regenerate" /></p>
-<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/regenerate-done.webp" alt="The same window when done: What was done, each test marked no change or regenerated, and 3 regenerated · 5 no change · 0 refused, Close" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/scenarios.webp" alt="The Manage Scenarios window: Tests in scenario with a box per test, Save as scenario with a name and Save, Existing scenarios with Load and Delete, Close" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/project-configuration.webp" alt="The Project configuration window: its pages Info, Runs, Run fields, Bundle, AI assistant, Reports and exports, Imaging and Evidence, and Apply a configuration template… at the top" /></p>
 </li>
 <li>
-<p><strong>Skills</strong>: <strong>Skill chat…</strong> (run an authoring skill), <strong>Open skills folder…</strong>,
-<strong>How to write a skill…</strong>. In a skill chat, <strong>Insert into procedure</strong> copies the
-latest reply into the open test's procedure text: the whole reply, or, for a skill that
-declares an output contract, only what the contract names — the <em>Power Regulator test
-builder</em> inserts its test (its <code>procedure</code> block), never its explanations. A reply with
-nothing to insert greys the button, and the note at the bottom left of the window says &quot;No test draft in this reply.&quot;
-A draft that starts with a section heading (<code>## Equipment</code>, for example) goes into the
-test's own sections: the lines of each of its sections go at the end of the test's
-section of the same name, so a new test's empty sections are filled, not written twice,
-and lines already there stay, the draft's after them (in <strong>Description</strong>, as a paragraph
-of their own). A section the test lacks goes at the end of the text. Any other draft (a
-whole reply with its explanations, for example) goes at the end of the text as it is.
-A skill chat has the same three tool boxes as a wizard (<strong>🌐 Web access</strong>, <strong>🔧 Project
-data tools</strong>, <strong>💾 Save datasheets</strong>): each starts as Studio's Settings say, unless the
-skill asks for it ticked; you can still untick it in that chat.
-A skill chat shows its conversation as the Assistant does: your messages and its replies
-as bubbles, its own lines (the skill starting, a message not sent) as pills, each reply
-with its tokens and <strong>Details…</strong> (what was sent, what came back), the reply being written
-in a bubble of its own. A block of a reply written between two <code>```</code> lines (the
-builder's test) is drawn as a code block on a shade, its <code>```</code> lines not shown and
-a line too long for the bubble wrapped, its JSON laid out one field per line, in the
-Assistant's replies too. Stop ends the turn at once: what the AI still sends for it is
-dropped. Your own skills, tools and wizards: <a href="help-wizards.html">Studio wizards, skills and tools</a> and
-<a href="help-authoring-a-skill.html">Writing a chat skill</a>.</p>
+<p><strong>Skills</strong>: <strong>Skill chat…</strong> (run an authoring skill: see <a href="#skill-chats">Skill chats</a>),
+<strong>Open skills folder…</strong>, <strong>How to write a skill…</strong>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-skills.webp" alt="Studio's Skills menu: Skill chat… (1 skill), Open skills folder…, How to write a skill…" /></p>
-<p><img loading="lazy" decoding="async" src="help/images/procedo-studio/skill-chat.webp" alt="A skill chat: the Skill list (Power Regulator test builder), the Conversation, Context to push with its Rules, Documents and Artifacts tabs, the three tool boxes Web access, Project data tools and Save datasheets, Run skill and Send" /></p>
 </li>
 <li>
 <p><strong>Wizards</strong>: <strong>Choose a wizard…</strong> (greyed, its tooltip saying why, when no switched-on
@@ -2233,7 +2270,7 @@ wizard to run:</em>, a list of each wizard and the package it comes from, <stron
 <p><strong>Help</strong>: <strong>Documentation…</strong>, <strong>DSL Syntax Reference</strong> (F1), <strong>Word Export Keywords…</strong>,
 <strong>Log</strong>, <strong>Buy me a coffee…</strong> (until a licence is added), <strong>About</strong> (Studio's version and your use of
 Procedo; <strong>Licence…</strong> opens the Settings page). <strong>Documentation…</strong> opens this help, as in Bench. <strong>Log</strong> opens the same Log window as Bench's (see <em>The log</em> in <a href="help-index.html">Getting started</a>) on
-Studio's own log, <code>studio.log</code> in <code>%LOCALAPPDATA%\Procedo\studio\</code>, written line for line
+Studio's own log, <code>studio.log</code> in <code>%LOCALAPPDATA%\Procedo\studio\</code> (on Linux <code>~/.cache/Procedo/studio/</code>), written line for line
 as Bench's: Studio's errors, its Qt warnings, what it prints on its error output
 (<code>stderr: …</code>, a printed trace as one entry) and the calls it makes to a server.</p>
 <p><img loading="lazy" decoding="async" src="help/images/procedo-studio/menu-help.webp" alt="Studio's Help menu: Documentation…, DSL Syntax Reference F1, Word Export Keywords…, Log, Buy me a coffee… and About" /></p>
@@ -2265,45 +2302,38 @@ Settings window</a>).</li>
 </ul>
 <p>Messages (<em>Rules loaded from: …</em>, <em>Steps renumbered: …</em>) show for a few seconds on the
 same line.</p>
-<h3 id="same-windows-different-names">Same windows, different names</h3>
-<p>Some entries open the same window as a Bench entry under another name:</p>
+<h3 id="windows-shared-with-bench">Windows shared with Bench</h3>
+<p>These entries open the same window in both apps:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Procedo Bench</th>
-<th>Procedo Studio</th>
+<th>Entry (Bench and Studio)</th>
 <th>Window</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><em>Packages › Library… › Package Sources…</em></td>
-<td><em>Packages › Library… › Package Sources…</em></td>
 <td><strong>Packages</strong></td>
 </tr>
 <tr>
-<td><em>Packages › Library…</em></td>
 <td><em>Packages › Library…</em></td>
 <td><strong>Library</strong>, on <strong>On this PC</strong></td>
 </tr>
 <tr>
 <td><em>Project › Project Configuration…</em></td>
-<td><em>Project › Project Configuration…</em></td>
 <td><strong>Project Configuration</strong></td>
 </tr>
 <tr>
-<td><em>File › Open Project from Server…</em></td>
 <td><em>File › Open Project from Server…</em></td>
 <td><strong>Open Project from Server</strong></td>
 </tr>
 <tr>
 <td><em>Help › Log</em></td>
-<td><em>Help › Log</em></td>
 <td><strong>Log</strong>, each on its own app's log</td>
 </tr>
 <tr>
-<td><em>Help › About…</em></td>
-<td><em>Help › About</em></td>
+<td><em>Help › About…</em> (in Studio, <em>Help › About</em>)</td>
 <td>About</td>
 </tr>
 </tbody>
@@ -2311,14 +2341,6 @@ same line.</p>
 <p>In either app, the switch at the top of the Library shows <strong>On the server</strong> (greyed, its tooltip saying &quot;This server does not offer a library.&quot;,
 when the library's web server offers none; see the <a href="help-packages.html">Packages and bundles</a> topic). Scenarios are made in Studio's <em>Project ›
 Scenarios…</em> or Bench's ⋯ button beside the scenario list.</p>
-<p>The <strong>AI assistant</strong> page of <em>Project › Project Configuration…</em> holds the project's
-Studio workflows (for each Studio view, the Assistant's tasks and chat) and
-its rule documents.</p>
-<p>The Assistant reads the project's functions, phases and sequences only when a step calls one
-(its tools <code>list_functions</code> and <code>read_function</code>; a sequence is listed as SEQUENCE): it writes
-the <code>Call</code> line and, for a phase, the
-<code>## Expected</code> lines with the phase's own limits. It never writes a file of <code>functions/</code>: it
-proposes the code in the chat, and you add it with <strong>+ New…</strong>.</p>
 <h2 id="board-data-in-the-chat">Board data in the chat</h2>
 <p>On the <strong>Text</strong> view, the Assistant's chat has a <strong>Board data</strong> box. It is off by default
 and not saved: it is off again when another project opens. It is greyed when the project
@@ -2488,7 +2510,7 @@ replaces them. A build stopped on page 3 is built again by <strong>🔨 Build ch
 suffix in any case), at the top of the folder: a sub-folder, and any other file there, is
 not a rule document. A task's <code>selected_rules</code> names one as <code>project/&lt;file name&gt;</code> (see
 <em>Workflows section</em> in the <a href="help-config_structure.html">Configuration system</a> topic).</li>
-<li>The rules picker (<strong>Rules · n of N</strong> in the assistant panel) lists them under <strong>Project</strong>, each with its size. What you tick is saved when you click <strong>OK</strong>; <strong>Cancel</strong> keeps the selection as it was.</li>
+<li>The rules picker (<strong>Rules · n of N</strong> in the assistant panel) lists them under <strong>Project</strong>, each with its size. What you tick is saved when you click <strong>OK</strong>; <strong>Cancel</strong> keeps the selection as it was. <strong>Select all</strong> and <strong>Clear all</strong> tick or untick every rule; a line under the list says how many are selected and their size.</li>
 <li><strong>Add document…</strong> copies a file into that folder and never overwrites: a document with the same name must be removed first.</li>
 <li><strong>Open folder</strong> opens the folder, to edit or delete documents by hand.</li>
 <li>In procedure chat, the selected documents are sent with the first message, then again only when the selection or a document in it changes (a different task can select other documents), when you click <strong>OK</strong> in the rules picker, when a test is opened, or while <strong>Force: resend all</strong> is ticked; in between, the conversation remembers them. The skill chat sends them with its first message and again when its checked context changes.</li>

@@ -837,7 +837,7 @@ and everything it started; there is no time limit. It never gets input: never
 ask for any. The first time a package's <code>extract.py</code> runs on a PC, the user is
 asked <strong>Run a program from a package?</strong> and sees that command; any change to
 the package's files or <code>schema.json</code>, or another version, asks again (<em>Programs
-a package runs</em> in the <em>Packages</em> help topic). The built-in package is never
+a package runs</em> in the <a href="help-packages.html">Packages and bundles</a> help topic). The built-in package is never
 asked about.</p>
 <p><strong>Which extract.py.</strong> The one of the format selected in the window, with that
 format's <code>schema</code>, even when another template has the same <code>package_id</code>.</p>
@@ -1315,8 +1315,8 @@ re-export (the form's <em>Add Row</em> fills Date with today's date).</p>
 <p>A project can organise its tests in nested groups (Bench's test list). <code>sections</code> hands the
 template one entry per group that holds tests, parents before their sub-groups, then one for the
 tests in no group. A project without groups gives a single section with an empty <code>name</code>, so a
-template that loops over <code>sections</code> and only writes a heading <code>{% if section.name %}</code> renders as
-before. A template that ignores <code>sections</code> keeps working: <code>tests</code> is the flat list, in tree order.</p>
+template that loops over <code>sections</code> and only writes a heading <code>{% if section.name %}</code> renders it
+without group headings. A template may ignore <code>sections</code>: <code>tests</code> is the flat list, in tree order.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -1664,7 +1664,9 @@ export order when the project has no groups; a test that cannot be exported is l
 with <code>load_failed</code>):</p>
 <ul>
 <li><code>idx</code> — 1-based number</li>
-<li><code>heading</code> — display name (test folder name when metadata is absent)</li>
+<li><code>heading</code> — the test's display name: <code>&quot;&lt;title&gt; (&lt;id&gt;)&quot;</code> when the procedure has a <code>## Title</code>
+different from its id, else the id; the test's folder name when the procedure gives no id
+or the test cannot be exported (a code test, a procedure that cannot be read)</li>
 <li><code>load_failed</code> — <code>true</code> when the test is left out: its procedure could not be loaded, or
 not every line of it can be written (only <code>idx</code>/<code>heading</code>/<code>why</code> and <code>load_failed</code> are present then)</li>
 <li><code>why</code> — the reason it is left out, as the export's end message gives it</li>

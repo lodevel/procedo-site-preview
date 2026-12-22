@@ -750,10 +750,9 @@ class AskDialog(QDialog):
 <p>The chat cannot be tried with <code>procedo-kit</code>: <code>wizard check</code> builds the dialog until
 <code>new_skill_chat</code> and says so (a <code>WARN</code> line, <code>built until</code>); try it in Studio.</p>
 <h3 id="versioning">Versioning</h3>
-<p>Declare in <code>authoring-api</code> at least the version that has every member you use: the highest of
-the versions below that added one of them (the example declares 2 for members of 1: a higher
-number only makes an older Studio refuse it). Studio refuses a wizard that needs a newer API than it
-has, with a message, and refuses one that declares none. Members are never changed or removed.
+<p>Declare in <code>authoring-api</code> the version that has every member you use: the highest of
+the versions below that added one of them. Studio refuses, with a message, a wizard that
+declares a version above its own, and one that declares none. Members are never changed or removed.
 If you need something the API lacks, ask for it: it is added one member at a time.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1133,6 +1132,16 @@ OK     wizard 'Hello wizard… — Hello example': HelloDialog(api, parent=None)
 <td><code>Studio calls entry(api)</code></td>
 <td>A function entry does not take exactly one argument.</td>
 <td>Write it as <code>def entry(api):</code>.</td>
+</tr>
+<tr>
+<td><code>Studio calls Entry(api, parent=…)</code></td>
+<td>A class entry's <code>__init__</code> does not take <code>api</code> and a <code>parent</code> keyword.</td>
+<td>Write it as <code>def __init__(self, api, parent=None):</code>.</td>
+</tr>
+<tr>
+<td><code>its entry is neither a class nor a callable</code></td>
+<td>What <code>launch</code> names after the <code>:</code> is a value, not a class or a function.</td>
+<td>Name the dialog's class or a function.</td>
 </tr>
 <tr>
 <td><code>FakeApi lacks members</code> (WARN)</td>

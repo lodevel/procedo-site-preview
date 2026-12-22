@@ -204,7 +204,7 @@ name the template calls that is no field (<code>raeding(x)</code>, a macro missp
 </ol>
 <p><strong>Add…</strong> (in <em>Reports and exports</em>, and in the Library) and a package's import run the same
 check: a template that does not draw (a <code>TEMPLATE ERROR:</code>, or a refusal below) is not added,
-and the window says why, file and line. What draws is added as before.</p>
+and the window says why, file and line.</p>
 <p>Open the page in a browser to look at it. On the sample, the built-in template prints:</p>
 <pre><code class="language-text">MISSING FILE: Clock check: File missing: scope_2.png (not found)
 Saved: C:\Users\&lt;you&gt;\sample_report.html
@@ -649,7 +649,7 @@ A group none of whose tests are in the report has no section.</p>
   {% endfor %}
 {% endfor %}
 </code></pre>
-<p>A template that only loops over <code>tests</code> keeps working: it shows every test, in the same order, without headings.</p>
+<p>A template may loop over <code>tests</code> only: it shows every test, in the same order, without headings.</p>
 <h3 id="per-test-inside-for-test-in-tests">Per-Test (inside <code>{% for test in tests %}</code>)</h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -668,7 +668,7 @@ A group none of whose tests are in the report has no section.</p>
 <tr>
 <td><code>test.verdict</code></td>
 <td>string</td>
-<td>Test verdict display text — includes <code>*</code> suffix when overridden; <code>PASS (marginal)</code> for a code test's marginal pass</td>
+<td>Test verdict display text — includes <code>*</code> suffix when overridden; <code>PASS (marginal)</code> for a code test's marginal pass; <code>⚠ unreadable</code> when the result could not be read</td>
 </tr>
 <tr>
 <td><code>test.verdict_raw</code></td>

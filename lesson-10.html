@@ -24,10 +24,12 @@
       <a href="lesson-08.html">Debug a test step by step</a><a href="lesson-09.html">Check an instrument connection</a><a href="lesson-10.html" aria-current="page">Keep a bench session open</a>
     </nav>
   </div>
-  <article class="prose tutorial-text"><p>Without a session, every test opens its instruments, resets them and switches them off at its
-end. That is safe, but slow, and the board loses its power between two tests. A <strong>bench session</strong>
-keeps the instruments you choose connected from one test to the next: they are opened once, the
-board can stay powered, and everything is switched off when you end the session.</p>
+  <article class="prose tutorial-text"><p>Without a session of your own, Bench opens one for each run of text tests and ends it after the run
+(a code test opens and closes its own instruments): the
+instruments are switched off after each test and closed at the end of the run. That is safe, but
+slow, and the board loses its power between two tests. A <strong>bench session</strong> keeps the instruments
+you choose connected from one run to the next: they are opened once, the board can stay powered,
+and everything is switched off when you end the session.</p>
 <p>You need the demo project with a few tests that use the same instruments (here <em>Load
 regulation</em>, <em>Output ripple</em> and <em>Supply current</em>, which use a power supply, an electronic load and
 an oscilloscope), and their addresses set (see <a href="lesson-03.html">Set up your instruments</a>).</p>
@@ -45,14 +47,14 @@ an oscilloscope), and their addresses set (see <a href="lesson-03.html">Set up y
 <p>Tick the three tests in the <strong>Tests</strong> list, fill in the board's serial number (here <code>SN-0004</code>) and
 click <strong>Run 3 tests</strong>.</p>
 <p><img loading="lazy" decoding="async" src="tutorials/10/run-three-tests.webp" alt="The Bench header: Serial SN-0004, the badge Bench: Disconnected, and the Run 3 tests button ringed" /></p>
-<p>Each test connects to its instruments, resets them, and switches their
-outputs off at its end. The three tests pass. Note how long the run takes: in the video, about
+<p>Bench opens the instruments for this run, switches their outputs off after each test and
+closes them at the end of the run. The three tests pass. Note how long the run takes: in the video, about
 36 seconds.</p>
 <h2>2. Open the Start Bench Session window</h2>
 <p>Click <strong>Bench</strong>, then <strong>Start Bench Session…</strong>. The badge in the header still reads <strong>● Bench:
 Disconnected</strong>: no session is running.</p>
 <p><img loading="lazy" decoding="async" src="tutorials/10/bench-menu-start.webp" alt="The Bench menu open with Start Bench Session… ringed; End Session and Restart Bench Session are greyed; three tests ticked in the Tests list" /></p>
-<p>The <strong>Start Bench Session</strong> window lists every instrument that any test of the project uses, one
+<p>The <strong>Start Bench Session</strong> window lists every instrument that any test of the project opens, one
 row per instrument address. The rows used by the tests you ticked are highlighted (<code>· selected</code>).</p>
 <p><img loading="lazy" decoding="async" src="tutorials/10/start-bench-session.webp" alt="The Start Bench Session window: Hold ticked for the power supply, the electronic load and the oscilloscope, unticked (ringed) for COM7, the microcontroller; the manual instrument line; Keep equipment state between tests ticked" /></p>
 <ul>
@@ -148,7 +150,7 @@ instruments keep their state. An unticked supply is switched off at the end of e
 </ul>
 <h2>Next</h2>
 <p><a href="lesson-11.html">Write a test with the assistant</a> lets Studio's assistant turn rough notes into a
-test. The help topic <a href="help-bench_sessions.html">Bench Sessions</a> describes every column, badge and
+test. The help topic <a href="help-bench_sessions.html">Bench sessions</a> describes every column, badge and
 message of a session.</p>
 </article>
 </div></main>

@@ -177,7 +177,10 @@ time you open the Sandbox.</p>
 for example <em>Fix line N first</em>, <em>Wait for the steps to be checked</em> or <em>Write a step first</em>.</li>
 <li><strong>A chip is amber and says <em>pick an address</em>.</strong> The project's tests use different addresses for
 this instrument, or none. Pick one in the chip, choose <strong>Other address…</strong> and type one, or set
-the instrument to <strong>Manual</strong>. Connect is refused until then.</li>
+the instrument to <strong>Manual</strong>. Connect is refused until then, when a step drives the instrument.
+An instrument the steps use only through a setting (<code>port=PSU1.address</code> in a Call) does not hold
+Connect or a run back: the Sandbox does not open it, and with no address its Call fails alone,
+with <em>PSU1.address is not set on this PC</em>, on <strong>Manual</strong> too.</li>
 <li><strong>Connect is refused.</strong> Something else holds the bench (a test run, a bench session), or the
 bench is latched UNSAFE. End that first.</li>
 <li><strong>A selection runs nothing.</strong> A selection must hold each loop or <code>@IF</code> block it touches whole. The

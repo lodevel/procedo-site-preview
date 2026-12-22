@@ -22,23 +22,48 @@ and how to check them.</p>
 instrument: a dot (green: an address is set, amber: not set, grey: not set,
 but the instrument is on Manual and needs none), its name, what
 this test needs from it, and a <strong>✋ Manual | 📶 Remote</strong> switch. A click on
-the other side switches that instrument for this test only. A code test's
-instrument shows <code>remote · no manual mode</code>, unless its pack declares that the
-driver handles manual mode itself (it has the switch then); an instrument its pack drives one way only
-shows <code>remote only</code> or <code>manual only</code> (a grey dot: nothing to set); an
-instrument without a remote setting shows <code>no remote control</code>. An
-instrument the test uses only through its settings (a Call's
-<code>PSU1.address</code>, see <em>What a file of functions/ holds</em> in Procedo Studio)
-has no switch: it shows <code>not opened by this test</code>, then its address
-on this PC in grey, or <code>not set</code> and an amber dot. This test never opens it,
-so its port stays free for the program the Call runs; a Bench session that
-opened it for another test still holds it until that session ends. While an
-instrument's pack declaration is not read yet, its dot is grey and says
-<em>Pack declaration not read yet.</em> (nothing is said of its address until it
-is); one the test's procedure.json does not declare says <em>This device is not
-declared in procedure.json.</em>
+the other side switches that instrument for this test only.
 <strong>Addresses &amp; settings…</strong> opens Configure Equipment.</p>
 <p><img loading="lazy" decoding="async" src="help/images/equipment/equipment-card.webp" alt="The main window's Equipment card for the test load_regulation: ELOAD1 and PSU1 with what the test needs from each, the Manual | Remote switch on each row, and Addresses &amp; settings… at the top right, both ringed" /></p>
+<p>Some rows show a text in place of the switch:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>What a row shows in place of the switch</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>remote · no manual mode</code></td>
+<td>A code test's instrument, unless its pack declares that the driver handles manual mode itself (it has the switch then).</td>
+</tr>
+<tr>
+<td><code>remote only</code></td>
+<td>Its pack drives it remotely only.</td>
+</tr>
+<tr>
+<td><code>manual only</code></td>
+<td>Its pack drives it by hand only (a grey dot: nothing to set).</td>
+</tr>
+<tr>
+<td><code>no remote control</code></td>
+<td>The instrument has no remote setting.</td>
+</tr>
+<tr>
+<td><code>not opened by this test</code>, then its address on this PC in grey, or <code>not set</code> and an amber dot</td>
+<td>The test uses it only through its settings (a Call's <code>PSU1.address</code>, see <em>Passing an instrument, or its setting, to a function</em> in <a href="help-procedo_studio.html">Procedo Studio</a>). This test never opens it, so its port stays free for the program the Call runs. A Bench session that opened it for another test still holds it until that session ends, and a session never lists or holds it for this test (see <a href="help-bench_sessions.html">Bench sessions</a>).</td>
+</tr>
+<tr>
+<td><em>Pack declaration not read yet.</em> (a grey dot)</td>
+<td>The instrument's pack declaration is not read yet; nothing is said of its address until it is.</td>
+</tr>
+<tr>
+<td><em>This device is not declared in procedure.json.</em></td>
+<td>The test's procedure.json does not declare it.</td>
+</tr>
+</tbody>
+</table></div>
 </li>
 <li>
 <p><strong>Bench › Configure Equipment…</strong> — every instrument of the project, with
@@ -76,7 +101,7 @@ keeps the addresses it used.</li>
 test drops its values.</li>
 </ul>
 <p>What stays in the project, the same for every bench: timeouts, channels,
-equipment profiles and the profile chosen for an instrument, connection
+equipment profiles, connection
 policies, detection patterns and the procedure itself. A <strong>Timeout</strong> you
 change in Configure Equipment is the project's, so it changes for every bench.</p>
 <p>Each instrument's pack says which of its settings is this PC's and which is the project's;
@@ -156,7 +181,13 @@ Electronic Load, <code>scope</code> Oscilloscope, <code>siggen</code> Signal Gen
 <p><code>remote</code> is not one of the pack's settings: every instrument that has the switch has it.</p>
 <p><strong>In a test.</strong> A <code>Call</code> can pass any of these settings to a function as <code>PSU1.&lt;name&gt;</code>
 (<code>PSU1.visa</code>, <code>PSU1.timeout_ms</code>), and <code>PSU1.address</code> for the address, <code>remote</code> excepted:
-see <em>What a file of functions/ holds</em> in <a href="help-procedo_studio.html">Procedo Studio</a>.</p>
+see <em>Passing an instrument, or its setting, to a function</em> in
+<a href="help-procedo_studio.html">Procedo Studio</a>; the full table is in <em>An instrument's address on this
+PC</em> in <a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
+<p><code>.address</code> exists for a VISA, serial or Bluetooth LE instrument: it is the setting its
+pack's connection line names. An instrument with a connection of its pack's own, or a
+manual-only one, has none: write its settings by name (<code>IOBOX1.ip</code>). A setting its
+pack itself names <code>address</code> is the one <code>.address</code> reads.</p>
 <p><strong>Another pack's names.</strong> They are the <code>name</code> of each entry of the <code>settings</code> list in the
 pack's device declaration, and <code>&quot;keep&quot;</code> there says where each is kept: <code>&quot;pc&quot;</code> (this PC) or
 <code>&quot;project&quot;</code> (see <em>The device declaration</em> in <a href="help-instrument_packs.html">Instrument packs</a>). Without
@@ -293,14 +324,16 @@ row shows a dot (green: an address is set, amber: none), the instrument's
 and how many tests use it. An instrument without an address that every test has
 on <strong>Manual</strong> needs none: its dot is grey and its row says
 <code>manual · nothing to set</code>.</p>
+<p>An instrument set to Manual needs no address, unless a test's Call reads its address
+(<code>PSU1.address</code>): its row then keeps the amber dot and <code>address not set</code> until you set
+it.</p>
 <p><img loading="lazy" decoding="async" src="help/images/equipment/instrument-list.webp" alt="The instrument list under Controllers, Loads and Power supplies: CTRL1 on COM7, ELOAD1, PSU1 with &quot;1 test differs&quot; and 5 tests, PSU2 with &quot;manual · nothing to set&quot;" />
 While an instrument's pack declaration is not read
 yet, its dot is grey and its row says <em>Pack declaration not read yet.</em> instead
 of an address (<em>This device is not declared in procedure.json.</em> for one no
 procedure.json declares).</p>
-<p>Click an instrument to show it on the right: its name, its <strong>Profile</strong> (for a
-declared instrument), what the tests need from it (<code>needs: …</code>), then the
-<strong>For every test</strong> and <strong>Per test</strong> cards.</p>
+<p>Click an instrument to show it on the right: its name and what the tests need
+from it (<code>needs: …</code>), then the <strong>For every test</strong> and <strong>Per test</strong> cards.</p>
 <h3 id="for-every-test">For every test</h3>
 <p>The card shows what the instrument's pack declares for it, so the form changes
 with the instrument:</p>
@@ -326,7 +359,9 @@ shown but cannot be edited here: they come from the procedure (see
 <a href="#the-equipmentjson-file">The equipment.json file</a>).</li>
 <li>A <strong>manual-only</strong> instrument (a meter the operator reads) has nothing to
 set: <em>No settings to keep</em>, no connection policy, no <strong>Apply</strong>, no <strong>Test
-connection</strong>. When its pack later gains a driver, a test gets the address
+connection</strong>. When a test's Call reads one of its settings (<code>PROG1.port</code>), the
+setting has its field, <strong>Apply</strong> and the Per test column, to set it on this PC;
+still no connection policy and no Test connection. When its pack later gains a driver, a test gets the address
 and the switch after its next regenerate.</li>
 <li>While what the instrument's pack declares is not read yet (the project's
 engine has not answered: it could not start, or the pack is missing), the
@@ -343,7 +378,7 @@ not declared in procedure.json.</em>: declare it in the test to set it.</li>
 <ul>
 <li><strong>Address</strong> — choose an address found by the scan from the dropdown, or
 type one (e.g. <code>TCPIP0::192.168.1.10::INSTR</code>). On <strong>Remote</strong> it is required; on
-<strong>Manual</strong> it can stay empty. Check <strong>None</strong> to remove an address saved before.
+<strong>Manual</strong> it can stay empty, unless a test's Call reads it. Check <strong>None</strong> to remove an address saved before.
 After a scan, a line under the field says what answered at the address shown.</li>
 <li>Choice fields (such as <em>Baud rate</em>) use a dropdown of the allowed values.</li>
 <li>When the tests do not all have the same value, the field is blank with
@@ -364,15 +399,22 @@ their own address and, when the instrument has one, how many have no address
 yet (<code>· 1 has no address yet</code>; a custom connection's <code>no settings yet</code>): those
 have none of their own.</p>
 <h3 id="connection-policy">Connection policy</h3>
-<p><strong>Connection</strong> says how a live session holds this instrument:</p>
+<p><strong>Connection</strong> says when the instrument is connected in the two places that keep
+instruments open step after step: <strong>Run Interactively…</strong> and a bench session.</p>
 <ul>
 <li><strong>Auto — per session (default)</strong> or <strong>Auto — per step (default)</strong> — the
 default of the instrument's type;</li>
-<li><strong>Per session — held open all run</strong> — kept connected for the whole run, so
-an output (a PSU voltage) survives between steps;</li>
-<li><strong>Per step — reconnect each op</strong> — connect, run and disconnect for each
-operation.</li>
+<li><strong>Per session — held open all run</strong> — Run Interactively keeps it connected from
+the first step that uses it to the end of the run, so an output (a PSU voltage)
+survives between steps. The session Bench opens for a run holds it, and in a
+session you start its row comes up ticked under <strong>HOLD</strong>;</li>
+<li><strong>Per step — reconnect each op</strong> — Run Interactively connects, runs and
+disconnects for each step that uses it. The session Bench opens for a run does
+not hold it (each test connects it at its start and closes it at its end), and
+in a session you start its row comes up unticked.</li>
 </ul>
+<p>In a session you start, the <strong>HOLD</strong> box has the last word (see
+<a href="help-bench_sessions.html">Bench sessions</a>).</p>
 <p><img loading="lazy" decoding="async" src="help/images/equipment/connection-policy.webp" alt="The Connection list open: Auto — per session (default), Per session — held open all run, Per step — reconnect each op" /></p>
 <p>It is saved as soon as you choose it, for this instrument in every test of
 the project (it is the project's, not this PC's). <em>Per session</em> also locks
@@ -392,7 +434,8 @@ entries. A file that cannot be read counts as empty.</p>
 <p>One row per test that uses the instrument: the test, its address, <code>● own</code>
 when it has an address and it is not the one most tests with one use (a test
 with no address yet is never marked), its <strong>Control</strong> (<em>Remote</em> or
-<em>Manual</em>), what it needs, and <strong>Details…</strong> (opens the test's Details). Picking
+<em>Manual</em>; <code>not opened by this test</code> for a test that uses it only through its
+settings; <code>—</code> when the test gives it no Manual | Remote value), what it needs, and <strong>Details…</strong> (opens the test's Details). Picking
 an address in a row saves it for that test at once; a typed address is saved
 when you press Enter or leave the field, and Esc puts the saved one back.
 Closing the window waits for the saves still running: the window takes no click
@@ -406,7 +449,8 @@ what was saved.</p>
 values of every setting its pack keeps on this PC (for example <code>10.0.0.40 · 3</code>,
 its IP address and device number): tests with all of them equal use one
 instrument, as tests with one address do; edit a test's values in its
-<strong>Details…</strong>. A manual-only instrument has no address column.</p>
+<strong>Details…</strong>. A manual-only instrument has no address column, unless a test's Call
+reads one of its settings.</p>
 <h3 id="needs">Needs</h3>
 <p>What the tests need from the instrument shows next to its name and in the
 <strong>Needs</strong> column of Per test:</p>
@@ -479,26 +523,30 @@ instead.</p>
 checkpoint: see <a href="#the-ais-instrument-lock">The AI's instrument lock</a>.</p>
 <h2 id="test-details-equipment-tab">Test details: Equipment tab</h2>
 <p><em>Test › Details…</em>, <strong>Equipment</strong> tab: the instruments of this one test. Each
-row has the <strong>Instrument</strong>, what is <strong>Needed by this test</strong>, the <strong>Address</strong>
+row has the <strong>Instrument</strong> (its name and, under it, its type), what is <strong>Needed by this test</strong>, the <strong>Address</strong>
 (a dropdown of the scan's addresses, or type one), <strong>None</strong>, and the
 <strong>Control</strong> — <strong>Manual</strong> or <strong>Remote</strong>. An empty address, or an empty setting
 its pack requires, is highlighted and counted on the tab (<code>N missing</code>), except
-on <strong>Manual</strong>, where it can stay empty.</p>
+on <strong>Manual</strong>, where it can stay empty. An instrument shown as
+<code>not opened by this test</code> is counted all the same: the Call needs its address.</p>
 <p>An instrument with a connection of its pack's own has, instead of the
 address, one field per setting its pack keeps on this PC (for example <em>IP
 address</em> and <em>Device number</em>): all of them together say which instrument it
 is. Beside them, <code>this PC</code> says where they are kept, and <code>● own · this PC</code>
 that this test has its own values, not those of most tests that have them; a
-test with none yet has none of its own. One driven one way only shows <code>remote only</code> or
-<code>manual only</code> instead of the switch; a manual-only one has no address, no
-switch and no Test connection. One the test uses only through its settings (a
-Call's <code>PSU1.address</code>) shows <code>not opened by this test</code> instead of the switch:
-its address is still set here, for the program the Call runs. While an instrument's pack declaration is not
-read yet (the project's engine has not answered), its row has no field, no
-<strong>None</strong> and no switch, only <em>Pack declaration not read yet.</em> (Test connection
-says so too); the fields appear when the tab reads the test again once the
-engine answers (<strong>Revert</strong>, or open Details… again). One no procedure.json
-declares says <em>This device is not declared in procedure.json.</em> instead.</p>
+test with none yet has none of its own.</p>
+<p>In place of the switch, a row shows <code>remote only</code>, <code>manual only</code> or
+<code>not opened by this test</code>, as the main window's Equipment card does (the table in
+<a href="#where-you-set-up-equipment">Where you set up equipment</a>). Here:</p>
+<ul>
+<li>A manual-only instrument has no address, no switch and no Test connection.</li>
+<li>For one shown as <code>not opened by this test</code>, the address is still set here, for the
+program the Call runs.</li>
+<li>While an instrument's pack declaration is not read yet (the project's engine has not
+answered), its row has no field, no <strong>None</strong> and no switch, only <em>Pack declaration not
+read yet.</em> (Test connection says so too). The fields appear when the tab reads the
+test again once the engine answers (<strong>Revert</strong>, or open Details… again).</li>
+</ul>
 <p><strong>🔄 Scan devices</strong> fills the address dropdowns; its start, its result and
 what failed (a missing VISA library, for example), or why it was refused, show on the
 line beside the buttons, <em>Scan: …</em>, which <strong>Test connection</strong>'s result shares. <strong>Test connection</strong> tests the
@@ -572,6 +620,10 @@ environment (a bundle's local LabSCPI copy shows its own, such as
 when it is not available in that environment, or when the project has no
 environment yet (hover for the details); <code>Checking labscpi…</code> while it is
 looked up. <strong>Run full self-test</strong> needs labscpi.</p>
+<p>For the Application environment, install it with <em>Packages › Library…</em>, a bundle
+version that holds labscpi, <strong>⋯ › Set as self-test default</strong> (see
+<a href="help-virtual_environments.html">Virtual environments</a>); the Project environment has the
+labscpi of the project's bundle.</p>
 <p><img loading="lazy" decoding="async" src="help/images/equipment/self-test-runs-in.webp" alt="Runs in, set to Project environment (Demo_Board), and the label ✓ labscpi 0.1.0" /></p>
 <h3 id="instrument-channel-timeout">Instrument, Channel, Timeout</h3>
 <p>Pick the <strong>Instrument</strong> type (<em>Power Supply</em>, <em>Oscilloscope</em>, <em>Electronic

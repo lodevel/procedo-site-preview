@@ -45,6 +45,10 @@ help. The kit holds:</p>
 <td><code>examples/</code></td>
 <td>Finished examples to copy: <code>hello_package</code> (a chat skill, a tool and a wizard), <code>pdf_summary_tool</code> (a report tool), <code>sample_report.json</code> (a report's record to try a report tool or an HTML report template on), <code>sample_export.json</code> (what an export gives a template, which <code>procedo-kit export check</code> draws), <code>siggen_pack</code>, <code>demoload_pack</code> and <code>demometer_pack</code> (instrument packs; <code>demometer_pack</code> around a maker's classic DLL, through its wrapper <code>demometer_driver</code>), <code>demorelay_driver</code> (the wrapper of a maker's .NET DLL), <code>external_code</code> (a test calling a program, a classic DLL or a .NET DLL)</td>
 </tr>
+<tr>
+<td><code>server/</code></td>
+<td>The server kit: the contract, a reference server and the test suite a server must pass (see <a href="help-servers.html">Your own server</a>)</td>
+</tr>
 </tbody>
 </table></div>
 <p><code>procedo-kit</code> is the command that checks what you write. It has no window: type it in a Command
@@ -96,7 +100,7 @@ as looking at a window of Bench, it asks you to do it and to tell it what you se
 <td>A chat skill for Studio</td>
 <td>A prompt Studio's <em>Skills › Skill chat…</em> runs: what the AI does, step by step, and the tools it may use</td>
 <td><code>packages\local\skills\&lt;id&gt;\SKILL.md</code></td>
-<td>references <code>wizards</code> (section 1) and <code>authoring-a-skill</code></td>
+<td><a href="help-wizards.html">Studio wizards, skills and tools</a> (section 1) and <a href="help-authoring-a-skill.html">Writing a chat skill</a></td>
 <td>skill <code>new-studio-wizard</code></td>
 <td><code>procedo-kit wizard check</code></td>
 </tr>
@@ -104,7 +108,7 @@ as looking at a window of Bench, it asks you to do it and to tell it what you se
 <td>A tool the AI calls</td>
 <td>Python functions the AI of a skill or a wizard calls for an exact answer (a calculation, a generator)</td>
 <td><code>packages\local\tools\&lt;id&gt;\tools.json</code> + <code>tools.py</code></td>
-<td>reference <code>wizards</code> (section 2)</td>
+<td><a href="help-wizards.html">Studio wizards, skills and tools</a> (section 2)</td>
 <td>skill <code>new-studio-wizard</code></td>
 <td><code>procedo-kit wizard check</code>, <code>wizard test</code> (a test of its handlers)</td>
 </tr>
@@ -112,7 +116,7 @@ as looking at a window of Bench, it asks you to do it and to tell it what you se
 <td>A Studio wizard</td>
 <td>A window in <em>Wizards › Choose a wizard…</em> that leads the AI through a whole job, using Studio only through its authoring API</td>
 <td><code>packages\local\wizards\&lt;id&gt;\SKILL.md</code> + its Python module</td>
-<td>reference <code>wizards</code> (section 3)</td>
+<td><a href="help-wizards.html">Studio wizards, skills and tools</a> (section 3)</td>
 <td>skill <code>new-studio-wizard</code></td>
 <td><code>procedo-kit wizard check</code>, <code>wizard test</code></td>
 </tr>
@@ -152,7 +156,7 @@ as looking at a window of Bench, it asks you to do it and to tell it what you se
 <td>Steps several tests share</td>
 <td>A text sequence: text steps written once, a test calls them with one <code>Call</code> line numbered by a range (<code>6-11. Call power.power_up(…)</code>)</td>
 <td>the project's <code>functions\</code> (a <code>.md</code> file)</td>
-<td><em>Sequences</em> in the <a href="help-procedo_studio.html">Procedo Studio</a> topic</td>
+<td><em>Sequences</em> in <a href="help-procedo_studio.html">Procedo Studio</a></td>
 <td>none</td>
 <td>Studio's check in the sequence's editor, then a test that calls it, run in Bench</td>
 </tr>
@@ -176,7 +180,7 @@ as looking at a window of Bench, it asks you to do it and to tell it what you se
 <td>A server for your projects</td>
 <td>A web server keeping projects, results and the library, on Procedo's contract</td>
 <td>your own server</td>
-<td>reference <code>servers</code>, then the server kit in <code>ai_kit\server\</code></td>
+<td><a href="help-servers.html">Your own server</a>, then the server kit in <code>ai_kit\server\</code></td>
 <td>the reference's guide</td>
 <td>the server kit's test suite</td>
 </tr>

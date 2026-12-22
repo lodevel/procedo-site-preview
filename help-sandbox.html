@@ -48,6 +48,13 @@ values too.</p>
 The footer says so when you try. Undo (Ctrl+Z) and Redo (Ctrl+Y) go one of your
 edits at a time; an Equipment line the Sandbox wrote for that edit goes and
 comes back with it.</p>
+<h3 id="an-instruments-setting-in-a-call">An instrument's setting in a Call</h3>
+<p>In a <code>Call</code>, type an instrument and a dot (<code>port=PSU1.</code>) to list its settings:
+<code>address</code>, then each setting of its pack, with its value. The function gets the
+address picked in the instrument's chip, else the project's.</p>
+<p>A <code>Call</code> that names <code>PSU1.address</code> declares <code>PSU1</code> under <strong>Equipment</strong> like any
+step, when the bundle has a profile for that ID. See <em>An instrument's address on
+this PC</em> in <a href="help-external_code.html">Programs and DLLs in a test</a>.</p>
 <h2 id="checking">Checking</h2>
 <p>Each time you pause typing, the steps are checked. An error shows once you have
 paused for about a second, so a line you are still typing is not an error yet.
@@ -74,8 +81,13 @@ tooltip says <em>Sandbox connected: disconnect it first.</em>), <strong>Start Be
 Session…</strong> is greyed and the bench badge reads <strong>● Sandbox connected</strong>.
 Connect is refused while the bench badge reads <strong>UNSAFE</strong> (see <em>Recovering from UNSAFE</em> in
 <a href="help-bench_sessions.html">Bench sessions</a>), while something else holds
-the bench, or while a chip says <em>pick an address</em>: pick one first, or set the
-instrument to <strong>Manual</strong>. Nothing runs while a chip says so.</p>
+the bench, or while a chip of an instrument a step drives says <em>pick an address</em>:
+pick one first, or set the instrument to <strong>Manual</strong>. An instrument the steps use only
+through a setting (<code>port=PSU1.address</code> in a Call) does not hold Connect or a run back:
+the Sandbox does not open it, and with no address its Call fails alone, with
+<em>PSU1.address is not set on this PC</em>. A chip on <strong>Manual</strong> has its address list greyed:
+switch it to <strong>Remote</strong>, pick the address (or <strong>Other address…</strong>), then switch back if
+you want; the Call gets the address picked.</p>
 <p><img loading="lazy" decoding="async" src="help/images/sandbox/connected.webp" alt="The Sandbox header once connected: Connected — reserving the bench and Disconnect, both ringed" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/sandbox/bench-while-connected.webp" alt="Bench's header while the Sandbox is connected: the badge Sandbox connected, Run and Run interactively greyed, all three ringed" /></p>
 <p><strong>▶ Run line</strong> (or <strong>Ctrl+Enter</strong>) runs the step the cursor is on, once the
@@ -180,7 +192,8 @@ Sandbox stays open: closing the project is refused, and quitting Bench asks
 first.</li>
 </ul>
 <p>Stop, All outputs off and Disconnect answer at once, even while the run waits
-for the project's engine to plan its next line; only a step in flight is waited
+for Procedo's test engine (the part of the project's bundle that reads and runs the
+steps) to plan its next line; only a step in flight is waited
 for.</p>
 <p><img loading="lazy" decoding="async" src="help/images/sandbox/stopped.webp" alt="After Stop (ringed): the console lists the switch-offs and &quot;Outputs off — confirmed&quot;, and the footer says Stopped" /></p>
 <p><img loading="lazy" decoding="async" src="help/images/sandbox/all-outputs-off.webp" alt="After All outputs off (ringed): the console says each output was switched off and confirmed; the bench stays reserved (Connected — reserving the bench)" /></p>

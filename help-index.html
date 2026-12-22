@@ -43,9 +43,21 @@ this window or this bar. None of them shows over a test that is already running.
 <p>One setup program, <code>Procedo-Setup.exe</code>, installs Procedo and updates it. You get it from
 Procedo's download page. It needs 64-bit Windows.</p>
 <ul>
-<li><strong>Install</strong>: run the setup. On its <strong>Installation scope</strong> page, choose <strong>Only me</strong> (no
-administrator rights needed) or <strong>All users (requires administrator approval)</strong>. The setup
-adds <strong>Procedo Bench</strong> and <strong>Procedo Studio</strong> to the Start menu.</li>
+<li><strong>Install</strong>: run the setup. Its <strong>Licence</strong> page shows the licence, the same text as <strong>Read
+the licence text…</strong> in the app: <strong>Next</strong> stays greyed until you tick <strong>I accept the licence</strong>.
+On its <strong>Installation scope</strong> page, choose <strong>Only me</strong> (no administrator rights needed) or
+<strong>All users (requires administrator approval)</strong>. The setup adds <strong>Procedo Bench</strong> and
+<strong>Procedo Studio</strong> to the Start menu.</li>
+<li><strong>Licence check</strong>: a professional licence covers the versions released within 5 years of its
+purchase. When the licence added on this Windows account (in <em>File › Settings… ›</em> <strong>Licence</strong>)
+does not cover the version you install, a <strong>Licence check</strong> page comes after the licence. It
+says until when your licence covers versions, when this version came out, and your licence's
+number, name and purchase date; the website's address opens the prices. It blocks nothing:
+<strong>Continue</strong> installs this version anyway, <strong>Cancel</strong> closes the setup and keeps the version
+you have. Without a licence, under personal use, or when your licence covers the version, the
+page is not shown. With <strong>All users</strong>, the setup starts again as administrator and does not
+show the licence and its check again: your acceptance and the check made for your account
+stand.</li>
 <li><strong>Update</strong>: close Bench and Studio, then run the new setup; the scope you chose before is
 already selected. While one of them is open, the setup says <em>Close Procedo Bench and Studio,
 then retry.</em> Your projects, results, settings, packages and bundles are kept. A module
@@ -62,8 +74,11 @@ all users uses it too; uninstalling one for all users leaves each account's modu
 download page whether a newer version is there. This needs internet access: without it,
 nothing is said. The question carries nothing about you, your projects or your results.</p>
 <p>When a newer version is there, the <strong>Procedo update</strong> window says <em>Procedo 1.4.0 is
-available</em> and, under it, <em>You're running 1.3.0.</em> It has three buttons; each one closes
-the window:</p>
+available</em> and, under it, <em>You're running 1.3.0.</em> When your professional licence does not
+cover the new version (it came out more than 5 years after the purchase), the window also says
+until when your licence covers versions, when the new version came out, and that you can keep
+your current version or renew on the website, whose address opens in your browser. It has three
+buttons; each one closes the window:</p>
 <ul>
 <li><strong>Release notes</strong> opens, in your browser, the page that says what changed.</li>
 <li><strong>Download setup</strong> downloads the new setup in your browser. Nothing is installed: run
@@ -140,7 +155,7 @@ in the console (see the tutorial <a href="lesson-09.html">Check an instrument co
 <li>
 <p><strong>Start a bench session (optional).</strong> <em>Bench › Start Bench Session…</em> keeps the instruments
 connected from one test to the next, so the board can stay powered. Its window lists every
-instrument the project's tests use: those ticked under <strong>HOLD</strong> stay connected for the whole
+instrument the project's tests open: those ticked under <strong>HOLD</strong> stay connected for the whole
 session. <strong>Start session</strong> connects them. See <a href="help-bench_sessions.html">Bench sessions</a> and the tutorial
 <a href="lesson-10.html">Keep a bench session open</a>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/start-bench-session.webp" alt="The Start Bench Session window: four instruments ticked under Hold, their type, identity, the tests that use them and their status, and the Start session button" /></p>
@@ -416,25 +431,22 @@ come from the project's bundle. See <a href="help-equipment.html">Equipment and 
 <h2 id="configuration-templates-and-the-project">Configuration: templates and the project</h2>
 <ul>
 <li>
-<p><strong>Configuration Templates</strong> (<em>Project › Configuration Templates…</em>, a window
-titled <strong>Configuration Templates</strong>): <strong>New…</strong> and <strong>Import zip…</strong> at the top of the list; the
-<strong>⋯</strong> button of a template has <strong>Set as default</strong>, <strong>Copy…</strong>, <strong>Rename…</strong>, <strong>Export zip…</strong> and
-<strong>Delete</strong>; <strong>Save the open project as a template…</strong> makes a template from the
-project; <strong>Server Library…</strong> fetches templates from the server. On the right, the selected
-template's pages, the same as Project Configuration's. A template needs the bundle it names.
-If it is missing, import it first from <em>Packages › Library…</em> on <strong>On this PC</strong>.</p>
+<p><strong>Configuration Templates</strong> (<em>Project › Configuration Templates…</em>): where you make,
+copy, export and import the templates a project's configuration starts from, and fetch
+them from the server: see <a href="help-config_advanced.html">Advanced configuration</a>.</p>
+<p>A template needs the bundle it names in this PC's library. If it is missing, install it
+first: <em>Packages › Library…</em>, <strong>Install from file…</strong>, or download it from <strong>On the
+server</strong> (see <em>Applying a template to a project</em> in
+<a href="help-config_advanced.html">Advanced configuration</a>).</p>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/configuration-templates.webp" alt="The Configuration templates window: New… and Import zip…, the templates App base (default) and Lab_setup, the ⋯ button of Lab_setup ringed with its menu Set as default, Copy…, Rename…, Export zip…, Delete; the template's Reports and exports page on the right; Save the open project as a template…, Server Library…, Close and Save" /></p>
 </li>
 <li>
 <p><strong>Project Configuration</strong> (<em>Project › Project Configuration…</em>): the open
 project's settings, in pages: <strong>Info</strong>, <strong>Runs</strong>, <strong>Run fields</strong>, <strong>Bundle</strong>,
 <strong>AI assistant</strong>, <strong>Reports and exports</strong>, <strong>Imaging</strong> and <strong>Evidence</strong>. Changes
-are kept aside and written only when you click <strong>Apply</strong>. <strong>Apply a configuration
-template…</strong> at the top fills the pages from a template. The <strong>Bundle</strong> page
-shows the project's bundle; its <strong>Change…</strong> imports another one from this PC's
-library, as <em>Packages › Library…</em> › <strong>Import into this project</strong> does, and <strong>Check Bundle
-Conformance…</strong> opens a read-only report that checks each pack of the bundle against what
-Procedo needs from a pack, one requirement per row, with its status and details.</p>
+are written only when you click <strong>Apply</strong>. Every page, the <strong>Bundle</strong> page with its
+<strong>Change…</strong> and <strong>Check Bundle Conformance…</strong> included, is described in
+<a href="help-config_structure.html">Configuration system</a>.</p>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/bundle-page.webp" alt="The Project configuration window on its Bundle page: the bundle baseline 0.1.0 with its packs, Change…, Check Bundle Conformance… (ringed) and Reinstall…, then what Studio's AI may change, section by section" /></p>
 </li>
 </ul>
@@ -484,6 +496,8 @@ file, to take it where this PC has no link (see <em>Export Project to Zip</em> i
 <p><strong>Settings…</strong> opens the application settings (see <a href="#settings">Settings</a>).</p>
 </li>
 </ul>
+<p>While a test runs, <strong>New Project…</strong>, <strong>Open Project…</strong>, <strong>Open Project from Server…</strong>,
+<strong>Open Recent</strong> and <strong>Close Project</strong> are greyed.</p>
 <h3 id="project">Project</h3>
 <p><img loading="lazy" decoding="async" src="help/images/getting-started/project-menu.webp" alt="The Project menu: Project Configuration…, Configuration Templates…, Export Procedures…, Refresh (F5), Move or Copy Project…, Re-point Project…" /></p>
 <ul>
@@ -853,12 +867,11 @@ A sign-in the server refuses (a wrong password, key or token) is one red sentenc
 An SFTP or web server says why when it can: an address that is not a test-bench server,
 a closed port, maintenance, an expired token, a token this PC cannot read.</li>
 <li>A move of evidence, or of a project with releases, onto a web server signs in with the
-account saved here for that server; it needs the right to move data in (the <strong>importer</strong>
-role), which the server's administrator gives to that account. A web server that does not
-offer moving data in greys <strong>Move evidence…</strong> and <strong>Copy evidence…</strong> onto it (&quot;This
-server does not offer moving data in.&quot;), once Bench knows what it offers. One that does
-not offer creating projects greys <strong>Create project</strong> (New Project) and <strong>Move project</strong>
-(Move or Copy Project) onto it (&quot;This server does not offer creating projects.&quot;).</li>
+account saved here for that server, which needs the right to move data in (the
+<strong>importer</strong> role): see <em>Moving onto a web server</em> in
+<a href="help-project_structure.html">Project structure</a>, and <em>Creating a project on a server</em> in
+<a href="help-project_sharing.html">Moving and sharing a project</a> for a server that does not offer
+creating projects (<strong>Move project</strong> onto one: <em>Moving or copying a project</em>, same page).</li>
 <li><strong>The SFTP module.</strong> Procedo's setup leaves out the part that talks to SFTP servers,
 because some antivirus programs block one of its files. Until it is installed, an
 orange band under <strong>Server type</strong> says <em>The SFTP module is missing</em>, and the server's
@@ -962,10 +975,8 @@ Configuration › Evidence</em> (the <strong>Files</strong> row, see <a href="he
 <ul>
 <li><em>Evidence</em>: <strong>Station name</strong> (written in every result made on this PC; empty
 means the computer's name), <strong>Default evidence folder</strong> (the parent folder a new
-project's evidence folder is offered under: when it is set, New Project starts a project
-in a folder with <strong>Same place as the project</strong> unticked, showing
-<code>&lt;that folder&gt;\&lt;project name&gt;</code>, and that site default wins until the box is ticked; a
-project on a server or in the database starts with the box ticked) and <strong>This computer</strong> (the
+project's evidence folder is offered under: see <em>In New Project</em> in
+<a href="help-project_structure.html">Project structure</a>) and <strong>This computer</strong> (the
 identity this PC writes results with; read-only).</li>
 <li><em>Python environments</em>: <strong>Keep on this PC</strong> (how many of the shared Python
 environments to keep, one per bundle; the least recently used beyond that are
@@ -990,7 +1001,9 @@ when you choose personal use, and used again when you come back to professional 
 <li><strong>Add a licence file…</strong> takes the file attached to the e-mail you received after buying; its
 name ends in <code>.procedo-licence</code>. The check needs no internet access. The page then shows whom
 Procedo is licensed to, the licence number and the purchase date. A licence never ends, and the
-same file serves again on another PC or Windows account.</li>
+same file serves again on another PC or Windows account. It covers every version released
+within 5 years of the purchase; when the version you run came out later, the page says <em>This
+version came out after your licence's 5 years of updates.</em> Procedo keeps working the same.</li>
 <li><em>This licence file cannot be used: its content is not what the seller sent</em>: the file was
 changed or damaged on the way. Save the attachment again from the e-mail, without opening or
 editing it. <em>This file is not a Procedo licence</em>: another file was chosen. Either way nothing
