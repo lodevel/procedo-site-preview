@@ -123,8 +123,8 @@ folder, starting with <code>packaging_authoring_guide.md</code>, or
 <code>procedo-kit help packaging_authoring_guide</code> (<em>Starting procedo-kit</em> in the
 <a href="help-instrument_packs.html">Instrument packs</a> topic says where this command and Procedo's folder
 are).</p>
-<p>Packages live in three places: Builtin in Procedo's folder (see <em>Starting procedo-kit</em>, as
-above), Local and
+<p>Packages live in three places: Builtin in Procedo's folder (see <em>Starting procedo-kit</em> in
+<a href="help-instrument_packs.html">Instrument packs</a>), Local and
 Installed in the <code>packages/</code> folder of the app's package library (in an installed app
 <code>%LOCALAPPDATA%\Procedo\packages</code>):</p>
 <ul>
@@ -800,15 +800,15 @@ that come with the installed app (its default baseline) are read from its instal
 folder too. A project keeps its own copy in
 <code>&lt;project&gt;/bundle/</code>: that copy <em>is</em> the project's bundle choice, and it stays
 usable whatever happens to the library.</p>
-<h3 id="a-bundle-older-than-the-app">A bundle older than the app</h3>
-<p>A bundle carries the test engine it was built with. When the app needs more of the engine
-than a project's bundle has, it says: <em>This project's bundle is older than this app needs:
-rebuild it with Packages › Library › Build bundle…</em>.</p>
+<h3 id="a-bundle-that-does-not-match-the-app">A bundle that does not match the app</h3>
+<p>A bundle carries the test engine it was built with. When that engine does not match this
+version of Procedo, the app says: <em>This project's bundle does not match this version of
+Procedo. Install the matching bundle: build it with Packages › Library › Build bundle…</em>.</p>
 <ul>
 <li><strong>Where it says so:</strong> Bench's status line when the project opens; Studio's footer when it
 opens the project; above the rows of <em>Bundle Conformance</em>; and at the end of the message a
 change of bundle ends with (<em>Bundle Imported</em>, <em>Restore Complete</em>, <em>Reinstall Complete</em>)
-when the new bundle is too old as well.</li>
+when the new bundle does not match either.</li>
 <li><strong>What stops:</strong> the project opens, but nothing runs on that bundle. <strong>▶ Run</strong>, <strong>Run
 Interactively</strong>, a bench session and the equipment self-test say the same sentence and
 start nothing; so do Studio's checks, its Boxes view and everything else there that asks

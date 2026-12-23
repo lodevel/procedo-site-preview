@@ -539,18 +539,6 @@ from <code>procedo-kit pack scaffold &quot;&lt;spec.json&gt;&quot; --target &quo
 <p><code>procedo-kit pack bundle &quot;&lt;pack folder&gt;&quot; --out &quot;&lt;folder&gt;&quot;</code> builds a bundle holding only
 the engine, this pack and what they need, to try it.</p>
 </li>
-<li>
-<p><code>procedo-kit pack shrink &quot;&lt;pack folder&gt;&quot;</code> rewrites a pack whose <code>schema_fragment.json</code> holds the
-lines the engine adds itself (<code>pack check</code> lists every such line to delete): it keeps only the pack's
-own lines, moves the <code>## Meta</code> pin's name to <code>rules_index.json</code> and the imports to <code>pack_api</code>,
-then proves the engine reads the same schema from the new files as from the old ones, and says
-<code>SHRINK: OK</code>. If it cannot prove it before writing, it writes nothing and says what to convert
-by hand (<code>SHRINK: STOPPED</code>). While it writes, a copy of the pack waits beside it, in the hidden
-folder <code>.&lt;pack&gt;.before_shrink</code> (the library does not list it): deleted when all went well; if
-anything fails, the pack is put back from it and the copy is kept, and the message says whether
-the pack is back as it was or which files to copy back from there. Delete the copy before
-running <code>pack shrink</code> again. Run <code>pack check</code> after it.</p>
-</li>
 </ul>
 <p>Then build the project's bundle in the app: <em>Packages › Library…</em>, <strong>Build bundle…</strong>, tick the
 pack in <strong>Capabilities</strong> (each row names its package: <em>Local</em> for your own packs), give a new
